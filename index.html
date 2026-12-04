@@ -290,6 +290,7 @@ h1,h2{font-family:var(--f-ui)}
     <div id="q-setup" class="stack">
       <figure class="hero"><img src="img/wave.webp" alt="" loading="eager"><figcaption>Hokusai, <i>La Grande Vague de Kanagawa</i>, v. 1831</figcaption><div class="txt"><span class="kj">問題</span><h1>Quiz</h1><p class="lede">Choisis ce que tu veux réviser, puis lance une série.</p></div></figure>
       <div class="statline" id="q-stats"></div>
+      <details id="sync"></details>
       <div class="group">
         <div class="eyebrow">Je révise</div>
         <div class="chips">
@@ -2226,6 +2227,61 @@ function checkOrdre(){
     gameEnd('ordre','Série terminée',`<div class="score">${n} / ${tot}</div><p class="lede">${n===tot?'Parfait !':n>=tot*.7?'Très bien.':'Rejoue pour mieux fixer l’ordre des mots.'}${rec?' Nouveau record !':''}</p>`)}};
   $('#o-next').focus({preventScroll:true});
 }
+
+/* ---------- SAUVEGARDE / TRANSFERT ---------- */
+const b64e=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)};
+const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function gz(u8,dir){const cs=dir==='c'?new CompressionStream('gzip'):new DecompressionStream('gzip');return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(cs)).arrayBuffer())}
+async function exportCode(){
+  const data={v:1,stats,best,prefs,at:new Date().toISOString()};
+  const raw=new TextEncoder().encode(JSON.stringify(data));
+  if(typeof CompressionStream!=='undefined'){try{return 'JPR1Z:'+b64e(await gz(raw,'c'))}catch(e){}}
+  return 'JPR1:'+b64e(raw);
+}
+async function importCode(code){
+  code=code.replace(/\s+/g,'');let raw;
+  if(code.startsWith('JPR1Z:'))raw=await gz(b64d(code.slice(6)),'d');
+  else if(code.startsWith('JPR1:'))raw=b64d(code.slice(5));
+  else throw new Error('format');
+  const d=JSON.parse(new TextDecoder().decode(raw));
+  if(!d||d.v!==1||typeof d.stats!=='object')throw new Error('format');
+  return d;
+}
+function setupSync(){
+  const box=$('#sync');if(!box)return;
+  box.innerHTML=`<summary>Transférer ma progression (téléphone ↔ ordinateur)</summary>
+   <div class="stack" style="gap:14px;padding-bottom:14px">
+    <p class="hint" style="margin:0">Ta progression est enregistrée dans ce navigateur seulement. Pour la retrouver sur un autre appareil : copie ton code ici, envoie-le-toi (message, note, e-mail), puis colle-le sur l'autre appareil.</p>
+    <div class="group"><div class="eyebrow">1. Sur cet appareil</div>
+      <div class="actions"><button class="btn small" id="s-export">Créer mon code de sauvegarde</button><button class="btn ghost small" id="s-copy" hidden>Copier le code</button><span class="hint" id="s-msg"></span></div>
+      <textarea id="s-out" readonly hidden style="min-height:70px;font-family:ui-monospace,monospace;font-size:12px"></textarea></div>
+    <div class="group"><div class="eyebrow">2. Sur l'autre appareil</div>
+      <textarea id="s-in" placeholder="Colle ici le code de sauvegarde (il commence par JPR1)" style="min-height:70px;font-family:ui-monospace,monospace;font-size:12px"></textarea>
+      <div class="actions"><button class="btn small" id="s-import">Importer ce code</button><span class="hint" id="s-imsg"></span></div>
+      <div id="s-confirm"></div></div>
+   </div>`;
+  $('#s-export').onclick=async()=>{const c=await exportCode();const o=$('#s-out');o.value=c;o.hidden=false;$('#s-copy').hidden=false;o.focus();o.select();
+    $('#s-msg').textContent='Code créé ('+Object.keys(stats).length+' éléments de progression).'};
+  $('#s-copy').onclick=()=>{const o=$('#s-out');const done=()=>{$('#s-msg').textContent='Code copié. Colle-le sur ton autre appareil.'};
+    try{navigator.clipboard.writeText(o.value).then(done,()=>{o.focus();o.select();$('#s-msg').textContent='Sélectionné : copie-le avec le menu Copier.'})}catch(e){o.focus();o.select()}};
+  $('#s-import').onclick=async()=>{
+    const v=$('#s-in').value.trim();$('#s-confirm').innerHTML='';
+    if(!v){$('#s-imsg').textContent='Colle d’abord un code.';return}
+    let d;try{d=await importCode(v)}catch(e){$('#s-imsg').textContent='Ce code n’est pas valide. Vérifie qu’il est complet (copie-le en entier).';return}
+    $('#s-imsg').textContent='';
+    const n=Object.keys(d.stats).length,when=d.at?new Date(d.at).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'}):'';
+    $('#s-confirm').innerHTML=`<div class="fb ko"><div class="verdict">Remplacer ta progression actuelle ?</div><div>Le code contient ${n} éléments de progression${when?', sauvegardés le '+when:''}. Ta progression sur cet appareil sera remplacée.</div>
+      <div class="actions" style="margin-top:8px"><button class="btn small" id="s-yes">Oui, remplacer</button><button class="btn ghost small" id="s-no">Annuler</button></div></div>`;
+    $('#s-no').onclick=()=>{$('#s-confirm').innerHTML=''};
+    $('#s-yes').onclick=()=>{
+      stats=d.stats||{};best=d.best||{};if(d.prefs)prefs=Object.assign(prefs,d.prefs);
+      store.set('stats',stats);store.set('best',best);savePrefs();applyToggles();renderStats();
+      $('#s-confirm').innerHTML='<div class="fb ok"><div class="verdict">Progression importée</div><div>Tu peux reprendre là où tu t’étais arrêté.</div></div>';
+      $('#s-in').value='';
+    };
+  };
+}
+setupSync();
 
 /* ---------- démarrage ---------- */
 readSetup();route();
