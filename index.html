@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="icon" type="image/png" href="img/icon-192.png">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px;font-family:system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{touch-action:manipulation}body{margin:0;font-size:14px;font-family:system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Révisions de japonais</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2198,7 +2198,7 @@ function startOrdre(){
   G={list,i:0,good:0};drawOrdre();
 }
 function drawOrdre(){
-  const x=G.list[G.i];let bank;do{bank=shuffle(x.chunks.map((c,i)=>({c,i})))}while(bank.map(b=>b.c).join('')===x.s&&x.chunks.length>1);
+  const x=G.list[G.i];let bank,tries=0;do{bank=shuffle(x.chunks.map((c,i)=>({c,i})))}while(bank.map(b=>b.c).join('')===x.s&&x.chunks.length>1&&++tries<30);
   G.bank=bank;G.ans=[];G.done=false;
   $('#g-body').innerHTML=`<div class="hud">${quitBtn}<div><span class="l">Phrase</span><span class="v">${G.i+1} / ${G.list.length}</span></div><div><span class="l">Réussies</span><span class="v">${G.good}</span></div></div>
    <div class="qcard"><div class="tag"><span class="k">第${x.it.l}課</span> leçon ${x.it.l}</div><div class="prompt">Remets la phrase dans l'ordre</div><div class="big fr-big" style="font-size:20px;text-align:left">${esc(x.it.fr)}</div>
@@ -2394,6 +2394,11 @@ window.__jp={matchJP,matchFR,romajiSentence,romaji};
 })();
 </script>
 
-<script>if('serviceWorker' in navigator){let had=!!navigator.serviceWorker.controller,done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}))}</script>
+<div id="oops" hidden style="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:100;background:#1D3D6E;color:#fff;border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;font:14px system-ui"><span>Petit souci dans l'app.</span><button onclick="location.reload()" style="background:#fff;color:#1D3D6E;border:0;border-radius:8px;padding:8px 12px;font-weight:700">Recharger</button></div>
+<script>addEventListener('error',()=>{const o=document.getElementById('oops');if(o)o.hidden=false});addEventListener('unhandledrejection',e=>{});
+if('serviceWorker' in navigator){let had=!!navigator.serviceWorker.controller,pend=false;
+navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)pend=true});
+document.addEventListener('visibilitychange',()=>{if(pend&&document.visibilityState==='hidden'){pend=false;location.reload()}});
+addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}))}</script>
 </body>
 </html>
