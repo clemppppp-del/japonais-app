@@ -267,6 +267,7 @@ h1,h2{font-family:var(--f-ui)}
 .gcard:nth-child(1){border-top:3px solid var(--sakura)}.gcard:nth-child(2){border-top:3px solid var(--shu)}.gcard:nth-child(3){border-top:3px solid var(--ai)}.gcard:nth-child(4){border-top:3px solid var(--matcha)}
 .credits{font-size:12px;color:var(--muted);text-align:center;padding-block:8px 0;max-width:780px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.cloudline{margin:0;color:var(--matcha,#2F7A5E)}
 </style>
 </head>
 <body>
@@ -1974,7 +1975,7 @@ function renderStats(){
   const read=Object.keys(stats).filter(k=>k.startsWith('t')).length;
   $('#q-stats').innerHTML=ok+ko?`<div><b>${ok+ko}</b><span>réponses données</span></div><div><b>${Math.round(ok/(ok+ko)*100)} %</b><span>de bonnes réponses</span></div><div><b>${weak}</b><span>points à retravailler</span></div><div><b>${read}</b><span>textes lus</span></div><div style="justify-content:center"><button class="danger" id="reset">Effacer ma progression</button></div>`
     :`<div><b>Prêt ?</b><span>Ta progression sera gardée dans ce navigateur. Les questions que tu rates reviendront plus souvent.</span></div>`;
-  const r=$('#reset');if(r)r.onclick=()=>{if(r.dataset.c){stats={};store.set('stats',stats);renderStats()}else{r.dataset.c=1;r.textContent='Confirmer l’effacement'}};
+  const r=$('#reset');if(r)r.onclick=()=>{if(r.dataset.c){store.set('resetAt',Date.now());stats={};store.set('stats',stats);renderStats()}else{r.dataset.c=1;r.textContent='Confirmer l’effacement'}};
 }
 
 /* ---------- VOCABULAIRE ---------- */
@@ -2282,6 +2283,47 @@ function setupSync(){
   };
 }
 setupSync();
+/* ---------- SYNCHRO AUTOMATIQUE (compte Claude) ---------- */
+const Cloud=(()=>{
+  let ref=null,timer=null,busy=false,again=false;
+  const line=()=>{let p=$('#cloud');if(!p){p=document.createElement('p');p.id='cloud';p.className='hint cloudline';const s=$('#sync');s&&s.parentNode.insertBefore(p,s)}return p};
+  const say=t=>{const p=line();if(p)p.textContent=t};
+  const withTimeout=(pr,ms)=>Promise.race([pr,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
+  function merge(r){
+    const ra=Math.max(store.get('resetAt',0),r.resetAt||0);store.set('resetAt',ra);
+    const out={};
+    for(const src of [stats,r.stats||{}])for(const k in src){const s=src[k];if(!s||(s.t||0)<=ra&&ra)continue;if(!out[k]||(s.t||0)>(out[k].t||0))out[k]=s}
+    stats=out;for(const k in (r.best||{}))if(!(best[k]>=r.best[k]))best[k]=r.best[k];
+    store.set('stats',stats);saveBest();
+  }
+  async function push(){
+    if(!ref)return;if(busy){again=true;return}busy=true;
+    try{await ref.set({v:1,stats,best,resetAt:store.get('resetAt',0),at:new Date().toISOString()});say('☁︎ Progression synchronisée avec ton compte Claude.')}
+    catch(e){say('☁︎ Synchro en pause (hors ligne ?). Ta progression reste enregistrée ici.')}
+    busy=false;if(again){again=false;push()}
+  }
+  async function pull(){
+    if(!ref)return;
+    try{const d=await withTimeout(ref.get(),10000);const r=d&&d.exists?JSON.parse(JSON.stringify(d.data())):null;if(r&&r.stats){merge(r);if(!$('#v-quiz').hidden&&!$('#q-setup').hidden)renderStats();$('#g-body .games')&&renderGames&&renderGames()}push()}
+    catch(e){say('☁︎ Synchro indisponible pour le moment. Ta progression reste enregistrée ici.')}
+  }
+  const schedule=()=>{if(!ref)return;clearTimeout(timer);timer=setTimeout(push,2500)};
+  async function init(){
+    if(!window.claude||typeof claude.use!=='function')return;
+    try{
+      const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+      if(!db||!user)return;
+      const id=await user.id();if(!id)return;
+      ref=db.collection('data/users/'+id).doc('progress');
+      say('☁︎ Synchronisation avec ton compte Claude…');
+      await pull();
+      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pull();else if(timer){clearTimeout(timer);push()}});
+    }catch(e){ref=null}
+  }
+  return {init,schedule,on:()=>!!ref};
+})();
+{const _set=store.set;store.set=(k,v)=>{_set(k,v);if(k==='stats'||k==='best')Cloud.schedule()}}
+Cloud.init();
 
 /* ---------- démarrage ---------- */
 readSetup();route();
