@@ -8,6 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Japonais">
+<script>window.JPR_SUPA={url:"https://mkeplansdeslwbghwpbh.supabase.co",key:"sb_publishable_9G47qAv5kg777oS6Xi-1BQ_a5mEJ2CC"}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="icon" type="image/png" href="img/icon-192.png">
@@ -268,6 +269,7 @@ h1,h2{font-family:var(--f-ui)}
 .credits{font-size:12px;color:var(--muted);text-align:center;padding-block:8px 0;max-width:780px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .cloudline{margin:0;color:var(--matcha,#2F7A5E)}
+.cloudbox{display:flex;flex-direction:column;gap:10px}.cloudbox:has(form){border:1.5px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}
 </style>
 </head>
 <body>
@@ -2283,11 +2285,51 @@ function setupSync(){
   };
 }
 setupSync();
-/* ---------- SYNCHRO AUTOMATIQUE (compte Claude) ---------- */
+/* ---------- SYNCHRO AUTOMATIQUE (compte Claude ou compte de sauvegarde) ---------- */
+const Supa=(()=>{
+  const C=window.JPR_SUPA;if(!C)return null;
+  let ses=store.get('sb',null);
+  const H=x=>Object.assign({apikey:C.key,'Content-Type':'application/json'},x||{});
+  async function auth(path,body){
+    const r=await fetch(C.url+'/auth/v1/'+path,{method:'POST',headers:H(),body:JSON.stringify(body)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok){const e=new Error(j.error_code||j.code||j.msg||'auth');e.code=j.error_code||j.code||'';e.msg=j.msg||j.error_description||'';throw e}
+    return j;
+  }
+  function keep(j){if(!j||!j.access_token)throw new Error('nosession');ses={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000-60000,uid:j.user&&j.user.id,email:j.user&&j.user.email};store.set('sb',ses)}
+  async function token(){
+    if(!ses)throw new Error('signedout');
+    if(Date.now()>ses.exp){
+      try{keep(await auth('token?grant_type=refresh_token',{refresh_token:ses.rt}))}
+      catch(e){if(e.code){ses=null;store.set('sb',null)}throw e}
+    }
+    return ses.at;
+  }
+  async function rest(method,qs,body){
+    const r=await fetch(C.url+'/rest/v1/progress'+qs,{method,headers:H({Authorization:'Bearer '+await token(),Prefer:'resolution=merge-duplicates,return=minimal'}),body:body&&JSON.stringify(body)});
+    if(r.status===401&&ses){ses.exp=0;return rest(method,qs,body)}
+    if(!r.ok)throw new Error('rest '+r.status);
+    return method==='GET'?r.json():null;
+  }
+  return{
+    get on(){return !!ses},get email(){return ses&&ses.email},
+    async login(email,pw){
+      try{keep(await auth('token?grant_type=password',{email,password:pw}));return 'login'}
+      catch(e){
+        if(e.code!=='invalid_credentials')throw e;
+        try{keep(await auth('signup',{email,password:pw}));return 'signup'}
+        catch(e2){if(e2.code==='user_already_exists'||/already/i.test(e2.msg))throw Object.assign(new Error('pw'),{code:'wrong_password'});throw e2}
+      }
+    },
+    logout(){ses=null;store.set('sb',null)},
+    async get(){const a=await rest('GET','?select=data&user_id=eq.'+encodeURIComponent(ses.uid));return a[0]?a[0].data:null},
+    async set(d){await rest('POST','',{user_id:ses.uid,data:d,updated_at:new Date().toISOString()})}
+  };
+})();
 const Cloud=(()=>{
-  let ref=null,timer=null,busy=false,again=false;
-  const line=()=>{let p=$('#cloud');if(!p){p=document.createElement('p');p.id='cloud';p.className='hint cloudline';const s=$('#sync');s&&s.parentNode.insertBefore(p,s)}return p};
-  const say=t=>{const p=line();if(p)p.textContent=t};
+  let be=null,label='',timer=null,busy=false,again=false,listening=false;
+  const line=()=>{let p=$('#cloud');if(!p){p=document.createElement('div');p.id='cloud';p.className='cloudbox';const s=$('#sync');s&&s.parentNode.insertBefore(p,s)}return p};
+  const say=t=>{const p=line();if(!p)return;let m=p.querySelector('.cloudline');if(!m){m=document.createElement('p');m.className='hint cloudline';p.prepend(m)}m.textContent=t};
   const withTimeout=(pr,ms)=>Promise.race([pr,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
   function merge(r){
     const ra=Math.max(store.get('resetAt',0),r.resetAt||0);store.set('resetAt',ra);
@@ -2297,30 +2339,51 @@ const Cloud=(()=>{
     store.set('stats',stats);saveBest();
   }
   async function push(){
-    if(!ref)return;if(busy){again=true;return}busy=true;
-    try{await ref.set({v:1,stats,best,resetAt:store.get('resetAt',0),at:new Date().toISOString()});say('☁︎ Progression synchronisée avec ton compte Claude.')}
-    catch(e){say('☁︎ Synchro en pause (hors ligne ?). Ta progression reste enregistrée ici.')}
+    if(!be)return;if(busy){again=true;return}busy=true;
+    try{await be.set({v:1,stats,best,resetAt:store.get('resetAt',0),at:new Date().toISOString()});say('☁︎ Progression synchronisée'+label+'.')}
+    catch(e){if(Supa&&be===Supa&&!Supa.on){stop();return}say('☁︎ Synchro en pause (hors ligne ?). Ta progression reste enregistrée ici.')}
     busy=false;if(again){again=false;push()}
   }
   async function pull(){
-    if(!ref)return;
-    try{const d=await withTimeout(ref.get(),10000);const r=d&&d.exists?JSON.parse(JSON.stringify(d.data())):null;if(r&&r.stats){merge(r);if(!$('#v-quiz').hidden&&!$('#q-setup').hidden)renderStats();$('#g-body .games')&&renderGames&&renderGames()}push()}
-    catch(e){say('☁︎ Synchro indisponible pour le moment. Ta progression reste enregistrée ici.')}
+    if(!be)return;
+    try{const raw=await withTimeout(be.get(),10000);const r=raw?JSON.parse(JSON.stringify(raw)):null;
+      if(r&&r.stats){merge(r);if(!$('#v-quiz').hidden&&!$('#q-setup').hidden)renderStats();$('#g-body .games')&&renderGames()}
+      await push()}
+    catch(e){if(Supa&&be===Supa&&!Supa.on){stop();return}say('☁︎ Synchro indisponible pour le moment. Ta progression reste enregistrée ici.')}
   }
-  const schedule=()=>{if(!ref)return;clearTimeout(timer);timer=setTimeout(push,2500)};
+  const schedule=()=>{if(!be)return;clearTimeout(timer);timer=setTimeout(push,2500)};
+  function listen(){if(listening)return;listening=true;
+    document.addEventListener('visibilitychange',()=>{if(!be)return;if(document.visibilityState==='visible')pull();else if(timer){clearTimeout(timer);push()}})}
+  async function start(b,l){be=b;label=l;say('☁︎ Synchronisation…');listen();await pull()}
+  function stop(){be=null;loginUI()}
+  function esc(s){return String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}
+  function loginUI(){
+    const p=line();if(!p||!Supa)return;
+    p.innerHTML=`<div class="eyebrow">Sauvegarde automatique</div>
+      <p class="hint" style="margin:0">Connecte-toi avec le même e-mail et le même mot de passe sur ton téléphone et ton ordinateur : ta progression se synchronise toute seule. La première fois, ton compte est créé automatiquement.</p>
+      <form id="sb-form" class="row" autocomplete="on">
+        <input class="search" id="sb-mail" type="email" placeholder="ton e-mail" autocomplete="username" required>
+        <input class="search" id="sb-pw" type="password" placeholder="mot de passe (6 caractères min.)" autocomplete="current-password" minlength="6" required>
+        <button class="btn small" id="sb-go">Se connecter</button>
+      </form><p class="hint" id="sb-msg" style="margin:0"></p>`;
+    $('#sb-form').onsubmit=async ev=>{ev.preventDefault();const m=$('#sb-msg'),btn=$('#sb-go');btn.disabled=true;m.textContent='Connexion…';
+      try{await Supa.login($('#sb-mail').value.trim(),$('#sb-pw').value);signedIn()}
+      catch(e){btn.disabled=false;m.textContent=e.code==='wrong_password'||e.code==='invalid_credentials'?'Mot de passe incorrect pour cet e-mail.':e.code==='weak_password'?'Mot de passe trop court (6 caractères minimum).':e.code==='email_address_invalid'||e.code==='validation_failed'?'Cet e-mail ne semble pas valide.':'Connexion impossible pour le moment (vérifie ta connexion internet).'}};
+  }
+  function signedIn(){
+    const p=line();p.innerHTML=`<div class="row" style="justify-content:space-between"><span class="hint">Connecté : <b>${esc(Supa.email||'')}</b></span><button class="btn ghost small" id="sb-out">Se déconnecter</button></div>`;
+    $('#sb-out').onclick=()=>{Supa.logout();be=null;loginUI()};
+    start(Supa,' avec ton compte');
+  }
   async function init(){
-    if(!window.claude||typeof claude.use!=='function')return;
-    try{
-      const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
-      if(!db||!user)return;
-      const id=await user.id();if(!id)return;
-      ref=db.collection('data/users/'+id).doc('progress');
-      say('☁︎ Synchronisation avec ton compte Claude…');
-      await pull();
-      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pull();else if(timer){clearTimeout(timer);push()}});
-    }catch(e){ref=null}
+    if(window.claude&&typeof claude.use==='function'){
+      try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+        if(db&&user){const id=await user.id();if(id){const ref=db.collection('data/users/'+id).doc('progress');
+          return start({get:async()=>{const d=await ref.get();return d&&d.exists?d.data():null},set:d=>ref.set(d)},' avec ton compte Claude')}}}catch(e){}
+    }
+    if(Supa){Supa.on?signedIn():loginUI()}
   }
-  return {init,schedule,on:()=>!!ref};
+  return {init,schedule};
 })();
 {const _set=store.set;store.set=(k,v)=>{_set(k,v);if(k==='stats'||k==='best')Cloud.schedule()}}
 Cloud.init();
