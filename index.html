@@ -2323,7 +2323,7 @@ const Supa=(()=>{
     },
     logout(){ses=null;store.set('sb',null)},
     async get(){const a=await rest('GET','?select=data&user_id=eq.'+encodeURIComponent(ses.uid));return a[0]?a[0].data:null},
-    async set(d){await rest('POST','',{user_id:ses.uid,data:d,updated_at:new Date().toISOString()})}
+    async set(d){let cur=null;try{cur=await this.get()}catch(e){}const keep={};if(cur&&typeof cur==='object')for(const k in cur)if(!(k in d))keep[k]=cur[k];await rest('POST','',{user_id:ses.uid,data:Object.assign(keep,d),updated_at:new Date().toISOString()})}
   };
 })();
 const Cloud=(()=>{
