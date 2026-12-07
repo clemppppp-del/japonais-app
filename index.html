@@ -287,6 +287,8 @@ h1,h2{font-family:var(--f-ui)}
 input.ok{border-color:var(--matcha)!important;background:var(--matcha-soft)}input.ko{border-color:var(--shu)!important;background:var(--shu-soft)}
 .gcard:disabled{opacity:.5}
 @media (max-width:440px){.tabs a{padding:6px 7px;font-size:13px}.tabs{gap:1px}}
+body.hide-tr .tr:not(.shown){filter:blur(6px);opacity:.7;cursor:pointer;user-select:none;-webkit-user-select:none;transition:filter .2s}
+body.hide-tr .tr:not(.shown)::after{content:"";}
 </style>
 </head>
 <body>
@@ -302,6 +304,7 @@ input.ok{border-color:var(--matcha)!important;background:var(--matcha-soft)}inpu
   <div class="toggles">
     <button class="tg" id="tg-furi" aria-pressed="true" title="Afficher les furigana"><span class="jp">ふりがな</span></button>
     <button class="tg" id="tg-romaji" aria-pressed="false" title="Afficher le romaji">rōmaji</button>
+    <button class="tg" id="tg-tr" aria-pressed="true" title="Afficher la traduction des phrases">traduction</button>
   </div>
 </div></header>
 
@@ -1757,16 +1760,19 @@ function record(key,ok){const s=stats[key]||{ok:0,ko:0};ok?s.ok++:s.ko++;s.t=Dat
 function weight(key){const s=stats[key];if(!s)return 1.3;return Math.min(8,Math.max(.25,1+2.5*s.ko-.6*s.ok))}
 
 /* ---------- réglages globaux ---------- */
-let prefs=Object.assign({furi:true,romaji:false,from:1,to:5,n:20,dir:'mix',prio:true,topics:['part','vocab','gram'],types:['trou','libre'],vl:1,mask:'none',rmode:'texts',rfrom:1,rto:25},store.get('prefs',{}));
+let prefs=Object.assign({furi:true,romaji:false,tr:true,from:1,to:5,n:20,dir:'mix',prio:true,topics:['part','vocab','gram'],types:['trou','libre'],vl:1,mask:'none',rmode:'texts',rfrom:1,rto:25},store.get('prefs',{}));
 const savePrefs=()=>store.set('prefs',prefs);
 function applyToggles(){
   document.body.classList.toggle('no-furi',!prefs.furi);
   document.body.classList.toggle('show-romaji',prefs.romaji);
+  document.body.classList.toggle('hide-tr',prefs.tr===false);if($('#tg-tr'))$('#tg-tr').setAttribute('aria-pressed',prefs.tr!==false);
   $('#tg-furi').setAttribute('aria-pressed',prefs.furi);
   $('#tg-romaji').setAttribute('aria-pressed',prefs.romaji);
 }
 $('#tg-furi').onclick=()=>{prefs.furi=!prefs.furi;savePrefs();applyToggles()};
 $('#tg-romaji').onclick=()=>{prefs.romaji=!prefs.romaji;savePrefs();applyToggles()};
+$('#tg-tr').onclick=()=>{prefs.tr=prefs.tr===false;savePrefs();applyToggles()};
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.tr');if(t&&document.body.classList.contains('hide-tr'))t.classList.add('shown')});
 applyToggles();
 
 /* ---------- navigation ---------- */
@@ -1902,7 +1908,7 @@ function showQ(){
   if(q.kind==='part'||q.kind==='gram'){
     h+=`<div class="prompt">${q.t==='trou'?'Choisis ce qui va dans le trou':'Écris ce qui va dans le trou'}</div>`;
     h+=`<div><div class="sentence jp" id="q-sent">${sentenceHTML(it.s)}</div><div class="romaji">${esc(romajiSentence(it.s))}</div></div>`;
-    h+=`<div class="fr">${esc(it.fr)}</div>`;
+    h+=`<div class="fr tr">${esc(it.fr)}</div>`;
     if(q.t==='trou'){q.opts=shuffle([it.a,...it.d.slice(0,3)]).map(x=>({v:x,html:ruby(x),ok:x===it.a}))}
   }else if(q.kind==='vocab'){
     q.dir=q.dir||(prefs.dir==='mix'?pick(['fj','jf']):prefs.dir);
@@ -2145,7 +2151,7 @@ function makeQ(inR,kinds){
   const ks=kinds.filter(k=>pools[k]().length);const k=pick(ks),it=pick(pools[k]());
   if(k==='jf')return{key:it.id+':trou',label:'Que signifie ?',prompt:wordHTML(it),opts:shuffle([it,...distractVocab(it,'fr',3)]).map(x=>({html:esc(x.fr),ok:x===it})),sol:vocabSolution(it),it};
   if(k==='fj')return{key:it.id+':trou',label:'En japonais ?',prompt:`<div class="big fr-big">${esc(it.fr)}</div>`,opts:shuffle([it,...distractVocab(it,'kana',3)]).map(x=>({html:`<span class="jp">${esc(x.kanji||x.kana)}</span>${x.kanji?` <small class="hint jp">${esc(x.kana)}</small>`:''}`,ok:x===it})),sol:vocabSolution(it),it};
-  if(k==='part'||k==='gram')return{key:it.id+':trou',label:k==='part'?'Quelle particule ?':'Complète la phrase',prompt:`<div class="sentence jp">${sentenceHTML(it.s)}</div><div class="fr">${esc(it.fr)}</div>`,opts:shuffle([it.a,...it.d.slice(0,3)]).map(x=>({html:`<span class="jp">${ruby(x)}</span>`,ok:x===it.a})),sol:`<div class="jp" style="font-size:18px;line-height:2">${sentenceHTML(it.s,it.a,'ok')}</div>`,it};
+  if(k==='part'||k==='gram')return{key:it.id+':trou',label:k==='part'?'Quelle particule ?':'Complète la phrase',prompt:`<div class="sentence jp">${sentenceHTML(it.s)}</div><div class="fr tr">${esc(it.fr)}</div>`,opts:shuffle([it.a,...it.d.slice(0,3)]).map(x=>({html:`<span class="jp">${ruby(x)}</span>`,ok:x===it.a})),sol:`<div class="jp" style="font-size:18px;line-height:2">${sentenceHTML(it.s,it.a,'ok')}</div>`,it};
   const ds=shuffle(KANJI.filter(x=>x.id!==it.id&&x.fr!==it.fr&&Math.abs(x.l-it.l)<=3)).slice(0,3);
   return{key:it.id+':km',label:'Que signifie ce kanji ?',prompt:`<div class="genko"><span>${esc(it.k)}</span></div>`,opts:shuffle([it,...ds]).map(x=>({html:esc(x.fr),ok:x===it})),sol:`<div class="sol"><span class="jp">${esc(it.k)}</span> — ${esc(it.fr)} <span class="hint jp">· ${esc(it.on)} · ${esc(it.kun)}</span></div>`,it};
 }
@@ -2229,7 +2235,7 @@ function drawOrdre(){
   const x=G.list[G.i];let bank,tries=0;do{bank=shuffle(x.chunks.map((c,i)=>({c,i})))}while(bank.map(b=>b.c).join('')===x.s&&x.chunks.length>1&&++tries<30);
   G.bank=bank;G.ans=[];G.done=false;
   $('#g-body').innerHTML=`<div class="hud">${quitBtn}<div><span class="l">Phrase</span><span class="v">${G.i+1} / ${G.list.length}</span></div><div><span class="l">Réussies</span><span class="v">${G.good}</span></div></div>
-   <div class="qcard"><div class="tag"><span class="k">第${x.it.l}課</span> leçon ${x.it.l}</div><div class="prompt">Remets la phrase dans l'ordre</div><div class="big fr-big" style="font-size:20px;text-align:left">${esc(x.it.fr)}</div>
+   <div class="qcard"><div class="tag"><span class="k">第${x.it.l}課</span> leçon ${x.it.l}</div><div class="prompt">Remets la phrase dans l'ordre</div><div class="big fr-big tr" style="font-size:20px;text-align:left">${esc(x.it.fr)}</div>
    <div class="zone" id="o-zone"></div><div class="zone" id="o-bank" style="border-style:solid;background:var(--paper)"></div>
    <div class="actions"><button class="btn" id="o-check">Vérifier</button><button class="btn ghost" id="o-clear">Tout reprendre</button></div><div id="o-fb"></div></div>`;
   bindQuit();
@@ -2632,7 +2638,7 @@ function cTexte(el){
   const it=pickFrom(CTEXTS,'c:');const parts=it.t.split(/\{([^}]+)\}/);const ans=[];let h='';
   parts.forEach((p,i)=>{if(i%2)h+=`<button class="pblank" data-b="${ans.length}">　</button>`,ans.push(p.split('|'));else h+=ruby(p)});
   el.innerHTML=`<div class="prompt">Complète le texte avec les bonnes particules <span class="hint">(touche un trou, puis une particule)</span></div>
-   <div class="ptext jp">${h}</div><div class="fr">${esc(it.fr)}</div>
+   <div class="ptext jp">${h}</div><div class="fr tr">${esc(it.fr)}</div>
    <div class="palette">${PAL.map(p=>`<button class="pal jp" data-p="${p}">${p}</button>`).join('')}<button class="pal" data-p="">effacer</button></div>
    <div class="actions"><button class="btn" id="c-check">Vérifier</button></div>`;
   const bl=[...el.querySelectorAll('.pblank')],val=ans.map(()=>'');let cur=0;
@@ -2687,7 +2693,7 @@ function cAdj(el){
 /* 5. choix a/b */
 function cAB(el){
   const it=pickFrom(AB,'c:');const sw=Math.random()<.5;const opts=sw?[it.b,it.a]:[it.a,it.b];const ok=sw?1:0;
-  el.innerHTML=`<div class="prompt">Choisis a ou b</div><div class="sentence jp">${sentenceHTML(it.s)}</div><div class="romaji">${esc(romajiSentence(it.s.replace('＿','（ ）')))}</div><div class="fr">${esc(it.fr)}</div>
+  el.innerHTML=`<div class="prompt">Choisis a ou b</div><div class="sentence jp">${sentenceHTML(it.s)}</div><div class="romaji">${esc(romajiSentence(it.s.replace('＿','（ ）')))}</div><div class="fr tr">${esc(it.fr)}</div>
    <div class="choices">${opts.map((o,i)=>`<button class="choice" data-i="${i}"><span class="n">${'ab'[i]}</span><span class="jp">${ruby(o)}</span></button>`).join('')}</div>`;
   bindChoices(el,ok,r=>cDone(it.key,r,`<div class="sol jp">${sentenceHTML(it.s,it.a,'ok')}</div>`));
 }
