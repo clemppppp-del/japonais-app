@@ -270,6 +270,23 @@ h1,h2{font-family:var(--f-ui)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .cloudline{margin:0;color:var(--matcha,#2F7A5E)}
 .cloudbox{display:flex;flex-direction:column;gap:10px}.cloudbox:has(form){border:1.5px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}
+.ptext{font-size:20px;line-height:2.4}
+.pblank{display:inline-block;min-width:2.6em;margin:0 3px;padding:0 6px;border:none;border-bottom:2px solid var(--ai);background:var(--ai-soft,rgba(29,61,110,.08));border-radius:6px 6px 0 0;font:inherit;color:var(--ai);font-weight:700;line-height:1.5;vertical-align:baseline}
+.pblank.sel{outline:2px solid var(--shu);outline-offset:1px}
+.pblank.ok{background:var(--matcha-soft);border-color:var(--matcha);color:var(--matcha)}
+.pblank.ko{background:var(--shu-soft);border-color:var(--shu);color:var(--shu)}
+.pblank s{opacity:.6;font-weight:400}
+.palette{display:flex;flex-wrap:wrap;gap:8px}
+.pal{min-width:48px;min-height:44px;border:1.5px solid var(--line);background:var(--card);border-radius:10px;font-size:18px;font-weight:700;color:var(--ink)}
+.pal:not(:disabled):active{transform:scale(.95)}
+.scene{width:100%;max-width:440px;display:block;margin:0 auto;background:var(--card);border:1.5px solid var(--line);border-radius:14px}
+.cntpic{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;font-size:40px;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card)}
+.cntpic em{font-size:14px;color:var(--muted);font-style:normal;margin-left:8px}
+.adjline{font-size:19px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.adjline input{max-width:220px}
+input.ok{border-color:var(--matcha)!important;background:var(--matcha-soft)}input.ko{border-color:var(--shu)!important;background:var(--shu-soft)}
+.gcard:disabled{opacity:.5}
+@media (max-width:440px){.tabs a{padding:6px 7px;font-size:13px}.tabs{gap:1px}}
 </style>
 </head>
 <body>
@@ -280,6 +297,7 @@ h1,h2{font-family:var(--f-ui)}
     <a href="#vocab" data-tab="vocab">Vocabulaire</a>
     <a href="#lecture" data-tab="lecture">Lecture</a>
     <a href="#jeux" data-tab="jeux">Jeux</a>
+    <a href="#cahier" data-tab="cahier">Cahier</a>
   </nav>
   <div class="toggles">
     <button class="tg" id="tg-furi" aria-pressed="true" title="Afficher les furigana"><span class="jp">ふりがな</span></button>
@@ -377,6 +395,15 @@ h1,h2{font-family:var(--f-ui)}
       <label for="g-to">à</label><select id="g-to"></select>
     </div>
     <div id="g-body" class="stack"></div>
+  </section>
+  <!-- CAHIER -->
+  <section id="v-cahier" class="stack" hidden>
+    <figure class="hero"><img src="img/snow.webp" alt="" loading="lazy"><figcaption>Hiroshige, <i>Neige nocturne à Kambara</i>, 1833</figcaption><div class="txt"><span class="kj">練習</span><h1>Cahier d'exercices</h1><p class="lede">Des exercices comme dans le cahier du Minna no Nihongo : particules, positions, compteurs, adjectifs.</p></div></figure>
+    <div class="row">
+      <label for="c-from">Leçons</label><select id="c-from"></select>
+      <label for="c-to">à</label><select id="c-to"></select>
+    </div>
+    <div id="c-body" class="stack"></div>
   </section>
 </main>
 <p class="credits">Estampes de Katsushika Hokusai et Utagawa Hiroshige, domaine public, via Wikimedia Commons.</p>
@@ -1743,7 +1770,7 @@ $('#tg-romaji').onclick=()=>{prefs.romaji=!prefs.romaji;savePrefs();applyToggles
 applyToggles();
 
 /* ---------- navigation ---------- */
-const VIEWS=['quiz','vocab','lecture','jeux'];
+const VIEWS=['quiz','vocab','lecture','jeux','cahier'];
 function route(){
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'quiz';
   VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
@@ -1752,6 +1779,7 @@ function route(){
   if(v==='lecture')renderReading();
   if(v==='quiz')renderStats();
   if(v==='jeux')renderGames();else stopGame();
+  if(v==='cahier'&&!CX)renderCahier();
 }
 window.addEventListener('hashchange',route);
 
@@ -2387,6 +2415,284 @@ const Cloud=(()=>{
 })();
 {const _set=store.set;store.set=(k,v)=>{_set(k,v);if(k==='stats'||k==='best')Cloud.schedule()}}
 Cloud.init();
+
+/* ---------- CAHIER D'EXERCICES ---------- */
+const CTEXTS=[
+ [1,'わたし{は}アンナです。ドイツ{から}来[き]ました。わたし{は}学生[がくせい]です。ハンスさん{も}ドイツ人[じん]です。ハンスさん{は}さくら銀行[ぎんこう]{の}社員[しゃいん]です。','Je suis Anna. Je viens d’Allemagne. Je suis étudiante. Hans aussi est allemand. Hans est employé de la banque Sakura.'],
+ [2,'これ{は}わたし{の}かばんです。それ{は}ワンさん{の}傘[かさ]です。あれ{は}だれ{の}本[ほん]ですか。……あれ{も}ワンさん{の}本です。','Ceci est mon sac. Ça, c’est le parapluie de M. Wang. À qui est ce livre là-bas ? — C’est aussi le livre de M. Wang.'],
+ [3,'ここ{は}食堂[しょくどう]です。トイレ{は}あそこです。この 時計[とけい]{は}スイス{の}時計です。1万[まん]円[えん]です。','Ici, c’est la cantine. Les toilettes sont là-bas. Cette montre est une montre suisse. Elle coûte 10 000 yens.'],
+ [4,'わたし{は}毎朝[まいあさ]6時[じ]{に}起[お]きます。9時{から}5時{まで}働[はたら]きます。土曜日[どようび]{と}日曜日[にちようび]{は}休[やす]みです。','Je me lève tous les matins à 6 h. Je travaille de 9 h à 17 h. Le samedi et le dimanche, je suis en congé.'],
+ [5,'きのう わたし{は}友達[ともだち]{と}京都[きょうと]{へ|に}行[い]きました。新幹線[しんかんせん]{で}行きました。夜[よる]、うち{へ|に}帰[かえ]りました。','Hier, je suis allée à Kyoto avec un ami. J’y suis allée en shinkansen. Le soir, je suis rentrée à la maison.'],
+ [6,'日曜日{に}デパート{で}靴[くつ]{を}買[か]いました。それから 喫茶店[きっさてん]{で}コーヒー{を}飲[の]みました。ケーキ{も}食[た]べました。','Dimanche, j’ai acheté des chaussures au grand magasin. Ensuite, j’ai bu un café dans un salon de thé. J’ai aussi mangé un gâteau.'],
+ [7,'わたし{は}はし{で}ご飯[はん]{を}食べます。きのう 母[はは]{に}電話[でんわ]{を}かけました。父[ちち]{に}ネクタイ{を}もらいました。','Je mange le riz avec des baguettes. Hier, j’ai téléphoné à ma mère. Mon père m’a offert une cravate.'],
+ [8,'富士山[ふじさん]{は}日本[にほん]{の}山[やま]です。高[たか]い 山です。わたし{の}町[まち]{は}静[しず]かです。','Le mont Fuji est une montagne du Japon. C’est une haute montagne. Ma ville est calme.'],
+ [9,'わたし{は}音楽[おんがく]{が}好[す]きです。でも、歌[うた]{が}下手[へた]です。ワンさん{は}日本語[にほんご]{が}よく わかります。','J’aime la musique. Mais je chante mal. M. Wang comprend bien le japonais.'],
+ [10,'机[つくえ]{の}上[うえ]{に}本{が}あります。部屋[へや]{に}猫[ねこ]{が}います。駅[えき]{の}近[ちか]く{に}スーパー{や}銀行{が}あります。','Il y a un livre sur le bureau. Il y a un chat dans la chambre. Près de la gare, il y a un supermarché, une banque, etc.'],
+ [11,'わたし{は}兄弟[きょうだい]{が}3人[にん] います。1週間[しゅうかん]{に}2回[かい] 日本語{を}勉強[べんきょう]します。','J’ai trois frères et sœurs. J’étudie le japonais deux fois par semaine.'],
+ [12,'東京[とうきょう]{は}大阪[おおさか]{より}大[おお]きいです。旅行[りょこう]{は}楽[たの]しかったです。でも、天気[てんき]{は}あまり よくなかったです。','Tokyo est plus grande qu’Osaka. Le voyage était agréable. Mais le temps n’était pas très beau.'],
+ [13,'わたし{は}新[あたら]しい 車[くるま]{が}ほしいです。日曜日{に}デパート{へ|に}服[ふく]{を}買[か]い{に}行きます。','Je veux une nouvelle voiture. Dimanche, je vais au grand magasin acheter des vêtements.'],
+ [15,'ここ{で}写真[しゃしん]{を}撮[と]っても いいですか。わたし{は}大阪{に}住[す]んで います。','Est-ce que je peux prendre des photos ici ? J’habite à Osaka.'],
+ [16,'朝[あさ]、ジョギング{を}して、シャワー{を}浴[あ]びて、会社[かいしゃ]{へ|に}行きます。','Le matin, je fais un jogging, je prends une douche, puis je vais au bureau.'],
+ [17,'ここ{で}たばこ{を}吸[す]わないで ください。あした{まで}レポート{を}出[だ]さなければ なりません。','Ne fumez pas ici, s’il vous plaît. Je dois rendre mon rapport avant demain.'],
+ [18,'わたし{の}趣味[しゅみ]{は}ピアノ{を}弾[ひ]く ことです。寝[ね]る 前[まえ]{に}本{を}読[よ]みます。','Mon passe-temps, c’est jouer du piano. Avant de dormir, je lis un livre.'],
+ [19,'わたし{は}富士山{に}登[のぼ]った こと{が}あります。日曜日{は}掃除[そうじ]したり、買い物[かいもの]{に}行ったり します。','Je suis déjà monté sur le mont Fuji. Le dimanche, je fais le ménage, je vais faire des courses, etc.'],
+ [21,'あした 雨[あめ]{が}降[ふ]る{と}思[おも]います。先生[せんせい]{は}すぐ 来[く]る{と}言[い]いました。','Je pense qu’il va pleuvoir demain. Le professeur a dit qu’il venait tout de suite.'],
+ [23,'これ{は}母{が}作[つく]った ケーキです。この ボタン{を}押[お]す{と}、お釣[つ]り{が}出[で]ます。','C’est un gâteau que ma mère a fait. Si on appuie sur ce bouton, la monnaie sort.'],
+ [25,'友達{が}引[ひ]っ越[こ]し{を}手伝[てつだ]って くれました。雨{が}降ったら、出[で]かけません。','Un ami m’a aidé à déménager. S’il pleut, je ne sortirai pas.']
+].map(([l,t,fr],i)=>({id:'ct'+i,l,t,fr}));
+const PAL=['は','が','を','に','で','へ','と','も','の','から','まで','や','より','か'];
+
+const AB=[
+ [1,'あの 方[かた]は ＿ですか。……ミラーさんです。','どなた','なん',0,'Qui est cette personne ? — C’est M. Miller.'],
+ [2,'これは ＿の 本ですか。……わたしの 本です。','だれ','なん',0,'À qui est ce livre ? — C’est mon livre.'],
+ [2,'それは ＿の 雑誌[ざっし]ですか。……車[くるま]の 雑誌です。','何[なん]','だれ',0,'C’est un magazine sur quoi ? — Un magazine sur les voitures.'],
+ [3,'トイレは ＿ですか。……あそこです。','どこ','どれ',0,'Où sont les toilettes ? — Là-bas.'],
+ [3,'この ネクタイは ＿ですか。……3,000円[えん]です。','いくら','いくつ',0,'Combien coûte cette cravate ? — 3 000 yens.'],
+ [4,'いま ＿ですか。……10時[じ]です。','何時[なんじ]','何曜日[なんようび]',0,'Quelle heure est-il ? — 10 h.'],
+ [4,'きのう 勉強[べんきょう]＿。……いいえ、勉強しませんでした。','しましたか','しますか',0,'Tu as étudié hier ? — Non, je n’ai pas étudié.'],
+ [5,'あした どこ＿ 行[い]きますか。……銀行[ぎんこう]へ 行きます。','へ','を',0,'Où vas-tu demain ? — Je vais à la banque.'],
+ [5,'だれと 来[き]ましたか。……＿ 来ました。','一人[ひとり]で','一人と',0,'Avec qui es-tu venu ? — Je suis venu seul.'],
+ [6,'いっしょに 京都[きょうと]へ ＿。……ええ、行きましょう。','行きませんか','行きましたか',0,'On va à Kyoto ensemble ? — Oui, allons-y.'],
+ [6,'けさ 何[なに]＿ 食[た]べましたか。……パンを 食べました。','を','が',0,'Qu’as-tu mangé ce matin ? — J’ai mangé du pain.'],
+ [7,'もう 昼[ひる]ご飯[はん]を 食べましたか。……いいえ、＿です。','まだ','もう',0,'Tu as déjà déjeuné ? — Non, pas encore.'],
+ [7,'はさみ＿ 紙[かみ]を 切[き]ります。','で','に',0,'Je coupe le papier avec des ciseaux.'],
+ [8,'日本[にほん]の 生活[せいかつ]は ＿ですか。……とても 楽[たの]しいです。','どう','どんな',0,'Comment est la vie au Japon ? — Très agréable.'],
+ [8,'富士山[ふじさん]は ＿ 山[やま]ですか。……高[たか]い 山です。','どんな','どう',0,'Quel genre de montagne est le Fuji ? — Une haute montagne.'],
+ [9,'＿ 行きませんでしたか。……時間[じかん]が ありませんでしたから。','どうして','どう',0,'Pourquoi n’y es-tu pas allé ? — Parce que je n’avais pas le temps.'],
+ [9,'わたしは 英語[えいご]が ＿ わかります。','少[すこ]し','あまり',0,'Je comprends un peu l’anglais.'],
+ [9,'サッカーが 好[す]きですか。……いいえ、＿ 好きじゃ ありません。','あまり','よく',0,'Tu aimes le foot ? — Non, pas tellement.'],
+ [10,'自動販売機[じどうはんばいき]は どこですか。……2階[かい]に ＿。','あります','います',0,'Où est le distributeur ? — Au 1er étage.'],
+ [10,'公園[こうえん]に 子[こ]どもが ＿。','います','あります',0,'Il y a des enfants dans le parc.'],
+ [10,'箱[はこ]の 中[なか]に 何が ありますか。……＿ ありません。','何も','何か',0,'Qu’y a-t-il dans la boîte ? — Il n’y a rien.'],
+ [11,'りんごを ＿ 買[か]いましたか。……5つ 買いました。','いくつ','いくら',0,'Combien de pommes as-tu achetées ? — J’en ai acheté cinq.'],
+ [11,'国[くに]で どのくらい 日本語を 勉強しましたか。……3＿ 勉強しました。','か月[げつ]','月[がつ]',0,'Combien de temps as-tu étudié le japonais dans ton pays ? — Trois mois.'],
+ [12,'旅行[りょこう]は ＿。……とても よかったです。','どうでしたか','どうですか',0,'Comment était le voyage ? — Très bien.'],
+ [12,'サッカーと 野球[やきゅう]と どちらが おもしろいですか。……＿ おもしろいです。','どちらも','何も',0,'Le foot ou le baseball, lequel est le plus intéressant ? — Les deux.'],
+ [12,'東京[とうきょう]は 大阪[おおさか]＿ 大[おお]きいです。','より','から',0,'Tokyo est plus grande qu’Osaka.'],
+ [12,'1年[ねん]で ＿が いちばん 好きですか。……春[はる]が いちばん 好きです。','いつ','どこ',0,'Quelle période de l’année préfères-tu ? — Le printemps.'],
+ [13,'わたしは 新[あたら]しい 車＿ ほしいです。','が','を',0,'Je veux une nouvelle voiture.'],
+ [13,'デパートへ 靴[くつ]を ＿に 行きます。','買い','買って',0,'Je vais au grand magasin acheter des chaussures.'],
+ [14,'すみませんが、塩[しお]を ＿ ください。','取[と]って','取り',0,'Excusez-moi, passez-moi le sel, s’il vous plaît.'],
+ [14,'いま 雨[あめ]が ＿。','降[ふ]って います','降って ください',0,'En ce moment, il pleut.'],
+ [15,'ここで 写真[しゃしん]を 撮[と]っても ＿か。','いいです','いけません',0,'Est-ce que je peux prendre des photos ici ?'],
+ [15,'ミラーさんは 大阪に ＿。','住[す]んで います','住みます',0,'M. Miller habite à Osaka.'],
+ [16,'朝[あさ] ジョギングを ＿、シャワーを 浴[あ]びます。','して','した',0,'Le matin, je fais un jogging, puis je prends une douche.'],
+ [16,'ワンさんは 背[せ]が ＿、ハンサムです。','高くて','高いで',0,'M. Wang est grand et beau.'],
+ [17,'ここで たばこを ＿ ください。','吸[す]わないで','吸わなくて',0,'Ne fumez pas ici, s’il vous plaît.'],
+ [17,'あしたまで レポートを 出[だ]さ＿ なりません。','なければ','ないで',0,'Je dois rendre le rapport avant demain.'],
+ [18,'わたしの 趣味[しゅみ]は 本を ＿ ことです。','読[よ]む','読みます',0,'Mon passe-temps, c’est lire.'],
+ [18,'寝[ね]る ＿に、歯[は]を 磨[みが]きます。','前[まえ]','あと',0,'Avant de dormir, je me brosse les dents.'],
+ [19,'北海道[ほっかいどう]へ ＿ ことが ありますか。','行った','行く',0,'Es-tu déjà allé à Hokkaidō ?'],
+ [19,'日曜日[にちようび]は テニスを ＿、映画[えいが]を 見たり します。','したり','して',0,'Le dimanche, je joue au tennis, je regarde des films, etc.'],
+ [20,'（友達[ともだち]に）コーヒー、飲[の]む？……うん、＿。','飲む','飲みます',0,'(Entre amis) Tu bois un café ? — Oui, j’en veux bien.'],
+ [21,'あした 雨が 降る＿ 思[おも]います。','と','を',0,'Je pense qu’il pleuvra demain.'],
+ [21,'ミラーさんは すぐ 来[く]る＿ 言[い]いました。','と','に',0,'M. Miller a dit qu’il venait tout de suite.'],
+ [22,'これは 母[はは]が ＿ ケーキです。','作[つく]った','作りました',0,'C’est un gâteau que ma mère a fait.'],
+ [22,'眼鏡[めがね]を ＿ 人[ひと]は だれですか。','かけて いる','かけて います',0,'Qui est la personne qui porte des lunettes ?'],
+ [23,'道[みち]を ＿ とき、車に 気[き]を つけます。','渡[わた]る','渡ります',0,'Quand je traverse la rue, je fais attention aux voitures.'],
+ [23,'この ボタンを 押[お]す＿、お釣[つ]りが 出[で]ます。','と','が',0,'Si on appuie sur ce bouton, la monnaie sort.'],
+ [24,'佐藤[さとう]さんが 引[ひ]っ越[こ]しを 手伝[てつだ]って ＿。','くれました','あげました',0,'M. Satō m’a aidé à déménager.'],
+ [24,'わたしは 木村[きむら]さんに 本を 貸[か]して ＿。','あげました','くれました',0,'J’ai prêté un livre à Mme Kimura.'],
+ [25,'雨が ＿、出[で]かけません。','降ったら','降って',0,'S’il pleut, je ne sortirai pas.'],
+ [25,'いくら 考[かんが]えても、＿。','わかりません','わかります',0,'J’ai beau réfléchir, je ne comprends pas.']
+].map(([l,s,a,b,ok,fr],i)=>({id:'ab'+i,l,s,a,b,ok,fr}));
+
+/* adjectifs : [mot, type, contraire, leçon, sujet] */
+const ADJ=[
+ ['大[おお]きい','i','小[ちい]さい',8,'この かばんは'],['小[ちい]さい','i','大[おお]きい',8,'あの 部屋[へや]は'],
+ ['新[あたら]しい','i','古[ふる]い',8,'その 車[くるま]は'],['古[ふる]い','i','新[あたら]しい',8,'あの ホテルは'],
+ ['いい','i','悪[わる]い',8,'天気[てんき]は'],['暑[あつ]い','i','寒[さむ]い',8,'東京[とうきょう]は'],['寒[さむ]い','i','暑[あつ]い',8,'北海道[ほっかいどう]は'],
+ ['高[たか]い','i','安[やす]い',8,'この 時計[とけい]は'],['安[やす]い','i','高[たか]い',8,'その 靴[くつ]は'],
+ ['難[むずか]しい','i','易[やさ]しい',8,'テストは'],['おもしろい','i','つまらない',8,'その 映画[えいが]は'],['楽[たの]しい','i','つまらない',8,'パーティーは'],
+ ['忙[いそが]しい','i','暇[ひま]',8,'あしたは'],['暇[ひま]','na','忙[いそが]しい',8,'あしたは'],
+ ['静[しず]か','na','にぎやか',8,'あなたの 町[まち]は'],['にぎやか','na','静[しず]か',8,'その 公園[こうえん]は'],
+ ['上手[じょうず]','na','下手[へた]',9,'ワンさんは 歌[うた]が'],['下手[へた]','na','上手[じょうず]',9,'マリアさんは 料理[りょうり]が'],
+ ['近[ちか]い','i','遠[とお]い',12,'駅[えき]は'],['遠[とお]い','i','近[ちか]い',12,'学校[がっこう]は'],
+ ['多[おお]い','i','少[すく]ない',12,'その 町は 人[ひと]が'],['少[すく]ない','i','多[おお]い',12,'その 店[みせ]は 客[きゃく]が'],
+ ['速[はや]い','i','遅[おそ]い',12,'その バスは'],['重[おも]い','i','軽[かる]い',12,'その 荷物[にもつ]は'],
+ ['長[なが]い','i','短[みじか]い',16,'その 映画は'],['明[あか]るい','i','暗[くら]い',16,'その 部屋は'],['広[ひろ]い','i','狭[せま]い',16,'あなたの 部屋は']
+].map(([w,t,o,l,s],i)=>({id:'aj'+i,w,t,o,l,s}));
+const adjType=w=>(ADJ.find(a=>a.w===w)||{t:/い$/.test(w)?'i':'na'}).t;
+function adjForm(w,f){ /* f: pos, neg, past, pastneg ; renvoie la liste des formes acceptées */
+  if(adjType(w)==='i'){
+    const st=w==='いい'?'よ':w.slice(0,-1);
+    return {pos:[w+'です'],neg:[st+'くないです',st+'く ありません'],past:[st+'かったです'],pastneg:[st+'くなかったです',st+'く ありませんでした']}[f];
+  }
+  return {pos:[w+'です'],neg:[w+'じゃ ありません',w+'では ありません',w+'じゃないです',w+'ではないです'],past:[w+'でした'],pastneg:[w+'じゃ ありませんでした',w+'では ありませんでした',w+'じゃなかったです',w+'ではなかったです']}[f];
+}
+
+/* compteurs */
+const CNT={
+ tsu:{c:'つ',name:'〜つ',why:'〜つ sert à compter les objets en général (jusqu’à 10).',r:['ひとつ','ふたつ','みっつ','よっつ','いつつ','むっつ','ななつ','やっつ','ここのつ','とお'],items:[['りんご','🍎'],['卵[たまご]','🥚'],['みかん','🍊']],v:'あります'},
+ nin:{c:'人',name:'〜人',why:'〜人 sert à compter les personnes. Attention : ひとり, ふたり, よにん.',r:['ひとり','ふたり','さんにん','よにん','ごにん','ろくにん','しちにん|ななにん','はちにん','きゅうにん','じゅうにん'],items:[['学生[がくせい]','🧑‍🎓'],['子[こ]ども','🧒']],v:'います'},
+ mai:{c:'枚',name:'〜枚',why:'〜枚 sert à compter les objets plats et fins : papier, chemises, timbres, billets…',r:['いちまい','にまい','さんまい','よんまい','ごまい','ろくまい','ななまい|しちまい','はちまい','きゅうまい','じゅうまい'],items:[['紙[かみ]','📄'],['シャツ','👕'],['切符[きっぷ]','🎫']],v:'あります'},
+ dai:{c:'台',name:'〜台',why:'〜台 sert à compter les machines et les véhicules : voitures, vélos, ordinateurs…',r:['いちだい','にだい','さんだい','よんだい','ごだい','ろくだい','ななだい|しちだい','はちだい','きゅうだい','じゅうだい'],items:[['車[くるま]','🚗'],['自転車[じてんしゃ]','🚲'],['パソコン','💻']],v:'あります'},
+ kai:{c:'回',name:'〜回',why:'〜回 compte le nombre de fois. Attention : いっかい, ろっかい, はっかい, じゅっかい.',r:['いっかい','にかい','さんかい','よんかい','ごかい','ろっかい','ななかい','はっかい|はちかい','きゅうかい','じゅっかい|じっかい'],items:[['テニスを します','🎾']],v:''}
+};
+
+/* positions */
+const POS={うえ:'上[うえ]',した:'下[した]',なか:'中[なか]',まえ:'前[まえ]',うしろ:'後[うし]ろ',みぎ:'右[みぎ]',ひだり:'左[ひだり]',となり:'隣[となり]',あいだ:'間[あいだ]'};
+const POSFR={うえ:'sur / au-dessus',した:'sous',なか:'dans',まえ:'devant',うしろ:'derrière',みぎ:'à droite',ひだり:'à gauche',となり:'à côté',あいだ:'entre'};
+const THING=[['猫[ねこ]','🐈',1],['犬[いぬ]','🐕',1],['子[こ]ども','🧒',1],['本[ほん]','📕',0],['傘[かさ]','🌂',0],['時計[とけい]','⏰',0],['りんご','🍎',0],['かばん','👜',0]];
+const REFS={box:'箱[はこ]',desk:'机[つくえ]',tree:'木[き]',car:'車[くるま]'};
+function drawRef(k,cx,open){
+  if(k==='box')return{top:110,l:cx-50,r:cx+50,back:open?`<rect x="${cx-50}" y="104" width="100" height="66" fill="#9C6B3C"/><path d="M${cx-50} 104 l-16 -18 h40 l10 18z M${cx+50} 104 l16 -18 h-40 l-10 18z" fill="#B88350" stroke="#6B4423" stroke-width="2"/>`:'',
+    svg:open?`<rect x="${cx-50}" y="124" width="100" height="46" rx="3" fill="#C8955A" stroke="#6B4423" stroke-width="2.5"/><path d="M${cx-50} 124 h100" stroke="#6B4423" stroke-width="2.5"/>`
+     :`<rect x="${cx-50}" y="110" width="100" height="60" rx="3" fill="#C8955A" stroke="#6B4423" stroke-width="2.5"/><path d="M${cx-50} 122 h100 M${cx} 110 v12" stroke="#6B4423" stroke-width="2"/>`};
+  if(k==='desk')return{top:96,l:cx-70,r:cx+70,svg:`<rect x="${cx-70}" y="96" width="140" height="12" rx="2" fill="#8B5A2B" stroke="#5A3A1A" stroke-width="2"/><rect x="${cx-62}" y="108" width="9" height="62" fill="#8B5A2B" stroke="#5A3A1A" stroke-width="2"/><rect x="${cx+53}" y="108" width="9" height="62" fill="#8B5A2B" stroke="#5A3A1A" stroke-width="2"/>`};
+  if(k==='tree')return{top:60,l:cx-48,r:cx+48,svg:`<rect x="${cx-9}" y="118" width="18" height="52" fill="#7A4E2A"/><circle cx="${cx}" cy="96" r="44" fill="#4E8F5A" stroke="#2F6B3A" stroke-width="2.5"/><circle cx="${cx-18}" cy="84" r="10" fill="#6BAA74" opacity=".6"/>`};
+  if(k==='car')return{top:112,l:cx-56,r:cx+56,svg:`<path d="M${cx-56} 160 v-22 q0-8 8-10 l14-2 l14-18 h40 l18 18 l12 3 q6 2 6 9 v22z" fill="#C0392B" stroke="#7A2318" stroke-width="2.5"/><rect x="${cx-24}" y="114" width="22" height="14" fill="#CFE6F2"/><rect x="${cx+2}" y="114" width="24" height="14" fill="#CFE6F2"/><circle cx="${cx-30}" cy="162" r="10" fill="#333"/><circle cx="${cx+30}" cy="162" r="10" fill="#333"/>`};
+}
+const emo=(e,x,y,s)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" style="font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif">${e}</text>`;
+function makePos(){
+  const rel=pick(Object.keys(POS)),th=pick(THING);let svg='',sent;
+  const ground='<rect x="0" y="170" width="320" height="30" fill="var(--paper)"/><path d="M0 170 H320" stroke="var(--line)" stroke-width="2"/>';
+  const verb=th[2]?'います':'あります';
+  if(rel==='あいだ'){
+    const [a,b]=shuffle(['box','tree','car']);const A=drawRef(a,62),B=drawRef(b,258);
+    svg=A.svg+B.svg+emo(th[1],160,166,40);sent=`${th[0]}は ${REFS[a]}と ${REFS[b]}の（　）に ${verb}。`;
+  }else{
+    let rk=rel==='した'?'desk':rel==='なか'?'box':rel==='うえ'?pick(['box','desk']):(rel==='まえ'||rel==='うしろ')?'box':pick(['box','desk','tree','car']);
+    const cx=rel==='みぎ'||rel==='ひだり'||rel==='となり'?(rel==='ひだり'?190:130):160,R=drawRef(rk,cx,rel==='なか');
+    if(rel==='うえ')svg=R.svg+emo(th[1],cx,R.top+2,40);
+    else if(rel==='した')svg=R.svg+emo(th[1],cx,166,36);
+    else if(rel==='なか')svg=R.back+emo(th[1],cx,150,44)+R.svg;
+    else if(rel==='まえ')svg=R.svg+emo(th[1],cx+18,194,50);
+    else if(rel==='うしろ')svg=emo(th[1],R.r-6,R.top+26,48)+R.svg;
+    else{const x=rel==='ひだり'?R.l-34:R.r+34;svg=R.svg+emo(th[1],x,166,40)}
+    sent=`${th[0]}は ${REFS[rk]}の（　）に ${verb}。`;
+  }
+  const bad={となり:['みぎ','ひだり'],みぎ:['となり'],ひだり:['となり']};
+  const ds=shuffle(Object.keys(POS).filter(k=>k!==rel&&!(bad[rel]||[]).includes(k)&&!(bad[k]||[]).includes(rel))).slice(0,3);
+  return{key:'c:pos:'+rel,l:10,rel,sent,svg:`<svg class="scene" viewBox="0 0 320 200" role="img" aria-label="illustration">${ground}${svg}</svg>`,opts:shuffle([rel,...ds])};
+}
+
+/* rendu */
+let CX=null;
+const CKINDS=[
+ {id:'texte',name:'Particules dans un texte',jp:'助詞',desc:'Complète chaque trou d’un petit texte avec la bonne particule.'},
+ {id:'pos',name:'Où est-ce ?',jp:'位置',desc:'Regarde le dessin et choisis le bon mot de position : 上, 下, 前, 後ろ, 間…'},
+ {id:'cnt',name:'Compteurs',jp:'助数詞',desc:'Compte les objets et écris la bonne lecture : 〜つ, 〜人, 〜枚, 〜台, 〜回.'},
+ {id:'adj',name:'Adjectifs : « Non, … »',jp:'形容詞',desc:'Mets l’adjectif à la forme négative, puis choisis son contraire.'},
+ {id:'ab',name:'Choix a / b',jp:'選択',desc:'Choisis la bonne forme entre a et b, comme dans le cahier.'}
+];
+function cRange(){let a=+$('#c-from').value,b=+$('#c-to').value;if(a>b){[a,b]=[b,a];$('#c-from').value=a;$('#c-to').value=b}prefs.cfrom=a;prefs.cto=b;savePrefs();return{a,b}}
+function cAvail(k,{a,b}){
+  if(k==='texte')return CTEXTS.some(x=>x.l<=b);
+  if(k==='ab')return AB.some(x=>x.l<=b);
+  if(k==='pos')return b>=10;if(k==='cnt')return b>=11;if(k==='adj')return b>=8;
+}
+function cPool(list,{a,b}){const inR=list.filter(x=>x.l>=a&&x.l<=b);return inR.length>=3?inR:list.filter(x=>x.l<=b)}
+function renderCahier(){
+  CX=null;const R=cRange();
+  $('#c-body').innerHTML=`<div class="games">
+    <button class="gcard" data-c="mix" data-k="練"><span class="gk">総合練習</span><b>Série mélangée</b><span class="hint">Un peu de tout, comme une page du cahier.</span></button>
+    ${CKINDS.map(k=>{const ok=cAvail(k.id,R);return `<button class="gcard" data-c="${k.id}" data-k="${k.jp[0]}" ${ok?'':'disabled'}><span class="gk">${k.jp}</span><b>${k.name}</b><span class="hint">${ok?k.desc:'Disponible à partir de la leçon '+({pos:10,cnt:11,adj:8}[k.id]||1)+'.'}</span></button>`}).join('')}</div>`;
+  $$('#c-body .gcard').forEach(b=>b.onclick=()=>{startCahier(b.dataset.c);scrollTo({top:0})});
+}
+function startCahier(kind){
+  const R=cRange(),avail=CKINDS.map(k=>k.id).filter(k=>cAvail(k,R));
+  const n=kind==='texte'?5:8;const seq=[];
+  for(let i=0;i<n;i++)seq.push(kind==='mix'?avail[i%avail.length]:kind);
+  CX={kind,R,seq:kind==='mix'?shuffle(seq):seq,i:0,good:0,used:new Set()};drawC();
+}
+function pickFrom(list,prefix){
+  const pool=cPool(list,CX.R).filter(x=>!CX.used.has(x.id));const src=pool.length?pool:cPool(list,CX.R);
+  const it=weightedSample(src.map(x=>Object.assign({},x,{key:prefix+x.id})),1,true)[0];CX.used.add(it.id);return it;
+}
+function drawC(){
+  const k=CX.seq[CX.i],K=CKINDS.find(x=>x.id===k);
+  $('#c-body').innerHTML=`<div class="hud"><button class="btn ghost small" id="c-quit">Quitter</button><div><span class="l">Exercice</span><span class="v">${CX.i+1} / ${CX.seq.length}</span></div><div><span class="l">Réussis</span><span class="v">${CX.good}</span></div></div>
+   <div class="qcard" id="c-card"><div class="tag">${K.name}</div><div id="c-in"></div><div id="c-fb"></div></div>`;
+  $('#c-quit').onclick=renderCahier;
+  ({texte:cTexte,pos:cPos,cnt:cCnt,adj:cAdj,ab:cAB})[k]($('#c-in'));
+}
+function cDone(key,ok,html){
+  record(key,ok);if(ok)CX.good++;
+  const last=CX.i>=CX.seq.length-1;
+  $('#c-fb').innerHTML=`<div class="fb ${ok?'ok':'ko'}"><div class="verdict">${ok?'Bravo !':'Pas tout à fait'}</div>${html||''}</div><div class="actions" style="margin-top:12px"><button class="btn" id="c-next">${last?'Voir le résultat':'Suivant'}</button></div>`;
+  const nb=$('#c-next');nb.onclick=()=>{if(last)cEnd();else{CX.i++;drawC();scrollTo({top:0})}};nb.focus({preventScroll:true});
+  if(ok&&FX.burst)FX.burst(nb);
+}
+function cEnd(){
+  const n=CX.seq.length,g=CX.good,pct=g/n*100,kind=CX.kind;
+  const st=pct>=90?FX.stamp('優','excellent'):pct>=70?FX.stamp('良','bien'):pct>=50?FX.stamp('可','passable'):FX.stamp('練','entraîne-toi');
+  if(pct>=70)setTimeout(()=>FX.petals(3000,30),250);
+  $('#c-body').innerHTML=`<div class="result-head">${st}<div><div class="eyebrow">Page terminée</div><div class="score">${g} / ${n}</div><p class="lede">exercices réussis</p></div></div>
+   <div class="actions"><button class="btn" id="c-again">Une autre page</button><button class="btn ghost" id="c-menu">Autres exercices</button></div>`;
+  $('#c-again').onclick=()=>startCahier(kind);$('#c-menu').onclick=renderCahier;CX=null;
+}
+const choiceBtns=(opts,cls)=>`<div class="choices">${opts.map((o,i)=>`<button class="choice" data-i="${i}"><span class="n">${i+1}</span><span class="jp">${o}</span></button>`).join('')}</div>`;
+function bindChoices(el,okIdx,cb){
+  const bs=[...el.querySelectorAll('.choice')];
+  bs.forEach((b,i)=>b.onclick=()=>{bs.forEach((x,j)=>{x.disabled=true;if(j===okIdx)x.classList.add('ok');else if(j===i)x.classList.add('ko')});if(i!==okIdx&&FX.shake)FX.shake(b);cb(i===okIdx)});
+}
+/* 1. texte à trous */
+function cTexte(el){
+  const it=pickFrom(CTEXTS,'c:');const parts=it.t.split(/\{([^}]+)\}/);const ans=[];let h='';
+  parts.forEach((p,i)=>{if(i%2)h+=`<button class="pblank" data-b="${ans.length}">　</button>`,ans.push(p.split('|'));else h+=ruby(p)});
+  el.innerHTML=`<div class="prompt">Complète le texte avec les bonnes particules <span class="hint">(touche un trou, puis une particule)</span></div>
+   <div class="ptext jp">${h}</div><div class="fr">${esc(it.fr)}</div>
+   <div class="palette">${PAL.map(p=>`<button class="pal jp" data-p="${p}">${p}</button>`).join('')}<button class="pal" data-p="">effacer</button></div>
+   <div class="actions"><button class="btn" id="c-check">Vérifier</button></div>`;
+  const bl=[...el.querySelectorAll('.pblank')],val=ans.map(()=>'');let cur=0;
+  const sel=i=>{cur=i;bl.forEach((b,j)=>b.classList.toggle('sel',j===i))};sel(0);
+  bl.forEach((b,i)=>b.onclick=()=>sel(i));
+  el.querySelectorAll('.pal').forEach(p=>p.onclick=()=>{if(cur<0)return;val[cur]=p.dataset.p;bl[cur].textContent=p.dataset.p||'　';
+    if(p.dataset.p){const nx=val.findIndex((v,j)=>!v&&j>cur),any=val.findIndex(v=>!v);sel(nx>=0?nx:any)}});
+  $('#c-check').onclick=()=>{
+    let good=0;bl.forEach((b,i)=>{const ok=ans[i].includes(val[i]);if(ok)good++;b.classList.remove('sel');b.disabled=true;b.classList.add(ok?'ok':'ko');if(!ok)b.innerHTML=`<s>${esc(val[i]||'　')}</s> ${esc(ans[i].join(' / '))}`});
+    el.querySelectorAll('.pal').forEach(p=>p.disabled=true);$('#c-check').remove();
+    cDone(it.key,good===ans.length,`<div>${good} / ${ans.length} trous justes.</div>`);
+  };
+}
+/* 2. positions */
+function cPos(el){
+  const q=makePos();
+  el.innerHTML=`<div class="prompt">Regarde le dessin et complète la phrase</div>${q.svg}<div class="sentence jp">${ruby(q.sent)}</div><div class="romaji">${esc(romajiSentence(q.sent))}</div>${choiceBtns(q.opts.map(o=>ruby(POS[o])))}`;
+  bindChoices(el,q.opts.indexOf(q.rel),ok=>cDone(q.key,ok,`<div class="sol jp">${ruby(q.sent.replace('（　）',POS[q.rel]))}</div><div class="hint">${ruby(POS[q.rel])} = ${POSFR[q.rel]}</div>`));
+}
+/* 3. compteurs */
+function cCnt(el){
+  const R=CX.R,keys=['tsu','nin','mai','dai','kai'],k=pick(keys),C=CNT[k],[w,e]=pick(C.items),n=pick([1,2,3,4,5,6,7,8,9,3,4,6,8,1]);
+  const sent=k==='kai'?`1週間[しゅうかん]に（　）${w}。`:`${w}が（　）${C.v}。`;
+  const reads=C.r[n-1].split('|'),cands=[...reads,n+C.c];
+  el.innerHTML=`<div class="prompt">Compte et écris le nombre avec le bon compteur <span class="hint">(en kana ou en romaji)</span></div>
+   <div class="cntpic" aria-label="${n}">${Array(n).fill(`<span>${e}</span>`).join('')}${k==='kai'?'<em>par semaine</em>':''}</div>
+   <div class="sentence jp">${ruby(sent)}</div>
+   <form class="answer" id="c-form"><input id="c-ans" class="jpin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ex. みっつ, sanmai…"><button class="btn">Valider</button></form>`;
+  const inp=$('#c-ans');setTimeout(()=>inp.focus({preventScroll:true}),30);
+  $('#c-form').onsubmit=ev=>{ev.preventDefault();if(!inp.value.trim())return;const ok=matchJP(inp.value,cands);inp.disabled=true;$('#c-form button').disabled=true;
+    cDone('c:cnt:'+k+n,ok,`<div class="sol jp">${ruby(sent.replace('（　）',reads[0]))}</div><div class="hint">${n}${C.c} = ${reads.join(' ou ')} · ${C.why}</div>`)};
+}
+/* 4. adjectifs */
+function cAdj(el){
+  const it=pickFrom(ADJ,'c:');const past=CX.R.b>=12&&Math.random()<.45;
+  const q=it.s+' '+(past?adjForm(it.w,'past')[0]:adjForm(it.w,'pos')[0])+'か。';
+  const neg=adjForm(it.w,past?'pastneg':'neg');
+  const right=adjForm(it.o,past?'past':'pos')[0];
+  const others=shuffle([...new Set(ADJ.map(a=>a.w))].filter(w=>w!==it.o&&w!==it.w)).slice(0,3).map(w=>adjForm(w,past?'past':'pos')[0]);
+  const opts=shuffle([right,...others]);
+  el.innerHTML=`<div class="prompt">Réponds « non » : écris la forme négative, puis choisis le contraire</div>
+   <div class="sentence jp">${ruby(q)}</div><div class="romaji">${esc(romajiSentence(q))}</div>
+   <div class="jp adjline">……いいえ、<form id="c-form" class="answer" style="display:inline-flex"><input id="c-ans" class="jpin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="forme négative"><button class="btn small">OK</button></form></div>
+   <div id="c-step2"></div>`;
+  const inp=$('#c-ans');let ok1;setTimeout(()=>inp.focus({preventScroll:true}),30);
+  $('#c-form').onsubmit=ev=>{ev.preventDefault();if(!inp.value.trim()||ok1!=null)return;ok1=matchJP(inp.value,neg);inp.disabled=true;$('#c-form button').disabled=true;
+    inp.classList.add(ok1?'ok':'ko');
+    $('#c-step2').innerHTML=`<p class="hint" style="margin:8px 0">${ok1?'Bonne forme négative !':'Réponse attendue : <span class="jp">'+ruby(neg[0])+'</span>.'} Et maintenant, le contraire :</p>${choiceBtns(opts.map(ruby))}`;
+    bindChoices($('#c-step2'),opts.indexOf(right),ok2=>cDone(it.key,ok1&&ok2,`<div class="sol jp">……いいえ、${ruby(neg[0])}。${ruby(right)}。</div><div class="hint">${adjType(it.w)==='i'?'Adjectif en -い : 〜い → 〜くない'+(past?' → 〜くなかった':'')+(it.w==='いい'?' (いい → よくない)':''):'Adjectif en -な : 〜じゃ ありません'+(past?'でした':'')}</div>`));
+  };
+}
+/* 5. choix a/b */
+function cAB(el){
+  const it=pickFrom(AB,'c:');const sw=Math.random()<.5;const opts=sw?[it.b,it.a]:[it.a,it.b];const ok=sw?1:0;
+  el.innerHTML=`<div class="prompt">Choisis a ou b</div><div class="sentence jp">${sentenceHTML(it.s)}</div><div class="romaji">${esc(romajiSentence(it.s.replace('＿','（ ）')))}</div><div class="fr">${esc(it.fr)}</div>
+   <div class="choices">${opts.map((o,i)=>`<button class="choice" data-i="${i}"><span class="n">${'ab'[i]}</span><span class="jp">${ruby(o)}</span></button>`).join('')}</div>`;
+  bindChoices(el,ok,r=>cDone(it.key,r,`<div class="sol jp">${sentenceHTML(it.s,it.a,'ok')}</div>`));
+}
+fillLessonSelect($('#c-from'),prefs.cfrom||1);fillLessonSelect($('#c-to'),prefs.cto||12);
+['#c-from','#c-to'].forEach(s=>$(s).addEventListener('change',renderCahier));
 
 /* ---------- démarrage ---------- */
 readSetup();route();
