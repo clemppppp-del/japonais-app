@@ -359,6 +359,59 @@ body.hide-tr .tr:not(.shown)::after{content:"";}
 .gx .jp{font-size:18px;line-height:1.9}
 .gpit{background:var(--shu-soft);border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.5}
 .gpit b{color:var(--shu);margin-right:6px}
+/* Bientôt : espace réservé */
+.btadmin{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border:1.5px dashed var(--gold);border-radius:12px;background:var(--card)}
+.btadmin>div{display:flex;flex-direction:column}
+.btback{align-self:flex-start}
+.btin{width:100%;min-width:0;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font-size:17px;background:var(--card);font-family:var(--f-jp)}
+.btin:focus{border-color:var(--ai);outline:none}
+.linkish{background:none;border:0;padding:0;color:var(--ai);text-decoration:underline;text-underline-offset:3px;text-align:left}
+.dcres{display:flex;flex-direction:column}
+.dcrow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) auto;gap:6px 14px;align-items:center;padding:12px 2px;border-top:1px solid var(--line)}
+.dcj .jp{font-size:22px;line-height:1.9}
+.dcf{display:flex;flex-direction:column;gap:2px;min-width:0}
+.dcf b{font-weight:600}
+.dcsrc{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+@media (max-width:520px){.dcrow{grid-template-columns:minmax(0,1fr) auto}.dcf{grid-column:1/-1;grid-row:2}}
+.room3d{position:relative;height:min(62vh,440px);min-height:300px;border-radius:12px;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
+.rm-canvas{display:block;width:100%;height:100%;cursor:grab}
+.rm-canvas:active{cursor:grabbing}
+.rm-load{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center}
+.rm-tools{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.rm-tools .tg{width:38px;height:38px;justify-content:center;font-size:18px;padding:0;background:color-mix(in srgb,var(--card) 88%,transparent)}
+.rm-toast{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:var(--card);border:1.5px solid var(--matcha);color:var(--ink);border-radius:999px;padding:6px 16px;font-weight:600;box-shadow:0 8px 20px -10px rgba(0,0,0,.4);white-space:nowrap;animation:rise .25s ease-out}
+.rm-toast .jp{font-size:18px}
+.rm-form{display:flex;gap:8px}
+.rm-form .btin{flex:1}
+.rm-fb{border-radius:10px;padding:0 14px;display:flex;flex-direction:column;gap:4px;min-height:0}
+.rm-fb.ok,.rm-fb.ko{padding:12px 14px}
+.rm-fb.ok{background:var(--matcha-soft)}.rm-fb.ko{background:var(--shu-soft)}
+.rm-fb .jp{font-size:20px;line-height:2}
+.rm-help{border-top:1px solid var(--line);padding-top:10px}
+.rm-help summary{cursor:pointer;font-weight:600}
+.rm-ex{margin:8px 0;padding-left:20px;display:flex;flex-direction:column;gap:2px}
+.rm-ex .jp{font-size:18px;line-height:2}
+.rm-words{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 12px;margin-top:8px}
+.rm-words .jp{font-size:17px;line-height:2}
+.rm-words small{color:var(--muted)}
+.rm-log{margin:8px 0;padding-left:22px}
+.rm-log li{font-size:17px;line-height:2}
+.uslist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.usrow{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
+.usrow:first-child{border-top:0}
+.usdot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.usdot.on{background:var(--matcha)}
+.usmain{display:flex;flex-direction:column;min-width:0}
+.usmain .hint{overflow-wrap:anywhere}
+.usnum{display:flex;flex-direction:column;align-items:flex-end;font-variant-numeric:tabular-nums}
+.usnum b{font-size:18px}.usnum span{font-size:12px;color:var(--muted)}
+.sit3d{position:relative;height:min(52vh,380px);min-height:280px;border-radius:12px;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
+.st-bubble{position:absolute;left:10px;right:10px;bottom:10px;background:color-mix(in srgb,var(--card) 94%,transparent);border:1.5px solid var(--line);border-radius:14px;padding:10px 48px 10px 14px;box-shadow:0 8px 20px -12px rgba(0,0,0,.35);animation:rise .25s ease-out}
+.st-name{font-size:12px;color:var(--shu);font-weight:700}
+.st-line{font-size:20px;line-height:1.9}
+.st-fr{font-size:13px;color:var(--muted)}
+.st-say{position:absolute;right:8px;top:8px;width:34px;height:34px;justify-content:center;padding:0}
+.sitcard .qhead .tg{margin-left:auto}
 </style>
 </head>
 <body>
@@ -499,7 +552,7 @@ body.hide-tr .tr:not(.shown)::after{content:"";}
 
   <!-- BIENTÔT (réservé au propriétaire) -->
   <section id="v-bientot" class="stack" hidden>
-    <div class="xhero"><span class="kj">準備中</span><div><h1>Bientôt</h1><p class="lede">Un nouvel espace est en préparation.</p></div></div>
+    <div class="xhero"><span class="kj">準備中</span><div><h1>Bientôt</h1><p class="lede" id="bt-lede">Un nouvel espace est en préparation.</p></div></div>
     <div id="bt-body" class="stack"></div>
   </section>
 
@@ -2055,7 +2108,7 @@ function route(){
   if(v==='controle'&&(!EX||EX.done))renderControle();
   if(v==='classement')renderClassement();else lbStop();
   if(v==='kanji')renderKanji();
-  if(v==='bientot')renderBientot();
+  if(v==='bientot')renderBientot();else btStop();
 }
 window.addEventListener('hashchange',route);
 
@@ -3638,21 +3691,1112 @@ function lbPaint(){
     <p class="hint" style="margin-top:12px">Réussite = bonnes réponses sur toutes les réponses (quiz, jeux, cahier, contrôles), calculée par le serveur à partir de ta progression synchronisée. Il faut au moins ${LB_MIN} réponses pour être classé.</p></div>`;
 }
 
-/* ---------- BIENTÔT : onglet réservé (table public.admins dans Supabase) ---------- */
-let BT={uid:null,admin:null};
-async function btIsAdmin(){
-  if(!Supa||!Supa.on)return false;
-  if(BT.uid===Supa.uid&&BT.admin!=null)return BT.admin;
-  try{const r=await Supa.q('admins?select=user_id&user_id=eq.'+encodeURIComponent(Supa.uid));BT={uid:Supa.uid,admin:Array.isArray(r)&&r.length>0}}
-  catch(e){BT={uid:Supa.uid,admin:null};return false}
-  return BT.admin;
-}
+/* ---------- BIENTÔT : espace réservé (table admins + interrupteur app_settings dans Supabase) ---------- */
+let BT={uid:null,admin:null,open:null,sub:'home'};
+async function btIsAdmin(){ if(!Supa||!Supa.on)return false; if(BT.uid===Supa.uid&&BT.admin!=null)return BT.admin;
+  try{const r=await Supa.q('admins?select=user_id&user_id=eq.'+encodeURIComponent(Supa.uid));BT.uid=Supa.uid;BT.admin=Array.isArray(r)&&r.length>0}
+  catch(e){BT.uid=Supa.uid;BT.admin=null;return false} return BT.admin; }
+async function btIsOpen(){ if(!Supa)return false;
+  try{const h={apikey:Supa.key};if(Supa.on)h.Authorization='Bearer '+await Supa.token();
+    const r=await fetch(Supa.url+'/rest/v1/app_settings?select=value&key=eq.bientot_ouvert',{headers:h});if(!r.ok)return r.status===404?null:false;
+    const j=await r.json();return !!(j[0]&&j[0].value===true)}catch(e){return false} }
 async function renderBientot(){
   const b=$('#bt-body');b.innerHTML='<p class="hint">Un instant…</p>';
-  const ok=await btIsAdmin();
-  if(location.hash!=='#bientot')return;
-  b.innerHTML=ok?`<div class="qcard"><div class="tag">Réservé à toi</div><h2 style="margin:0">Ton espace</h2><p class="lede">Toi seul peux ouvrir cet onglet : les autres voient « Reviens plus tard, ce n’est pas encore dispo ». Il est prêt à accueillir la prochaine nouveauté.</p></div>`
-    :`<div class="qcard" style="text-align:center"><div style="font-size:44px">🚧</div><h2 style="margin:4px 0">Pas encore disponible</h2><p class="lede">Reviens plus tard, ce n’est pas encore dispo !</p></div>`;
+  const [ad,op]=await Promise.all([btIsAdmin(),btIsOpen()]);if(location.hash!=='#bientot')return;
+  BT.open=op;
+  if(!ad&&op!==true){$('#bt-lede').textContent='Un nouvel espace est en préparation.';
+    b.innerHTML=`<div class="qcard" style="text-align:center"><div style="font-size:44px">🚧</div><h2 style="margin:4px 0">Pas encore disponible</h2><p class="lede">Reviens plus tard, ce n’est pas encore dispo !</p></div>`;return}
+  $('#bt-lede').textContent='Parler en situation, remplir ta chambre en japonais, chercher un mot.';
+  btShow();
+}
+function btAdminBar(){ if(!BT.admin)return '';
+  if(BT.open===null)return `<div class="btadmin"><b>🔒 Réservé à toi</b><span class="hint">Pour pouvoir l’ouvrir aux autres plus tard, lance une fois le script <code>bientot-acces.sql</code> dans Supabase.</span></div>`;
+  return `<div class="btadmin"><div><b>${BT.open?'🔓 Ouvert à tout le monde':'🔒 Réservé à toi'}</b><span class="hint">${BT.open?'Tout le monde peut utiliser cet onglet.':'Les autres voient « Reviens plus tard ».'}</span></div>
+    <button class="btn small ${BT.open?'ghost':''}" id="bt-switch">${BT.open?'Refermer':'Ouvrir aux autres'}</button></div>`; }
+function btShow(){
+  const b=$('#bt-body');btStop();
+  const bar=btAdminBar();
+  if(BT.sub==='dico'){b.innerHTML=bar+btBack()+dicoHTML();dicoBind()}
+  else if(BT.sub==='room'){b.innerHTML=bar+btBack()+roomHTML();roomBind()}
+  else if(BT.sub==='sit'&&typeof sitHTML==='function'){b.innerHTML=bar+btBack()+sitHTML();sitBind()}
+  else if(BT.sub==='users'&&BT.admin){b.innerHTML=bar+btBack()+'<div id="us-body" class="stack"><p class="hint">Un instant…</p></div>';usersRender()}
+  else{BT.sub='home';
+    b.innerHTML=bar+`<div class="games btgames">
+      <button class="gcard" data-bt="sit" data-k="会"><span class="gk">会話</span><b>Situations</b><span class="hint">La vraie vie en 3D : parle avec des personnages pour acheter, commander, demander ton chemin…</span></button>
+      <button class="gcard" data-bt="room" data-k="部"><span class="gk">わたしの部屋</span><b>Ma chambre</b><span class="hint">Une chambre vide. Chaque vraie phrase japonaise y fait apparaître un objet, en 3D.</span></button>
+      <button class="gcard" data-bt="dico" data-k="辞"><span class="gk">辞書</span><b>Dictionnaire</b><span class="hint">Tape un mot en français (ou en japonais) et trouve comment le dire.</span></button>
+      ${BT.admin?`<button class="gcard" data-bt="users" data-k="人"><span class="gk">利用者</span><b>Suivi des utilisateurs</b><span class="hint">Qui utilise l’app, quand, et où en est chacun. Visible par toi seul.</span></button>`:''}
+    </div>`;
+    $$('[data-bt]').forEach(x=>x.onclick=()=>{BT.sub=x.dataset.bt;btShow();window.scrollTo({top:0})});
+  }
+  const bk=$('.btback');if(bk)bk.onclick=()=>{BT.sub='home';btShow()};
+  const sw=$('#bt-switch');if(sw)sw.onclick=async()=>{sw.disabled=true;
+    try{await Supa.q('app_settings?key=eq.bientot_ouvert',{method:'PATCH',body:{value:!BT.open}});BT.open=await btIsOpen()}catch(e){}
+    btShow()};
+}
+const btBack=()=>`<button class="btn small ghost btback">← Retour</button>`;
+function btStop(){roomStop();if(typeof sitStop==='function')sitStop()}
+
+/* ---------- Dictionnaire ---------- */
+const DICO_RAW=`enfin (après une longue attente);finalement|やっと|soulagement : « enfin ! » après une attente
+enfin (au bout du compte);finalement|とうとう|après beaucoup de temps ou d'efforts
+enfin (à la fin);finalement|ついに|au terme d'une longue suite d'événements (écrit, solennel)
+enfin (en dernier);pour finir|最後[さいご]に|dans une énumération : « et pour finir… »
+d'abord;tout d'abord;en premier|まず|pour commencer une explication
+ensuite;puis;après ça|それから|relie deux actions
+ensuite (à la suite);puis|次[つぎ]に|dans une liste d'étapes
+alors;donc;dans ce cas|じゃ|à l'oral : « bon, alors… »
+donc;c'est pourquoi|だから|à l'oral ; plus poli : ですから
+c'est pourquoi;donc (poli)|ですから|
+mais|でも|en début de phrase
+mais;cependant|しかし|plutôt à l'écrit
+mais (entre deux phrases)|が|relie deux phrases : 〜ですが、〜
+pourtant;malgré ça|それでも|
+et (entre deux noms)|と|liste complète : AとB
+et (liste non complète);et cetera|や|AやB : A, B, etc.
+en plus;de plus|それに|ajoute une raison
+et (entre deux phrases);et puis|そして|
+ou;ou bien|か|AかB
+ou alors;ou bien (phrase)|それとも|dans une question : 〜ですか、それとも〜ですか
+parce que;car|から|après la raison : 〜から
+parce que (poli, explication)|ので|plus doux que から
+si (condition)|もし|annonce une condition : もし〜たら
+quand;lorsque|とき|〜とき
+pendant que|ながら|verbe-ます sans ます + ながら
+avant|前[まえ]に|〜前に
+après|後[あと]で|〜た後で
+déjà|もう|
+pas encore|まだ|まだ〜ていません
+encore (toujours)|まだ|
+encore (une fois);de nouveau|また|
+toujours (habituellement)|いつも|
+souvent|よく|
+parfois;de temps en temps|時々[ときどき]|
+pas beaucoup;pas très|あまり|avec une forme négative
+jamais;pas du tout|全然[ぜんぜん]|avec une forme négative
+jamais (de ma vie)|一度[いちど]も|一度も〜ません
+beaucoup (quantité)|たくさん|
+beaucoup;très (degré)|とても|
+un peu|少[すこ]し|
+un peu (oral)|ちょっと|aussi : « c'est un peu… » pour refuser poliment
+tout;tous|全部[ぜんぶ]|
+tout le monde|皆[みな]さん|
+ensemble|一緒[いっしょ]に|
+seul;tout seul|一人[ひとり]で|
+vite;rapidement|早[はや]く|
+lentement|ゆっくり|
+bientôt|もうすぐ|
+tout de suite;immédiatement|すぐ|
+maintenant|今[いま]|
+aujourd'hui|今日[きょう]|
+demain|明日[あした]|
+hier|昨日[きのう]|
+après-demain|あさって|
+avant-hier|おととい|
+ce matin|今朝[けさ]|
+ce soir|今晩[こんばん]|
+cette semaine|今週[こんしゅう]|
+la semaine prochaine|来週[らいしゅう]|
+le mois prochain|来月[らいげつ]|
+l'année prochaine|来年[らいねん]|
+l'année dernière|去年[きょねん]|
+tous les jours;chaque jour|毎日[まいにち]|
+tous les matins|毎朝[まいあさ]|
+tous les soirs|毎晩[まいばん]|
+le week-end|週末[しゅうまつ]|
+plus tard|後[あと]で|
+il y a longtemps;autrefois|昔[むかし]|
+peut-être|たぶん|たぶん〜でしょう
+vraiment;réellement|本当[ほんとう]に|
+bien sûr|もちろん|
+exactement;c'est ça|そうです|
+au fait;à propos|ところで|change de sujet
+par exemple|例[たと]えば|
+surtout;en particulier|特[とく]に|
+seulement|だけ|après le mot : 水だけ
+aussi;également|も|après le mot : わたしも
+environ (quantité)|ぐらい|10分ぐらい
+environ (heure)|ごろ|7時ごろ
+presque|ほとんど|
+assez;plutôt|かなり|
+trop (verbe)|すぎる|食べすぎる : trop manger
+le plus|一番[いちばん]|
+plus (comparaison)|より|AはBより〜 : A est plus … que B
+le même;pareil|同[おな]じ|
+différent|違[ちが]う|
+oui|はい|
+non|いいえ|
+d'accord;OK|いいですよ|
+merci|ありがとうございます|
+de rien|どういたしまして|
+pardon;excusez-moi|すみません|aussi pour appeler un serveur
+désolé|ごめんなさい|entre proches
+bonjour|こんにちは|
+bonsoir|こんばんは|
+bonjour (le matin)|おはようございます|
+au revoir|さようなら|
+à plus tard;à tout à l'heure|じゃ、また|
+bonne nuit|おやすみなさい|
+enchanté|はじめまして|
+s'il vous plaît (pour demander)|お願[ねが]いします|
+s'il vous plaît (pour offrir);tenez|どうぞ|
+bon appétit|いただきます|
+merci pour le repas|ごちそうさまでした|
+je pars|行[い]ってきます|en quittant la maison
+je suis rentré|ただいま|
+bienvenue|いらっしゃいませ|dans un magasin
+félicitations|おめでとうございます|
+bon courage|頑張[がんば]ってください|
+je ne sais pas|分[わ]かりません|
+je comprends|分[わ]かります|
+attendez un peu|ちょっと待[ま]ってください|
+c'est combien ?|いくらですか|
+où ?|どこ|
+quand ?|いつ|
+qui ?|誰[だれ]|
+quoi ?;que ?|何[なに]|devant です et certains mots : なん
+pourquoi ?|どうして|
+comment ?;de quelle façon|どうやって|
+comment (est-ce) ?|どう|
+lequel ?|どれ|
+quel ? (devant un nom)|どの|
+combien (nombre) ?|いくつ|
+combien de personnes ?|何人[なんにん]|
+à quelle heure ?|何時[なんじ]|
+quelle sorte de ?|どんな|
+ami|友[とも]達[だち]|
+famille|家[か]族[ぞく]|
+père (le mien)|父[ちち]|
+mère (la mienne)|母[はは]|
+grand frère (le mien)|兄[あに]|
+grande sœur (la mienne)|姉[あね]|
+petit frère|弟[おとうと]|
+petite sœur|妹[いもうと]|
+enfant|子[こ]ども|
+homme|男[おとこ]の人[ひと]|
+femme|女[おんな]の人[ひと]|
+professeur|先[せん]生[せい]|
+élève;étudiant|学[がく]生[せい]|
+médecin|医[い]者[しゃ]|
+école|学[がっ]校[こう]|
+université|大[だい]学[がく]|
+maison|家[うち]|aussi いえ
+chambre;pièce|部[へ]屋[や]|
+cuisine (pièce)|台[だい]所[どころ]|
+salle de bain|お風[ふ]呂[ろ]|
+toilettes|トイレ|
+porte|ドア|
+fenêtre|窓[まど]|
+lit|ベッド|
+chaise|椅[い]子[す]|
+bureau (meuble)|机[つくえ]|
+table|テーブル|
+étagère|棚[たな]|
+bibliothèque (meuble)|本[ほん]棚[だな]|
+réfrigérateur;frigo|冷[れい]蔵[ぞう]庫[こ]|
+télévision|テレビ|
+ordinateur|パソコン|
+téléphone|電[でん]話[わ]|
+portable (téléphone)|携[けい]帯[たい]|aussi スマホ
+lampe;lumière|電[でん]気[き]|
+horloge;montre|時[と]計[けい]|
+miroir|鏡[かがみ]|
+canapé|ソファー|
+clé|鍵[かぎ]|
+sac|かばん|
+parapluie|傘[かさ]|
+chaussures|靴[くつ]|
+chapeau|帽[ぼう]子[し]|
+vêtements|服[ふく]|
+livre|本[ほん]|
+cahier|ノート|
+stylo|ペン|
+crayon|鉛[えん]筆[ぴつ]|
+dictionnaire|辞[じ]書[しょ]|
+lettre (courrier)|手[て]紙[がみ]|
+photo|写[しゃ]真[しん]|
+tableau;dessin|絵[え]|
+cadeau|プレゼント|
+argent|お金[かね]|
+voiture|車[くるま]|
+vélo|自[じ]転[てん]車[しゃ]|
+train|電[でん]車[しゃ]|
+bus|バス|
+avion|飛[ひ]行[こう]機[き]|
+gare|駅[えき]|
+billet;ticket|切[きっ]符[ぷ]|
+rue;chemin|道[みち]|
+magasin|店[みせ]|
+supérette|コンビニ|
+restaurant|レストラン|
+café (lieu)|喫[きっ]茶[さ]店[てん]|
+hôpital|病[びょう]院[いん]|
+banque|銀[ぎん]行[こう]|
+poste|郵[ゆう]便[びん]局[きょく]|
+parc|公[こう]園[えん]|
+ville|町[まち]|
+pays|国[くに]|
+France|フランス|
+Japon|日[に]本[ほん]|
+Français (personne)|フランス人[じん]|
+français (langue)|フランス語[ご]|
+japonais (langue)|日[に]本[ほん]語[ご]|
+anglais (langue)|英[えい]語[ご]|
+eau|水[みず]|
+thé (vert)|お茶[ちゃ]|
+café (boisson)|コーヒー|
+lait|牛[ぎゅう]乳[にゅう]|
+alcool;saké|お酒[さけ]|
+riz (cuit);repas|ご飯[はん]|
+pain|パン|
+viande|肉[にく]|
+poisson|魚[さかな]|
+légumes|野[や]菜[さい]|
+fruit|果[くだ]物[もの]|
+œuf|卵[たまご]|
+pomme|りんご|
+gâteau|ケーキ|
+petit-déjeuner|朝[あさ]ご飯[はん]|
+déjeuner|昼[ひる]ご飯[はん]|
+dîner|晩[ばん]ご飯[はん]|
+chat|猫[ねこ]|
+chien|犬[いぬ]|
+oiseau|鳥[とり]|
+fleur|花[はな]|
+arbre|木[き]|
+montagne|山[やま]|
+mer|海[うみ]|
+rivière|川[かわ]|
+ciel|空[そら]|
+pluie|雨[あめ]|
+neige|雪[ゆき]|
+temps (météo)|天[てん]気[き]|
+temps (durée)|時[じ]間[かん]|
+travail|仕[し]事[ごと]|
+devoirs|宿[しゅく]題[だい]|
+examen|試[し]験[けん]|
+vacances|休[やす]み|
+voyage|旅[りょ]行[こう]|
+anniversaire|誕[たん]生[じょう]日[び]|
+fête;soirée|パーティー|
+film|映[えい]画[が]|
+musique|音[おん]楽[がく]|
+chanson|歌[うた]|
+sport|スポーツ|
+jeu|ゲーム|
+question|質[しつ]問[もん]|
+réponse|答[こた]え|
+problème|問[もん]題[だい]|
+nom|名[な]前[まえ]|
+âge|年[とし]|
+corps|体[からだ]|
+tête|頭[あたま]|
+main|手[て]|
+pied;jambe|足[あし]|
+œil|目[め]|
+bouche|口[くち]|
+cœur;esprit|心[こころ]|
+rhume|風[か]邪[ぜ]|
+aller|行[い]きます|forme dictionnaire : 行く
+venir|来[き]ます|forme dictionnaire : 来る
+rentrer (chez soi)|帰[かえ]ります|帰る
+manger|食[た]べます|食べる
+boire|飲[の]みます|飲む
+voir;regarder|見[み]ます|見る
+écouter;entendre;demander|聞[き]きます|聞く
+lire|読[よ]みます|読む
+écrire|書[か]きます|書く
+parler|話[はな]します|話す
+dire|言[い]います|言う
+acheter|買[か]います|買う
+vendre|売[う]ります|売る
+faire|します|する
+travailler|働[はたら]きます|働く
+étudier|勉[べん]強[きょう]します|勉強する
+apprendre (avec qqn)|習[なら]います|習う
+enseigner;dire (une info)|教[おし]えます|教える
+dormir;se coucher|寝[ね]ます|寝る
+se lever;se réveiller|起[お]きます|起きる
+se reposer;être absent|休[やす]みます|休む
+attendre|待[ま]ちます|待つ
+rencontrer;voir (qqn)|会[あ]います|〜に会う
+jouer;s'amuser|遊[あそ]びます|遊ぶ
+nager|泳[およ]ぎます|泳ぐ
+marcher|歩[ある]きます|歩く
+courir|走[はし]ります|走る
+monter (dans un véhicule)|乗[の]ります|〜に乗る
+descendre (d'un véhicule)|降[お]ります|〜を降りる
+entrer|入[はい]ります|〜に入る
+sortir|出[で]ます|〜を出る
+ouvrir|開[あ]けます|開ける
+fermer|閉[し]めます|閉める
+allumer|つけます|つける
+éteindre|消[け]します|消す
+utiliser|使[つか]います|使う
+prendre (une photo);prendre|撮[と]ります|写真を撮る
+donner|あげます|あげる
+recevoir|もらいます|もらう
+emprunter|借[か]ります|借りる
+prêter|貸[か]します|貸す
+envoyer|送[おく]ります|送る
+téléphoner|電[でん]話[わ]をかけます|
+appeler (qqn);inviter|呼[よ]びます|呼ぶ
+inviter|誘[さそ]います|誘う
+aider|手[て]伝[つだ]います|手伝う
+comprendre|分[わ]かります|分かる
+savoir;connaître|知[し]っています|知る : apprendre une info
+penser;croire|思[おも]います|〜と思う
+oublier|忘[わす]れます|忘れる
+se souvenir|覚[おぼ]えています|覚える : retenir
+commencer (qqch commence)|始[はじ]まります|始まる
+commencer (qqch)|始[はじ]めます|始める
+finir (qqch finit)|終[お]わります|終わる
+habiter;vivre|住[す]んでいます|住む
+avoir;il y a (objet)|あります|ある : choses, plantes
+il y a (être vivant)|います|いる : personnes, animaux
+être (c'est)|です|
+devenir|なります|なる
+pouvoir;savoir faire|できます|できる
+vouloir (un objet)|欲[ほ]しいです|〜が欲しい
+vouloir (faire)|〜たいです|verbe-ます sans ます + たい : 食べたい
+aimer;adorer|好[す]きです|〜が好き
+ne pas aimer;détester|嫌[きら]いです|〜が嫌い
+être doué|上[じょう]手[ず]です|〜が上手
+être nul (en qqch)|下[へ]手[た]です|〜が下手
+chanter|歌[うた]います|歌う
+danser|踊[おど]ります|踊る
+cuisiner|料[りょう]理[り]します|
+se promener|散[さん]歩[ぽ]します|
+nettoyer;faire le ménage|掃[そう]除[じ]します|
+faire la lessive|洗[せん]濯[たく]します|
+se laver (les mains)|洗[あら]います|洗う
+prendre un bain|お風[ふ]呂[ろ]に入[はい]ります|
+porter (un haut)|着[き]ます|着る
+mettre (chaussures, pantalon)|はきます|はく
+mettre (un chapeau)|かぶります|かぶる
+pleuvoir|雨[あめ]が降[ふ]ります|
+mourir|死[し]にます|死ぬ
+se marier|結[けっ]婚[こん]します|
+grand|大[おお]きい|
+petit|小[ちい]さい|
+nouveau|新[あたら]しい|
+vieux (objet);ancien|古[ふる]い|
+bon;bien|いい|passé : よかった
+mauvais|悪[わる]い|
+chaud (temps)|暑[あつ]い|
+chaud (objet)|熱[あつ]い|
+froid (temps)|寒[さむ]い|
+froid (objet)|冷[つめ]たい|
+difficile|難[むずか]しい|
+facile|易[やさ]しい|
+gentil|優[やさ]しい|
+cher (prix)|高[たか]い|
+haut|高[たか]い|
+bon marché;pas cher|安[やす]い|
+bas|低[ひく]い|
+intéressant;drôle|面[おも]白[しろ]い|
+délicieux;bon (goût)|美[お]味[い]しい|
+pas bon (goût)|まずい|
+occupé|忙[いそ]がしい|
+amusant;agréable|楽[たの]しい|
+triste|悲[かな]しい|
+content;heureux|嬉[うれ]しい|
+mignon|可[か]愛[わい]い|
+beau;joli;propre|きれい|adjectif en な
+calme;tranquille|静[しず]か|adjectif en な
+animé;bruyant|賑[にぎ]やか|adjectif en な
+célèbre|有[ゆう]名[めい]|adjectif en な
+gentil;serviable|親[しん]切[せつ]|adjectif en な
+en forme;en bonne santé|元[げん]気[き]|adjectif en な
+pratique|便[べん]利[り]|adjectif en な
+important|大[たい]切[せつ]|adjectif en な
+libre (pas occupé)|暇[ひま]|adjectif en な
+fatigué|疲[つか]れました|
+loin|遠[とお]い|
+près;proche|近[ちか]い|
+rapide;tôt|早[はや]い|
+lent|遅[おそ]い|
+long|長[なが]い|
+court|短[みじか]い|
+lourd|重[おも]い|
+léger|軽[かる]い|
+fort|強[つよ]い|
+faible|弱[よわ]い|
+lumineux|明[あか]るい|
+sombre|暗[くら]い|
+large|広[ひろ]い|
+étroit|狭[せま]い|
+rouge|赤[あか]い|
+bleu|青[あお]い|
+blanc|白[しろ]い|
+noir|黒[くろ]い|
+jaune|黄[き]色[いろ]い|
+vert|緑[みどり]|nom : 緑の〜
+marron|茶[ちゃ]色[いろ]|nom : 茶色の〜
+couleur|色[いろ]|
+sur;au-dessus|上[うえ]|〜の上に
+sous;en dessous|下[した]|〜の下に
+devant|前[まえ]|〜の前に
+derrière|後[うし]ろ|〜の後ろに
+à côté (voisin)|隣[となり]|〜の隣に
+à côté;sur le côté|横[よこ]|〜の横に
+dans;dedans|中[なか]|〜の中に
+dehors|外[そと]|〜の外に
+à droite|右[みぎ]|
+à gauche|左[ひだり]|
+près de|近[ちか]く|〜の近くに
+entre|間[あいだ]|AとBの間に
+ici|ここ|
+là (près de toi)|そこ|
+là-bas|あそこ|
+ceci|これ|
+cela|それ|
+ce … (devant un nom)|この|
+je;moi|私[わたし]|
+tu;toi|あなた|à éviter avec les gens qu'on connaît : on dit leur nom
+il;lui|彼[かれ]|
+elle|彼[かの]女[じょ]|
+nous|私[わたし]たち|
+un (objet)|一[ひと]つ|
+deux (objets)|二[ふた]つ|
+trois (objets)|三[みっ]つ|
+une personne|一[ひと]人[り]|
+deux personnes|二[ふた]人[り]|`;
+let DICO=null;
+function dicoBuild(){ if(DICO)return DICO; const out=[],seen=new Set();
+  const add=(o)=>{const k=toHira(o.kana)+'|'+normF(o.fr.split(';')[0]);if(seen.has(k))return;seen.add(k);
+    o.keys=o.fr.split(';').map(normF).filter(Boolean);o.romaji=normR(romaji(o.kana));o.hira=normJ(o.kana);o.pl=normJ(o.plain);out.push(o)};
+  DICO_RAW.trim().split('\n').forEach(ln=>{const [fr,jp,note]=ln.split('|');add({fr,jp:ruby(jp),plain:plain(jp),kana:kanaOf(jp),note:note||'',src:'Mot courant'})});
+  VOCAB.forEach(v=>{if(v.kana.includes('～')&&v.kana.length<3)return;add({fr:v.fr.replace(/,\s*/g,';'),jp:v.kanji?`<ruby>${esc(v.kanji)}<rt>${esc(v.kana)}</rt></ruby>`:esc(v.kana),plain:v.kanji||v.kana,kana:v.kana,note:'',src:'Leçon '+v.l})});
+  KW.forEach(w=>add({fr:w.fr.replace(/,\s*/g,';'),jp:`<ruby>${esc(w.kanji)}<rt>${esc(w.kana)}</rt></ruby>`,plain:w.kanji,kana:w.kana,note:'',src:'Kanji '+w.u}));
+  return DICO=out; }
+function dicoSearch(q){ const D=dicoBuild();q=q.trim();if(!q)return[];
+  const res=[];
+  if(/[぀-ヿ㐀-鿿]/.test(q)){const n=normJ(q);
+    D.forEach(o=>{let s=0;if(o.hira===n||o.pl===n)s=100;else if(o.hira.startsWith(n)||o.pl.startsWith(n))s=60;else if(n.length>1&&(o.hira.includes(n)||o.pl.includes(n)))s=30;if(s)res.push([s,o])});}
+  else{const n=normF(q),r=normR(q);
+    D.forEach(o=>{let s=0;
+      o.keys.forEach(k=>{if(k===n)s=Math.max(s,100);else if(n.length>=2&&(k.startsWith(n+' ')||k.split(' ').includes(n)))s=Math.max(s,80);else if(n.length>=3&&k.startsWith(n))s=Math.max(s,55);else if(n.length>=4&&k.includes(n))s=Math.max(s,35)});
+      if(r.length>=2){if(o.romaji===r)s=Math.max(s,90);else if(r.length>=3&&o.romaji.startsWith(r))s=Math.max(s,40)}
+      if(s)res.push([s+(o.src==='Mot courant'?3:0),o])});}
+  return res.sort((a,b)=>b[0]-a[0]).slice(0,30).map(x=>x[1]); }
+function dicoHTML(){return `<div class="qcard"><div class="tag"><span class="k">辞書</span>Dictionnaire</div>
+  <input id="dc-q" class="btin" placeholder="Ex. enfin, chaise, pourquoi, たべる…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <div class="chips" id="dc-ideas">${['enfin','pourquoi','ensemble','à côté','manger','mignon','déjà','au fait'].map(w=>`<button class="tg" data-w="${w}">${w}</button>`).join('')}</div>
+  <div id="dc-res" class="dcres"></div>
+  <p class="hint">Plus de 400 mots courants choisis à la main, plus tout le vocabulaire des leçons et de ton cahier de kanji. Tu peux aussi chercher en japonais ou en rōmaji.</p></div>`}
+function dicoBind(){ const inp=$('#dc-q'),out=$('#dc-res');
+  const go=()=>{const q=inp.value,r=dicoSearch(q);
+    out.innerHTML=!q.trim()?'':r.length?r.map(o=>`<div class="dcrow"><div class="dcj"><span class="jp">${o.jp}</span><span class="romaji">${esc(romaji(o.kana))}</span></div>
+      <div class="dcf"><b>${esc(o.fr.split(';').join(', '))}</b>${o.note?`<span class="hint">${esc(o.note)}</span>`:''}<span class="dcsrc">${esc(o.src)}</span></div>
+      <button class="tg dcsay" data-say="${esc(o.kana)}" aria-label="Écouter">🔊</button></div>`).join('')
+      :`<p class="hint">Pas trouvé « ${esc(q)} ». Essaie un mot plus simple ou sans accent.</p>`;
+    $$('#dc-res .dcsay').forEach(x=>x.onclick=()=>say(x.dataset.say))};
+  let t;inp.oninput=()=>{clearTimeout(t);t=setTimeout(go,120)};
+  $$('#dc-ideas [data-w]').forEach(x=>x.onclick=()=>{inp.value=x.dataset.w;go()});
+  inp.focus({preventScroll:true}); }
+
+/* ---------- rōmaji → kana (pour les phrases tapées en rōmaji) ---------- */
+const R2K=(()=>{const m={};const rows='a あ i い u う e え o お ka か ki き ku く ke け ko こ sa さ si し shi し su す se せ so そ ta た ti ち chi ち tu つ tsu つ te て to と na な ni に nu ぬ ne ね no の ha は hi ひ fu ふ hu ふ he へ ho ほ ma ま mi み mu む me め mo も ya や yu ゆ yo よ ra ら ri り ru る re れ ro ろ wa わ wo を ga が gi ぎ gu ぐ ge げ go ご za ざ zi じ ji じ zu ず ze ぜ zo ぞ da だ di ぢ du づ de で do ど ba ば bi び bu ぶ be べ bo ぼ pa ぱ pi ぴ pu ぷ pe ぺ po ぽ kya きゃ kyu きゅ kyo きょ sha しゃ shu しゅ sho しょ sya しゃ syu しゅ syo しょ cha ちゃ chu ちゅ cho ちょ tya ちゃ tyu ちゅ tyo ちょ nya にゃ nyu にゅ nyo にょ hya ひゃ hyu ひゅ hyo ひょ mya みゃ myu みゅ myo みょ rya りゃ ryu りゅ ryo りょ gya ぎゃ gyu ぎゅ gyo ぎょ ja じゃ ju じゅ jo じょ jya じゃ jyu じゅ jyo じょ zya じゃ zyu じゅ zyo じょ bya びゃ byu びゅ byo びょ pya ぴゃ pyu ぴゅ pyo ぴょ fa ふぁ fi ふぃ fe ふぇ fo ふぉ ti てぃ di でぃ she しぇ che ちぇ je じぇ va ゔぁ vi ゔぃ vu ゔ ve ゔぇ vo ゔぉ'.split(' ');
+  for(let i=0;i<rows.length;i+=2)if(!(rows[i] in m))m[rows[i]]=rows[i+1];return m})();
+function romaToKana(s){
+  return s.toLowerCase().replace(/[āâ]/g,'aa').replace(/[īî]/g,'ii').replace(/[ūû]/g,'uu').replace(/[ēê]/g,'ee').replace(/[ōô]/g,'oo')
+   .split(/\s+/).map(w=>{if(w==='wa')return 'は';if(w==='o'||w==='wo')return 'を';if(w==='e')return 'へ';
+    let o='';for(let i=0;i<w.length;){const c=w[i],n=w[i+1];
+      if(c==='n'&&(n===undefined||n==="'"||!/[aiueoy]/.test(n))){o+='ん';i+=n==="'"?2:1;continue}
+      if(c===n&&/[bcdfghjkmpqrstvwxyz]/.test(c)){o+='っ';i++;continue}
+      if(c==='t'&&n==='c'){o+='っ';i++;continue}
+      if(c==='-'){o+='ー';i++;continue}
+      let hit=false;for(const L of [3,2,1]){const p=w.substr(i,L);if(R2K[p]){o+=R2K[p];i+=L;hit=true;break}}
+      if(!hit){o+=c;i++}}
+    return o}).join(''); }
+/* ー → voyelle, pour que ソファー, そふぁあ et sofaa se comparent */
+function longV(s){return s.replace(/(.)ー/g,(m,c)=>{const r=romaji(c);const v=r[r.length-1];return c+({a:'あ',i:'い',u:'う',e:'え',o:'お'}[v]||'')})}
+
+/* ---------- Ma chambre : vocabulaire ---------- */
+/* id | lectures (kana) | écriture | français | drapeaux : a=vivant (います) w=au mur s=on peut poser dessus l=on peut mettre dessous c=on peut mettre dedans | taille posé sur un meuble */
+const ROOM_RAW=`
+isu|いす|椅[い]子[す]|chaise|sl
+tsukue|つくえ|机[つくえ]|bureau|sl
+table|テーブル|テーブル|table|sl
+bed|ベッド|ベッド|lit|sl
+hondana|ほんだな|本[ほん]棚[だな]|bibliothèque|sc
+tana|たな|棚[たな]|étagère|sc
+tansu|たんす|たんす|commode|sc
+tv|テレビ|テレビ|télévision|
+pc|パソコン|パソコン|ordinateur|
+hon|ほん|本[ほん]|livre|s
+tokei|とけい|時[と]計[けい]|horloge|w
+lamp|ランプ,でんき,スタンド|ランプ|lampe|.45
+hana|はな|花[はな]|fleurs (vase)|
+ki|き,うえき,しょくぶつ|木[き]|plante|.45
+neko|ねこ|猫[ねこ]|chat|a
+inu|いぬ|犬[いぬ]|chien|a
+tori|とり|鳥[とり]|oiseau|a
+sakana|さかな|魚[さかな]|poisson (bocal)|a
+sofa|ソファー,ソファ|ソファー|canapé|s
+mado|まど|窓[まど]|fenêtre|w
+kagami|かがみ|鏡[かがみ]|miroir|w
+reizouko|れいぞうこ|冷[れい]蔵[ぞう]庫[こ]|frigo|sc
+guitar|ギター|ギター|guitare|
+piano|ピアノ|ピアノ|piano|s
+kaban|かばん|かばん|sac|c
+kutsu|くつ|靴[くつ]|chaussures|
+boushi|ぼうし|帽[ぼう]子[し]|chapeau|
+camera|カメラ|カメラ|appareil photo|
+shashin|しゃしん|写[しゃ]真[しん]|photo|w
+e|え|絵[え]|tableau|w
+jitensha|じてんしゃ|自[じ]転[てん]車[しゃ]|vélo|
+hako|はこ|箱[はこ]|boîte|sc
+nuigurumi|ぬいぐるみ|ぬいぐるみ|peluche|
+ball|ボール|ボール|ballon|
+rug|カーペット,じゅうたん,ラグ|カーペット|tapis|s
+cushion|クッション,ざぶとん|クッション|coussin|s
+gomibako|ごみばこ|ごみ箱[ばこ]|poubelle|c
+aircon|エアコン|エアコン|climatiseur|w
+calendar|カレンダー|カレンダー|calendrier|w
+poster|ポスター|ポスター|poster|w
+cake|ケーキ|ケーキ|gâteau|
+ringo|りんご|りんご|pomme|
+cup|コップ|コップ|verre|
+`;
+const RN={},RKEY=[];
+ROOM_RAW.trim().split('\n').forEach(ln=>{const [id,ks,jp,fr,fl='']=ln.split('|');const o={id,jp,fr,kana:ks.split(',')[0],a:fl.includes('a'),w:fl.includes('w'),s:fl.includes('s'),l:fl.includes('l'),c:fl.includes('c'),shrink:parseFloat(fl.replace(/[a-z]/g,''))||1};RN[id]=o;
+  ks.split(',').forEach(k=>RKEY.push([longV(toHira(k)),id]))});
+RKEY.sort((a,b)=>b[0].length-a[0].length);
+const RPOS={うえ:['上[うえ]','sur'],した:['下[した]','sous'],まえ:['前[まえ]','devant'],うしろ:['後[うし]ろ','derrière'],よこ:['横[よこ]','à côté de'],となり:['隣[となり]','à côté de'],なか:['中[なか]','dans'],みぎ:['右[みぎ]','à droite de'],ひだり:['左[ひだり]','à gauche de'],ちかく:['近[ちか]く','près de'],そば:['そば','près de']};
+const RADJ=[['おおきい','big','大[おお]きい'],['おおきな','big','大[おお]きな'],['ちいさい','small','小[ちい]さい'],['ちいさな','small','小[ちい]さな'],
+  ['あかい','#C0392B','赤[あか]い'],['あおい','#2E5EAA','青[あお]い'],['しろい','#F4F1EA','白[しろ]い'],['くろい','#2A2A2E','黒[くろ]い'],['きいろい','#E8C02E','黄[き]色[いろ]い'],['きいろの','#E8C02E','黄[き]色[いろ]の'],
+  ['みどりの','#3E8E5E','緑[みどり]の'],['みどりいろの','#3E8E5E','緑[みどり]色[いろ]の'],['ちゃいろの','#7A5232','茶[ちゃ]色[いろ]の'],['ちゃいろい','#7A5232','茶[ちゃ]色[いろ]い'],['ぴんくの','#E58FA8','ピンクの'],['むらさきの','#7D4E9E','紫[むらさき]の'],['おれんじの','#E67E22','オレンジの'],['はいいろの','#8A8D93','灰[はい]色[いろ]の'],
+  ['かわいい','cute','かわいい'],['あたらしい','new','新[あたら]しい'],['ふるい','old','古[ふる]い'],['きれいな','new','きれいな']].map(x=>[longV(toHira(x[0])),x[1],x[2]]).sort((a,b)=>b[0].length-a[0].length);
+const RNUM={ひとつ:1,ふたつ:2,みっつ:3,よっつ:4,いつつ:5,いっぴき:1,にひき:2,さんびき:3,よんひき:4,ごひき:5,いちだい:1,にだい:2,さんだい:3,いっさつ:1,にさつ:2,さんさつ:3,よんさつ:4,ごさつ:5,いっぽん:1,にほん:2,さんぼん:3,いちまい:1,にまい:2,さんまい:3,いっこ:1,にこ:2,さんこ:3,よんこ:4,ごこ:5,ひとり:1,ふたり:2,たくさん:4};
+const RNUMK={ひとつ:'一[ひと]つ',ふたつ:'二[ふた]つ',みっつ:'三[みっ]つ',よっつ:'四[よっ]つ',いつつ:'五[いつ]つ',いっぴき:'一[いっ]匹[ぴき]',にひき:'二[に]匹[ひき]',さんびき:'三[さん]匹[びき]',よんひき:'四[よん]匹[ひき]',ごひき:'五[ご]匹[ひき]',いっさつ:'一[いっ]冊[さつ]',にさつ:'二[に]冊[さつ]',さんさつ:'三[さん]冊[さつ]',たくさん:'たくさん'};
+/* kanji → kana, pour comprendre les phrases écrites avec des kanji */
+const RKJ=(()=>{const m=[];const add=r=>{const p=plain(r),k=kanaOf(r);if(p!==k)m.push([p,k])};
+  Object.values(RN).forEach(o=>add(o.jp));Object.values(RPOS).forEach(p=>add(p[0]));RADJ.forEach(a=>add(a[2]));Object.values(RNUMK).forEach(add);
+  ['部[へ]屋[や]','私[わたし]','僕[ぼく]','間[あいだ]','有[あ]ります','居[い]ます','椅[い]子[す]','本[ほん]','木[き]','花[はな]','一[ひと]つ','二[ふた]つ','三[みっ]つ','匹[ひき]','冊[さつ]','台[だい]','色[いろ]','大[おお]きい','小[ちい]さい','中[なか]','上[うえ]','下[した]','前[まえ]','横[よこ]','隣[となり]','右[みぎ]','左[ひだり]','近[ちか]く','傍[そば]','植[しょく]物[ぶつ]','植[うえ]木[き]','電[でん]気[き]','絨[じゅう]毯[たん]','座[ざ]布[ぶ]団[とん]','塵[ごみ]箱[ばこ]','ゴミ箱[ばこ]','箪[たん]笥[す]','縫[ぬ]い包[ぐる]み','林[りん]檎[ご]','鞄[かばん]'].forEach(add);
+  [['1つ','ひとつ'],['2つ','ふたつ'],['3つ','みっつ'],['4つ','よっつ'],['5つ','いつつ'],['1匹','いっぴき'],['2匹','にひき'],['3匹','さんびき'],['4匹','よんひき'],['5匹','ごひき'],['1冊','いっさつ'],['2冊','にさつ'],['3冊','さんさつ'],['1台','いちだい'],['2台','にだい']].forEach(x=>m.push(x));
+  return m.sort((a,b)=>b[0].length-a[0].length)})();
+function roomNorm(s){s=s.normalize('NFKC').trim();
+  if(/[a-z]/i.test(s)&&!/[぀-ヿ㐀-鿿]/.test(s))s=romaToKana(s);
+  RKJ.forEach(([k,v])=>{if(s.includes(k))s=s.split(k).join(v)});
+  return longV(toHira(s)).replace(/[\s。、．，,.!！?？「」・]/g,'')}
+function roomNP(t){ let col=null,size=1,cute=false,adj=[];
+  for(let guard=0;guard<4;guard++){const a=RADJ.find(x=>t.startsWith(x[0])&&t.length>x[0].length);if(!a)break;t=t.slice(a[0].length);adj.push(a[2]);
+    if(a[1]==='big')size=1.3;else if(a[1]==='small')size=.7;else if(a[1][0]==='#')col=a[1];}
+  const k=RKEY.find(x=>x[0]===t);return k?{n:k[1],col,size,adj}:null; }
+function roomLoc(t){ t=t.replace(/^(わたしの|ぼくの|わたしたちの)/,'');
+  if(t==='へや'||t==='へやのなか')return{type:'room'};
+  let m=t.match(/^(.+)と(.+)のあいだ$/);if(m){const a=roomNP(m[1]),b=roomNP(m[2]);return a&&b?{type:'between',ref:a,ref2:b}:{bad:!a?m[1]:m[2]}}
+  m=t.match(new RegExp('^(.+)の('+Object.keys(RPOS).join('|')+')$'));if(m){const a=roomNP(m[1]);return a?{type:m[2],ref:a}:{bad:m[1]}}
+  m=t.match(new RegExp('^(.+?)('+Object.keys(RPOS).join('|')+')$'));if(m&&roomNP(m[1]))return{nono:m[1]+'の'+m[2]};
+  return null; }
+function roomQty(t){if(!t)return{q:1,k:''};if(RNUM[t])return{q:Math.min(5,RNUM[t]),k:t};return null}
+/* analyse : renvoie {ok,np,loc,qty,verb} ou {err} */
+function roomParse(raw){
+  const s=roomNorm(raw);if(!s)return{err:'Écris une phrase, par exemple : 部屋に椅子があります。'};
+  const vm=s.match(/(あります|います|ある|いる|ありました|いました)$/);
+  if(!vm){if(/です$/.test(s))return{err:'Pour dire « il y a », la phrase se termine par あります (objet) ou います (être vivant), pas です.'};
+    return{err:'Il manque le verbe à la fin : あります pour un objet, います pour un être vivant.'}}
+  const verb=vm[1][0]==='あ'?'a':'i';let t=s.slice(0,-vm[1].length);
+  const tries=[];
+  // 1) [lieu]に NP が [nombre]
+  for(let i=t.indexOf('に');i>0;i=t.indexOf('に',i+1)){const L=t.slice(0,i);let R=t.slice(i+1);
+    for(let j=R.indexOf('が');j>0;j=R.indexOf('が',j+1)){let np=R.slice(0,j),qt=R.slice(j+1);
+      for(const cand of [np,np[0]==='は'?np.slice(1):null]){if(!cand)continue;const N=roomNP(cand),Lc=roomLoc(L),Q=roomQty(qt);if(N&&Lc&&!Lc.bad&&!Lc.nono&&Q)return{ok:1,np:N,loc:Lc,qty:Q,verb};tries.push({N,Lc,Q,np:cand})}}}
+  // 2) NP が [nombre]  (sans lieu → dans la chambre)
+  {const j=t.lastIndexOf('が');if(j>0){const N=roomNP(t.slice(0,j)),Q=roomQty(t.slice(j+1));if(N&&Q)return{ok:1,np:N,loc:{type:'room'},qty:Q,verb}}}
+  // 3) NP は [lieu]に
+  {const m=t.match(/^(.+?)は(.+)に$/);if(m){const N=roomNP(m[1]),Lc=roomLoc(m[2]);if(N&&Lc&&!Lc.bad&&!Lc.nono)return{ok:1,np:N,loc:Lc,qty:{q:1,k:''},verb,topic:1};if(N)tries.push({N,Lc})}}
+  // erreurs fréquentes
+  if(/を/.test(t)&&roomParse(raw.replace(/を/g,'が').replace(/\bw?o\b/gi,'ga')).ok)return{err:'Avec あります / います, la chose qui « est là » prend が, pas を : 椅子<b>が</b>あります.'};
+  if(/で/.test(t)&&roomParse(raw.replace(/で/g,'に').replace(/\bde\b/gi,'ni')).ok)return{err:'Pour dire où se trouve quelque chose, on utilise に, pas で : 部屋<b>に</b>…があります. (で sert pour le lieu d’une action.)'};
+  for(const x of tries){if(x.Lc&&x.Lc.nono)return{err:`Il manque の entre l’objet et la position : <b>${esc(x.Lc.nono)}</b>に.`};
+    if(x.Lc&&x.Lc.bad)return{err:`Je ne connais pas « ${esc(x.Lc.bad)} » comme objet de la chambre.`};
+    if(x.N&&x.Lc&&!x.Q)return{err:'Je n’ai pas compris le nombre. Essaie ひとつ, ふたつ, みっつ… ou 二匹 pour des animaux.'}}
+  const w=t.split(/[にがは]/).filter(Boolean).pop()||t;
+  if(!tries.some(x=>x.N)&&!roomNP(w))return{err:`Je ne connais pas encore « ${esc(w)} » pour la chambre. Ouvre « Mots possibles » pour voir la liste.`,unknown:1};
+  return{err:'Je n’ai pas compris la phrase. Modèle : <b>机の上に本があります</b> ou <b>部屋に猫がいます</b>.'}; }
+function roomCheckVerb(p){const o=RN[p.np.n];
+  if(o.a&&p.verb==='a')return `« ${esc(o.fr)} » est un être vivant : on dit <b>います</b>, pas あります.`;
+  if(!o.a&&p.verb==='i')return `Pour un objet (même une plante), on dit <b>あります</b>. います, c’est pour les personnes et les animaux.`;
+  return null;}
+const npJP=np=>np.adj.join('')+RN[np.n].jp;
+function roomSentence(p){const loc=p.loc,L=loc.type==='room'?'部[へ]屋[や]':loc.type==='between'?npJP(loc.ref)+'と'+npJP(loc.ref2)+'の間[あいだ]':npJP(loc.ref)+'の'+RPOS[loc.type][0];
+  const v=p.verb==='a'?'あります':'います';const q=p.qty.k?(RNUMK[p.qty.k]||p.qty.k):'';
+  return p.topic?`${npJP(p.np)}は${L}に${v}。`:`${L}に${npJP(p.np)}が${q}${v}。`}
+
+/* ---------- Ma chambre : scène 3D (three.js chargé à la demande) ---------- */
+let R3=null,ROOM=store.get('room',{items:[],log:[]});
+const roomSave=()=>store.set('room',ROOM);
+function roomHTML(){return `<div class="qcard roomcard"><div class="tag"><span class="k">わたしの部屋</span>Ma chambre</div>
+  <div class="room3d" id="rm-view"><div class="rm-load hint">Chargement de la 3D…</div>
+    <div class="rm-tools"><button class="tg" id="rm-zi" aria-label="Zoomer">＋</button><button class="tg" id="rm-zo" aria-label="Dézoomer">－</button><button class="tg" id="rm-cam" aria-label="Recentrer">⟲</button></div>
+    <div class="rm-toast" id="rm-toast" hidden></div></div>
+  <p class="hint" style="margin:-6px 0 0">Fais glisser pour tourner autour, pince ou utilise ＋ / － pour zoomer.</p>
+  <form id="rm-form" class="rm-form"><input id="rm-in" class="btin" placeholder="部屋に椅子があります / heya ni isu ga arimasu" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button class="btn">Ajouter</button></form>
+  <div id="rm-fb" class="rm-fb" aria-live="polite"></div>
+  <div class="row"><button class="btn small ghost" id="rm-undo">Annuler le dernier</button><button class="btn small ghost" id="rm-clear">Vider la chambre</button><span class="hint" id="rm-count"></span></div>
+  <details class="rm-help"><summary>Modèles de phrases</summary>
+    <ul class="rm-ex">${['部[へ]屋[や]に椅[い]子[す]があります。','部[へ]屋[や]に赤[あか]いベッドがあります。','ベッドの上[うえ]に猫[ねこ]がいます。','机[つくえ]の上[うえ]に本[ほん]が三[さん]冊[さつ]あります。','机[つくえ]の前[まえ]に椅[い]子[す]があります。','テーブルの下[した]に犬[いぬ]がいます。','ソファーとテレビの間[あいだ]にテーブルがあります。','花[はな]は窓[まど]の近[ちか]くにあります。'].map(s=>`<li><button class="linkish" data-ex="${esc(plain(s))}"><span class="jp">${ruby(s)}</span></button></li>`).join('')}</ul>
+    <p class="hint">Objet : あります · Être vivant (猫, 犬, 鳥, 魚) : います · Position : 〜の上 / 下 / 前 / 後ろ / 横 / 隣 / 中 / 右 / 左 / 近く に · Couleur et taille : 赤い, 青い, 白い, 黒い, 黄色い, 緑の, 大きい, 小さい… · Nombre : 二つ, 三冊, 二匹…</p></details>
+  <details class="rm-help"><summary>Mots possibles (${Object.keys(RN).length})</summary><div class="rm-words">${Object.values(RN).map(o=>`<span><span class="jp">${ruby(o.jp)}</span> <small>${esc(o.fr)}${o.a?' · います':''}</small></span>`).join('')}</div></details>
+  <details class="rm-help"><summary>Ce que tu as dit</summary><ol class="rm-log" id="rm-log"></ol></details>
+</div>`}
+function roomBind(){
+  const fb=$('#rm-fb');
+  const upd=()=>{$('#rm-count').textContent=ROOM.items.length?ROOM.items.length+' objet'+(ROOM.items.length>1?'s':''):'Ta chambre est vide.';
+    $('#rm-log').innerHTML=ROOM.log.slice(-40).reverse().map(s=>`<li class="jp">${ruby(s)}</li>`).join('')||'<li class="hint">Rien pour l’instant.</li>'};
+  upd();
+  $('#rm-form').onsubmit=e=>{e.preventDefault();const v=$('#rm-in').value;const p=roomParse(v);
+    if(!p.ok){fb.className='rm-fb ko';fb.innerHTML='✗ '+p.err;return}
+    const ve=roomCheckVerb(p);if(ve){fb.className='rm-fb ko';fb.innerHTML='✗ '+ve;return}
+    const r=roomPlace(p);if(r.err){fb.className='rm-fb ko';fb.innerHTML='✗ '+r.err;return}
+    const S=roomSentence(p);ROOM.log.push(S);if(ROOM.log.length>200)ROOM.log.shift();roomSave();
+    fb.className='rm-fb ok';fb.innerHTML=`✓ <span class="jp">${ruby(S)}</span><span class="romaji">${esc(romajiSentence(S))}</span>${p.qty.k&&RN[p.np.n].a&&/つ$/.test(p.qty.k)?'<span class="hint">Astuce : pour les animaux, on compte avec 匹 (ひき) : 二匹, 三匹.</span>':''}`;
+    $('#rm-in').value='';upd();
+    const t=$('#rm-toast');t.hidden=false;t.innerHTML=`<span class="jp">${ruby(RN[p.np.n].jp)}</span> ${esc(RN[p.np.n].fr)} ✓`;clearTimeout(t._t);t._t=setTimeout(()=>t.hidden=true,1800);
+    if(FX&&FX.stamp)try{FX.stamp($('#rm-view'))}catch(e){}
+  };
+  $$('[data-ex]').forEach(b=>b.onclick=()=>{$('#rm-in').value=b.dataset.ex;$('#rm-in').focus()});
+  $('#rm-undo').onclick=()=>{const it=ROOM.items.pop();if(it){roomSave();R3&&R3.remove(it.uid);ROOM.log.pop();roomSave();upd()}};
+  const cl=$('#rm-clear');cl.onclick=()=>{if(!cl.dataset.sure){cl.dataset.sure=1;cl.textContent='Sûr ? Tout enlever';setTimeout(()=>{delete cl.dataset.sure;cl.textContent='Vider la chambre'},3000);return}
+    ROOM={items:[],log:[]};roomSave();R3&&R3.clear();upd();delete cl.dataset.sure;cl.textContent='Vider la chambre'};
+  roomStart();
+}
+/* placement */
+const RW=2.4,RH=2.6;   // demi-largeur de la pièce, hauteur des murs
+function roomFind(np){for(let i=ROOM.items.length-1;i>=0;i--){const it=ROOM.items[i];if(it.n===np.n&&(!np.col||it.col===np.col))return it}return null}
+function roomFree(x,z,r,skip){return ROOM.items.every(it=>it.wall||it.on||it===skip||Math.hypot(it.x-x,it.z-z)>=it.r+r-.05)}
+const clampR=(v,r)=>Math.max(-RW+r,Math.min(RW-r,v));
+function roomPlace(p){
+  const o=RN[p.np.n],loc=p.loc,out=[];let ref=null,ref2=null;
+  if(loc.ref){ref=roomFind(loc.ref);if(!ref)return{err:`Il n’y a pas encore de ${esc(RN[loc.ref.n].fr)} (<span class="jp">${ruby(RN[loc.ref.n].jp)}</span>) dans ta chambre. Ajoute-le d’abord !`}}
+  if(loc.ref2){ref2=roomFind(loc.ref2);if(!ref2)return{err:`Il n’y a pas encore de ${esc(RN[loc.ref2.n].fr)} dans ta chambre.`}}
+  if(loc.type==='nana')return{};
+  if(loc.type==='なか'&&!RN[ref.n].c)return{err:`On ne peut rien mettre dans ${esc(RN[ref.n].fr)}. Essaie 上 (dessus) ou 前 (devant).`};
+  if(loc.type==='した'&&!RN[ref.n].l&&!ref.wall)return{err:`Il n’y a pas de place sous ${esc(RN[ref.n].fr)}. Essaie 前, 横 ou 隣.`};
+  if(ROOM.items.length+p.qty.q>60)return{err:'Ta chambre est pleine ! Enlève des objets d’abord.'};
+  const dims=roomDims(o.id,p.np.size);
+  for(let k=0;k<p.qty.q;k++){
+    const it={uid:Date.now().toString(36)+Math.random().toString(36).slice(2,6),n:o.id,col:p.np.col,size:p.np.size,r:dims.r,h:dims.h,x:0,y:0,z:0,ry:0};
+    if(o.w&&(loc.type==='room'||loc.type==='うえ'&&ref&&ref.wall)){ // au mur
+      const walls=ROOM.items.filter(i=>i.wall);let best=null;
+      for(let a=0;a<40;a++){const back=a%2===0,pos=(Math.random()*2-1)*(RW-.6),y=o.id==='aircon'?2.15:o.id==='mado'?1.5:o.id==='tokei'?1.9:1.45+Math.random()*.25;
+        const free=walls.every(i=>i.wall!==(back?'b':'l')||Math.abs((back?i.x:i.z)-pos)>(i.r+dims.r)||Math.abs(i.y-y)>.7);if(free){best={back,pos,y};break}}
+      if(!best)best={back:true,pos:(Math.random()*2-1)*(RW-.6),y:1.5};
+      Object.assign(it,best.back?{x:best.pos,z:-RW+.03,ry:0}:{x:-RW+.03,z:best.pos,ry:Math.PI/2},{y:best.y,wall:best.back?'b':'l'});
+    }else if(loc.type==='room'||loc.type==='ちかく'&&!ref){
+      let best=null,bs=1e9;const big=dims.r>.55;
+      for(let a=0;a<80;a++){const x=clampR((Math.random()*2-1)*RW,dims.r),z=clampR((Math.random()*2-1)*RW,dims.r);
+        let s=ROOM.items.filter(i=>!i.wall&&!i.on).reduce((m,i)=>m+Math.max(0,i.r+dims.r-Math.hypot(i.x-x,i.z-z))*10,0);
+        if(big)s+=Math.min(x+RW,z+RW)*.6;else s+=Math.random()*.2;if(s<bs){bs=s;best={x,z}}}
+      Object.assign(it,best);if(big&&best.x+RW<best.z+RW)it.ry=Math.PI/2;
+      if(o.id==='bed')it.ry=best.x+RW<best.z+RW?0:Math.PI/2;
+    }else{
+      const R=ref,rr=R.r,d=rr+dims.r+.05;
+      let nx=R.x,nz=R.z,ny=0;
+      // axes « devant / droite » : pour un objet au mur, devant = hors du mur
+      const fx=R.wall==='l'?1:0,fz=R.wall==='l'?0:1,sx=R.wall==='l'?0:1,sz=R.wall==='l'?-1:0;
+      const t=loc.type;
+      if(t==='うえ'){ny=R.y+R.h;const on=ROOM.items.filter(i=>i.on===R.uid).length;const ang=on*2.1,rad=on?Math.min(rr*.6,.25):0;nx=R.x+Math.cos(ang)*rad;nz=R.z+Math.sin(ang)*rad;it.on=R.uid;it.shrink=o.shrink}
+      else if(t==='なか'){ny=R.y+.05;nx=R.x+(Math.random()-.5)*rr*.5;nz=R.z+(Math.random()-.5)*rr*.5;it.on=R.uid;it.inside=1;it.shrink=Math.min(o.shrink,.6)}
+      else if(t==='した'){if(R.wall){nx=R.x+fx*(dims.r+.1);nz=R.z+fz*(dims.r+.1)}ny=0;it.under=1}
+      else if(t==='まえ'){nx=R.x+fx*d;nz=R.z+fz*d}
+      else if(t==='うしろ'){nx=R.x-fx*d;nz=R.z-fz*d}
+      else if(t==='みぎ'){nx=R.x+sx*d;nz=R.z+sz*d}
+      else if(t==='ひだり'){nx=R.x-sx*d;nz=R.z-sz*d}
+      else if(t==='between'){nx=(R.x+ref2.x)/2;nz=(R.z+ref2.z)/2;if(R.wall||ref2.wall){nx+=fx*.5;nz+=fz*.5}}
+      else{ // よこ, となり, ちかく, そば
+        const cands=[[sx,sz],[-sx,-sz],[fx,fz]];let ok=cands.find(([a,b])=>roomFree(R.x+a*d,R.z+b*d,dims.r));ok=ok||cands[0];nx=R.x+ok[0]*d;nz=R.z+ok[1]*d;if(R.wall){nx+=fx*(dims.r+.1);nz+=fz*(dims.r+.1)}}
+      if(!it.on&&R.on&&t!=='した'){ny=R.y} // à côté d'un objet posé sur un meuble : même hauteur
+      if(R.wall&&!it.on&&t!=='した'&&!it.under)ny=0;
+      if(!it.on){nx=clampR(nx,dims.r);nz=clampR(nz,dims.r)}
+      if(o.w&&!it.on){it.wall=R.wall||'b';if(it.wall==='b'){nz=-RW+.03;it.ry=0}else{nx=-RW+.03;it.ry=Math.PI/2};ny=Math.max(1.2,R.y)}
+      if(k>0&&!it.on){nx=clampR(nx+(k%2?1:-1)*Math.ceil(k/2)*dims.r*1.6*(sx||1),dims.r);nz=clampR(nz+(k%2?1:-1)*Math.ceil(k/2)*dims.r*1.6*(sz||0),dims.r)}
+      Object.assign(it,{x:nx,y:ny,z:nz});if(!it.ry)it.ry=R.ry&&!R.wall?R.ry:(R.wall==='l'&&!o.w?Math.PI/2:0);
+      if(t==='まえ'&&(o.id==='isu'||o.id==='sofa'))it.ry=(R.wall==='l'?-Math.PI/2:Math.PI)+(R.wall?Math.PI:0);
+    }
+    if(it.shrink&&it.on)it.h*=it.shrink;
+    ROOM.items.push(it);out.push(it);
+  }
+  roomSave();if(R3)out.forEach((it,i)=>R3.add(it,i*180));
+  return{items:out};
+}
+/* taille (rayon au sol, hauteur du dessus) de chaque objet */
+function roomDims(id,size){const D={isu:[.33,.47],tsukue:[.6,.76],table:[.62,.75],bed:[1.05,.52],hondana:[.48,1.8],tana:[.48,.9],tansu:[.5,1],tv:[.5,1.15],pc:[.2,.24],hon:[.13,.035],tokei:[.18,.3],lamp:[.22,1.45],hana:[.13,.45],ki:[.3,1.3],neko:[.25,.32],inu:[.35,.5],tori:[.1,.18],sakana:[.2,.38],sofa:[.95,.45],mado:[.65,1.1],kagami:[.3,.9],reizouko:[.38,1.7],guitar:[.25,1],piano:[.75,1.2],kaban:[.22,.32],kutsu:[.18,.1],boushi:[.2,.14],camera:[.09,.1],shashin:[.18,.25],e:[.5,.65],jitensha:[.85,.95],hako:[.3,.5],nuigurumi:[.2,.42],ball:[.13,.26],rug:[1,.012],cushion:[.25,.1],gomibako:[.17,.35],aircon:[.45,.3],calendar:[.22,.4],poster:[.35,.7],cake:[.15,.16],ringo:[.06,.1],cup:[.05,.12]}[id]||[.3,.5];
+  return{r:D[0]*size,h:D[1]*size}}
+async function roomStart(){
+  const host=$('#rm-view');if(!host)return;
+  let T;try{T=await import('./three.min.js')}catch(e){host.querySelector('.rm-load').textContent='La 3D n’a pas pu se charger. Vérifie ta connexion puis rouvre la page.';return}
+  if(!document.body.contains(host))return;
+  const test=document.createElement('canvas');if(!(test.getContext('webgl2')||test.getContext('webgl'))){host.querySelector('.rm-load').textContent='Ton navigateur ne peut pas afficher la 3D ici.';return}
+  R3=roomScene(T,host);host.querySelector('.rm-load').remove();
+  ROOM.items.forEach(it=>R3.add(it,-1));
+  $('#rm-zi').onclick=()=>R3.zoom(.85);$('#rm-zo').onclick=()=>R3.zoom(1.18);$('#rm-cam').onclick=()=>R3.reset();
+}
+function roomStop(){if(R3){R3.dispose();R3=null}}
+function roomScene(T,host){
+  const scene=new T.Scene();const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
+  scene.background=new T.Color(dark?'#0E1524':'#EFE7D8');
+  const W=()=>host.clientWidth,Hh=()=>host.clientHeight;
+  const cam=new T.PerspectiveCamera(45,W()/Hh(),.1,60);
+  const ren=new T.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio||1,2));ren.setSize(W(),Hh());
+  ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;ren.outputColorSpace=T.SRGBColorSpace;
+  host.prepend(ren.domElement);ren.domElement.className='rm-canvas';
+  scene.add(new T.HemisphereLight('#fff6e6','#8a7560',1.25));
+  const sun=new T.DirectionalLight('#fff1dc',1.6);sun.position.set(4,7,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+  Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:1,far:20});sun.shadow.bias=-.0008;scene.add(sun);
+  // sol en parquet et murs en washi (textures dessinées)
+  const tex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t};
+  const floorT=tex(512,512,(g,w,h)=>{const n=8;for(let i=0;i<n;i++){const y=i*h/n;g.fillStyle=`hsl(30,${38+i%3*4}%,${58-(i*37%5)*2.5}%)`;g.fillRect(0,y,w,h/n);g.fillStyle='rgba(60,35,15,.35)';g.fillRect(0,y,w,2);
+    const cut=(i*173)%w;g.fillRect(cut,y,2,h/n);for(let k=0;k<6;k++){g.strokeStyle='rgba(90,55,25,.12)';g.beginPath();const yy=y+8+k*(h/n-14)/6;g.moveTo(0,yy);g.bezierCurveTo(w*.3,yy+3,w*.6,yy-3,w,yy+1);g.stroke()}}});
+  const wallT=tex(256,256,(g,w,h)=>{g.fillStyle='#F3ECDF';g.fillRect(0,0,w,h);for(let i=0;i<900;i++){g.fillStyle=`rgba(150,120,80,${Math.random()*.06})`;g.fillRect(Math.random()*w,Math.random()*h,Math.random()*14,1)}});
+  const floor=new T.Mesh(new T.PlaneGeometry(RW*2,RW*2),new T.MeshStandardMaterial({map:floorT,roughness:.75}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+  const wallM=new T.MeshStandardMaterial({map:wallT,roughness:.95});
+  const wb=new T.Mesh(new T.PlaneGeometry(RW*2,RH),wallM);wb.position.set(0,RH/2,-RW);wb.receiveShadow=true;scene.add(wb);
+  const wl=new T.Mesh(new T.PlaneGeometry(RW*2,RH),wallM);wl.position.set(-RW,RH/2,0);wl.rotation.y=Math.PI/2;wl.receiveShadow=true;scene.add(wl);
+  const skirt=new T.MeshStandardMaterial({color:'#7A5A3C',roughness:.6});
+  [[0,-RW+.01,0,RW*2],[-RW+.01,0,Math.PI/2,RW*2]].forEach(([x,z,r,l])=>{const m=new T.Mesh(new T.BoxGeometry(l,.08,.02),skirt);m.position.set(x,.04,z);m.rotation.y=r;scene.add(m)});
+  // ombre douce sous la pièce
+  const base=new T.Mesh(new T.BoxGeometry(RW*2+.1,.12,RW*2+.1),new T.MeshStandardMaterial({color:dark?'#24314F':'#D9CDB8'}));base.position.y=-.061;base.position.x=-.05;base.position.z=-.05;scene.add(base);
+  // caméra en orbite
+  const tgt=new T.Vector3(0,.7,0);let az=.72,el=.55,dist=8.2;const home=()=>{az=.72;el=.55;dist=W()<500?9.6:8.2};home();
+  const place=()=>{cam.position.set(tgt.x+dist*Math.sin(az)*Math.cos(el),tgt.y+dist*Math.sin(el),tgt.z+dist*Math.cos(az)*Math.cos(el));cam.lookAt(tgt)};
+  const ptrs=new Map();let pinch=0;const cv=ren.domElement;cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY])});
+  cv.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const [px,py]=ptrs.get(e.pointerId);
+    if(ptrs.size===1){az-= (e.clientX-px)*.008;el+= (e.clientY-py)*.005;az=Math.max(-.15,Math.min(1.72,az));el=Math.max(.12,Math.min(1.25,el))}
+    ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+    if(ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)dist=Math.max(3.5,Math.min(13,dist*pinch/d));pinch=d}});
+  const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=0};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(3.5,Math.min(13,dist*(e.deltaY>0?1.1:.9)))},{passive:false});
+  // objets
+  const objs=new Map(),anims=[];
+  const M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.7},o||{}));
+  function mk(it){const g=roomModel(T,it.n,it.col,M,tex);const s=it.size*(it.on&&it.shrink?it.shrink:1);g.scale.setScalar(s);g.position.set(it.x,it.y,it.z);g.rotation.y=it.ry||0;
+    g.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});return g}
+  const ease=t=>{const n=7.5625,d=2.75;if(t<1/d)return n*t*t;if(t<2/d)return n*(t-=1.5/d)*t+.75;if(t<2.5/d)return n*(t-=2.25/d)*t+.9375;return n*(t-=2.625/d)*t+.984375};
+  let raf=0,last=performance.now(),alive=true;
+  function loop(now){if(!alive)return;raf=requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;
+    for(let i=anims.length-1;i>=0;i--){const a=anims[i];const t=(now-a.t0)/a.d;if(t<0){a.g.visible=false;continue}a.g.visible=true;
+      if(t>=1){a.g.position.y=a.y;a.g.scale.setScalar(a.s);anims.splice(i,1);continue}
+      a.g.position.y=a.y+(1-ease(t))*2.2;const k=Math.min(1,t*2.2);a.g.scale.setScalar(a.s*(.35+.65*k));a.g.rotation.y=a.ry+(1-k)*1.2}
+    objs.forEach(g=>g.userData.tick&&g.userData.tick(now/1000,dt));
+    place();ren.render(scene,cam)}
+  raf=requestAnimationFrame(loop);
+  const ro=new ResizeObserver(()=>{cam.aspect=W()/Hh();cam.updateProjectionMatrix();ren.setSize(W(),Hh())});ro.observe(host);
+  const disposeG=g=>g.traverse(m=>{if(m.isMesh){m.geometry.dispose();(Array.isArray(m.material)?m.material:[m.material]).forEach(x=>{x.map&&x.map.dispose();x.dispose()})}});
+  return{
+    add(it,delay){const g=mk(it);scene.add(g);objs.set(it.uid,g);if(delay>=0)anims.push({g,t0:performance.now()+delay,d:750,y:it.y,s:g.scale.x,ry:it.ry||0})},
+    remove(uid){const g=objs.get(uid);if(g){scene.remove(g);disposeG(g);objs.delete(uid)}},
+    clear(){[...objs.keys()].forEach(k=>this.remove(k))},
+    zoom(f){dist=Math.max(3.5,Math.min(13,dist*f))},reset:home,
+    dispose(){alive=false;cancelAnimationFrame(raf);ro.disconnect();this.clear();scene.traverse(m=>{if(m.isMesh){m.geometry.dispose();m.material.dispose()}});floorT.dispose();wallT.dispose();ren.dispose();ren.domElement.remove()},
+    _scene:scene};
+}
+/* modèles 3D faits de formes simples ; origine = centre du pied de l'objet */
+function roomModel(T,id,col,M,tex){
+  const g=new T.Group();
+  const B=(w,h,d,m,x,y,z)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x||0,y||0,z||0);g.add(o);return o};
+  const C=(rt,rb,h,m,x,y,z,s)=>{const o=new T.Mesh(new T.CylinderGeometry(rt,rb,h,s||20),m);o.position.set(x||0,y||0,z||0);g.add(o);return o};
+  const S=(r,m,x,y,z)=>{const o=new T.Mesh(new T.SphereGeometry(r,20,14),m);o.position.set(x||0,y||0,z||0);g.add(o);return o};
+  const K=(r,h,m,x,y,z)=>{const o=new T.Mesh(new T.ConeGeometry(r,h,16),m);o.position.set(x||0,y||0,z||0);g.add(o);return o};
+  const wood=M('#A8784E'),dwood=M('#6E4A30'),white=M('#F5F2EA'),black=M('#26262A',{roughness:.35}),metal=M('#B9BDC4',{metalness:.6,roughness:.35});
+  const legs4=(w,d,h,r,m)=>[[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([a,b])=>C(r,r,h,m,a*(w/2-r*1.5),h/2,b*(d/2-r*1.5),10));
+  const c=col?M(col):null;
+  const pic=(w,h,src,fallback)=>{const m=M(fallback||'#ddd');if(src){const im=new Image();im.onload=()=>{const t=tex(512,Math.round(512*h/w),(gx,W,H)=>{const s=Math.max(W/im.width,H/im.height);gx.drawImage(im,(W-im.width*s)/2,(H-im.height*s)/2,im.width*s,im.height*s)});m.map=t;m.color.set('#fff');m.needsUpdate=true};im.src=src}return m};
+  switch(id){
+  case 'isu':{const m=c||wood;B(.44,.05,.44,m,0,.45,0);legs4(.44,.44,.45,.022,m);B(.44,.42,.04,m,0,.72,-.2);B(.36,.06,.02,c?M('#fff',{transparent:true,opacity:.3}):dwood,0,.82,-.178);break}
+  case 'tsukue':{const m=c||wood;B(1.15,.05,.62,m,0,.74,0);legs4(1.15,.62,.72,.025,metal);B(.4,.3,.55,c||dwood,.33,.55,0);B(.12,.02,.02,metal,.33,.6,.285);break}
+  case 'table':{const m=c||M('#C89F6D');B(1.2,.05,.8,m,0,.725,0);legs4(1.2,.8,.7,.035,c||dwood);break}
+  case 'bed':{B(1.05,.28,2.05,dwood,0,.14,0);B(1,.2,1.98,white,0,.38,0);B(1.06,.22,1.35,c||M('#5F7FB0'),0,.4,.34);B(.7,.12,.32,white,0,.54,-.78);B(1.05,.9,.06,dwood,0,.45,-1.02);g.rotation.y=0;break}
+  case 'hondana':case 'tana':{const H=id==='tana'?.9:1.8,n=id==='tana'?2:4,m=c||wood;B(.04,H,.32,m,-.43,H/2,0);B(.04,H,.32,m,.43,H/2,0);B(.9,.02,.32,m,0,H-.01,0);B(.86,H,.02,dwood,0,H/2,-.15);
+    for(let i=0;i<=n;i++)B(.86,.025,.3,m,0,.03+i*(H-.06)/n,0);
+    const bc=['#B8402C','#1D3D6E','#2F7A5E','#B8862F','#7D4E9E','#E7A3B0','#3B3B3B'];for(let i=0;i<n;i++){let x=-.4;while(x<.36){const w=.03+Math.random()*.04,h=(H-.06)/n*(.55+Math.random()*.35);B(w,h,.22,M(bc[(Math.random()*7)|0]),x+w/2,.045+i*(H-.06)/n+h/2,0);x+=w+.004;if(Math.random()<.08)x+=.1}}break}
+  case 'tansu':{const m=c||M('#9B6B43');B(.9,1,.45,m,0,.5,0);for(let i=0;i<4;i++){B(.84,.005,.01,dwood,0,.15+i*.22,.226);B(.1,.025,.02,metal,0,.22+i*.22,.235)}break}
+  case 'tv':{B(.5,.04,.25,black,0,.02,0);B(.06,.3,.04,black,0,.2,-.02);B(1,.6,.05,black,0,.68,0);B(.94,.54,.01,M('#3A6EA5',{emissive:'#2A5A8E',emissiveIntensity:.5,roughness:.2}),0,.68,.027);break}
+  case 'pc':{B(.34,.018,.24,c||metal,0,.009,0);const s=B(.34,.23,.012,c||metal,0,.13,-.13);s.rotation.x=-.25;const sc=B(.31,.2,.002,M('#cfe3ff',{emissive:'#7fb2ff',emissiveIntensity:.6}),0,.13,-.122);sc.rotation.x=-.25;break}
+  case 'hon':{B(.15,.032,.21,c||M(['#B8402C','#1D3D6E','#2F7A5E'][(Math.random()*3)|0]),0,.016,0);B(.14,.026,.2,white,.006,.016,0);break}
+  case 'tokei':{const f=C(.15,.15,.04,c||M('#B8862F',{metalness:.4}),0,.15,0,32);f.rotation.x=Math.PI/2;const fc=C(.13,.13,.005,white,0,.15,.022,32);fc.rotation.x=Math.PI/2;
+    const h1=B(.012,.08,.004,black,0,.18,.027);const h2=B(.008,.11,.004,black,.03,.16,.028);h2.rotation.z=-1;g.userData.tick=t=>{h2.rotation.z=-t;h2.position.set(Math.sin(t)*.05,.15+Math.cos(t)*.05,.028)};break}
+  case 'lamp':{C(.16,.18,.03,c||black,0,.015,0);C(.015,.015,1.3,metal,0,.66,0);const sh=C(.12,.2,.25,M('#FFF1D6',{emissive:'#FFD58A',emissiveIntensity:.9,side:T.DoubleSide}),0,1.33,0,24);sh.material.transparent=true;sh.material.opacity=.92;break}
+  case 'hana':{C(.07,.05,.2,c||M('#2E5EAA',{roughness:.3}),0,.1,0);const pc=['#E7A3B0','#F2D16B','#E25A4E'];for(let i=0;i<5;i++){const a=i*1.26,st=C(.006,.006,.2,M('#3E7A3E'),Math.cos(a)*.03,.27,Math.sin(a)*.03,6);st.rotation.z=Math.cos(a)*.25;S(.04,M(pc[i%3]),Math.cos(a)*.06,.38+Math.random()*.04,Math.sin(a)*.06)}break}
+  case 'ki':{C(.18,.14,.3,c||M('#B5643C'),0,.15,0);C(.03,.04,.6,dwood,0,.55,0);const lf=M('#3E8E5E');[[0,1.05,0,.3],[.15,.9,.05,.22],[-.14,.92,-.05,.22],[.02,.85,.17,.2]].forEach(([x,y,z,r])=>S(r,lf,x,y,z));break}
+  case 'neko':case 'inu':{const dog=id==='inu',k=dog?1.45:1,m=c||M(dog?'#C8A27A':'#E39A4F');const bd=S(.12*k,m,0,.13*k,0);bd.scale.set(1,.85,1.6);
+    const hd=S(.09*k,m,0,.25*k,.19*k);const e1=M('#222');S(.012*k,e1,-.035*k,.27*k,.27*k);S(.012*k,e1,.035*k,.27*k,.27*k);S(.015*k,M('#3a2a2a'),0,.24*k,.28*k);
+    if(dog){const a=B(.04*k,.09*k,.05*k,M('#8A6A4A'),-.08*k,.24*k,.18*k);a.rotation.z=.3;const b=B(.04*k,.09*k,.05*k,M('#8A6A4A'),.08*k,.24*k,.18*k);b.rotation.z=-.3}
+    else{K(.035,.07,m,-.05,.34,.18);K(.035,.07,m,.05,.34,.18)}
+    [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([a,b])=>C(.022*k,.022*k,.1*k,m,a*.06*k,.05*k,b*.11*k,8));
+    const tl=C(.015*k,.012*k,.2*k,m,0,.2*k,-.22*k,8);tl.rotation.x=-.7;
+    g.userData.tick=t=>{tl.rotation.z=Math.sin(t*(dog?9:2.2))*(dog?.6:.35);hd.position.y=.25*k+Math.sin(t*1.7)*.006;bd.scale.y=.85+Math.sin(t*2)*.02};break}
+  case 'tori':{const m=c||M('#5AA0D8');const bd=S(.06,m,0,.07,0);bd.scale.set(1,1,1.3);S(.04,m,0,.13,.05);K(.012,.035,M('#E8A33A'),0,.13,.1).rotation.x=Math.PI/2;S(.007,M('#111'),-.025,.14,.08);S(.007,M('#111'),.025,.14,.08);
+    const tl=B(.05,.01,.07,m,0,.08,-.09);g.userData.tick=t=>{g.children[0].position.y=.07+Math.abs(Math.sin(t*3))*.02;tl.rotation.x=Math.sin(t*6)*.2};break}
+  case 'sakana':{const glass=new T.Mesh(new T.SphereGeometry(.19,24,18),M('#CFE8F5',{transparent:true,opacity:.28,roughness:.05}));glass.position.y=.19;g.add(glass);
+    const wtr=new T.Mesh(new T.SphereGeometry(.17,24,18,0,Math.PI*2,Math.PI*.35,Math.PI*.65),M('#5EA8D8',{transparent:true,opacity:.35}));wtr.position.y=.19;g.add(wtr);
+    const f=new T.Group();const fb=new T.Mesh(new T.SphereGeometry(.04,14,10),M(col||'#F08A24'));fb.scale.set(1.6,1,.6);f.add(fb);const ft=new T.Mesh(new T.ConeGeometry(.03,.05,8),M(col||'#F08A24'));ft.rotation.z=Math.PI/2;ft.position.x=-.08;f.add(ft);f.position.y=.17;g.add(f);
+    g.userData.tick=t=>{f.position.x=Math.cos(t*.9)*.07;f.position.z=Math.sin(t*.9)*.07;f.rotation.y=-t*.9-Math.PI/2;f.position.y=.17+Math.sin(t*2)*.02};break}
+  case 'sofa':{const m=c||M('#3D6B8F');B(1.8,.25,.85,m,0,.2,0);B(1.8,.45,.2,m,0,.5,-.33);B(.18,.4,.85,m,-.82,.35,0);B(.18,.4,.85,m,.82,.35,0);
+    const cu=M(c?col:'#5A86AA');B(.72,.1,.62,cu,-.37,.38,.07);B(.72,.1,.62,cu,.37,.38,.07);legs4(1.7,.75,.08,.03,dwood);break}
+  case 'mado':{const fr=c||white;B(1.3,.07,.06,fr,0,.55,0);B(1.3,.07,.06,fr,0,-.55,0);B(.07,1.1,.06,fr,-.62,0,0);B(.07,1.1,.06,fr,.62,0,0);B(.04,1.1,.05,fr,0,0,0);
+    B(1.2,1.04,.01,M('#BFE0F5',{emissive:'#BFE0F5',emissiveIntensity:.55,roughness:.1}),0,0,-.01);B(1.4,.05,.14,fr,0,-.6,.05);break}
+  case 'kagami':{B(.5,.9,.04,c||M('#B8862F',{metalness:.5,roughness:.3}),0,0,0);B(.44,.84,.01,M('#DCE6EE',{metalness:.9,roughness:.06}),0,0,.022);break}
+  case 'reizouko':{const m=c||M('#EDEDED',{roughness:.35});B(.65,1.7,.65,m,0,.85,0);B(.64,.006,.01,M('#999'),0,1.15,.326);B(.03,.3,.04,metal,-.25,1.35,.34);B(.03,.4,.04,metal,-.25,.8,.34);break}
+  case 'guitar':{const gg=new T.Group();const m=c||M('#C07A3A',{roughness:.4});const a=new T.Mesh(new T.CylinderGeometry(.19,.19,.09,24),m);a.rotation.x=Math.PI/2;a.position.y=.2;gg.add(a);
+    const b=new T.Mesh(new T.CylinderGeometry(.14,.14,.09,24),m);b.rotation.x=Math.PI/2;b.position.y=.43;gg.add(b);const h=new T.Mesh(new T.CylinderGeometry(.05,.05,.092,16),M('#2a1a10'));h.rotation.x=Math.PI/2;h.position.y=.33;gg.add(h);
+    const n=new T.Mesh(new T.BoxGeometry(.05,.5,.03),dwood);n.position.set(0,.8,0);gg.add(n);const hd=new T.Mesh(new T.BoxGeometry(.08,.14,.03),dwood);hd.position.set(0,1.1,0);gg.add(hd);gg.rotation.x=-.22;gg.position.z=.1;g.add(gg);break}
+  case 'piano':{const m=c||M('#1E1E22',{roughness:.25});B(1.45,1.15,.35,m,0,.65,-.1);B(1.45,.08,.35,m,0,.72,.22);B(1.35,.02,.14,white,0,.77,.3);for(let i=0;i<24;i++)if([1,3,6,8,10].includes(i%12))B(.025,.02,.08,black,-.66+i*.057,.79,.27);legs4(1.4,.2,.65,.03,m);break}
+  case 'kaban':{const m=c||M('#7A4A2A');B(.4,.28,.15,m,0,.14,0);const h=new T.Mesh(new T.TorusGeometry(.09,.012,8,20,Math.PI),m);h.position.y=.28;g.add(h);B(.4,.04,.155,M('#5A3520'),0,.22,0);break}
+  case 'kutsu':{const m=c||M('#E8E2D6');[-.07,.07].forEach(x=>{B(.09,.06,.25,m,x,.035,0);B(.09,.015,.26,M('#333'),x,.007,0);S(.045,m,x,.04,.1).scale.set(1,.7,1)});break}
+  case 'boushi':{const m=c||M('#D9C08A');C(.22,.22,.012,m,0,.006,0,32);C(.11,.12,.12,m,0,.07,0,24);C(.121,.121,.025,M('#B8402C'),0,.03,0,24);break}
+  case 'camera':{B(.15,.09,.07,c||black,0,.045,0);const l=C(.035,.035,.06,M('#444',{roughness:.3}),0,.045,.06,20);l.rotation.x=Math.PI/2;B(.03,.015,.03,metal,-.04,.095,0);break}
+  case 'shashin':{B(.32,.25,.02,c||dwood,0,0,0);B(.28,.21,.005,pic(.28,.21,'img/fuji.webp','#9BC4E2'),0,0,.012);break}
+  case 'e':{B(.95,.68,.04,c||M('#B8862F',{metalness:.3}),0,0,0);B(.86,.58,.005,pic(.86,.58,'img/wave.webp','#2E5EAA'),0,0,.023);break}
+  case 'jitensha':{const m=c||M('#B8402C',{roughness:.4}),tire=M('#222');[-.5,.5].forEach(z=>{const w=new T.Mesh(new T.TorusGeometry(.32,.025,8,28),tire);w.rotation.y=Math.PI/2;w.position.set(0,.33,z);g.add(w);C(.02,.02,.04,metal,0,.33,z,8).rotation.z=Math.PI/2});
+    const bar=(x1,y1,z1,x2,y2,z2,r)=>{const l=Math.hypot(y2-y1,z2-z1);const o=C(r||.018,r||.018,l,m,0,(y1+y2)/2,(z1+z2)/2,8);o.rotation.x=Math.atan2(z2-z1,y2-y1)};
+    bar(0,.33,-.5,0,.65,-.1);bar(0,.33,-.5,0,.4,.05);bar(0,.4,.05,0,.65,-.1);bar(0,.65,-.1,0,.68,.38);bar(0,.4,.05,0,.68,.38);bar(0,.33,.5,0,.85,.38);
+    B(.1,.04,.2,M('#222'),0,.68,-.12);B(.5,.025,.025,metal,0,.86,.38);break}
+  case 'hako':{const m=c||M('#C9A46B',{roughness:.9});B(.5,.45,.5,m,0,.225,0);B(.5,.005,.08,M('#E6D2A5'),0,.452,0);B(.52,.05,.52,m,0,.45,0);break}
+  case 'nuigurumi':{const m=c||M('#B07A4A',{roughness:1});const bd=S(.13,m,0,.13,0);bd.scale.set(1,1.1,.9);S(.1,m,0,.33,.02);S(.035,m,-.08,.41,0);S(.035,m,.08,.41,0);S(.04,M('#E8D2B0',{roughness:1}),0,.31,.1);S(.012,M('#111'),-.035,.35,.09);S(.012,M('#111'),.035,.35,.09);
+    S(.045,m,-.13,.18,.05);S(.045,m,.13,.18,.05);S(.05,m,-.07,.04,.08);S(.05,m,.07,.04,.08);break}
+  case 'ball':{S(.13,c||M('#E8463A',{roughness:.4}),0,.13,0);const s=new T.Mesh(new T.TorusGeometry(.13,.008,6,32),white);s.position.y=.13;g.add(s);break}
+  case 'rug':{B(2,.012,1.4,c||M('#B8402C',{roughness:1}),0,.006,0);B(1.7,.013,1.1,M(col?'#F4F1EA':'#E8C9A0',{roughness:1}),0,.007,0);B(1.4,.014,.8,c||M('#1D3D6E',{roughness:1}),0,.008,0);break}
+  case 'cushion':{const o=B(.48,.09,.48,c||M('#E7A3B0',{roughness:1}),0,.045,0);break}
+  case 'gomibako':{C(.16,.13,.35,c||M('#8A8D93',{roughness:.5}),0,.175,0,20);C(.165,.165,.02,M('#666'),0,.35,0,20);break}
+  case 'aircon':{B(.9,.28,.22,c||white,0,0,0);B(.8,.03,.01,M('#ccc'),0,-.08,.11);S(.008,M('#4caf50',{emissive:'#4caf50'}),.38,.07,.11);break}
+  case 'calendar':{B(.4,.55,.01,white,0,0,0);B(.4,.12,.012,c||M('#B8402C'),0,.21,.002);for(let r=0;r<5;r++)for(let q=0;q<7;q++)B(.035,.03,.002,M(q===0?'#B8402C':'#999'),-.16+q*.053,.08-r*.065,.008);break}
+  case 'poster':{B(.7,1,.01,pic(.7,1,'img/plum.webp','#E7A3B0'),0,0,0);break}
+  case 'cake':{C(.14,.14,.12,c||M('#F6E3C8'),0,.06,0,28);C(.142,.142,.02,M('#E25A4E'),0,.1,0,28);S(.025,M('#D2232A'),0,.14,0);for(let i=0;i<6;i++)S(.018,white,Math.cos(i)*.1,.125,Math.sin(i)*.1);break}
+  case 'ringo':{S(.06,c||M('#C8231F',{roughness:.35}),0,.055,0).scale.set(1,.9,1);C(.004,.004,.03,dwood,0,.115,0,6);break}
+  case 'cup':{C(.045,.038,.12,c||M('#D8ECF5',{transparent:true,opacity:.55,roughness:.05}),0,.06,0,20);break}
+  default:B(.3,.3,.3,c||wood,0,.15,0);
+  }
+  return g;
+}
+
+/* ---------- Suivi des utilisateurs (fonction admin_users, réservée aux admins côté serveur) ---------- */
+const fmtAgo=d=>{if(!d)return '—';const s=(Date.now()-new Date(d))/1000;if(s<90)return 'à l’instant';if(s<3600)return 'il y a '+Math.round(s/60)+' min';if(s<86400)return 'il y a '+Math.round(s/3600)+' h';const j=Math.round(s/86400);return j<2?'hier':j<30?'il y a '+j+' jours':new Date(d).toLocaleDateString('fr-FR')};
+async function usersRender(){const out=$('#us-body');if(!out)return;
+  let rows;try{const r=await fetch(Supa.url+'/rest/v1/rpc/admin_users',{method:'POST',headers:{apikey:Supa.key,Authorization:'Bearer '+await Supa.token(),'Content-Type':'application/json'},body:'{}'});
+    if(r.status===404){out.innerHTML='<div class="qcard"><p>Pour voir le suivi, lance une fois le script <code>bientot-acces.sql</code> dans Supabase (SQL Editor → New query → Run).</p></div>';return}
+    if(!r.ok)throw new Error(r.status);rows=await r.json()}catch(e){out.innerHTML='<p class="hint">Impossible de charger le suivi pour l’instant. Réessaie plus tard.</p>';return}
+  if(!$('#us-body'))return;
+  const now=Date.now(),act=d=>d&&now-new Date(d)<7*864e5;
+  const n=rows.length,a7=rows.filter(u=>act(u.derniere_synchro)||act(u.derniere_connexion)).length,ans=rows.reduce((m,u)=>m+u.total,0);
+  const XN={x1:'Grammaire',x2:'Kanji',x3:'Compréhension',x4:'Oral'};
+  out.innerHTML=`<div class="statline"><div><b>${n}</b><span>comptes</span></div><div><b>${a7}</b><span>actifs cette semaine</span></div><div><b>${ans.toLocaleString('fr-FR')}</b><span>réponses en tout</span></div></div>
+  <div class="uslist">${rows.map(u=>{const pc=u.total?Math.round(100*u.ok/u.total):null;const ex=Object.entries(u.controles||{}).map(([k,v])=>`${XN[k]||k} ${v}/100`).join(' · ');
+    return `<div class="usrow"><div class="usdot ${act(u.derniere_synchro)?'on':''}"></div><div class="usmain"><b>${esc(u.pseudo||(u.email||'').split('@')[0]||'—')}</b><span class="hint">${esc(u.email||'')}</span>
+      <span class="hint">Inscrit ${fmtAgo(u.inscrit)} · vu ${fmtAgo(u.derniere_synchro||u.derniere_connexion)}</span>${ex?`<span class="hint">Contrôles : ${esc(ex)}</span>`:''}</div>
+      <div class="usnum"><b>${pc==null?'—':pc+' %'}</b><span>${u.total} rép.</span><span>${u.kanji} kanji</span></div></div>`}).join('')||'<p class="hint">Personne pour l’instant.</p>'}</div>
+  <p class="hint">« Vu » = dernière synchronisation de sa progression. Le point vert = actif ces 7 derniers jours. <button class="linkish" id="us-re">Actualiser</button></p>`;
+  $('#us-re').onclick=usersRender;}
+
+/* ---------- Situations : dialogues en 3D avec des personnages ---------- */
+/* étape : npc (réplique en furigana), fr (traduction), t = tâche :
+   ch  : choix (a[0] = bonne réponse), trou : phrase avec ＿ (a = réponses acceptées), libre : phrase à écrire (a = modèles acceptés, ou has/end = morceaux obligatoires)
+   why = explication si erreur, good = réplique du personnage si c'est juste */
+const SITS=[
+ {id:'konbini',jp:'コンビニ',name:'À la supérette',desc:'Demander un prix, acheter, refuser un sac.',set:'konbini',npc:{name:'店[てん]員[いん]さん',shirt:'#2E8B57',hair:'#2B1D14',apron:'#F4F1EA'},steps:[
+  {npc:'いらっしゃいませ。',fr:'Bienvenue !',t:{type:'ch',q:'Tu tiens une boisson dans ta main. Demande son prix.',a:['これはいくらですか。','それはいくらですか。','あれはいくらですか。'],why:'これ = près de moi (celui qui parle). それ = près de l’autre. あれ = loin des deux.'}},
+  {npc:'百[ひゃく]五[ご]十[じゅう]円[えん]です。',fr:'150 yens.',t:{type:'libre',q:'Dis : « Alors, celle-ci, s’il vous plaît. »',a:['じゃ、これをください。','これをください。','じゃ、これください。','これください。'],why:'Pour demander un objet : 〜をください.'},good:'はい。'},
+  {npc:'おにぎりもいかがですか。',fr:'Un onigiri avec ?',t:{type:'trou',q:'Demande-en deux.',s:'じゃ、おにぎりを＿ください。',a:['ふたつ','二[ふた]つ'],why:'Pour compter les petites choses : ひとつ, ふたつ, みっつ…'}},
+  {npc:'全[ぜん]部[ぶ]で四[よん]百[ひゃく]五[ご]十[じゅう]円[えん]です。袋[ふくろ]はいりますか。',fr:'450 yens en tout. Vous voulez un sac ?',t:{type:'ch',q:'Réponds « Non merci, ça ira. »',a:['いいえ、けっこうです。','いいえ、ありません。','いいえ、そうじゃありません。'],why:'けっこうです = non merci, poliment. ありません = « il n’y en a pas ».'}},
+  {npc:'ありがとうございました。またお越[こ]しください。',fr:'Merci, à bientôt !',end:1}]},
+ {id:'resto',jp:'レストラン',name:'Au restaurant',desc:'Dire combien vous êtes, commander, dire que c’est bon.',set:'resto',npc:{name:'店[てん]員[いん]さん',shirt:'#1E1B18',hair:'#3A2618',apron:'#B8402C'},steps:[
+  {npc:'いらっしゃいませ。何[なん]名[めい]様[さま]ですか。',fr:'Bienvenue. Vous êtes combien ?',t:{type:'libre',q:'Réponds : deux personnes.',a:['二[ふた]人[り]です。','ふたりです。','二[ふた]人[り]。'],why:'Pour les personnes : ひとり, ふたり, さんにん…'}},
+  {npc:'こちらへどうぞ。ご注[ちゅう]文[もん]は？',fr:'Par ici. Que désirez-vous ?',t:{type:'trou',q:'Commande des tempuras.',s:'てんぷら＿ください。',a:['を'],why:'L’objet que l’on demande prend を : 〜をください.'}},
+  {npc:'お飲[の]み物[もの]は何[なに]にしますか。',fr:'Et comme boisson ?',t:{type:'ch',q:'Choisis du thé.',a:['お茶[ちゃ]にします。','お茶[ちゃ]をします。','お茶[ちゃ]でします。'],why:'〜にします = je prends ~ (pour choisir).'}},
+  {npc:'お待[ま]たせしました。どうぞ。',fr:'Désolé de vous avoir fait attendre. Voilà.',t:{type:'libre',q:'Que dit-on avant de manger ?',a:['いただきます。'],why:'Avant de manger : いただきます. Après : ごちそうさまでした.'}},
+  {npc:'いかがですか。',fr:'C’est comment ?',t:{type:'libre',q:'Dis que c’est très bon.',a:['とてもおいしいです。','おいしいです。','美[お]味[い]しいです。','とても美[お]味[い]しいです。'],why:'おいしい = délicieux ; とても = très.'},good:'よかったです！'},
+  {npc:'デザートはいかがですか。',fr:'Un dessert ?',t:{type:'libre',q:'Dis non merci, et demande l’addition (お会計 = l’addition).',has:[['けっこう','結構'],['かいけい','会計']],end:['おねがいします','お願いします'],a:['けっこうです。お会[かい]計[けい]をお願[ねが]いします。'],why:'けっこうです (non merci) + お会計をお願いします (l’addition, s’il vous plaît).'}},
+  {npc:'ありがとうございました！',fr:'Merci beaucoup !',end:1}]},
+ {id:'eki',jp:'駅',name:'À la gare',desc:'Trouver le bon train et le bon quai.',set:'eki',npc:{name:'駅[えき]員[いん]さん',shirt:'#1D3D6E',hair:'#1E1B18',cap:'#1D3D6E'},steps:[
+  {npc:'どうしましたか。',fr:'Je peux vous aider ?',t:{type:'libre',q:'Demande : « Ce train va-t-il à Kyoto ? » (京都 = きょうと)',need:[['でんしゃ','電車']],place:[['きょうと','京都']],part:['へ','に'],end:['いきますか','行きますか'],a:['この電[でん]車[しゃ]は京[きょう]都[と]へ行[い]きますか。'],why:'Destination + へ (ou に) + 行きますか.'}},
+  {npc:'いいえ、行[い]きません。次[つぎ]の電[でん]車[しゃ]ですよ。',fr:'Non. C’est le train suivant.',t:{type:'ch',q:'Demande de quel quai il part.',a:['何[なん]番[ばん]線[せん]ですか。','何[なん]時[じ]ですか。','いくらですか。'],why:'何番線 = quel quai ? 何時 = quelle heure ? いくら = combien ça coûte ?'}},
+  {npc:'三[さん]番[ばん]線[せん]です。',fr:'Quai numéro 3.',t:{type:'trou',q:'Demande combien de temps il faut jusqu’à Kyoto.',s:'京[きょう]都[と]まで＿かかりますか。',a:['どのくらい','どれくらい','どのぐらい','どれぐらい'],why:'どのくらい = combien (de temps).'}},
+  {npc:'一[いち]時[じ]間[かん]ぐらいです。',fr:'Environ une heure.',t:{type:'libre',q:'Remercie poliment.',a:['ありがとうございます。','どうもありがとうございます。','ありがとうございました。'],why:'ありがとうございます (ou どうも、ありがとうございます).'}},
+  {npc:'いってらっしゃい！',fr:'Bon voyage !',end:1}]},
+ {id:'michi',jp:'道[みち]をきく',name:'Demander son chemin',desc:'Arrêter un passant, comprendre la direction.',set:'michi',npc:{name:'通[つう]行[こう]人[にん]',shirt:'#B8862F',hair:'#6B4A2E',pants:'#3A3F4A'},steps:[
+  {npc:'…',fr:'(Tu cherches la poste. Un passant arrive.)',t:{type:'ch',q:'Arrête-le poliment.',a:['すみません。','ごめんなさい。','さようなら。'],why:'すみません sert aussi à interpeller quelqu’un poliment.'}},
+  {npc:'はい、何[なん]ですか。',fr:'Oui ?',t:{type:'libre',q:'Demande où est la poste (郵便局 = ゆうびんきょく).',has:[['ゆうびんきょく','郵便局']],end:['どこですか','どこにありますか'],a:['郵[ゆう]便[びん]局[きょく]はどこですか。'],why:'〜はどこですか = où est ~ ?'}},
+  {npc:'まっすぐ行[い]って、二[ふた]つ目[め]の角[かど]を右[みぎ]へ曲[ま]がってください。',fr:'Allez tout droit, et tournez à droite au deuxième coin.',t:{type:'ch',q:'Où faut-il tourner ?',a:['Au 2e coin, à droite','Au 2e coin, à gauche','Au 1er coin, à droite'],why:'二つ目 = le deuxième ; 右 = droite (左 = gauche).',fr:1}},
+  {npc:'銀[ぎん]行[こう]の隣[となり]ですよ。',fr:'C’est à côté de la banque.',t:{type:'trou',q:'Vérifie : « À côté de la banque, c’est ça ? »',s:'銀[ぎん]行[こう]の＿ですね。',a:['となり','隣[となり]','よこ','横[よこ]'],why:'隣 (となり) = à côté.'}},
+  {npc:'ええ、そうです。',fr:'Oui, c’est ça.',t:{type:'libre',q:'Remercie.',a:['ありがとうございます。','どうもありがとうございます。','ありがとうございました。','どうも。'],why:'ありがとうございます.'},good:'いいえ、どういたしまして。'},
+  {npc:'気[き]をつけて！',fr:'Faites attention à vous !',end:1}]},
+ {id:'intro',jp:'自[じ]己[こ]紹[しょう]介[かい]',name:'Se présenter',desc:'Premier cours : dire son nom, son pays, ce qu’on fait.',set:'classe',npc:{name:'山[やま]田[だ]先[せん]生[せい]',shirt:'#F4F1EA',hair:'#1E1B18',tie:'#B8402C',pants:'#2A2A2E'},steps:[
+  {npc:'はじめまして。山[やま]田[だ]です。どうぞよろしく。',fr:'Enchanté. Je suis Yamada. Ravi de vous rencontrer.',t:{type:'libre',q:'Réponds : « Enchanté(e). Je suis (ton prénom). Ravi(e) de vous rencontrer. »',has:[['はじめまして']],end:['よろしく','よろしくおねがいします','よろしくお願いします','です'],a:['はじめまして。マリーです。どうぞよろしくお願[ねが]いします。'],why:'はじめまして + prénom + です + どうぞよろしく(お願いします).'}},
+  {npc:'お国[くに]はどちらですか。',fr:'Vous venez de quel pays ?',t:{type:'libre',q:'Réponds : la France.',has:[['ふらんす','フランス']],end:['です','きました','来ました'],a:['フランスです。','フランスから来[き]ました。'],why:'フランスです (ou フランスから来ました).'}},
+  {npc:'お仕[し]事[ごと]は？',fr:'Et que faites-vous ?',t:{type:'ch',q:'Dis que tu es étudiant(e).',a:['学[がく]生[せい]です。','学[がく]生[せい]がいます。','学[がく]生[せい]にあります。'],why:'Pour dire ce qu’on est : 〜です.'}},
+  {npc:'日[に]本[ほん]語[ご]の勉[べん]強[きょう]はどうですか。',fr:'Et l’étude du japonais, ça va ?',t:{type:'trou',q:'« C’est difficile, mais intéressant. »',s:'難[むずか]しいです＿、おもしろいです。',a:['が','けど'],why:'〜が、〜 = mais (relie deux phrases).'}},
+  {npc:'そうですか。頑[がん]張[ば]ってください！',fr:'Je vois. Bon courage !',t:{type:'libre',q:'Réponds « Oui, je vais faire de mon mieux. »',a:['はい、頑[がん]張[ば]ります。','頑[がん]張[ば]ります。'],why:'がんばります = je vais faire de mon mieux.'}},
+  {npc:'では、また来[らい]週[しゅう]。',fr:'Alors, à la semaine prochaine.',end:1}]},
+ {id:'sasou',jp:'友[とも]達[だち]をさそう',name:'Inviter une amie',desc:'Proposer une sortie, fixer l’heure et le lieu.',set:'parc',npc:{name:'ゆきさん',shirt:'#E7A3B0',hair:'#2B1D14',pants:'#2E5EAA',long:1},steps:[
+  {npc:'あ、こんにちは！',fr:'Ah, salut !',t:{type:'libre',q:'Invite-la : « Tu ne veux pas aller voir un film dimanche ? »',has:[['えいが','映画'],['にちようび','日曜日','日曜']],end:['ませんか'],a:['日[にち]曜[よう]日[び]に映[えい]画[が]を見[み]に行[い]きませんか。'],why:'Pour inviter : 〜ませんか. Aller voir : 見に行きます.'}},
+  {npc:'いいですね。行[い]きましょう。何[なん]時[じ]に会[あ]いましょうか。',fr:'Bonne idée, allons-y. On se voit à quelle heure ?',t:{type:'trou',q:'« Alors, retrouvons-nous à 2 h. »',s:'じゃ、二[に]時[じ]＿会[あ]いましょう。',a:['に'],why:'L’heure précise prend に : 2時に.'}},
+  {npc:'どこで会[あ]いましょうか。',fr:'Où est-ce qu’on se retrouve ?',t:{type:'libre',q:'Propose : « Retrouvons-nous devant la gare. »',has:[['えきのまえ','駅の前']],end:['あいましょう','会いましょう'],a:['駅[えき]の前[まえ]で会[あ]いましょう。'],why:'Lieu + で + 会いましょう (〜ましょう = faisons ~).'}},
+  {npc:'わかりました。じゃ、日[にち]曜[よう]日[び]に！',fr:'D’accord. À dimanche !',t:{type:'ch',q:'Réponds « Oui, à dimanche ! »',a:['ええ、また日[にち]曜[よう]日[び]に。','いいえ、けっこうです。','はじめまして。'],why:'また〜に = à ~ (au revoir jusqu’à…).'},good:'楽[たの]しみ！'},
+  {npc:'じゃあね！',fr:'Salut !',end:1}]},
+];
+let S3=null,SIT=null;
+function sitHTML(){const best=store.get('sitbest',{});
+  if(!SIT)return `<div class="games">${SITS.map(s=>`<button class="gcard" data-sit="${s.id}" data-k="${plain(s.jp)[0]}"><span class="gk jp">${ruby(s.jp)}</span><b>${esc(s.name)}</b><span class="hint">${esc(s.desc)}</span><span class="gbest">${best[s.id]!=null?'Meilleur : '+best[s.id]+' / '+s.steps.filter(x=>x.t).length:''}</span></button>`).join('')}</div>
+    <p class="hint">Écoute le personnage (🔊), puis réponds : choix, phrase à trous ou phrase entière (en kana, kanji ou rōmaji).</p>`;
+  const S=SIT.s;return `<div class="qcard sitcard"><div class="qhead"><span class="tag"><span class="k jp">${ruby(S.jp)}</span>${esc(S.name)}</span><div class="bar"><i id="st-bar"></i></div><button class="tg" id="st-quit">Quitter</button></div>
+    <div class="sit3d" id="st-view"><div class="rm-load hint">Chargement de la 3D…</div><div class="st-bubble" id="st-bub" hidden></div></div>
+    <div id="st-task" class="stack" style="gap:12px"></div></div>`}
+function sitBind(){
+  if(!SIT){$$('[data-sit]').forEach(b=>b.onclick=()=>{SIT={s:SITS.find(x=>x.id===b.dataset.sit),i:0,ok:0};btShow()});return}
+  $('#st-quit').onclick=()=>{SIT=null;btShow()};
+  sitStart().then(()=>sitStep());
+}
+function sitStop(){if(S3){S3.dispose();S3=null}if(window.speechSynthesis)speechSynthesis.cancel()}
+function sitNorm(x){x=x.normalize('NFKC').trim();if(/[a-z]/i.test(x)&&!/[぀-ヿ㐀-鿿]/.test(x))x=romaToKana(x);return normJ(x)}
+function sitCheck(t,v){
+  if(t.type==='trou')return matchJP(v,t.a);
+  if(matchJP(v,t.a))return true;
+  const n=sitNorm(v);if(!n)return false;
+  const hasAll=(t.has||[]).concat(t.need||[],t.place||[]).every(alts=>alts.some(a=>n.includes(normJ(a))));
+  const endOk=!t.end||t.end.some(e=>n.endsWith(normJ(e)));
+  return (t.has||t.need||t.place)?hasAll&&endOk:false;
+}
+function sitStep(){
+  const box=$('#st-task');if(!box||!SIT)return;const S=SIT.s,st=S.steps[SIT.i],nT=S.steps.filter(x=>x.t).length,done=S.steps.slice(0,SIT.i).filter(x=>x.t).length;
+  $('#st-bar').style.width=(100*done/nT)+'%';
+  sitSay(st.npc,st.fr);
+  if(st.end){S3&&S3.act('wave');
+    const best=store.get('sitbest',{});const nb=best[S.id]==null||SIT.ok>best[S.id];if(nb){best[S.id]=SIT.ok;store.set('sitbest',best)}
+    box.innerHTML=`<div class="fb ok"><span class="verdict">Fin de la scène : ${SIT.ok} / ${nT} du premier coup${nb&&SIT.ok?' · nouveau record':''}</span><span class="hint">Rejoue-la pour la retenir, ou essaie une autre situation.</span></div>
+      <div class="row"><button class="btn" id="st-again">Rejouer</button><button class="btn ghost" id="st-list">Autres situations</button></div>`;
+    $('#st-again').onclick=()=>{SIT={s:S,i:0,ok:0};sitStep()};$('#st-list').onclick=()=>{SIT=null;btShow()};return}
+  const t=st.t;let h=`<div class="prompt">${esc(t.q)}</div>`;
+  if(t.type==='ch'){const opts=shuffle(t.a.map((x,i)=>[x,i]));h+=`<div class="choices">${opts.map(([x,i])=>`<button class="choice ${t.fr?'':'jp'}" data-i="${i}">${t.fr?esc(x):ruby(x)}</button>`).join('')}</div>`}
+  else{if(t.type==='trou')h+=`<div class="sentence jp">${ruby(t.s).replace('＿','<span class="blank">　？　</span>')}</div>`;
+    h+=`<form class="rm-form" id="st-form"><input id="st-in" class="btin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${t.type==='trou'?'Le mot qui manque':'Ta phrase (kana, kanji ou rōmaji)'}"><button class="btn">Valider</button></form>`}
+  h+=`<div id="st-fb"></div>`;box.innerHTML=h;
+  const answer=(ok,given)=>{const key='sit:'+S.id+':'+SIT.i;if(!SIT.miss)record(key,ok);
+    if(ok&&!SIT.miss)SIT.ok++;
+    const fb=$('#st-fb');
+    if(ok){S3&&S3.act('happy');if(st.good)sitSay(st.good,'');
+      fb.innerHTML=`<div class="fb ok"><span class="verdict">✓ Parfait !</span></div><button class="btn" id="st-next">Continuer</button>`;
+      if(FX&&FX.stamp)try{FX.stamp(fb)}catch(e){}
+      $$('#st-task button.choice,#st-task input,#st-form .btn').forEach(x=>x.disabled=true);
+      $('#st-next').onclick=()=>{SIT.i++;SIT.miss=0;sitStep()};$('#st-next').focus({preventScroll:true})}
+    else{S3&&S3.act('confused');sitSay(pick(['えっと…？','すみません、もう一[いち]度[ど]お願[ねが]いします。','うーん…？']),'');SIT.miss=(SIT.miss||0)+1;
+      const sol=t.type==='ch'?t.a[0]:t.type==='trou'?t.s.replace('＿',t.a[0]):t.a[0];
+      fb.innerHTML=`<div class="fb ko"><span class="verdict">Pas tout à fait.</span><span>${esc(t.why||'')}</span>${SIT.miss>=2||t.type==='ch'?`<span>Réponse : <span class="jp">${t.fr?esc(sol):ruby(sol)}</span></span>`:'<span class="hint">Réessaie !</span>'}</div>${SIT.miss>=2||t.type==='ch'?'<button class="btn" id="st-next">Continuer</button>':''}`;
+      if(t.type==='ch'){$$('#st-task button.choice').forEach(x=>{x.disabled=true;if(x.dataset.i==='0')x.classList.add('ok')})}
+      const nx=$('#st-next');if(nx)nx.onclick=()=>{SIT.i++;SIT.miss=0;sitStep()}}
+  };
+  if(t.type==='ch')$$('#st-task button.choice').forEach(b=>b.onclick=()=>{if(b.dataset.i!=='0')b.classList.add('ko');answer(b.dataset.i==='0')});
+  else{$('#st-form').onsubmit=e=>{e.preventDefault();const v=$('#st-in').value;if(!v.trim())return;answer(sitCheck(t,v),v)};$('#st-in').focus({preventScroll:true})}
+}
+function sitSay(jp,fr){const b=$('#st-bub');if(!b)return;b.hidden=false;
+  b.innerHTML=`<div class="st-name jp">${ruby(SIT.s.npc.name)}</div><div class="jp st-line">${ruby(jp)}</div>${fr?`<div class="tr st-fr">${esc(fr)}</div>`:''}<button class="tg st-say" aria-label="Réécouter">🔊</button>`;
+  const speak=()=>{if(plain(jp)!=='…'){say(kanaOf(jp));S3&&S3.talk(kanaOf(jp).length)}};
+  b.querySelector('.st-say').onclick=speak;speak()}
+async function sitStart(){
+  const host=$('#st-view');if(!host)return;
+  let T;try{T=await import('./three.min.js')}catch(e){host.querySelector('.rm-load').textContent='La 3D n’a pas pu se charger. Les dialogues marchent quand même.';return}
+  if(!document.body.contains(host))return;
+  const tc=document.createElement('canvas');if(!(tc.getContext('webgl2')||tc.getContext('webgl'))){host.querySelector('.rm-load').textContent='';return}
+  sitStop();S3=sitScene(T,host,SIT.s);const l=host.querySelector('.rm-load');l&&l.remove();
+}
+function sitScene(T,host,S){
+  const scene=new T.Scene();const W=()=>host.clientWidth,H=()=>host.clientHeight;
+  const cam=new T.PerspectiveCamera(40,W()/H(),.1,80);const cz=()=>W()/H()<1?3.1:2.7;cam.position.set(0,1.45,cz());
+  const ren=new T.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio||1,2));ren.setSize(W(),H());ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;ren.outputColorSpace=T.SRGBColorSpace;
+  host.prepend(ren.domElement);ren.domElement.className='rm-canvas';
+  const outdoor=S.set==='michi'||S.set==='parc';
+  scene.background=new T.Color(outdoor?'#BFDDF2':'#EDE4D3');if(outdoor)scene.fog=new T.Fog('#BFDDF2',12,30);
+  scene.add(new T.HemisphereLight(outdoor?'#ffffff':'#fff6e6',outdoor?'#7a8a5a':'#8a7560',1.6));
+  const sun=new T.DirectionalLight('#fff1dc',1.5);sun.position.set(3,6,4);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5});sun.shadow.bias=-.0008;scene.add(sun);
+  const M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.75},o||{}));
+  const add=(geo,m,x,y,z,ry)=>{const o=new T.Mesh(geo,m);o.position.set(x||0,y||0,z||0);if(ry)o.rotation.y=ry;o.castShadow=o.receiveShadow=true;scene.add(o);return o};
+  const box=(w,h,d,c,x,y,z,ry)=>add(new T.BoxGeometry(w,h,d),typeof c==='string'?M(c):c,x,y+h/2,z,ry);
+  const tex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t};
+  const sign=(txt,bg,fg,w,h,x,y,z,ry)=>{const t=tex(512,Math.round(512*h/w),(g,W2,H2)=>{g.fillStyle=bg;g.fillRect(0,0,W2,H2);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';const fs=Math.min(H2*.62,W2/(txt.length*.95));g.font=`700 ${fs}px "Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif`;g.fillText(txt,W2/2,H2/2+fs*.04)});
+    const o=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:t,roughness:.6}));o.position.set(x,y,z);if(ry)o.rotation.y=ry;scene.add(o);return o};
+  const floorM=(c1,c2,n)=>new T.MeshStandardMaterial({map:tex(256,256,(g,W2,H2)=>{for(let i=0;i<n;i++)for(let j=0;j<n;j++){g.fillStyle=(i+j)%2?c1:c2;g.fillRect(i*W2/n,j*H2/n,W2/n,H2/n)}}),roughness:.8});
+  const ground=(m,sz)=>{const f=new T.Mesh(new T.PlaneGeometry(sz||14,sz||14),m);f.rotation.x=-Math.PI/2;f.receiveShadow=true;scene.add(f)};
+  const wall=(c,z)=>{const w=new T.Mesh(new T.PlaneGeometry(14,5),M(c));w.position.set(0,2.5,z);w.receiveShadow=true;scene.add(w)};
+  const colors=['#B8402C','#2E5EAA','#2F7A5E','#E8C02E','#E7A3B0','#7D4E9E','#E67E22'];
+  // décors
+  if(S.set==='konbini'){ground(floorM('#E9E9E4','#DADAD2',8));wall('#F4F4EE',-2.2);
+    box(2.4,.95,.6,'#F4F1EA',0,0,.75);box(2.45,.05,.65,'#2E8B57',0,.95,.75);box(.36,.22,.3,'#3A3F4A',-.7,1,.75);box(.3,.16,.02,M('#9FE0B8',{emissive:'#5FC08A',emissiveIntensity:.5}),-.7,1.12,.6);
+    for(let s=0;s<3;s++){const x=-2.3+s*2.3;box(1.6,1.8,.4,'#D9D9D2',x,0,-2);for(let r=0;r<4;r++)for(let k=0;k<8;k++)box(.15,.22,.2,colors[(s*7+r*3+k)%7],x-.7+k*.2,.15+r*.42,-1.92)}
+    sign('コンビニ','#2E8B57','#ffffff',1.3,.34,-1.05,2.25,-2.18);box(4.6,.08,.02,'#E8C02E',0,2.05,-2.18);
+    box(.08,.25,.08,'#2E5EAA',.5,.97,.62);box(.12,.07,.08,'#F4F1EA',.75,.97,.62);
+  }else if(S.set==='resto'){ground(floorM('#A8784E','#9B6B43',6));wall('#E9D8BC',-2.6);
+    box(1.4,.05,.9,'#6E4A30',0,.72,1.2);[[-.6,.85],[.6,.85],[-.6,1.55],[.6,1.55]].forEach(([x,z])=>box(.05,.72,.05,'#4A3020',x,0,z));
+    box(.5,.04,.4,'#F4F1EA',0,.77,1.25);box(.3,.08,.3,'#E8C02E',0,.79,1.25);
+    for(let i=0;i<5;i++)box(.42,1.1,.02,i%2?'#1D3D6E':'#24467E',-1.68+i*.42+.21,1.4,-2.58);
+    sign('定食　てんぷら　うどん','#F4EEDF','#1E1B18',3,.4,0,2.85,-2.57);
+    [[-2.2,-.5],[2.2,-.5]].forEach(([x,z])=>{box(.9,.05,.9,'#6E4A30',x,.72,z);box(.06,.72,.06,'#4A3020',x,0,z)});
+  }else if(S.set==='eki'){ground(floorM('#C9C3B5','#BDB6A6',10));wall('#DDD8CC',-3);
+    for(let i=-2;i<=2;i++){if(i===0)continue;box(.18,1,1.2,'#9AA3AD',i*.9,0,-1.2);box(.2,.06,.5,'#2E8B57',i*.9,1,-1.1)}
+    sign('3番線　京都','#1D3D6E','#ffffff',2.4,.5,0,2.75,-2.98);sign('JR','#2E8B57','#ffffff',.6,.4,-2,2.75,-2.97);
+    box(.8,1.6,.5,'#E8E2D6',2.3,0,-2.3);box(.6,.4,.02,M('#7FB2FF',{emissive:'#4F82CF',emissiveIntensity:.4}),2.3,1.05,-2.04);
+    box(.1,2.4,.1,'#888',-2.8,0,-1);box(.1,2.4,.1,'#888',2.8,0,-1);
+  }else if(S.set==='michi'){ground(M('#8FA36A'),30);box(30,.02,3,'#5A5F68',0,0,-2.2);box(30,.08,1.6,'#C9C3B5',0,0,-.2);for(let x=-10;x<10;x+=2)box(.9,.021,.12,'#F4F1EA',x,0,-2.2);
+    [[-4,'#D9C9A8',3.5],[-1.4,'#B8C4D0',5],[1.6,'#E3D3C0',2.8],[4.2,'#C8B49A',4.2]].forEach(([x,c,h])=>{box(2.4,h,2.2,c,x,0,-5.2);for(let fy=1;fy<h-.4;fy+=1)for(let fx=-.7;fx<=.7;fx+=.7)box(.4,.5,.02,M('#8FB3D6',{roughness:.2}),x+fx,fy,-4.09)});
+    sign('〒 郵便局','#B8402C','#ffffff',1.6,.4,1.6,2.3,-4.07);sign('銀行','#1D3D6E','#ffffff',1.2,.4,-1.4,2.3,-4.07);
+    [[-3,0],[3.2,.2]].forEach(([x,z])=>{box(.12,1.4,.12,'#6E4A30',x,0,z);const f=add(new T.SphereGeometry(.6,16,12),M('#3E8E5E'),x,1.8,z)});
+  }else if(S.set==='classe'){ground(floorM('#B08560','#A47A55',6));wall('#EFE8D8',-2.6);
+    box(3.4,1.3,.05,'#2F4A3A',0,1,-2.55);box(3.5,.06,.12,'#A8784E',0,.97,-2.5);
+    sign('はじめまして','#2F4A3A','#F4F1EA',1.1,.28,-1.05,1.85,-2.52);
+    box(1,.7,.55,'#A8784E',0,0,-1.2);
+    [[-1.4,1.3],[1.4,1.3],[-1.4,2.4],[1.4,2.4]].forEach(([x,z])=>{box(.7,.04,.5,'#C89F6D',x,.7,z);box(.04,.7,.04,'#888',x-.3,0,z-.2);box(.04,.7,.04,'#888',x+.3,0,z+.2)});
+    box(.5,.7,.03,'#F4F1EA',2.3,1,-2.56);
+  }else{ground(M('#8FB86A'),30);box(30,.01,1.4,'#D9C9A8',0,0,-1.2);
+    [[-3,-3,1.1],[-1,-5,1.4],[2.5,-3.5,1.2],[4,-6,1.6],[-4.5,-6,1.3]].forEach(([x,z,r])=>{box(.18,1.5,.18,'#6E4A30',x,0,z);add(new T.SphereGeometry(r,16,12),M(Math.random()<.5?'#E7A3B0':'#F2C4CE'),x,1.5+r*.7,z)});
+    box(1.6,.06,.45,'#8A5A3B',-1.6,.45,.2);box(1.6,.45,.06,'#8A5A3B',-1.6,.5,-.03);box(.06,.45,.4,'#555',-2.3,0,.2);box(.06,.45,.4,'#555',-.9,0,.2);
+  }
+  // personnage
+  const P=sitPerson(T,M,S.npc);scene.add(P.g);P.g.position.set(0,0,S.set==='konbini'?.15:S.set==='resto'?.3:0);
+  const tgt=new T.Vector3(0,1.22,0);
+  let raf=0,alive=true,last=performance.now(),talkUntil=0,act=null,actT=0;let mx=0,my=0;
+  host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5});
+  function loop(now){if(!alive)return;raf=requestAnimationFrame(loop);const t=now/1000;last=now;
+    cam.position.x+=(mx*.6-cam.position.x)*.05;cam.position.y+=(1.45-my*.3-cam.position.y)*.05;cam.position.z+=(cz()-cam.position.z)*.1;cam.lookAt(tgt);
+    const talking=now<talkUntil;P.mouth.scale.y=talking?.4+Math.abs(Math.sin(t*16))*1.6:.4;
+    P.body.scale.y=1+Math.sin(t*2)*.008;P.head.rotation.z=Math.sin(t*.7)*.04;P.head.rotation.y=Math.sin(t*.5)*.08;
+    P.armL.rotation.z=.08+Math.sin(t*1.3)*.02;P.armR.rotation.z=-.08-Math.sin(t*1.3)*.02;P.armL.rotation.x=0;P.armR.rotation.x=0;P.g.position.y=0;
+    if(act){const k=(now-actT)/1000;
+      if(act==='happy'){if(k>1.1)act=null;else{P.g.position.y=Math.abs(Math.sin(k*Math.PI*2))*.12*(1-k/1.1);P.armL.rotation.z=2.4;P.armR.rotation.z=-2.4}}
+      else if(act==='confused'){if(k>1.4)act=null;else{P.head.rotation.z=.25;P.head.rotation.y=Math.sin(k*10)*.25;P.armR.rotation.z=-2.2;P.armR.rotation.x=-.4}}
+      else if(act==='wave'){if(k>2.4)act=null;else{P.armR.rotation.z=-2.6+Math.sin(k*9)*.35}}
+      else if(act==='bow'){if(k>1.4)act=null;else P.upper.rotation.x=Math.sin(Math.min(1,k/1.4)*Math.PI)*.45}}
+    if(act!=='bow')P.upper.rotation.x=0;
+    ren.render(scene,cam)}
+  raf=requestAnimationFrame(loop);
+  const ro=new ResizeObserver(()=>{cam.aspect=W()/H();cam.updateProjectionMatrix();ren.setSize(W(),H())});ro.observe(host);
+  setTimeout(()=>{if(alive){act='bow';actT=performance.now()}},300);
+  return{talk(n){talkUntil=performance.now()+Math.max(700,n*130)},act(a){act=a;actT=performance.now()},
+    dispose(){alive=false;cancelAnimationFrame(raf);ro.disconnect();scene.traverse(m=>{if(m.isMesh){m.geometry.dispose();m.material.map&&m.material.map.dispose();m.material.dispose()}});ren.dispose();ren.domElement.remove()}};
+}
+function sitPerson(T,M,o){
+  const g=new T.Group(),upper=new T.Group();g.add(upper);
+  const skin=M('#F1C9A5'),shirt=M(o.shirt||'#2E5EAA'),pants=M(o.pants||'#2A2A2E'),hair=M(o.hair||'#1E1B18',{roughness:.5}),shoe=M('#1E1B18');
+  const mesh=(geo,m,x,y,z,parent)=>{const k=new T.Mesh(geo,m);k.position.set(x,y,z);k.castShadow=true;(parent||g).add(k);return k};
+  [-.1,.1].forEach(x=>{mesh(new T.CylinderGeometry(.07,.065,.8,12),pants,x,.4,0);mesh(new T.BoxGeometry(.13,.07,.24),shoe,x,.035,.04)});
+  mesh(new T.BoxGeometry(.4,.14,.24),pants,0,.84,0);
+  upper.position.y=.9;
+  const body=mesh(new T.CapsuleGeometry(.19,.32,6,14),shirt,0,.27,0,upper);body.scale.set(1.05,1,.65);
+  if(o.apron)mesh(new T.BoxGeometry(.34,.5,.02),M(o.apron),0,.2,.13,upper);
+  if(o.tie)mesh(new T.BoxGeometry(.06,.3,.02),M(o.tie),0,.38,.13,upper);
+  const head=new T.Group();head.position.set(0,.68,0);upper.add(head);
+  mesh(new T.CylinderGeometry(.05,.06,.1,10),skin,0,-.1,0,head);
+  mesh(new T.SphereGeometry(.15,24,18),skin,0,.06,0,head);
+  const hr=mesh(new T.SphereGeometry(.158,24,18,0,Math.PI*2,0,Math.PI*.55),hair,0,.075,-.01,head);hr.rotation.x=-.25;
+  if(o.long)mesh(new T.BoxGeometry(.3,.32,.1),hair,0,-.06,-.1,head);
+  if(o.cap){mesh(new T.CylinderGeometry(.16,.16,.08,20),M(o.cap),0,.2,0,head);mesh(new T.BoxGeometry(.2,.015,.12),M('#111'),0,.165,.15,head)}
+  const eye=M('#1E1B18');mesh(new T.SphereGeometry(.018,10,8),eye,-.055,.08,.135,head);mesh(new T.SphereGeometry(.018,10,8),eye,.055,.08,.135,head);
+  mesh(new T.SphereGeometry(.025,10,8),M('#F0A8A0',{transparent:true,opacity:.6}),-.09,.03,.12,head);mesh(new T.SphereGeometry(.025,10,8),M('#F0A8A0',{transparent:true,opacity:.6}),.09,.03,.12,head);
+  const mouth=mesh(new T.BoxGeometry(.05,.018,.01),M('#8A3A3A'),0,-.01,.145,head);
+  const arm=x=>{const a=new T.Group();a.position.set(x,.5,0);upper.add(a);mesh(new T.CapsuleGeometry(.05,.42,4,10),shirt,0,-.25,0,a);mesh(new T.SphereGeometry(.05,12,10),skin,0,-.53,0,a);return a};
+  const armL=arm(-.25),armR=arm(.25);
+  return{g,upper,body,head,mouth,armL,armR};
 }
 
 /* ---------- démarrage ---------- */
