@@ -1,6 +1,6 @@
--- Page d'accueil : interrupteur pour la montrer à tout le monde.
+-- Page d'accueil et nouveau menu : interrupteurs pour la montrer à tout le monde.
 -- À lancer UNE fois dans Supabase > SQL Editor > New query > Run. On peut le relancer sans risque.
--- Au départ, seuls les comptes de la table admins voient l'accueil ; les autres arrivent sur le Quiz.
+-- Au départ, seuls les comptes de la table admins voient l'accueil et le nouveau menu.
 
 create table if not exists public.app_settings (
   key text primary key,
@@ -18,7 +18,7 @@ grant select on public.app_settings to anon, authenticated;
 grant update (value) on public.app_settings to authenticated;
 
 -- Fermés au départ (ne change rien s'ils existent déjà).
-insert into public.app_settings (key, value) values ('accueil_ouvert', 'false'::jsonb), ('bientot_ouvert', 'false'::jsonb)
+insert into public.app_settings (key, value) values ('accueil_ouvert', 'false'::jsonb), ('menu_ouvert', 'false'::jsonb), ('bientot_ouvert', 'false'::jsonb)
 on conflict (key) do nothing;
 
 -- Vérification : doit afficher accueil_ouvert | false (et bientot_ouvert)

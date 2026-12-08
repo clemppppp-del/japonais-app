@@ -512,11 +512,18 @@ textarea.btin{resize:vertical;line-height:1.7}
 .hm-kinfo{display:flex;flex-direction:column;gap:3px}
 .hm-kinfo b{font-size:19px}
 .hm-mn{margin:0;font-size:14px;color:var(--muted);font-style:italic}
-.hm-koto{position:relative;background:linear-gradient(135deg,var(--card),var(--shu-soft))}
-.hm-kv{font-family:var(--f-kanji);font-size:26px;line-height:1.6;letter-spacing:.06em;color:var(--ai)}
-.hm-kv rt{font-size:10px;color:var(--muted)}
-@media (min-width:640px){.hm-kv{writing-mode:vertical-rl;position:absolute;right:16px;top:16px;bottom:16px;font-size:24px}.hm-koto>p,.hm-koto>.hm-h,.hm-koto>button{margin-right:70px}}
-.hm-koto p{margin:0}.hm-koto button{align-self:flex-start}
+.hm-koto{position:relative}
+.hm-kg{display:flex;gap:16px;align-items:stretch}
+.hm-jiku{flex:none;position:relative;width:70px;padding:18px 0 42px;align-self:flex-start;display:flex;justify-content:center;background:linear-gradient(90deg,#EFE4CC,#FBF5E8 40%,#EFE4CC);border-left:5px solid #B98F4E;border-right:5px solid #B98F4E;box-shadow:0 8px 18px -12px rgba(40,25,10,.6)}
+.hm-jiku::before,.hm-jiku::after{content:"";position:absolute;left:-12px;right:-12px;height:9px;border-radius:5px;background:linear-gradient(180deg,#6B4426,#3E2614)}
+.hm-jiku::before{top:-5px}.hm-jiku::after{bottom:-5px}
+.hm-jt{display:flex;flex-direction:column;align-items:center;gap:3px;font-family:var(--f-brush);font-weight:600;font-size:23px;line-height:1.08;color:#1E1B18}
+.hm-han{position:absolute;bottom:12px;left:50%;transform:translateX(-50%) rotate(-4deg);width:22px;height:22px;border-radius:4px;background:var(--shu);color:#fff;font-family:var(--f-kanji);font-size:13px;display:grid;place-items:center;opacity:.92}
+.hm-ktx{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;justify-content:center;align-self:center}
+.hm-read{font-size:14px;color:var(--muted);letter-spacing:.04em}
+.hm-kfr{margin:0;font-family:var(--f-kanji);font-size:19px;line-height:1.35;font-weight:700;color:var(--ai)}
+.hm-kex{margin:0;font-size:14px;color:var(--muted);line-height:1.45;border-left:3px solid var(--sakura);padding-left:10px}
+.hm-ktx button{align-self:flex-start}
 .hm-road{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 10px 12px}
 .hm-road .hm-h{padding:0 6px}
 .hm-svg{display:block;width:100%;max-width:440px;margin:0 auto;height:auto;color:var(--ink)}
@@ -532,6 +539,44 @@ textarea.btin{resize:vertical;line-height:1.7}
 .hm-tile b{font-size:15px}
 .hm-tile small{color:var(--muted);font-size:12px;line-height:1.3;max-width:85%}
 @media (prefers-reduced-motion: reduce){.hm-hero img{animation:none}}
+/* ---------- MENU (barre du bas) ---------- */
+body.nm .tabs{display:none}
+body.nm main{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+body.nm #upd{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+#dock{position:fixed;z-index:90;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(520px,calc(100% - 20px));display:flex;justify-content:space-around;align-items:stretch;padding:7px 6px 6px;border-radius:24px;
+ background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid var(--line);
+ box-shadow:0 18px 38px -16px rgba(20,30,60,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+#dock::before{content:"";position:absolute;left:18px;right:18px;top:-1px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--shu),var(--gold),var(--ai),transparent);opacity:.75}
+#dock a,#dock button{flex:1;min-width:0;background:none;border:0;color:var(--muted);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:2px 0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dk-k{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-kanji);font-weight:800;font-size:21px;color:var(--ink);transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s,color .2s}
+.dk-n{font-size:10.5px;font-weight:600;letter-spacing:.01em}
+#dock .on .dk-k{background:var(--shu);color:#fff;transform:translateY(-7px) rotate(-6deg);border-radius:12px;box-shadow:0 8px 16px -6px color-mix(in srgb,var(--shu) 70%,transparent),inset 0 0 0 2px rgba(255,255,255,.35)}
+#dock .on .dk-n{color:var(--shu)}
+#dock a:active .dk-k,#dock button:active .dk-k{transform:scale(.9)}
+#dock-sheet{position:fixed;inset:0;z-index:95}
+#dock-sheet .ds-bg{position:absolute;inset:0;background:rgba(8,14,30,.5);backdrop-filter:blur(3px);opacity:0;transition:opacity .25s}
+#dock-sheet .ds-panel{position:absolute;left:50%;bottom:0;width:min(560px,100%);transform:translate(-50%,105%);transition:transform .32s cubic-bezier(.2,.9,.25,1);max-height:86vh;overflow:auto;
+ border-radius:26px 26px 0 0;padding:10px 16px calc(22px + env(safe-area-inset-bottom,0px));color:#fff;
+ background:linear-gradient(180deg,rgba(18,34,66,.93),rgba(12,22,44,.98)),url(img/wave.webp) center 30%/cover;box-shadow:0 -20px 50px -20px rgba(0,0,0,.6)}
+#dock-sheet.on .ds-bg{opacity:1}
+#dock-sheet.on .ds-panel{transform:translate(-50%,0)}
+.ds-grip{width:42px;height:5px;border-radius:3px;background:rgba(255,255,255,.35);margin:0 auto 10px}
+.ds-h{display:flex;align-items:baseline;gap:10px;margin:0 4px 14px}
+.ds-h .jp{font-family:var(--f-kanji);font-weight:800;color:#F0876F;letter-spacing:.12em}
+.ds-h b{font-size:18px;flex:1}
+.ds-x{background:rgba(255,255,255,.14);border:0;color:#fff;width:32px;height:32px;border-radius:50%;font-size:14px}
+.ds-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:480px){.ds-grid{grid-template-columns:repeat(3,1fr)}}
+.ds-grid a{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:2px;padding:12px 12px 14px;border-radius:16px;color:#fff;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);min-height:92px;
+ opacity:0;transform:translateY(14px);transition:opacity .3s,transform .3s,background .15s;transition-delay:calc(var(--i)*30ms)}
+#dock-sheet.on .ds-grid a{opacity:1;transform:none}
+.ds-grid a .jp{font-family:var(--f-kanji);font-weight:800;font-size:30px;line-height:1;color:#F4D9A0;margin-bottom:6px}
+.ds-grid a b{font-size:15px}
+.ds-grid a small{font-size:11.5px;opacity:.72;line-height:1.3}
+.ds-grid a.on{background:var(--shu);border-color:transparent}
+.ds-grid a.on .jp{color:#fff}
+.ds-grid a:hover{background:rgba(255,255,255,.16)}
+@media (prefers-reduced-motion: reduce){.dk-k,#dock-sheet .ds-panel,.ds-grid a,#dock-sheet .ds-bg{transition:none}}
 </style>
 </head>
 <body>
@@ -2233,6 +2278,7 @@ function route(){
   if(v==='kanji')renderKanji();
   if(v==='bientot')renderBientot();else btStop();
   if(v==='accueil')renderHome();else homeStop();
+  if(typeof menuSync==='function'&&document.body.classList.contains('nm'))menuSync();
 }
 window.addEventListener('hashchange',route);
 
@@ -5315,62 +5361,74 @@ function cvPaint(){const L=$('#cv-log');if(!L)return;L.innerHTML=CV.log.slice(-4
 /* ---------- Phrase du jour : longues phrases originales décortiquées (morceau | type | explication) ---------- */
 /* types : n nom, p particule, v verbe, a adjectif, d adverbe / mot de temps, c liaison ; la ponctuation s'écrit seule */
 const PDJ=[
-{fr:'Samedi dernier, je suis allé(e) à Kyoto en train avec un ami : on a visité de vieux temples, bu un bon matcha, entre autres.',s:[
- ['先[せん]週[しゅう]','d','la semaine dernière'],['の','p','relie 先週 et 土曜日 : « le samedi de la semaine dernière »'],['土[ど]曜[よう]日[び]','n','samedi'],['に','p','moment précis (un jour de la semaine) → に'],['、'],
- ['わたし','n','moi, je'],['は','p','thème : on parle de moi'],['友[とも]達[だち]','n','ami(e)'],['と','p','« avec » une personne'],['電[でん]車[しゃ]','n','train'],['で','p','moyen de transport → で'],
- ['京[きょう]都[と]','n','Kyoto'],['へ','p','direction du déplacement (lu « e »)'],['行[い]って','v','forme て de 行きます (exception : 行って). La forme て enchaîne : « je suis allé(e), et… »'],['、'],
- ['古[ふる]い','a','vieux, ancien : adjectif en い, placé directement devant le nom'],['お寺[てら]','n','temple bouddhiste (お = politesse)'],['を','p','objet de 見る'],['見[み]たり','v','見る → forme た 見た + り'],['、'],
- ['おいしい','a','bon, délicieux'],['抹[まっ]茶[ちゃ]','n','matcha, thé vert en poudre'],['を','p','objet de 飲む'],['飲[の]んだり','v','飲む → 飲んだ + り'],['しました','v','« 〜たり 〜たり します » = faire entre autres A et B. C’est します à la fin qui porte le temps : ici le passé.'],['。']]},
-{fr:'Quand j’irai au Japon, j’aimerais gravir le mont Fuji et prendre plein de photos de beaux paysages.',s:[
- ['日[に]本[ほん]','n','le Japon'],['へ','p','direction'],['行[い]ったら','v','行った + ら : « quand / si je vais ». 〜たら place la première action avant la seconde.'],['、'],
- ['富[ふ]士[じ]山[さん]','n','le mont Fuji'],['に','p','avec 登る (gravir), le sommet visé est un point d’arrivée → に'],['登[のぼ]って','v','forme て de 登ります : enchaîne avec la suite'],['、'],
- ['きれいな','a','beau : adjectif en な, qui garde な devant un nom'],['景[け]色[しき]','n','paysage'],['の','p','« photos DE paysages »'],['写[しゃ]真[しん]','n','photo'],['を','p','objet de 撮る'],['たくさん','d','beaucoup'],
- ['撮[と]りたい','v','撮る (prendre une photo) → radical 撮り + たい = « vouloir prendre »'],['と','p','と cite ce que l’on pense'],['思[おも]っています','v','思う à la forme ている : « je pense (depuis un moment), j’ai l’intention »'],['。']]},
-{fr:'Tous les matins, je me lève à 7 h, et après avoir pris une douche, je mange du pain acheté à la boulangerie devant la gare.',s:[
- ['毎[まい]朝[あさ]','d','tous les matins : mot de temps relatif, donc sans に'],['７時[じ]','n','7 heures'],['に','p','heure précise → に'],['起[お]きて','v','forme て de 起きます : « je me lève, et… »'],['、'],
- ['シャワー','n','douche'],['を','p','objet de 浴びる'],['浴[あ]びてから','v','浴びて + から = « après avoir pris ». 〜てから insiste sur l’ordre.'],['、'],
- ['駅[えき]','n','gare'],['の','p','relie gare et devant'],['前[まえ]','n','devant'],['の','p','« la boulangerie DE devant la gare »'],['パン屋[や]','n','boulangerie (屋 = boutique)'],['で','p','lieu de l’action 買う → で'],
- ['買[か]った','v','forme た de 買う, placée devant パン : « le pain que j’ai acheté »'],['パン','n','pain'],['を','p','objet de 食べる'],['食[た]べます','v','manger, forme polie'],['。']]},
-{fr:'Hier, comme il pleuvait, je suis resté(e) toute la journée à la maison à lire des livres et écouter de la musique.',s:[
- ['きのう','d','hier : sans に'],['は','p','thème : « hier, … »'],['雨[あめ]','n','pluie'],['が','p','phénomène constaté → が'],['降[ふ]っていました','v','降る à la forme ている au passé : « il était en train de pleuvoir »'],['から','p','parce que : la raison vient avant'],['、'],
- ['一[いち]日[にち]中[じゅう]','d','toute la journée'],['うち','n','la maison, chez moi'],['で','p','lieu des actions (lire, écouter) → で'],['本[ほん]','n','livre'],['を','p','objet'],['読[よ]んだり','v','読む → 読んだ + り'],['、'],
- ['音[おん]楽[がく]','n','musique'],['を','p','objet'],['聞[き]いたり','v','聞く → 聞いた + り'],['しました','v','〜たり 〜たり しました : j’ai fait entre autres ces choses'],['。']]},
-{fr:'L’ami japonais que j’ai rencontré à Paris l’an dernier étudie maintenant l’histoire du Japon dans une université d’Osaka.',s:[
- ['わたし','n','moi'],['が','p','sujet DANS la petite phrase qui décrit 友達 → が (pas は)'],['去[きょ]年[ねん]','d','l’an dernier'],['パリ','n','Paris'],['で','p','lieu de la rencontre (action) → で'],['会[あ]った','v','forme た de 会う ; avec ce qui précède, elle décrit le nom : « que j’ai rencontré »'],
- ['日[に]本[ほん]人[じん]','n','Japonais (personne)'],['の','p','« l’ami japonais »'],['友[とも]達[だち]','n','ami : c’est le nom principal de tout le début'],['は','p','thème de la phrase entière'],['、'],
- ['今[いま]','d','maintenant'],['、'],['大[おお]阪[さか]','n','Osaka'],['の','p','« l’université d’Osaka »'],['大[だい]学[がく]','n','université'],['で','p','lieu de l’action étudier → で'],
- ['日[に]本[ほん]','n','le Japon'],['の','p','« l’histoire DU Japon »'],['歴[れき]史[し]','n','histoire'],['を','p','objet'],['勉[べん]強[きょう]しています','v','forme ている : action qui dure en ce moment'],['。']]},
-{fr:'À une dizaine de minutes à pied de la gare, il y a un restaurant de ramen pas cher et délicieux : ça te dirait qu’on aille y manger ensemble la prochaine fois ?',s:[
- ['駅[えき]','n','gare'],['から','p','à partir de'],['歩[ある]いて','v','forme て de 歩く : « à pied »'],['十[じゅっ]分[ぷん]','n','dix minutes'],['ぐらい','p','environ'],['の','p','relie « 10 min environ » et « endroit »'],['ところ','n','endroit'],['に','p','endroit où se trouve quelque chose (avec あります) → に'],['、'],
- ['安[やす]くて','a','安い → 安くて : forme て d’un adjectif en い = « bon marché ET … »'],['おいしい','a','délicieux'],['ラーメン屋[や]','n','restaurant de ramen'],['が','p','ce qui existe → が'],['あります','v','il y a (objet, lieu)'],['から','p','parce que'],['、'],
- ['今[こん]度[ど]','d','la prochaine fois'],['いっしょに','d','ensemble'],['食[た]べ','v','radical de 食べます'],['に','p','but du déplacement : radical + に + 行く'],['行[い]きませんか','v','〜ませんか = invitation polie : « ça te dirait de… ? »'],['。']]},
-{fr:'Enfant, je n’aimais pas les légumes, mais je mangeais toujours tout le repas que ma mère me préparait.',s:[
- ['子[こ]ども','n','enfant'],['の','p','relie enfant et とき'],['とき','n','« quand, à l’époque où »'],['、'],['わたし','n','moi'],['は','p','thème'],['野[や]菜[さい]','n','légumes'],['が','p','ce qu’on n’aime pas prend が avec 嫌い'],['嫌[きら]いでした','a','嫌い est un adjectif en な (malgré le い final !) → passé でした'],['が','p','« mais » entre deux phrases'],['、'],
- ['母[はは]','n','ma mère'],['が','p','sujet dans la petite phrase qui décrit 料理'],['作[つく]ってくれた','v','作って + くれた : « qu’elle a fait POUR MOI » (service reçu)'],['料[りょう]理[り]','n','plat, cuisine'],['は','p','thème, avec une nuance de contraste : « les plats de ma mère, eux… »'],['いつも','d','toujours'],['全[ぜん]部[ぶ]','d','tout, en entier'],['食[た]べました','v','passé de 食べます'],['。']]},
-{fr:'Si vous allez tout droit dans cette rue et tournez à droite au deuxième feu, vous verrez un grand hôpital blanc sur votre gauche.',s:[
- ['この','c','ce… -ci (toujours suivi d’un nom)'],['道[みち]','n','rue, chemin'],['を','p','lieu que l’on parcourt → を'],['まっすぐ','d','tout droit'],['行[い]って','v','forme て : enchaîne les actions'],['、'],
- ['二[ふた]つ目[め]','n','le deuxième'],['の','p','« le deuxième feu »'],['信[しん]号[ごう]','n','feu (de circulation)'],['を','p','endroit où l’on tourne (on le traverse) → を'],['右[みぎ]','n','la droite'],['へ','p','direction'],['曲[ま]がると','v','曲がる + と : « quand on tourne… (alors automatiquement) »'],['、'],
- ['左[ひだり]側[がわ]','n','le côté gauche'],['に','p','endroit où se trouve ce que l’on voit → に'],['大[おお]きい','a','grand'],['白[しろ]い','a','blanc'],['病[びょう]院[いん]','n','hôpital'],['が','p','avec 見える, ce qu’on voit prend が'],['見[み]えます','v','« se voir, être visible »'],['。']]},
-{fr:'Le japonais est difficile car il a beaucoup de kanji, mais je pense que si on étudie un peu chaque jour, on devient bon.',s:[
- ['日[に]本[ほん]語[ご]','n','la langue japonaise'],['は','p','thème : « quant au japonais »'],['漢[かん]字[じ]','n','kanji'],['が','p','structure « A は B が adjectif » : B est l’aspect dont on parle'],['多[おお]くて','a','多い → 多くて : « nombreux, et (donc)… »'],['難[むずか]しいです','a','difficile'],['が','p','mais'],['、'],
- ['毎[まい]日[にち]','d','tous les jours'],['少[すこ]しずつ','d','petit à petit (ずつ = « chaque fois un peu »)'],['勉[べん]強[きょう]したら','v','勉強した + ら : « si on étudie »'],['、'],
- ['上[じょう]手[ず]','a','doué : adjectif en な'],['に','p','résultat de なる après un adjectif en な → に'],['なる','v','devenir (forme du dictionnaire, nécessaire devant と思います)'],['と','p','cite la pensée'],['思[おも]います','v','je pense'],['。']]},
-{fr:'Ce week-end, s’il fait beau, j’aimerais aller avec ma famille dans le parc près de la mer et manger un bentō.',s:[
- ['週[しゅう]末[まつ]','d','le week-end'],['は','p','thème : « ce week-end, … »'],['天[てん]気[き]','n','le temps (météo)'],['が','p','sujet dans la partie « si » → が'],['よかったら','a','いい → よかった + ら : « s’il fait beau » (いい devient よ- quand on le conjugue)'],['、'],
- ['家[か]族[ぞく]','n','famille'],['と','p','avec'],['海[うみ]','n','la mer'],['の','p','relie'],['近[ちか]く','n','près, les environs'],['の','p','« le parc PRÈS DE la mer »'],['公[こう]園[えん]','n','parc'],['へ','p','direction'],['行[い]って','v','forme て : enchaîne'],['、'],
- ['お弁[べん]当[とう]','n','bentō, repas à emporter'],['を','p','objet'],['食[た]べたいです','v','食べ + たい : vouloir manger'],['。']]},
-{fr:'Le professeur a dit « Rendez les devoirs d’ici vendredi », mais je ne les ai pas encore tous finis.',s:[
- ['先[せん]生[せい]','n','le professeur'],['は','p','thème'],['「'],['宿[しゅく]題[だい]','n','devoirs'],['は','p','thème de la phrase citée'],['金[きん]曜[よう]日[び]','n','vendredi'],['までに','p','« au plus tard » : date limite (まで seul = « jusqu’à »)'],['出[だ]してください','v','出す (remettre) → 出して + ください : demande polie'],['」'],
- ['と','p','cite les paroles (comme des guillemets)'],['言[い]いました','v','a dit'],['が','p','mais'],['、'],['わたし','n','moi'],['は','p','thème'],['まだ','d','pas encore (avec une forme négative)'],['全[ぜん]部[ぶ]','d','tout'],['終[お]わっていません','v','まだ 〜ていません = « ce n’est pas encore fait »'],['。']]},
-{fr:'Quand je suis allé(e) skier à Hokkaidō pendant les vacances d’hiver, il a beaucoup neigé et il faisait très froid, mais c’était super.',s:[
- ['冬[ふゆ]休[やす]み','n','vacances d’hiver'],['に','p','moment → に'],['北[ほっ]海[かい]道[どう]','n','Hokkaidō'],['へ','p','direction'],['スキー','n','ski'],['に','p','but du déplacement (nom d’activité + に + 行く)'],['行[い]った','v','forme た, devant とき : l’action est déjà faite'],['とき','n','quand, au moment où'],['、'],
- ['雪[ゆき]','n','neige'],['が','p','phénomène constaté → が'],['たくさん','d','beaucoup'],['降[ふ]って','v','forme て : « il a neigé, et… »'],['、'],['とても','d','très'],['寒[さむ]かったです','a','寒い → 寒かった : passé d’un adjectif en い'],['が','p','mais'],['、'],['楽[たの]しかったです','a','楽しい → 楽しかった : c’était agréable'],['。']]},
-{fr:'Dans ma chambre, il y a un bureau près de la fenêtre, et dessus il y a entre autres un ordinateur, un dictionnaire et une photo de chat.',s:[
- ['部[へ]屋[や]','n','chambre'],['の','p','« la fenêtre DE la chambre »'],['窓[まど]','n','fenêtre'],['の','p','relie fenêtre et près'],['近[ちか]く','n','près de'],['に','p','endroit où se trouve le bureau → に'],['机[つくえ]','n','bureau (meuble)'],['が','p','ce qui existe → が'],['あって','v','あります → forme て あって : « il y a…, et »'],['、'],
- ['その','c','ce… (dont on vient de parler)'],['上[うえ]','n','dessus'],['に','p','endroit → に'],['パソコン','n','ordinateur'],['や','p','« et » pour quelques exemples parmi d’autres'],['辞[じ]書[しょ]','n','dictionnaire'],['や','p','idem'],['猫[ねこ]','n','chat'],['の','p','« photo DE chat »'],['写[しゃ]真[しん]','n','photo'],['が','p','ce qui existe → が'],['あります','v','il y a (objets)'],['。']]},
-{fr:'Le mois prochain, ma grande sœur qui habite à Tokyo se marie, alors j’aimerais aller à Tokyo en shinkansen et lui donner un cadeau.',s:[
- ['来[らい]月[げつ]','d','le mois prochain : sans に'],['、'],['東[とう]京[きょう]','n','Tokyo'],['に','p','avec 住む (habiter) → に'],['住[す]んでいる','v','forme ている de 住む, devant 姉 : « qui habite »'],['姉[あね]','n','ma grande sœur'],['が','p','sujet (de 結婚します)'],['結[けっ]婚[こん]します','v','se marier'],['から','p','parce que'],['、'],
- ['新[しん]幹[かん]線[せん]','n','shinkansen (TGV japonais)'],['で','p','moyen de transport'],['東[とう]京[きょう]','n','Tokyo'],['へ','p','direction'],['行[い]って','v','forme て : enchaîne'],['、'],['プレゼント','n','cadeau'],['を','p','objet'],['渡[わた]したいです','v','渡す (remettre en main propre) → 渡し + たい'],['。']]},
+{fr:'Samedi dernier, je suis allé(e) à Kyoto en shinkansen avec un ami, mais comme le temps était très mauvais, nous avons bu du thé dans un café près de la gare.',s:[
+ ['先[せん]週[しゅう]','d','la semaine dernière (leçon 5)'],['の','p','relie 先週 et 土曜日 : « le samedi de la semaine dernière »'],['土[ど]曜[よう]日[び]','n','samedi'],['、'],
+ ['わたし','n','moi, je'],['は','p','thème : on parle de moi'],['友[とも]達[だち]','n','ami(e)'],['と','p','« avec » une personne (leçon 5)'],['新[しん]幹[かん]線[せん]','n','le shinkansen, TGV japonais'],['で','p','moyen de transport → で'],
+ ['京[きょう]都[と]','n','Kyoto'],['へ','p','direction du déplacement (se lit « e »)'],['行[い]きました','v','passé poli de 行きます'],['が','p','« mais » : relie deux phrases qui s’opposent (leçon 8)'],['、'],
+ ['天[てん]気[き]','n','le temps (météo)'],['が','p','sujet de l’adjectif : c’est le temps qui était mauvais'],['とても','d','très'],['悪[わる]かったです','a','悪い au passé : on enlève い et on ajoute かった (leçon 12)'],['から','p','« parce que » : la raison vient AVANT から (leçon 9)'],['、'],
+ ['駅[えき]','n','gare'],['の','p','relie gare et près'],['近[ちか]く','n','les environs, près de (leçon 10)'],['の','p','« le café DE près de la gare »'],['喫[きっ]茶[さ]店[てん]','n','café, salon de thé'],['で','p','lieu où se passe l’action (boire) → で'],
+ ['お茶[ちゃ]','n','thé'],['を','p','objet de 飲む'],['飲[の]みました','v','passé poli de 飲みます'],['。']]},
+{fr:'Comme je veux aller au Japon avec ma famille au printemps prochain, j’étudie le japonais tous les soirs de 9 h à 10 h.',s:[
+ ['来[らい]年[ねん]','d','l’année prochaine : mot de temps relatif, sans に'],['の','p','« le printemps DE l’an prochain »'],['春[はる]','n','printemps'],['、'],
+ ['家[か]族[ぞく]','n','famille'],['と','p','avec'],['日[に]本[ほん]','n','le Japon'],['へ','p','direction'],['行[い]きたいです','v','radical 行き + たい = « vouloir aller » (leçon 13). たい se conjugue comme un adjectif en い.'],['から','p','parce que'],['、'],
+ ['毎[まい]晩[ばん]','d','tous les soirs : comme 毎日, jamais de に'],['九[く]時[じ]','n','9 heures (lu く, pas きゅう)'],['から','p','à partir de (un moment)'],['十[じゅう]時[じ]','n','10 heures'],['まで','p','jusqu’à : から〜まで = « de… à… » (leçon 4)'],
+ ['日[に]本[ほん]語[ご]','n','la langue japonaise'],['を','p','objet de 勉強する'],['勉[べん]強[きょう]します','v','étudier ; le présent poli sert aussi pour une habitude'],['。']]},
+{fr:'Il y a un grand cerisier dans le jardin de chez moi : dimanche prochain, ça te dirait qu’on fasse hanami ensemble ?',s:[
+ ['わたし','n','moi'],['の','p','possession : « ma maison »'],['うち','n','maison, chez moi'],['の','p','« le jardin DE la maison »'],['庭[にわ]','n','jardin'],['に','p','endroit où se trouve quelque chose (avec あります) → に (leçon 10)'],
+ ['大[おお]きい','a','grand : adjectif en い, directement devant le nom'],['桜[さくら]','n','cerisier, fleurs de cerisier'],['の','p','« l’arbre DE cerisier »'],['木[き]','n','arbre'],['が','p','ce qui existe → が'],['あります','v','il y a (pour les choses et les plantes ; います pour les êtres vivants qui bougent)'],['から','p','parce que'],['、'],
+ ['来[らい]週[しゅう]','d','la semaine prochaine'],['の','p','« le dimanche de la semaine prochaine »'],['日[にち]曜[よう]日[び]','n','dimanche'],['、'],['いっしょに','d','ensemble'],
+ ['お花[はな]見[み]','n','hanami : regarder les cerisiers en fleurs'],['を','p','objet de する'],['しませんか','v','〜ませんか = invitation polie : « ça te dirait de… ? » (leçon 6)'],['。']]},
+{fr:'Parmi les saisons du Japon, c’est l’automne que je préfère, mais les fêtes d’été sont amusantes aussi, alors cet été je veux aller à une fête de Kyoto avec des amis.',s:[
+ ['日[に]本[ほん]','n','le Japon'],['の','p','« les saisons DU Japon »'],['季[き]節[せつ]','n','saison'],['の','p','relie saisons et 中'],['中[なか]','n','intérieur, parmi'],['で','p','〜の中で = « parmi… » : on délimite le groupe que l’on compare (leçon 12)'],['、'],
+ ['秋[あき]','n','automne'],['が','p','avec いちばん, la chose choisie prend が'],['いちばん','d','le plus (superlatif)'],['好[す]きです','a','好き est un adjectif en な : « aimé »'],['が','p','mais'],['、'],
+ ['夏[なつ]','n','été'],['の','p','« les fêtes D’été »'],['祭[まつ]り','n','fête traditionnelle, matsuri'],['も','p','« aussi » : remplace が'],['楽[たの]しいです','a','amusant, agréable'],['から','p','parce que'],['、'],
+ ['ことし','d','cette année : sans に'],['の','p','« l’été de cette année »'],['夏[なつ]','n','été'],['は','p','thème, avec une nuance « cet été, en tout cas »'],['友[とも]達[だち]','n','amis'],['と','p','avec'],
+ ['京[きょう]都[と]','n','Kyoto'],['の','p','« la fête DE Kyoto »'],['祭[まつ]り','n','fête'],['へ','p','direction'],['行[い]きたいです','v','vouloir aller (leçon 13)'],['。']]},
+{fr:'Hier, c’était l’anniversaire de ma mère : mon père lui a offert un sac rouge, et moi, je lui ai donné des fleurs et une lettre.',s:[
+ ['きのう','d','hier : sans に'],['は','p','thème : « hier, … »'],['母[はは]','n','ma mère (on dit 母 pour SA propre mère)'],['の','p','« l’anniversaire DE ma mère »'],['誕[たん]生[じょう]日[び]','n','anniversaire'],['でした','v','passé de です'],['から','p','parce que'],['、'],
+ ['父[ちち]','n','mon père'],['は','p','thème, et contraste avec わたし plus loin'],['母[はは]','n','ma mère'],['に','p','la personne qui reçoit le cadeau → に (leçon 7)'],['赤[あか]い','a','rouge'],['かばん','n','sac'],['を','p','ce qu’on donne → を'],['あげました','v','あげます = donner, offrir (leçon 7), au passé'],['が','p','mais / et en revanche'],['、'],
+ ['わたし','n','moi'],['は','p','thème en contraste : « moi, de mon côté »'],['花[はな]','n','fleurs'],['と','p','« et » entre deux noms (liste complète)'],['手[て]紙[がみ]','n','lettre'],['を','p','objet'],['あげました','v','j’ai donné'],['。']]},
+{fr:'Je me lève tous les matins à 6 h 30, mais comme hier c’était dimanche, j’ai dormi jusqu’à 10 h.',s:[
+ ['わたし','n','moi'],['は','p','thème'],['毎[まい]朝[あさ]','d','tous les matins : sans に'],['六[ろく]時[じ]','n','6 heures'],['半[はん]','n','et demie'],['に','p','heure précise → に (leçon 4)'],['起[お]きます','v','se lever'],['が','p','mais'],['、'],
+ ['きのう','d','hier'],['は','p','thème, en contraste avec 毎朝'],['日[にち]曜[よう]日[び]','n','dimanche'],['でした','v','passé de です'],['から','p','parce que'],['、'],
+ ['十[じゅう]時[じ]','n','10 heures'],['まで','p','jusqu’à (leçon 4)'],['寝[ね]ました','v','passé poli de 寝ます (dormir, se coucher)'],['。']]},
+{fr:'Comme je veux de nouvelles chaussures, ce week-end, je vais faire du shopping dans un grand magasin avec un ami.',s:[
+ ['新[あたら]しい','a','neuf, nouveau'],['靴[くつ]','n','chaussures'],['が','p','avec ほしい, l’objet désiré prend が (pas を !)'],['ほしいです','a','ほしい = « avoir envie d’avoir » une chose (leçon 13). C’est un adjectif en い.'],['から','p','parce que'],['、'],
+ ['週[しゅう]末[まつ]','d','le week-end'],['、'],['友[とも]達[だち]','n','ami'],['と','p','avec'],['いっしょに','d','ensemble'],
+ ['デパート','n','grand magasin'],['へ','p','direction'],['買[か]い物[もの]','n','shopping, courses'],['に','p','but du déplacement : nom d’action + に + 行く (leçon 13)'],['行[い]きます','v','aller ; le présent sert aussi pour le futur'],['。']]},
+{fr:'La poste se trouve à côté de la grande banque devant la gare : utilisez ce plan, s’il vous plaît.',s:[
+ ['郵[ゆう]便[びん]局[きょく]','n','la poste'],['は','p','thème : on parle de la poste (déjà connue)'],
+ ['駅[えき]','n','gare'],['の','p','relie gare et devant'],['前[まえ]','n','devant'],['の','p','« la banque DE devant la gare »'],['大[おお]きい','a','grand'],['銀[ぎん]行[こう]','n','banque'],['の','p','relie banque et à côté'],['隣[となり]','n','à côté, voisin (leçon 10)'],['に','p','endroit où se trouve la chose → に'],
+ ['あります','v','se trouver (chose). « X は lieu に あります » = où est X'],['から','p','parce que'],['、'],
+ ['この','c','ce… -ci (toujours suivi d’un nom)'],['地[ち]図[ず]','n','plan, carte'],['を','p','objet'],['使[つか]ってください','v','使う → forme て 使って + ください = « utilisez, s’il vous plaît » (leçon 14)'],['。']]},
+{fr:'Il pleut beaucoup dehors en ce moment : voulez-vous que j’appelle un taxi jusqu’à la gare ?',s:[
+ ['今[いま]','d','maintenant'],['、'],['外[そと]','n','l’extérieur, dehors'],['は','p','thème : « dehors, … »'],['雨[あめ]','n','pluie'],['が','p','phénomène naturel que l’on constate → が'],['たくさん','d','beaucoup'],
+ ['降[ふ]っています','v','降る (tomber, pour la pluie) → forme て 降って + います = action en cours (leçon 14)'],['から','p','parce que'],['、'],
+ ['駅[えき]','n','gare'],['まで','p','jusqu’à (un lieu)'],['タクシー','n','taxi'],['を','p','objet de 呼ぶ'],['呼[よ]びましょうか','v','〜ましょうか = proposer son aide : « voulez-vous que je… ? » (leçon 14)'],['。']]},
+{fr:'J’aime beaucoup la cuisine japonaise, mais comme je ne suis pas très doué(e) pour cuisiner, je dîne souvent dans un restaurant près de la gare.',s:[
+ ['わたし','n','moi'],['は','p','thème'],['日[に]本[ほん]','n','le Japon'],['の','p','« la cuisine DU Japon »'],['料[りょう]理[り]','n','cuisine, plats'],['が','p','avec 好き, ce qu’on aime prend が (leçon 9)'],['とても','d','très'],['好[す]きです','a','aimer (adjectif en な)'],['が','p','mais'],['、'],
+ ['料[りょう]理[り]','n','la cuisine (le fait de cuisiner)'],['は','p','thème de contraste : « pour ce qui est de cuisiner… »'],['あまり','d','pas très (toujours avec une forme négative)'],['上[じょう]手[ず]じゃありません','a','上手 (doué, adjectif en な) au négatif : じゃありません'],['から','p','parce que'],['、'],
+ ['よく','d','souvent'],['駅[えき]','n','gare'],['の','p','relie gare et près'],['近[ちか]く','n','près de'],['の','p','« le restaurant DE près de la gare »'],['レストラン','n','restaurant'],['で','p','lieu de l’action → で'],
+ ['晩[ばん]ご飯[はん]','n','dîner'],['を','p','objet'],['食[た]べます','v','manger'],['。']]},
+{fr:'J’ai un grand frère et deux petites sœurs ; mon frère est étudiant étranger dans une université américaine, alors il ne rentre en France qu’une fois par an.',s:[
+ ['わたし','n','moi'],['は','p','thème'],['兄[あに]','n','mon grand frère'],['が','p','avec います, ce qui existe → が'],['一[ひと]人[り]','n','une personne : le nombre se place après が, sans particule (leçon 11)'],
+ ['と','p','et'],['妹[いもうと]','n','ma petite sœur'],['が','p','même structure'],['二[ふた]人[り]','n','deux personnes (lectures spéciales : ひとり, ふたり)'],['います','v','avoir (des frères et sœurs) : pour les personnes, on utilise います'],['が','p','mais / et'],['、'],
+ ['兄[あに]','n','mon grand frère'],['は','p','thème'],['アメリカ','n','les États-Unis'],['の','p','« l’université D’Amérique »'],['大[だい]学[がく]','n','université'],['の','p','« étudiant étranger DE l’université »'],['留[りゅう]学[がく]生[せい]','n','étudiant étranger (leçon 11)'],['です','v','être'],['から','p','parce que'],['、'],
+ ['一[いち]年[ねん]','n','un an'],['に','p','fréquence : « par » période → に'],['一[いっ]回[かい]','n','une fois (〜回 = compteur des fois)'],['だけ','p','seulement (leçon 11)'],['フランス','n','la France'],['へ','p','direction'],['帰[かえ]ります','v','rentrer chez soi'],['。']]},
+{fr:'Comme il faut environ une heure en train de chez moi jusqu’au bureau, tous les matins je lis un livre en japonais dans le train.',s:[
+ ['うち','n','chez moi'],['から','p','à partir de (un lieu)'],['会[かい]社[しゃ]','n','entreprise, bureau'],['まで','p','jusqu’à'],['電[でん]車[しゃ]','n','train'],['で','p','moyen de transport'],
+ ['一[いち]時[じ]間[かん]','n','une heure (durée : 〜時間)'],['ぐらい','p','environ, pour une quantité ou une durée (leçon 11)'],['かかります','v','prendre (du temps, de l’argent)'],['から','p','parce que'],['、'],
+ ['毎[まい]朝[あさ]','d','tous les matins'],['電[でん]車[しゃ]','n','train'],['の','p','relie train et intérieur'],['中[なか]','n','intérieur'],['で','p','lieu de l’action (lire) → で'],
+ ['日[に]本[ほん]語[ご]','n','japonais'],['の','p','« un livre DE japonais »'],['本[ほん]','n','livre'],['を','p','objet'],['読[よ]みます','v','lire'],['。']]},
+{fr:'L’hiver dernier, je suis allé(e) pour la première fois à Hokkaidō en famille ; comme il y avait énormément de neige, nous avons fait du ski tous les jours près de l’hôtel.',s:[
+ ['去[きょ]年[ねん]','d','l’an dernier : sans に'],['の','p','« l’hiver DE l’an dernier »'],['冬[ふゆ]','n','hiver'],['、'],['家[か]族[ぞく]','n','famille'],['と','p','avec'],['初[はじ]めて','d','pour la première fois (leçon 12)'],
+ ['北[ほっ]海[かい]道[どう]','n','Hokkaidō, l’île du nord'],['へ','p','direction'],['行[い]きました','v','je suis allé(e)'],['が','p','mais / et'],['、'],
+ ['雪[ゆき]','n','neige'],['が','p','sujet de l’adjectif'],['とても','d','très'],['多[おお]かったです','a','多い (nombreux) au passé : 多かった (leçon 12)'],['から','p','parce que'],['、'],
+ ['毎[まい]日[にち]','d','tous les jours'],['ホテル','n','hôtel'],['の','p','relie hôtel et près'],['近[ちか]く','n','près de'],['で','p','lieu de l’action'],['スキー','n','ski'],['を','p','objet de する'],['しました','v','passé de します'],['。']]},
+{fr:'Ce soir, je dîne avec des amis dans le nouveau restaurant devant la gare : tu veux venir avec nous ?',s:[
+ ['今[こん]晩[ばん]','d','ce soir : sans に'],['、'],['駅[えき]','n','gare'],['の','p','relie gare et devant'],['前[まえ]','n','devant'],['の','p','« le restaurant DE devant la gare »'],['新[あたら]しい','a','nouveau'],['レストラン','n','restaurant'],['で','p','lieu de l’action (manger)'],
+ ['友[とも]達[だち]','n','amis'],['と','p','avec'],['晩[ばん]ご飯[はん]','n','dîner'],['を','p','objet'],['食[た]べます','v','manger : ici un projet (présent = futur)'],['が','p','が qui introduit la suite, sans opposition : « je fais ça… est-ce que… ? »'],['、'],
+ ['いっしょに','d','ensemble'],['行[い]きませんか','v','invitation : « tu veux venir ? » (leçon 6)'],['。']]}
 ];
 const PK={n:'nom',p:'particule',v:'verbe',a:'adjectif',d:'temps / adverbe',c:'démonstratif'};
 function pdjIndex(day){return Math.floor(new Date(day+'T12:00').getTime()/864e5)%PDJ.length}
@@ -5611,8 +5669,34 @@ async function appSetting(key){if(!Supa)return false;
   try{const h={apikey:Supa.key};if(Supa.on)h.Authorization='Bearer '+await Supa.token();
     const r=await fetch(Supa.url+'/rest/v1/app_settings?select=value&key=eq.'+key,{headers:h});if(!r.ok)return r.status===404?null:false;
     const j=await r.json();return j.length?j[0].value===true:null}catch(e){return false}}
-async function homeCheck(){const [ad,op]=await Promise.all([btIsAdmin(),appSetting('accueil_ouvert')]);HOME.admin=ad;HOME.open=op;
-  const ok=ad||op===true;if(ok!==HOME.ok){HOME.ok=ok;store.set('homeok',ok)}homeNav();
+/* ---------- MENU stylé (réservé aux admins tant que app_settings.menu_ouvert = false) ---------- */
+const MENU={ok:store.get('menuok',false),open:null};
+const NAVT=[['accueil','家','Accueil','Ta page du jour'],['quiz','問','Quiz','Questions sur les leçons choisies'],['vocab','語','Vocabulaire','Mots, fiches de grammaire'],['kanji','漢','Kanji','Répétition espacée, tracé'],['lecture','読','Lecture','Petits textes traduits'],['jeux','遊','Jeux','Paires, mémoire, vitesse'],['cahier','練','Cahier','Exercices comme le cahier'],['controle','試','Contrôle','Contrôles blancs sur 100'],['classement','順','Classement','Les scores en direct'],['bientot','新','Bientôt','Situations 3D, modes bêta']];
+function navList(){return NAVT.filter(([v])=>(v!=='accueil'||HOME.ok)&&(v!=='classement'||Supa))}
+function menuBuild(){
+  document.body.classList.toggle('nm',MENU.ok);
+  let d=$('#dock');if(!MENU.ok){if(d)d.remove();const sh=$('#dock-sheet');if(sh)sh.remove();return}
+  const L=navList(),main=(HOME.ok?['accueil','quiz','kanji','jeux']:['quiz','vocab','kanji','jeux']).map(v=>L.find(t=>t[0]===v)).filter(Boolean);
+  if(!d){d=document.createElement('nav');d.id='dock';d.setAttribute('aria-label','Menu');document.body.appendChild(d)}
+  d.innerHTML=main.map(([v,k,n])=>`<a href="#${v}" data-v="${v}"><span class="dk-k">${k}</span><span class="dk-n">${n}</span></a>`).join('')+
+    `<button id="dk-more" aria-expanded="false" aria-controls="dock-sheet"><span class="dk-k" id="dk-mk">他</span><span class="dk-n">Tout</span></button>`;
+  let sh=$('#dock-sheet');if(!sh){sh=document.createElement('div');sh.id='dock-sheet';sh.hidden=true;document.body.appendChild(sh)}
+  sh.innerHTML=`<div class="ds-bg"></div><div class="ds-panel" role="dialog" aria-label="Toutes les rubriques"><div class="ds-grip"></div>
+    <div class="ds-h"><span class="jp">目次</span><b>Où veux-tu aller ?</b><button class="ds-x" id="ds-x" aria-label="Fermer">✕</button></div>
+    <div class="ds-grid">${L.map(([v,k,n,t],i)=>`<a href="#${v}" data-v="${v}" style="--i:${i}"><span class="jp">${k}</span><b>${n}</b><small>${t}</small></a>`).join('')}</div></div>`;
+  const close=()=>{sh.classList.remove('on');$('#dk-more').setAttribute('aria-expanded','false');setTimeout(()=>{if(!sh.classList.contains('on'))sh.hidden=true},260)};
+  $('#dk-more').onclick=()=>{if(sh.classList.contains('on'))return close();sh.hidden=false;requestAnimationFrame(()=>sh.classList.add('on'));$('#dk-more').setAttribute('aria-expanded','true')};
+  document.querySelectorAll('#dock a,#dock-sheet a').forEach(a=>a.addEventListener('click',()=>scrollTo(0,0)));sh.querySelector('.ds-bg').onclick=close;$('#ds-x').onclick=close;sh.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+  if(!MENU.esc){MENU.esc=1;addEventListener('keydown',e=>{const s=$('#dock-sheet');if(e.key==='Escape'&&s&&s.classList.contains('on'))$('#ds-x').click()})}
+  menuSync();
+}
+function menuSync(){const d=$('#dock');if(!d)return;const v=location.hash.slice(1)||(HOME.ok?'accueil':'quiz');let inDock=false;
+  d.querySelectorAll('a').forEach(a=>{const on=a.dataset.v===v;a.classList.toggle('on',on);if(on){inDock=true;a.setAttribute('aria-current','page')}else a.removeAttribute('aria-current')});
+  const t=NAVT.find(x=>x[0]===v),mb=$('#dk-more');mb.classList.toggle('on',!inDock);$('#dk-mk').textContent=!inDock&&t?t[1]:'他';
+  document.querySelectorAll('#dock-sheet a').forEach(a=>a.classList.toggle('on',a.dataset.v===v))}
+async function homeCheck(){const [ad,op,mo]=await Promise.all([btIsAdmin(),appSetting('accueil_ouvert'),appSetting('menu_ouvert')]);HOME.admin=ad;HOME.open=op;MENU.open=mo;
+  const mk=ad||mo===true;if(mk!==MENU.ok){MENU.ok=mk;store.set('menuok',mk)}
+  const ok=ad||op===true;if(ok!==HOME.ok){HOME.ok=ok;store.set('homeok',ok)}homeNav();menuBuild();
   const h=location.hash;if(!ok&&h==='#accueil')location.hash='#quiz';else if(h==='#accueil'||!VIEWS.includes(h.slice(1)))route()}
 function homeNav(){const a=$('.tabs a[data-tab="accueil"]');if(a)a.hidden=!HOME.ok}
 /* jours d'activité (pour la série) */
@@ -5652,6 +5736,7 @@ function renderHome(){
   const date=`${now.getMonth()+1}月[がつ]${now.getDate()}日[にち]（${WDAY[now.getDay()]}）`;
   b.innerHTML=`
   ${HOME.admin?`<div class="btadmin"><div><b>${HOME.open?'🔓 Accueil visible par tout le monde':'🔒 Accueil visible seulement par toi'}</b><span class="hint">${HOME.open===null?'Pour pouvoir l’ouvrir aux autres, lance une fois accueil.sql dans Supabase.':HOME.open?'Tout le monde arrive ici en ouvrant l’app.':'Les autres arrivent toujours sur le Quiz.'}</span></div>${HOME.open===null?'':`<button class="btn small ${HOME.open?'ghost':''}" id="hm-switch">${HOME.open?'Refermer':'Ouvrir à tout le monde'}</button>`}</div>`:''}
+  ${HOME.admin?`<div class="btadmin"><div><b>${MENU.open?'🔓 Nouveau menu pour tout le monde':'🔒 Nouveau menu visible seulement par toi'}</b><span class="hint">${MENU.open===null?'Pour pouvoir l’ouvrir aux autres, relance accueil.sql dans Supabase.':MENU.open?'Tout le monde a la barre du bas.':'Les autres gardent les onglets en haut.'}</span></div>${MENU.open===null?'':`<button class="btn small ${MENU.open?'ghost':''}" id="hm-mswitch">${MENU.open?'Refermer':'Ouvrir à tout le monde'}</button>`}</div>`:''}
   <section class="hm-hero">
     <img src="img/wave.webp" alt=""><canvas id="hm-fx" aria-hidden="true"></canvas>
     <div class="hm-hero-in">
@@ -5678,9 +5763,15 @@ function renderHome(){
     </a>
     <div class="hm-koto">
       <div class="hm-h"><span class="jp">今日のことわざ</span><b>Le proverbe du jour</b></div>
-      <div class="hm-kv jp">${ruby(P[0])}</div>
-      <p><b>${esc(P[1])}</b><br><span class="hint">${esc(P[2])}</span></p>
-      <button class="tg" id="hm-say">🔊 Écouter</button>
+      <div class="hm-kg">
+        <div class="hm-jiku" aria-label="${esc(plain(P[0]))}"><div class="hm-jt">${[...plain(P[0])].map(c=>`<span>${esc(c)}</span>`).join('')}</div><span class="hm-han">諺</span></div>
+        <div class="hm-ktx">
+          <div class="hm-read jp">${esc(kanaOf(P[0]))}</div>
+          <p class="hm-kfr">« ${esc(P[1])} »</p>
+          <p class="hm-kex">${esc(P[2])}</p>
+          <button class="tg" id="hm-say">🔊 Écouter</button>
+        </div>
+      </div>
     </div>
   </div>
   <section class="hm-road">
@@ -5689,13 +5780,14 @@ function renderHome(){
   </section>
   <section>
     <div class="hm-h"><span class="jp">目次</span><b>Tout l’app</b></div>
-    <div class="hm-tiles">${[['quiz','問','Quiz','Questions sur les leçons choisies'],['vocab','語','Vocabulaire','Mots, fiches de grammaire'],['kanji','漢','Kanji','Répétition espacée, tracé'],['lecture','読','Lecture','Petits textes traduits'],['jeux','遊','Jeux','Paires, mémoire, vitesse'],['cahier','練','Cahier','Exercices comme le cahier'],['controle','試','Contrôle','Contrôles blancs sur 100'],['classement','順','Classement','Les scores en direct'],['bientot','新','Bientôt','Situations 3D, modes bêta']].filter(([v])=>v!=='classement'||Supa).map(([v,k,n,d])=>`<a class="hm-tile" href="#${v}"><span class="jp">${k}</span><b>${n}</b><small>${d}</small></a>`).join('')}</div>
+    <div class="hm-tiles">${navList().filter(([v])=>v!=='accueil').map(([v,k,n,d])=>`<a class="hm-tile" href="#${v}"><span class="jp">${k}</span><b>${n}</b><small>${d}</small></a>`).join('')}</div>
   </section>`;
   $('#hm-say').onclick=()=>say(kanaOf(P[0]));
   $('#hm-name').onclick=()=>{const el=$('.hm-name');el.innerHTML=`<input class="btin hm-nin" maxlength="20" value="${esc(name)}" placeholder="Ton prénom"><button class="btn small">OK</button>`;const i=el.querySelector('input');i.focus();
     const save=()=>{store.set('homename',i.value.trim().slice(0,20));renderHome()};el.querySelector('button').onclick=save;i.onkeydown=e=>{if(e.key==='Enter')save()}};
   $$('.hm-task[data-sub]').forEach(a=>{if(a.dataset.sub)a.onclick=()=>{BT.sub=a.dataset.sub}});
   $$('.hm-st').forEach(s=>s.onclick=()=>{const l=+s.dataset.l;prefs.from=l;prefs.to=l;savePrefs();location.hash='#quiz'});
+  const ms=$('#hm-mswitch');if(ms)ms.onclick=async()=>{ms.disabled=true;try{await Supa.q('app_settings?key=eq.menu_ouvert',{method:'PATCH',body:{value:!MENU.open}});MENU.open=await appSetting('menu_ouvert')}catch(e){}renderHome()};
   const sw=$('#hm-switch');if(sw)sw.onclick=async()=>{sw.disabled=true;try{await Supa.q('app_settings?key=eq.accueil_ouvert',{method:'PATCH',body:{value:!HOME.open}});HOME.open=await appSetting('accueil_ouvert')}catch(e){}renderHome()};
   homeFx();
 }
@@ -5732,7 +5824,7 @@ function homeFx(){const cv=$('#hm-fx');if(!cv||matchMedia('(prefers-reduced-moti
       else{g.save();g.translate(x,y);g.rotate(p.a);g.fillStyle=kind==='sakura'?'rgba(247,190,205,.95)':'rgba(214,96,40,.9)';g.beginPath();g.ellipse(0,0,4.5*k*p.s,2.6*k*p.s,0,0,7);g.fill();g.restore()}});
     HFX=requestAnimationFrame(step)};HFX=requestAnimationFrame(step)}
 
-readSetup();homeNav();route();homeCheck();
+readSetup();homeNav();route();menuBuild();homeCheck();
 window.__jp={matchJP,matchFR,romajiSentence,romaji};
 })();
 </script>
