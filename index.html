@@ -466,12 +466,79 @@ textarea.btin{resize:vertical;line-height:1.7}
 .ic-word{font-size:30px;text-align:center;line-height:2.2}
 .ic-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ic-emo{font-size:52px;justify-content:center;min-height:96px}
+/* ---------- ACCUEIL ---------- */
+#home-body{gap:18px}
+.hm-hero{position:relative;border-radius:22px;overflow:hidden;min-height:250px;background:#1D3D6E;box-shadow:0 22px 46px -26px rgba(20,30,60,.65);isolation:isolate}
+.hm-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%;animation:drift 22s ease-in-out infinite alternate;z-index:-2}
+.hm-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,18,36,.05) 0%,rgba(10,18,36,.25) 45%,rgba(10,18,36,.78) 100%)}
+.hm-hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hm-hero-in{position:relative;z-index:1;padding:18px 20px 20px;min-height:250px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
+.hm-date{position:absolute;top:14px;left:16px;font-size:13px;background:rgba(8,12,24,.42);backdrop-filter:blur(5px);padding:4px 11px;border-radius:99px}
+.hm-date rt{font-size:8px;opacity:.85}
+.hm-greet{font-family:var(--f-kanji);font-weight:800;font-size:34px;line-height:1.15;letter-spacing:.04em;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.hm-name{font-size:18px;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.hm-edit{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:99px;width:28px;height:28px;font-size:14px}
+.hm-nin{max-width:160px;padding:6px 10px;border-radius:8px;border:0}
+.hm-seal{position:absolute;top:12px;right:14px;width:74px;height:74px;border-radius:14px;background:var(--shu);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-6deg);box-shadow:0 6px 18px -6px rgba(0,0,0,.55),inset 0 0 0 3px rgba(255,255,255,.35);line-height:1.05}
+.hm-seal .jp{font-size:12px;letter-spacing:.2em;font-family:var(--f-kanji)}
+.hm-seal b{font-size:26px;font-family:var(--f-kanji)}
+.hm-seal span:last-child{font-size:10px;opacity:.9}
+.hm-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:10px}
+.hm-h .jp{font-family:var(--f-kanji);font-weight:800;color:var(--shu);font-size:15px;letter-spacing:.1em}
+.hm-h b{font-size:17px}
+.hm-h .hint{flex-basis:100%;font-size:13px}
+.hm-scroll{position:relative;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 18px 14px;box-shadow:0 10px 26px -20px rgba(30,20,10,.5)}
+.hm-scroll::before,.hm-scroll::after{content:"";position:absolute;left:-6px;right:-6px;height:10px;border-radius:6px;background:linear-gradient(180deg,#8A5A3A,#5E3A22);box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.hm-scroll::before{top:-6px}.hm-scroll::after{bottom:-6px}
+.hm-tasks{display:flex;flex-direction:column;gap:8px}
+.hm-task{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:var(--paper);border:1px solid var(--line);color:inherit;text-decoration:none;transition:transform .15s}
+.hm-task:hover{transform:translateX(3px)}
+.hm-tk{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:var(--ai);color:#fff;font-family:var(--f-kanji);font-weight:800;font-size:15px}
+.hm-tt{flex:1;font-weight:600}
+.hm-tc{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);color:var(--muted);font-weight:700}
+.hm-task.done .hm-tk{background:var(--matcha)}
+.hm-task.done .hm-tt{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--matcha)}
+.hm-task.done .hm-tc{background:var(--matcha);border-color:var(--matcha);color:#fff}
+.hm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hm-stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.hm-stats b{font-family:var(--f-kanji);font-size:24px;color:var(--ai)}
+.hm-stats b small{font-size:12px;color:var(--muted)}
+.hm-stats span{font-size:11.5px;color:var(--muted)}
+.hm-two{display:grid;gap:14px}
+@media (min-width:640px){.hm-two{grid-template-columns:1fr 1fr}}
+.hm-kanji,.hm-koto{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:8px}
+.hm-kbox{display:flex;gap:16px;align-items:center}
+.hm-genko{margin:0;width:104px;height:104px;font-size:70px;flex:none;background:var(--paper)}
+.hm-kinfo{display:flex;flex-direction:column;gap:3px}
+.hm-kinfo b{font-size:19px}
+.hm-mn{margin:0;font-size:14px;color:var(--muted);font-style:italic}
+.hm-koto{position:relative;background:linear-gradient(135deg,var(--card),var(--shu-soft))}
+.hm-kv{font-family:var(--f-kanji);font-size:26px;line-height:1.6;letter-spacing:.06em;color:var(--ai)}
+.hm-kv rt{font-size:10px;color:var(--muted)}
+@media (min-width:640px){.hm-kv{writing-mode:vertical-rl;position:absolute;right:16px;top:16px;bottom:16px;font-size:24px}.hm-koto>p,.hm-koto>.hm-h,.hm-koto>button{margin-right:70px}}
+.hm-koto p{margin:0}.hm-koto button{align-self:flex-start}
+.hm-road{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 10px 12px}
+.hm-road .hm-h{padding:0 6px}
+.hm-svg{display:block;width:100%;max-width:440px;margin:0 auto;height:auto;color:var(--ink)}
+.hm-st{cursor:pointer;outline:none}
+.hm-st circle{transition:r .15s}
+.hm-st:hover circle,.hm-st:focus circle{r:20px}
+.hm-leg{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;font-size:12px;color:var(--muted);margin-top:6px}
+.hm-leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.hm-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.hm-tile{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 14px;color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:2px;min-height:86px;transition:transform .15s,box-shadow .15s}
+.hm-tile:hover{transform:translateY(-2px);box-shadow:0 10px 22px -16px rgba(20,30,60,.6)}
+.hm-tile .jp{position:absolute;right:-4px;bottom:-14px;font-family:var(--f-kanji);font-weight:800;font-size:58px;color:var(--ai);opacity:.12}
+.hm-tile b{font-size:15px}
+.hm-tile small{color:var(--muted);font-size:12px;line-height:1.3;max-width:85%}
+@media (prefers-reduced-motion: reduce){.hm-hero img{animation:none}}
 </style>
 </head>
 <body>
 <header class="top"><div class="top-in">
   <div class="brand"><div class="hanko" aria-hidden="true">日</div><div><b>Révisions de japonais</b><small>Minna no Nihongo · leçons 1 à 25</small></div></div>
   <nav class="tabs" aria-label="Modes">
+    <a href="#accueil" data-tab="accueil" hidden>Accueil</a>
     <a href="#quiz" data-tab="quiz">Quiz</a>
     <a href="#vocab" data-tab="vocab">Vocabulaire</a>
     <a href="#kanji" data-tab="kanji">Kanji</a>
@@ -490,6 +557,8 @@ textarea.btin{resize:vertical;line-height:1.7}
 </div></header>
 
 <main>
+  <!-- ACCUEIL -->
+  <section id="v-accueil" class="stack" hidden><div id="home-body" class="stack"></div></section>
   <!-- QUIZ -->
   <section id="v-quiz" class="stack">
     <div id="q-setup" class="stack">
@@ -2129,7 +2198,7 @@ function matchFR(input,fr){
 
 /* ---------- progression ---------- */
 let stats=store.get('stats',{});
-function record(key,ok){const s=stats[key]||{ok:0,ko:0};ok?s.ok++:s.ko++;s.r=ok?(s.r||0)+1:0;s.t=Date.now();stats[key]=s;store.set('stats',stats)}
+function record(key,ok){const s=stats[key]||{ok:0,ko:0};ok?s.ok++:s.ko++;s.r=ok?(s.r||0)+1:0;s.t=Date.now();stats[key]=s;store.set('stats',stats);markDay()}
 function weight(key){const s=stats[key];if(!s)return 1.3;return Math.min(8,Math.max(.25,1+2.5*s.ko-.6*s.ok))}
 
 /* ---------- réglages globaux ---------- */
@@ -2149,9 +2218,9 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 applyToggles();
 
 /* ---------- navigation ---------- */
-const VIEWS=['quiz','vocab','kanji','lecture','jeux','cahier','controle','classement','bientot'];
+const VIEWS=['accueil','quiz','vocab','kanji','lecture','jeux','cahier','controle','classement','bientot'];
 function route(){
-  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'quiz';
+  let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):(HOME.ok?'accueil':'quiz');if(v==='accueil'&&!HOME.ok)v='quiz';
   VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
   $$('.tabs a').forEach(a=>{if(a.dataset.tab===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(v==='vocab')renderVocab();
@@ -2163,6 +2232,7 @@ function route(){
   if(v==='classement')renderClassement();else lbStop();
   if(v==='kanji')renderKanji();
   if(v==='bientot')renderBientot();else btStop();
+  if(v==='accueil')renderHome();else homeStop();
 }
 window.addEventListener('hashchange',route);
 
@@ -2983,8 +3053,8 @@ const Cloud=(()=>{
   }
   function signedIn(){
     const p=line();p.innerHTML=`<div class="row" style="justify-content:space-between"><span class="hint">Connecté : <b>${esc(Supa.email||'')}</b></span><button class="btn ghost small" id="sb-out">Se déconnecter</button></div>`;
-    $('#sb-out').onclick=()=>{Supa.logout();be=null;loginUI()};
-    start(Supa,' avec ton compte');
+    $('#sb-out').onclick=()=>{Supa.logout();be=null;loginUI();homeCheck()};
+    start(Supa,' avec ton compte');setTimeout(homeCheck);
   }
   async function init(){
     if(window.claude&&typeof claude.use==='function'){
@@ -3707,7 +3777,7 @@ const ivLabel=b=>{const n=SRS_DAYS[Math.min(Math.max(b,1),7)];return n===1?'dema
 function kGrade(d,k,g){
   const key=skey(d,k),c=stats[key]||{ok:0,ko:0,b:0,i:Date.now()};
   if(g===0){c.ko++;c.r=0}else{c.ok++;c.r=(c.r||0)+1}
-  c.b=nextBox(c,g);c.d=dueAt(c.b);c.t=Date.now();stats[key]=c;
+  c.b=nextBox(c,g);c.d=dueAt(c.b);c.t=Date.now();stats[key]=c;markDay();
   if(d==='r'&&c.b>=2&&!kcard('w',k))stats[skey('w',k)]={ok:0,ko:0,b:1,d:Date.now(),i:Date.now(),t:Date.now()};
   store.set('stats',stats);
 }
@@ -5535,7 +5605,134 @@ function icShow(){const b=$('#ic-body');if(!b||!IC)return;
   const f=$('#ic-form');if(f){f.onsubmit=e=>{e.preventDefault();const v=$('#ic-in').value.trim();if(!v)return;$('#ic-in').disabled=true;done(matchJP(v,[x.j]))};$('#ic-in').focus({preventScroll:true})}}
 
 /* ---------- démarrage ---------- */
-readSetup();route();
+/* ---------- ACCUEIL : page d'accueil (réservée aux admins tant que app_settings.accueil_ouvert = false) ---------- */
+const HOME={ok:store.get('homeok',false),admin:null,open:null};
+async function appSetting(key){if(!Supa)return false;
+  try{const h={apikey:Supa.key};if(Supa.on)h.Authorization='Bearer '+await Supa.token();
+    const r=await fetch(Supa.url+'/rest/v1/app_settings?select=value&key=eq.'+key,{headers:h});if(!r.ok)return r.status===404?null:false;
+    const j=await r.json();return j.length?j[0].value===true:null}catch(e){return false}}
+async function homeCheck(){const [ad,op]=await Promise.all([btIsAdmin(),appSetting('accueil_ouvert')]);HOME.admin=ad;HOME.open=op;
+  const ok=ad||op===true;if(ok!==HOME.ok){HOME.ok=ok;store.set('homeok',ok)}homeNav();
+  const h=location.hash;if(!ok&&h==='#accueil')location.hash='#quiz';else if(h==='#accueil'||!VIEWS.includes(h.slice(1)))route()}
+function homeNav(){const a=$('.tabs a[data-tab="accueil"]');if(a)a.hidden=!HOME.ok}
+/* jours d'activité (pour la série) */
+function markDay(){const d=jDay(),A=store.get('actdays',[]);if(A[A.length-1]!==d){A.push(d);store.set('actdays',A.slice(-400))}}
+function streakDays(){const A=new Set(store.get('actdays',[]));let n=0;const d=new Date();if(!A.has(jDay(d)))d.setDate(d.getDate()-1);while(A.has(jDay(d))){n++;d.setDate(d.getDate()-1)}return n}
+const KOTO=[['七[なな]転[ころ]び八[や]起[お]き','Tomber sept fois, se relever huit.','Peu importe combien de fois on échoue : on se relève toujours une fois de plus.'],
+ ['継[けい]続[ぞく]は力[ちから]なり','La persévérance est une force.','Un petit peu chaque jour finit par donner un vrai pouvoir.'],
+ ['塵[ちり]も積[つ]もれば山[やま]となる','Même la poussière, accumulée, devient montagne.','Dix mots par jour, c’est 3 650 mots en un an.'],
+ ['石[いし]の上[うえ]にも三[さん]年[ねん]','Trois ans, même sur une pierre.','Assis assez longtemps sur une pierre froide, on finit par la réchauffer : la patience paie.'],
+ ['急[いそ]がば回[まわ]れ','Si tu es pressé, fais le détour.','Le chemin sûr est souvent le plus rapide : revois les bases.'],
+ ['千[せん]里[り]の道[みち]も一[いっ]歩[ぽ]から','Un voyage de mille ri commence par un pas.','Même le plus long chemin commence aujourd’hui.'],
+ ['習[なら]うより慣[な]れろ','Habitue-toi plutôt que d’apprendre.','La pratique vaut mieux que la théorie : parle, écris, répète.'],
+ ['猿[さる]も木[き]から落[お]ちる','Même les singes tombent des arbres.','Tout le monde se trompe, même les experts. Une erreur n’est pas grave.'],
+ ['好[す]きこそ物[もの]の上[じょう]手[ず]なれ','C’est ce qu’on aime qui rend habile.','On progresse vite dans ce qui nous plaît.'],
+ ['一[いち]期[ご]一[いち]会[え]','Une fois, une rencontre.','Chaque moment est unique : profite de chaque séance.'],
+ ['雨[あめ]降[ふ]って地[じ]固[かた]まる','Après la pluie, le sol se raffermit.','Les difficultés rendent plus solide.'],
+ ['失[しっ]敗[ぱい]は成[せい]功[こう]のもと','L’échec est la source du succès.','Chaque faute corrigée est une leçon retenue.'],
+ ['案[あん]ずるより産[う]むが易[やす]し','Faire est plus facile que s’en inquiéter.','Lance-toi : c’est souvent plus simple qu’on ne le croit.'],
+ ['花[はな]より団[だん]子[ご]','Les dango plutôt que les fleurs.','On préfère l’utile à l’agréable… (et les dango sont délicieux).']];
+const WDAY=['日[にち]','月[げつ]','火[か]','水[すい]','木[もく]','金[きん]','土[ど]'];
+function homeGreet(){const h=new Date().getHours();return h<4||h>=18?['こんばんは','Bonsoir']:h<11?['おはようございます','Bonjour']:['こんにちは','Bonjour']}
+function homeSeason(){const m=new Date().getMonth()+1;return m<=2||m===12?['冬[ふゆ]','snow']:m<=5?['春[はる]','sakura']:m<=8?['夏[なつ]','fire']:['秋[あき]','momiji']}
+function renderHome(){
+  const b=$('#home-body');if(!b)return;homeStop();
+  const now=new Date(),day=jDay(),di=Math.floor(new Date(day+'T12:00').getTime()/864e5);
+  const [gj,gf]=homeGreet(),[sk]=homeSeason(),name=store.get('homename','');
+  const kst=typeof kState==='function'?kState():{due:[],fresh:[]};const kd=kst.due.length,kf=kst.fresh.length;
+  const ds=dayStart();let today=0,tot=0,ok=0;for(const k in stats){const s=stats[k];if(!s)continue;ok+=s.ok||0;tot+=(s.ok||0)+(s.ko||0);if(s.t>=ds)today++}
+  const pct=tot?Math.round(100*ok/tot):null,learned=KANJI.filter(k=>{const c=kcard('r',k.k);return c&&c.b>=2}).length;
+  const streak=streakDays();
+  const K=KANJI[di%KANJI.length],mn=MNEMO[K.k]||'',P=KOTO[di%KOTO.length];
+  const M=mastery();const lp=l=>{const r=M[l]||{};const a=Object.values(r).reduce((x,c)=>({ok:x.ok+c.ok,n:x.n+c.n}),{ok:0,n:0});return a.n?Math.round(100*a.ok/a.n):null};
+  const tasks=[
+    {k:'漢字',t:kd+kf?`Réviser ${kd+kf} carte${kd+kf>1?'s':''} de kanji`:'Kanji : tout est à jour',done:!(kd+kf),go:'#kanji'},
+    {k:'問題',t:today>=10?'Quiz du jour fait':'Faire un quiz de 10 questions',done:today>=10,go:'#quiz'},
+    {k:'一文',t:'Décortiquer la phrase du jour',done:!!store.get('pdj',{})[day],go:'#bientot',sub:'pdj'}];
+  const date=`${now.getMonth()+1}月[がつ]${now.getDate()}日[にち]（${WDAY[now.getDay()]}）`;
+  b.innerHTML=`
+  ${HOME.admin?`<div class="btadmin"><div><b>${HOME.open?'🔓 Accueil visible par tout le monde':'🔒 Accueil visible seulement par toi'}</b><span class="hint">${HOME.open===null?'Pour pouvoir l’ouvrir aux autres, lance une fois accueil.sql dans Supabase.':HOME.open?'Tout le monde arrive ici en ouvrant l’app.':'Les autres arrivent toujours sur le Quiz.'}</span></div>${HOME.open===null?'':`<button class="btn small ${HOME.open?'ghost':''}" id="hm-switch">${HOME.open?'Refermer':'Ouvrir à tout le monde'}</button>`}</div>`:''}
+  <section class="hm-hero">
+    <img src="img/wave.webp" alt=""><canvas id="hm-fx" aria-hidden="true"></canvas>
+    <div class="hm-hero-in">
+      <div class="hm-date jp">${ruby(date)} · ${ruby(sk)}</div>
+      <div class="hm-greet jp">${gj}</div>
+      <div class="hm-name">${gf}${name?' '+esc(name):''} <button class="hm-edit" id="hm-name" aria-label="Changer ton prénom">✎</button></div>
+      <div class="hm-seal" title="Jours de suite"><span class="jp">連続</span><b>${streak}</b><span>jour${streak>1?'s':''}</span></div>
+    </div>
+  </section>
+  <section class="hm-scroll">
+    <div class="hm-h"><span class="jp">今日の稽古</span><b>Ta séance du jour</b></div>
+    <div class="hm-tasks">${tasks.map((t,i)=>`<a class="hm-task ${t.done?'done':''}" href="${t.go}" data-sub="${t.sub||''}"><span class="hm-tk jp">${t.k}</span><span class="hm-tt">${t.t}</span><span class="hm-tc">${t.done?'✓':'→'}</span></a>`).join('')}</div>
+  </section>
+  <section class="hm-stats">
+    <div><b>${today}</b><span>aujourd’hui</span></div><div><b>${pct==null?'—':pct+'%'}</b><span>de réussite</span></div>
+    <div><b>${learned}<small>/${KANJI.length}</small></b><span>kanji appris</span></div><div><b>${streak}</b><span>jour${streak>1?'s':''} de suite</span></div>
+  </section>
+  <div class="hm-two">
+    <a class="hm-kanji" href="#kanji">
+      <div class="hm-h"><span class="jp">今日の漢字</span><b>Le kanji du jour</b></div>
+      <div class="hm-kbox"><div class="genko hm-genko"><span>${esc(K.k)}</span></div>
+        <div class="hm-kinfo"><b>${esc(K.fr)}</b><span class="jp hint">${K.on?'on : '+esc(K.on):''}</span><span class="jp hint">${K.kun?'kun : '+esc(K.kun):''}</span></div></div>
+      ${mn?`<p class="hm-mn">${esc(mn)}</p>`:''}
+    </a>
+    <div class="hm-koto">
+      <div class="hm-h"><span class="jp">今日のことわざ</span><b>Le proverbe du jour</b></div>
+      <div class="hm-kv jp">${ruby(P[0])}</div>
+      <p><b>${esc(P[1])}</b><br><span class="hint">${esc(P[2])}</span></p>
+      <button class="tg" id="hm-say">🔊 Écouter</button>
+    </div>
+  </div>
+  <section class="hm-road">
+    <div class="hm-h"><span class="jp">富士への道</span><b>Ta route vers le Fuji</b><span class="hint">Les 25 leçons. La couleur montre ta réussite ; touche une étape pour réviser cette leçon.</span></div>
+    ${homeRoad(lp)}
+  </section>
+  <section>
+    <div class="hm-h"><span class="jp">目次</span><b>Tout l’app</b></div>
+    <div class="hm-tiles">${[['quiz','問','Quiz','Questions sur les leçons choisies'],['vocab','語','Vocabulaire','Mots, fiches de grammaire'],['kanji','漢','Kanji','Répétition espacée, tracé'],['lecture','読','Lecture','Petits textes traduits'],['jeux','遊','Jeux','Paires, mémoire, vitesse'],['cahier','練','Cahier','Exercices comme le cahier'],['controle','試','Contrôle','Contrôles blancs sur 100'],['classement','順','Classement','Les scores en direct'],['bientot','新','Bientôt','Situations 3D, modes bêta']].filter(([v])=>v!=='classement'||Supa).map(([v,k,n,d])=>`<a class="hm-tile" href="#${v}"><span class="jp">${k}</span><b>${n}</b><small>${d}</small></a>`).join('')}</div>
+  </section>`;
+  $('#hm-say').onclick=()=>say(kanaOf(P[0]));
+  $('#hm-name').onclick=()=>{const el=$('.hm-name');el.innerHTML=`<input class="btin hm-nin" maxlength="20" value="${esc(name)}" placeholder="Ton prénom"><button class="btn small">OK</button>`;const i=el.querySelector('input');i.focus();
+    const save=()=>{store.set('homename',i.value.trim().slice(0,20));renderHome()};el.querySelector('button').onclick=save;i.onkeydown=e=>{if(e.key==='Enter')save()}};
+  $$('.hm-task[data-sub]').forEach(a=>{if(a.dataset.sub)a.onclick=()=>{BT.sub=a.dataset.sub}});
+  $$('.hm-st').forEach(s=>s.onclick=()=>{const l=+s.dataset.l;prefs.from=l;prefs.to=l;savePrefs();location.hash='#quiz'});
+  const sw=$('#hm-switch');if(sw)sw.onclick=async()=>{sw.disabled=true;try{await Supa.q('app_settings?key=eq.accueil_ouvert',{method:'PATCH',body:{value:!HOME.open}});HOME.open=await appSetting('accueil_ouvert')}catch(e){}renderHome()};
+  homeFx();
+}
+/* route des 25 leçons : un chemin en lacets qui monte jusqu'au Fuji */
+function homeRoad(lp){const W=340,rowH=62,rows=5,top=118,H=top+rows*rowH+10,pts=[];
+  for(let i=0;i<25;i++){const r=Math.floor(i/5),c=i%5,cc=r%2?4-c:c;pts.push([34+cc*68,top+(rows-1-r)*rowH+24])}
+  let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i];if(y0===y1)d+=` L${x1},${y1}`;else{const s=x0>W/2?1:-1;d+=` C${x0+28*s},${y0} ${x1+28*s},${y1} ${x1},${y1}`}}
+  const col=p=>p==null?'var(--card)':p>=85?'#2F7A5E':p>=70?'#7DB89A':p>=50?'#E0B45C':'#E58F7C';
+  const last=pts[24];
+  return `<svg class="hm-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Route des 25 leçons">
+   <defs><linearGradient id="hm-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6D7C8"/><stop offset="1" stop-color="#F4EFE5" stop-opacity="0"/></linearGradient></defs>
+   <rect x="0" y="0" width="${W}" height="150" fill="url(#hm-sky)" opacity=".6"/>
+   <circle cx="${W-58}" cy="34" r="16" fill="#B8402C" opacity=".85"/>
+   <path d="M${W/2-150},${top+6} L${W/2-30},14 Q${W/2},6 ${W/2+30},14 L${W/2+150},${top+6} Z" fill="#1D3D6E" opacity=".9"/>
+   <path d="M${W/2-30},14 Q${W/2},6 ${W/2+30},14 L${W/2+48},34 L${W/2+30},30 L${W/2+16},40 L${W/2},31 L${W/2-14},42 L${W/2-30},31 L${W/2-48},36 Z" fill="#fff"/>
+   <path d="${d}" fill="none" stroke="#C9B48E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+   <path d="${d}" fill="none" stroke="#8A6A45" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+   ${pts.map((p,i)=>{const v=lp(i+1);return `<g class="hm-st" data-l="${i+1}" tabindex="0" role="button" aria-label="Leçon ${i+1}${v==null?'':' : '+v+' %'}"><circle cx="${p[0]}" cy="${p[1]}" r="17" fill="${col(v)}" stroke="${v==null?'#C9B48E':'#fff'}" stroke-width="2.5"/><text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" font-size="14" font-weight="700" fill="${v==null?'#8A6A45':'#fff'}">${i+1}</text>${v!=null?`<text x="${p[0]}" y="${p[1]+31}" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">${v}%</text>`:''}</g>`}).join('')}
+   <text x="${last[0]}" y="${last[1]-26}" text-anchor="middle" font-size="16">⛩️</text>
+  </svg>
+  <div class="hm-leg"><span><i style="background:#E58F7C"></i>&lt; 50 %</span><span><i style="background:#E0B45C"></i>50-69</span><span><i style="background:#7DB89A"></i>70-84</span><span><i style="background:#2F7A5E"></i>85 +</span><span><i style="background:var(--card);border:1.5px solid #C9B48E"></i>pas encore</span></div>`}
+/* neige, pétales, lucioles ou feuilles selon la saison */
+let HFX=0;
+function homeStop(){cancelAnimationFrame(HFX);HFX=0}
+function homeFx(){const cv=$('#hm-fx');if(!cv||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const g=cv.getContext('2d'),kind=homeSeason()[1];
+  const fit=()=>{cv.width=cv.clientWidth*(devicePixelRatio||1);cv.height=cv.clientHeight*(devicePixelRatio||1)};fit();
+  const N=kind==='fire'?26:46,P=Array.from({length:N},()=>({x:Math.random(),y:Math.random(),s:.5+Math.random(),v:.2+Math.random()*.6,a:Math.random()*6.28}));
+  const step=()=>{if(!document.body.contains(cv))return;if(cv.width!==cv.clientWidth*(devicePixelRatio||1))fit();const W=cv.width,H=cv.height,k=devicePixelRatio||1;g.clearRect(0,0,W,H);
+    P.forEach(p=>{p.a+=.02;
+      if(kind==='fire'){p.x+=Math.sin(p.a)*.0008;p.y-=.0006*p.v;if(p.y<0)p.y=1;const al=.4+.6*Math.abs(Math.sin(p.a*1.7));g.fillStyle=`rgba(230,240,140,${al})`;g.shadowColor='#e6f08c';g.shadowBlur=10*k;g.beginPath();g.arc(p.x*W,p.y*H,1.6*k*p.s,0,7);g.fill();g.shadowBlur=0;return}
+      p.y+=.0016*p.v;p.x+=Math.sin(p.a)*.0012+(kind==='snow'?0:.0008);if(p.y>1.02){p.y=-.03;p.x=Math.random()}if(p.x>1.03)p.x=-.03;
+      const x=p.x*W,y=p.y*H;
+      if(kind==='snow'){g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(x,y,(1.2+1.6*p.s)*k,0,7);g.fill()}
+      else{g.save();g.translate(x,y);g.rotate(p.a);g.fillStyle=kind==='sakura'?'rgba(247,190,205,.95)':'rgba(214,96,40,.9)';g.beginPath();g.ellipse(0,0,4.5*k*p.s,2.6*k*p.s,0,0,7);g.fill();g.restore()}});
+    HFX=requestAnimationFrame(step)};HFX=requestAnimationFrame(step)}
+
+readSetup();homeNav();route();homeCheck();
 window.__jp={matchJP,matchFR,romajiSentence,romaji};
 })();
 </script>

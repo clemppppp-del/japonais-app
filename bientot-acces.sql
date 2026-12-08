@@ -18,7 +18,7 @@ grant select on public.app_settings to anon, authenticated;
 grant update (value) on public.app_settings to authenticated;
 
 -- Fermé au départ : toi seul vois le contenu.
-insert into public.app_settings (key, value) values ('bientot_ouvert', 'false'::jsonb)
+insert into public.app_settings (key, value) values ('bientot_ouvert', 'false'::jsonb), ('accueil_ouvert', 'false'::jsonb)
 on conflict (key) do nothing;
 
 -- Vérification : doit afficher bientot_ouvert | false
