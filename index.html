@@ -168,6 +168,8 @@ details li{margin:3px 0}
 .kcell .genko{width:52px;height:52px;font-size:34px;border-width:1.5px;margin:0;flex:none}
 .kcell div{font-size:12px;line-height:1.35;min-width:0}
 .kcell b{font-size:13px}
+.kunits{margin:8px 0 4px}.kunits button{width:46px}
+.kch{margin:12px 0 8px;font-size:15px}
 .vlist{border-top:1px solid var(--line)}
 .vrow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;padding:10px 4px;border-bottom:1px solid var(--line);align-items:center}
 .vrow .w{font-size:19px;line-height:1.5}
@@ -386,6 +388,14 @@ body.hide-tr .tr:not(.shown)::after{content:"";}
           <button class="btn ghost small" id="l-last">Seulement la dernière</button>
         </div>
       </div>
+      <div class="group" id="k-group">
+        <div class="eyebrow">Kanji du cahier : unités</div>
+        <div class="row">
+          <label for="k-from">de</label><select id="k-from"></select>
+          <label for="k-to">à</label><select id="k-to"></select>
+        </div>
+        <p class="hint">Les kanji suivent les unités de ton cahier (1A à 12B), pas les leçons.</p>
+      </div>
       <div class="group">
         <div class="eyebrow">Options</div>
         <div class="row">
@@ -409,7 +419,7 @@ body.hide-tr .tr:not(.shown)::after{content:"";}
 
   <!-- VOCAB -->
   <section id="v-vocab" class="stack" hidden>
-    <figure class="hero"><img src="img/plum.webp" alt="" loading="eager"><figcaption>Hiroshige, <i>Le Jardin des pruniers à Kameido</i>, 1857</figcaption><div class="txt"><span class="kj">言葉</span><h1>Vocabulaire par leçon</h1><p class="lede">Tout le vocabulaire, la grammaire et les kanji de chaque leçon.</p></div></figure>
+    <figure class="hero"><img src="img/plum.webp" alt="" loading="eager"><figcaption>Hiroshige, <i>Le Jardin des pruniers à Kameido</i>, 1857</figcaption><div class="txt"><span class="kj">言葉</span><h1>Vocabulaire par leçon</h1><p class="lede">Tout le vocabulaire et la grammaire de chaque leçon, et les kanji de ton cahier par unité.</p></div></figure>
     <div class="lessons" id="v-lessons"></div>
     <div class="row">
       <input class="search" id="v-search" type="search" placeholder="Chercher un mot (français, kana, romaji)…" autocomplete="off">
@@ -443,12 +453,14 @@ body.hide-tr .tr:not(.shown)::after{content:"";}
       <label for="g-from">Leçons</label><select id="g-from"></select>
       <label for="g-to">à</label><select id="g-to"></select>
     </div>
+    <div class="row"><label for="gk-from">Kanji : unités</label><select id="gk-from"></select><label for="gk-to">à</label><select id="gk-to"></select></div>
     <div id="g-body" class="stack"></div>
   </section>
   <!-- CONTRÔLE -->
   <section id="v-controle" class="stack" hidden>
     <div class="xhero"><span class="kj">試験</span><div><h1>Contrôles blancs</h1><p class="lede">Quatre examens notés sur 100, ton tableau de maîtrise et la révision de tes erreurs.</p></div></div>
     <div class="row"><label for="x-from">Leçons</label><select id="x-from"></select><label for="x-to">à</label><select id="x-to"></select></div>
+    <div class="row"><label for="xk-from">Contrôle kanji : unités</label><select id="xk-from"></select><label for="xk-to">à</label><select id="xk-to"></select></div>
     <div id="x-body" class="stack"></div>
   </section>
 
@@ -1480,199 +1492,340 @@ const GRAMMAR_RAW = `1|わたしは学生[がくせい]＿。|です|ます,の,
 25|暇[ひま]＿、遊[あそ]びに来[き]てください。|だったら|かったら,くても,だっても|Si tu es libre, viens me voir.
 25|日曜日[にちようび]＿、働[はたら]かなければなりません。|でも|だっても,くても,ても|Même le dimanche, je dois travailler.`;
 
-// leçon|kanji|on|kun|sens
-const KANJI_RAW = `1|人|ジン・ニン|ひと|personne
-1|日|ニチ・ジツ|ひ・か|jour, soleil
-1|本|ホン|もと|livre, origine
-1|学|ガク|まな(ぶ)|étude
-1|生|セイ|い(きる)・う(まれる)|vie, naissance
-1|先|セン|さき|avant, précédent
-1|大|ダイ・タイ|おお(きい)|grand
-1|何|カ|なに・なん|quoi
-2|車|シャ|くるま|voiture
-2|語|ゴ|かた(る)|langue, mot
-2|新|シン|あたら(しい)|nouveau
-2|聞|ブン|き(く)|écouter, entendre
-2|書|ショ|か(く)|écrire
-2|英|エイ|—|Angleterre, excellent
-2|計|ケイ|はか(る)|mesurer
-3|国|コク|くに|pays
-3|会|カイ|あ(う)|rencontrer
-3|社|シャ|やしろ|société, sanctuaire
-3|室|シツ|むろ|salle
-3|円|エン|まる(い)|yen, rond
-3|百|ヒャク|—|cent
-3|千|セン|ち|mille
-3|万|マン|—|dix mille
-3|下|カ・ゲ|した・さ(がる)|dessous
-4|時|ジ|とき|heure, temps
-4|分|フン・ブン|わ(かる)|minute, partager
-4|半|ハン|なか(ば)|moitié
-4|今|コン|いま|maintenant
-4|午|ゴ|—|midi
-4|月|ゲツ・ガツ|つき|lune, mois
-4|火|カ|ひ|feu
-4|水|スイ|みず|eau
-4|木|モク|き|arbre
-4|金|キン|かね|or, argent
-4|土|ド|つち|terre
-5|行|コウ|い(く)|aller
-5|来|ライ|く(る)|venir
-5|帰|キ|かえ(る)|rentrer
-5|駅|エキ|—|gare
-5|電|デン|—|électricité
-5|年|ネン|とし|année
-5|週|シュウ|—|semaine
-5|友|ユウ|とも|ami
-6|食|ショク|た(べる)|manger
-6|飲|イン|の(む)|boire
-6|見|ケン|み(る)|voir
-6|読|ドク|よ(む)|lire
-6|買|バイ|か(う)|acheter
-6|肉|ニク|—|viande
-6|魚|ギョ|さかな|poisson
-6|茶|チャ|—|thé
-7|切|セツ|き(る)|couper
-7|送|ソウ|おく(る)|envoyer
-7|教|キョウ|おし(える)|enseigner
-7|習|シュウ|なら(う)|apprendre
-7|父|フ|ちち|père
-7|母|ボ|はは|mère
-7|花|カ|はな|fleur
-7|手|シュ|て|main
-8|高|コウ|たか(い)|haut, cher
-8|安|アン|やす(い)|bon marché, paisible
-8|小|ショウ|ちい(さい)|petit
-8|山|サン|やま|montagne
-8|白|ハク|しろ(い)|blanc
-8|赤|セキ|あか(い)|rouge
-8|青|セイ|あお(い)|bleu
-8|黒|コク|くろ(い)|noir
-9|好|コウ|す(き)|aimer
-9|字|ジ|—|caractère
-9|楽|ガク・ラク|たの(しい)|plaisir, musique
-9|音|オン|おと|son
-9|歌|カ|うた|chanson
-9|子|シ|こ|enfant
-9|少|ショウ|すこ(し)|peu
-9|早|ソウ|はや(い)|tôt
-10|男|ダン|おとこ|homme
-10|女|ジョ|おんな|femme
-10|上|ジョウ|うえ|dessus
-10|中|チュウ|なか|dedans, milieu
-10|外|ガイ|そと|dehors
-10|右|ウ|みぎ|droite
-10|左|サ|ひだり|gauche
-10|近|キン|ちか(い)|proche
-11|一|イチ|ひと(つ)|un
-11|二|ニ|ふた(つ)|deux
-11|三|サン|みっ(つ)|trois
-11|兄|キョウ|あに|grand frère
-11|姉|シ|あね|grande sœur
-11|弟|ダイ・テイ|おとうと|petit frère
-11|妹|マイ|いもうと|petite sœur
-11|間|カン|あいだ|intervalle
-12|春|シュン|はる|printemps
-12|夏|カ|なつ|été
-12|秋|シュウ|あき|automne
-12|冬|トウ|ふゆ|hiver
-12|天|テン|あめ|ciel
-12|気|キ|—|esprit, air
-12|雨|ウ|あめ|pluie
-12|雪|セツ|ゆき|neige
-12|海|カイ|うみ|mer
-13|遊|ユウ|あそ(ぶ)|jouer
-13|泳|エイ|およ(ぐ)|nager
-13|広|コウ|ひろ(い)|large
-13|川|セン|かわ|rivière
-13|物|ブツ・モツ|もの|chose
-13|末|マツ|すえ|fin
-13|正|セイ・ショウ|ただ(しい)|correct
-14|待|タイ|ま(つ)|attendre
-14|持|ジ|も(つ)|tenir, porter
-14|話|ワ|はな(す)|parler
-14|使|シ|つか(う)|utiliser
-14|立|リツ|た(つ)|se lever
-14|入|ニュウ|はい(る)|entrer
-14|出|シュツ|で(る)|sortir
-14|名|メイ|な|nom
-15|作|サク|つく(る)|fabriquer
-15|売|バイ|う(る)|vendre
-15|知|チ|し(る)|savoir
-15|住|ジュウ|す(む)|habiter
-15|服|フク|—|vêtement
-15|市|シ|いち|ville, marché
-15|校|コウ|—|école
-16|乗|ジョウ|の(る)|monter dans
-16|長|チョウ|なが(い)|long, chef
-16|明|メイ|あか(るい)|clair
-16|体|タイ|からだ|corps
-16|目|モク|め|œil
-16|耳|ジ|みみ|oreille
-16|口|コウ|くち|bouche
-16|足|ソク|あし|pied, suffire
-17|忘|ボウ|わす(れる)|oublier
-17|払|フツ|はら(う)|payer
-17|返|ヘン|かえ(す)|rendre
-17|薬|ヤク|くすり|médicament
-17|病|ビョウ|やまい|maladie
-17|熱|ネツ|あつ(い)|fièvre, chaleur
-17|心|シン|こころ|cœur
-18|洗|セン|あら(う)|laver
-18|集|シュウ|あつ(める)|rassembler
-18|運|ウン|はこ(ぶ)|transporter
-18|転|テン|ころ(ぶ)|tourner, rouler
-18|予|ヨ|—|à l'avance
-18|現|ゲン|あらわ(れる)|présent, réel
-18|動|ドウ|うご(く)|bouger
-19|登|トウ|のぼ(る)|grimper
-19|泊|ハク|と(まる)|séjourner
-19|練|レン|ね(る)|s'exercer
-19|強|キョウ|つよ(い)|fort
-19|弱|ジャク|よわ(い)|faible
-19|度|ド|たび|fois, degré
-20|要|ヨウ|い(る)|nécessaire
-20|調|チョウ|しら(べる)|examiner
-20|直|チョク|なお(す)|réparer, direct
-20|修|シュウ|おさ(める)|réparer, étudier
-20|僕|ボク|—|je (masculin)
-20|葉|ヨウ|は|feuille
-21|思|シ|おも(う)|penser
-21|言|ゲン|い(う)|dire
-21|勝|ショウ|か(つ)|gagner
-21|負|フ|ま(ける)|perdre
-21|通|ツウ|かよ(う)|passer, circuler
-21|夢|ム|ゆめ|rêve
-21|意|イ|—|intention, sens
-21|最|サイ|もっと(も)|le plus
-22|着|チャク|き(る)・つ(く)|porter, arriver
-22|帽|ボウ|—|chapeau
-22|都|ト|みやこ|capitale
-22|合|ゴウ|あ(う)|s'accorder
-22|家|カ|いえ|maison
-22|和|ワ|—|Japon, harmonie
-22|室|シツ|むろ|salle
-23|道|ドウ|みち|chemin
-23|歩|ホ|ある(く)|marcher
-23|渡|ト|わた(る)|traverser
-23|曲|キョク|ま(がる)|tourner, morceau
-23|角|カク|かど|coin, angle
-23|橋|キョウ|はし|pont
-23|建|ケン|た(てる)|construire
-23|信|シン|—|croire, signal
-24|紹|ショウ|—|présenter
-24|案|アン|—|plan, proposition
-24|内|ナイ|うち|intérieur
-24|説|セツ|と(く)|expliquer
-24|準|ジュン|—|standard, préparer
-24|全|ゼン|すべ(て)|tout
-24|自|ジ|みずか(ら)|soi-même
-25|考|コウ|かんが(える)|réfléchir
-25|田|デン|た|rizière
-25|億|オク|—|cent millions
-25|勤|キン|つと(める)|travailler
-25|館|カン|—|bâtiment, salle
-25|世|セ|よ|monde, génération`;
+// Kanji du cahier (Units 1A–12B) : #unité, kanji|on|kun|sens, =mot|lecture(s)|sens
+const KC_RAW = `#1A
+日|ニチ|ひ・か|jour, soleil
+月|ゲツ・ガツ|つき|mois, lune
+火|カ|ひ|feu
+水|スイ|みず|eau
+木|モク|き|arbre, bois
+=日よう日|にちようび|dimanche
+=月よう日|げつようび|lundi
+=火よう日|かようび|mardi
+=水よう日|すいようび|mercredi
+=木よう日|もくようび|jeudi
+=水|みず|eau
+=木|き|arbre
+=月|つき|lune
+#1B
+金|キン|かね|or, argent (monnaie)
+土|ド|つち|terre, sol
+山|サン|やま|montagne
+川|—|かわ|rivière
+田|—|た|rizière
+=金よう日|きんようび|vendredi
+=土よう日|どようび|samedi
+=ふじ山|ふじさん|le mont Fuji
+=山川さん|やまかわさん|M. ou Mme Yamakawa
+=山田さん|やまださん|M. ou Mme Yamada
+=山|やま|montagne
+=川|かわ|rivière
+=お金|おかね|argent (monnaie)
+#2A
+一|イチ|ひと(つ)|un
+二|ニ|ふた(つ)|deux
+三|サン|みっ(つ)|trois
+四|シ|よん・よっ(つ)|quatre
+五|ゴ|いつ(つ)|cinq
+六|ロク|むっ(つ)|six
+七|シチ|なな・なな(つ)|sept
+=一月二日|いちがつふつか|le 2 janvier
+=三月四日|さんがつよっか|le 4 mars
+=五月六日|ごがつむいか|le 6 mai
+=七月一日|しちがつついたち|le 1er juillet
+=一つ|ひとつ|un (objet)
+=二つ|ふたつ|deux (objets)
+=三つ|みっつ|trois (objets)
+=四つ|よっつ|quatre (objets)
+=五つ|いつつ|cinq (objets)
+=六つ|むっつ|six (objets)
+=七つ|ななつ|sept (objets)
+#2B
+八|ハチ|やっ(つ)|huit
+九|キュウ・ク|ここの(つ)|neuf
+十|ジュウ|とお|dix
+百|ヒャク|—|cent
+千|セン|—|mille
+万|マン|—|dix mille
+円|エン|—|yen, cercle
+=八月九日|はちがつここのか|le 9 août
+=九月十日|くがつとおか|le 10 septembre
+=三百|さんびゃく|trois cents
+=六百|ろっぴゃく|six cents
+=九万円|きゅうまんえん|90 000 yens
+=八千円|はっせんえん|8 000 yens
+=八つ|やっつ|huit (objets)
+=九つ|ここのつ|neuf (objets)
+=百円|ひゃくえん|100 yens
+=千円|せんえん|1 000 yens
+=一万円|いちまんえん|10 000 yens
+#3A
+学|ガク|まな(ぶ)|étude, science
+生|セイ|い(きる)|vie, naître
+先|セン|さき|avant, précédent
+会|カイ|あ(う)|rencontrer, réunion
+社|シャ|—|société, sanctuaire
+員|イン|—|membre, employé
+=学生|がくせい|étudiant
+=先生|せんせい|professeur
+=先月|せんげつ|le mois dernier
+=会社|かいしゃ|entreprise
+=ぎんこう員|ぎんこういん|employé de banque
+=会社員|かいしゃいん|employé de bureau
+#3B
+医|イ|—|médecine
+者|シャ|もの|personne (qui fait)
+本|ホン|もと|livre, origine
+中|チュウ|なか|milieu, dedans
+国|コク|くに|pays
+人|ジン・ニン|ひと|personne, être humain
+=医者|いしゃ|médecin
+=日本|にほん|Japon
+=中川さん|なかがわさん|M. ou Mme Nakagawa
+=中国|ちゅうごく|Chine
+=日本人|にほんじん|Japonais (personne)
+=本|ほん|livre
+=人|ひと|personne
+=中国人|ちゅうごくじん|Chinois (personne)
+#4A
+今|コン|いま|maintenant
+朝|チョウ|あさ|matin
+昼|チュウ|ひる|midi, journée
+晩|バン|—|soir
+時|ジ|とき|heure, moment
+分|フン・ブン|わ(かる)|minute, comprendre
+半|ハン|なか(ば)|moitié, demi
+=今月|こんげつ|ce mois-ci
+=今年|ことし|cette année
+=今日|きょう|aujourd’hui
+=今朝|けさ|ce matin
+=今晩|こんばん|ce soir
+=四時|よじ|4 heures
+=五分|ごふん|5 minutes
+=十分|じゅっぷん,じっぷん|10 minutes
+=九時半|くじはん|9 h 30
+=今|いま|maintenant
+=朝|あさ|matin
+=昼|ひる|midi, journée
+=晩|ばん|soir
+#4B
+午|ゴ|—|midi (dans 午前, 午後)
+前|ゼン|まえ|avant, devant
+後|ゴ|うし(ろ)・あと|après, derrière
+休|キュウ|やす(む)|se reposer
+毎|マイ|—|chaque
+何|—|なに・なん|quoi, combien
+=午前|ごぜん|le matin (a.m.)
+=午後|ごご|l’après-midi (p.m.)
+=後ろ|うしろ|derrière
+=休み|やすみ|congé, repos
+=毎日|まいにち|tous les jours
+=毎月|まいつき,まいげつ|tous les mois
+=毎年|まいとし,まいねん|tous les ans
+=何時|なんじ|quelle heure
+=何月何日|なんがつなんにち|quelle date
+=前|まえ|devant, avant
+=毎朝|まいあさ|tous les matins
+#5A
+行|コウ|い(く)|aller
+来|ライ|く(る)・き(ます)|venir
+校|コウ|—|école
+週|シュウ|—|semaine
+去|キョ|さ(る)|partir, passé
+年|ネン|とし|année
+=行きます|いきます|aller
+=銀行|ぎんこう|banque
+=来ます|きます|venir
+=来月|らいげつ|le mois prochain
+=学校|がっこう|école
+=先週|せんしゅう|la semaine dernière
+=今週|こんしゅう|cette semaine
+=来週|らいしゅう|la semaine prochaine
+=去年|きょねん|l’année dernière
+=来年|らいねん|l’année prochaine
+=毎週|まいしゅう|toutes les semaines
+#5B
+駅|エキ|—|gare
+電|デン|—|électricité
+車|シャ|くるま|voiture
+自|ジ|—|soi-même
+転|テン|—|tourner, rouler
+=駅|えき|gare
+=電車|でんしゃ|train
+=自転車|じてんしゃ|vélo
+=車|くるま|voiture
+#6A
+高|コウ|たか(い)|haut, cher
+安|アン|やす(い)|bon marché
+大|ダイ|おお(きい)|grand
+小|ショウ|ちい(さい)|petit
+=高い|たかい|cher, haut
+=安い|やすい|bon marché
+=大きい|おおきい|grand
+=大学|だいがく|université
+=小さい|ちいさい|petit
+#6B
+新|シン|あたら(しい)|nouveau
+古|コ|ふる(い)|vieux, ancien
+青|セイ|あお(い)|bleu
+白|ハク|しろ(い)|blanc
+赤|セキ|あか(い)|rouge
+黒|コク|くろ(い)|noir
+=新しい|あたらしい|nouveau
+=新聞|しんぶん|journal
+=古い|ふるい|vieux (objet)
+=青い|あおい|bleu
+=白い|しろい|blanc
+=赤い|あかい|rouge
+=黒い|くろい|noir
+#7A
+上|ジョウ|うえ|dessus, en haut
+下|カ・ゲ|した|dessous, en bas
+父|フ|ちち|père
+母|ボ|はは|mère
+子|シ|こ|enfant
+手|シュ|て|main
+好|コウ|す(き)|aimer
+=お父さん|おとうさん|père (de quelqu’un)
+=お母さん|おかあさん|mère (de quelqu’un)
+=子ども|こども|enfant
+=上手|じょうず|doué
+=下手|へた|pas doué
+=好き|すき|aimer, aimé
+=父|ちち|mon père
+=母|はは|ma mère
+=上|うえ|dessus
+=下|した|dessous
+=手|て|main
+#7B
+主|シュ|ぬし|maître, principal
+肉|ニク|—|viande
+魚|ギョ|さかな|poisson
+食|ショク|た(べる)|manger
+飲|イン|の(む)|boire
+物|ブツ・モツ|もの|chose, objet
+=主人|しゅじん|mon mari
+=食べます|たべます|manger
+=飲みます|のみます|boire
+=食べ物|たべもの|nourriture
+=飲み物|のみもの|boisson
+=肉|にく|viande
+=魚|さかな|poisson
+#8A
+近|キン|ちか(い)|proche
+間|カン|あいだ|intervalle, entre
+右|ウ・ユウ|みぎ|droite
+左|サ|ひだり|gauche
+=近く|ちかく|près de, à côté
+=時間|じかん|temps, durée
+=近い|ちかい|proche
+=右|みぎ|droite
+=左|ひだり|gauche
+#8B
+外|ガイ|そと|dehors, étranger
+男|ダン|おとこ|homme
+女|ジョ|おんな|femme
+犬|ケン|いぬ|chien
+=外国人|がいこくじん|étranger (personne)
+=男の人|おとこのひと|homme
+=男の子|おとこのこ|garçon
+=女の人|おんなのひと|femme
+=女の子|おんなのこ|fille
+=白い犬|しろいいぬ|chien blanc
+=犬|いぬ|chien
+=外国|がいこく|pays étranger
+#9A
+書|ショ|か(く)|écrire
+聞|ブン|き(く)|écouter, entendre
+読|ドク|よ(む)|lire
+見|ケン|み(る)|voir, regarder
+話|ワ|はな(す)|parler
+=書きます|かきます|écrire
+=辞書|じしょ|dictionnaire
+=聞きます|ききます|écouter
+=読みます|よみます|lire
+=見ます|みます|voir, regarder
+=話します|はなします|parler
+=電話|でんわ|téléphone
+#9B
+買|バイ|か(う)|acheter
+起|キ|お(きる)|se réveiller, se lever
+帰|キ|かえ(る)|rentrer
+友|ユウ|とも|ami
+達|タツ|—|pluriel (dans 友達)
+=買います|かいます|acheter
+=起きます|おきます|se lever
+=帰ります|かえります|rentrer
+=友達|ともだち|ami
+#10A
+茶|チャ・サ|—|thé
+酒|シュ|さけ|alcool, saké
+写|シャ|うつ(す)|copier, photographier
+真|シン|ま|vrai
+紙|シ|かみ|papier
+=お茶|おちゃ|thé
+=お酒|おさけ|alcool, saké
+=写真|しゃしん|photo
+=手紙|てがみ|lettre
+=紙|かみ|papier
+#10B
+映|エイ|うつ(る)|refléter, projeter
+画|ガ・カク|—|image, dessin
+店|テン|みせ|magasin
+英|エイ|—|Angleterre, excellent
+語|ゴ|かた(る)|langue, mot
+=映画|えいが|film
+=英語|えいご|anglais
+=中国語|ちゅうごくご|chinois (langue)
+=店|みせ|magasin
+=日本語|にほんご|japonais (langue)
+#11A
+送|ソウ|おく(る)|envoyer
+切|セツ|き(る)|couper
+貸|タイ|か(す)|prêter
+借|シャク|か(りる)|emprunter
+旅|リョ|たび|voyage
+=送ります|おくります|envoyer
+=切ります|きります|couper
+=切手|きって|timbre
+=貸します|かします|prêter
+=借ります|かります|emprunter
+=旅行|りょこう|voyage
+#11B
+教|キョウ|おし(える)|enseigner
+習|シュウ|なら(う)|apprendre (avec qqn)
+勉|ベン|—|effort
+強|キョウ|つよ(い)|fort
+花|カ|はな|fleur
+=教えます|おしえます|enseigner
+=習います|ならいます|apprendre
+=勉強|べんきょう|études
+=勉強します|べんきょうします|étudier
+=お花見|おはなみ|contempler les cerisiers
+=花|はな|fleur
+#12A
+歩|ホ|ある(く)|marcher
+待|タイ|ま(つ)|attendre
+立|リツ|た(つ)|être debout
+止|シ|と(まる)・と(める)|arrêter
+雨|ウ|あめ|pluie
+=歩きます|あるきます|marcher
+=散歩|さんぽ|promenade
+=待ちます|まちます|attendre
+=立ちます|たちます|se lever, être debout
+=止めます|とめます|arrêter (qqch)
+=雨|あめ|pluie
+#12B
+入|ニュウ|はい(る)・い(れる)|entrer
+出|シュツ|で(る)・だ(す)|sortir
+売|バイ|う(る)|vendre
+使|シ|つか(う)|utiliser
+作|サク|つく(る)|fabriquer, faire
+=入ります|はいります|entrer
+=出ます|でます|sortir
+=売ります|うります|vendre
+=使います|つかいます|utiliser
+=作ります|つくります|fabriquer, faire`;
 
 const TEXTS = [
 {l:1,t:"Présentation",jp:"はじめまして。わたしはクレアです。フランス人[じん]です。学生[がくせい]です。さくら大学[だいがく]の学生[がくせい]です。どうぞよろしく。",fr:"Enchantée. Je m'appelle Claire. Je suis française. Je suis étudiante, à l'université Sakura. Ravie de vous connaître."},
@@ -1716,10 +1869,24 @@ const VOCAB=[];
 Object.keys(VOCAB_RAW).forEach(l=>VOCAB_RAW[l].trim().split('\n').forEach((ln,i)=>{const [kana,kanji,fr]=ln.split('|');VOCAB.push({id:'v'+l+'-'+i,l:+l,kana,kanji:kanji||'',fr})}));
 const parseItems=(raw,p)=>raw.trim().split('\n').map((ln,i)=>{const [l,s,a,d,fr,alt]=ln.split('|');return{id:p+i,l:+l,s,a,d:d.split(','),fr,alt:alt?alt.split(','):[]}});
 const PART=parseItems(PARTICLES_RAW,'p'), GRAM=parseItems(GRAMMAR_RAW,'g');
-const KANJI=KANJI_RAW.trim().split('\n').map((ln,i)=>{const [l,k,on,kun,fr]=ln.split('|');return{id:'k'+i,l:+l,k,on,kun,fr}});
 TEXTS.forEach((t,i)=>t.id='t'+i);
 const HAS_KANJI=/[㐀-鿿々]/;
-const VK=VOCAB.filter(v=>v.kanji&&HAS_KANJI.test(v.kanji)&&!v.kanji.includes('～'));
+const KANJI=[],KW=[],UNITS=[];
+{let u=0,lab='';KC_RAW.trim().split('\n').forEach(ln=>{
+  if(ln[0]==='#'){u++;lab=ln.slice(1);UNITS.push(lab);return}
+  if(ln[0]==='='){const [kanji,kana,fr]=ln.slice(1).split('|'),ks=kana.split(',');KW.push({id:'kw_'+kanji,l:u,u:lab,kanji,kana:ks[0],alts:ks,fr});return}
+  const [k,on,kun,fr]=ln.split('|');KANJI.push({id:'kc_'+k,l:u,u:lab,k,on,kun,fr});
+})}
+const NU=UNITS.length,KUNIT={};KANJI.forEach(k=>KUNIT[k.k]=k.l);
+const uLab=i=>UNITS[i-1]||'';
+/* mots à lire : ceux du cahier, puis ceux du Minna no Nihongo écrits seulement avec des kanji du cahier */
+const VK=(()=>{const out=[],by={};
+  const add=w=>{const o=by[w.kanji];if(o){w.alts.forEach(a=>{if(!o.alts.includes(a))o.alts.push(a)});return}by[w.kanji]=w;out.push(w)};
+  KW.forEach(add);
+  VOCAB.forEach(v=>{if(!v.kanji||v.kanji.includes('～')||v.kana.includes('～')||!HAS_KANJI.test(v.kanji))return;
+    const ks=[...v.kanji].filter(c=>HAS_KANJI.test(c));if(!ks.every(c=>KUNIT[c]))return;
+    const l=Math.max(...ks.map(c=>KUNIT[c]));add({id:v.id,l,u:uLab(l),kanji:v.kanji,kana:v.kana,alts:[v.kana],fr:v.fr})});
+  return out})();
 
 /* ---------- furigana / romaji ---------- */
 const RUBY_RE=/([㐀-鿿々〆ヶ]+)\[([^\]]+)\]/g;
@@ -1814,7 +1981,7 @@ function record(key,ok){const s=stats[key]||{ok:0,ko:0};ok?s.ok++:s.ko++;s.r=ok?
 function weight(key){const s=stats[key];if(!s)return 1.3;return Math.min(8,Math.max(.25,1+2.5*s.ko-.6*s.ok))}
 
 /* ---------- réglages globaux ---------- */
-let prefs=Object.assign({furi:true,romaji:false,tr:true,from:1,to:5,n:20,dir:'mix',prio:true,topics:['part','vocab','gram'],types:['trou','libre'],vl:1,mask:'none',rmode:'texts',rfrom:1,rto:25},store.get('prefs',{}));
+let prefs=Object.assign({furi:true,romaji:false,tr:true,from:1,to:5,n:20,dir:'mix',prio:true,topics:['part','vocab','gram'],types:['trou','libre'],vl:1,mask:'none',rmode:'texts',rfrom:1,rto:25,kfrom:1,kto:24,ku:1},store.get('prefs',{}));
 const savePrefs=()=>store.set('prefs',prefs);
 function applyToggles(){
   document.body.classList.toggle('no-furi',!prefs.furi);
@@ -1886,6 +2053,13 @@ const FX=(()=>{
 })();
 
 /* ---------- QUIZ : réglages ---------- */
+const KSEL=[['#k-from','#k-to'],['#gk-from','#gk-to'],['#xk-from','#xk-to']];
+function fillUnitSelect(sel,val){sel.innerHTML=UNITS.map((u,i)=>`<option value="${i+1}">Unité ${u}</option>`).join('');sel.value=val}
+function syncK(){KSEL.forEach(([a,b])=>{$(a).value=prefs.kfrom;$(b).value=prefs.kto})}
+function setK(f,t){if(f>t)[f,t]=[t,f];prefs.kfrom=f;prefs.kto=t;savePrefs();syncK()}
+prefs.kfrom=Math.min(Math.max(+prefs.kfrom||1,1),NU);prefs.kto=Math.min(Math.max(+prefs.kto||NU,1),NU);
+KSEL.forEach(([a,b])=>{fillUnitSelect($(a),prefs.kfrom);fillUnitSelect($(b),prefs.kto);[a,b].forEach(s=>$(s).addEventListener('change',()=>setK(+$(a).value,+$(b).value)))});
+const inKR=x=>x.l>=prefs.kfrom&&x.l<=prefs.kto;
 function fillLessonSelect(sel,val){sel.innerHTML='';for(let i=1;i<=NL;i++){const o=document.createElement('option');o.value=i;o.textContent='Leçon '+i;sel.appendChild(o)}sel.value=val}
 fillLessonSelect($('#l-from'),prefs.from);fillLessonSelect($('#l-to'),prefs.to);
 const topicIds={part:'#t-part',vocab:'#t-vocab',gram:'#t-gram',kanji:'#t-kanji'}, typeIds={trou:'#y-trou',libre:'#y-libre'};
@@ -1897,11 +2071,13 @@ function readSetup(){
   prefs.from=from;prefs.to=to;prefs.n=+$('#q-n').value;prefs.dir=$('#q-dir').value;prefs.prio=$('#q-prio').checked;
   prefs.topics=Object.keys(topicIds).filter(k=>$(topicIds[k]).checked);
   prefs.types=Object.keys(typeIds).filter(k=>$(typeIds[k]).checked);
+  {let f=+$('#k-from').value,t=+$('#k-to').value;if(f>t)[f,t]=[t,f];prefs.kfrom=f;prefs.kto=t;syncK()}
+  $('#k-group').hidden=!prefs.topics.includes('kanji');
   savePrefs();
   const pools=buildPools(prefs);const total=Object.values(pools).reduce((a,p)=>a+p.length,0);
   const ok=prefs.topics.length&&prefs.types.length&&total>0;
   $('#q-start').disabled=!ok;
-  $('#q-avail').textContent=!prefs.topics.length?'Coche au moins un thème.':!prefs.types.length?'Coche au moins un type de question.':total+' questions possibles sur les leçons '+from+' à '+to+'.';
+  $('#q-avail').textContent=!prefs.topics.length?'Coche au moins un thème.':!prefs.types.length?'Coche au moins un type de question.':total+' questions possibles'+(prefs.topics.some(t=>t!=='kanji')?' sur les leçons '+from+' à '+to:'')+(prefs.topics.includes('kanji')?(prefs.topics.length>1?' et':'')+' sur les kanji des unités '+uLab(prefs.kfrom)+' à '+uLab(prefs.kto):'')+'.';
 }
 $$('#q-setup input, #q-setup select').forEach(el=>el.addEventListener('change',readSetup));
 $('#l-last').onclick=()=>{const t=+$('#l-to').value;$('#l-from').value=t;readSetup()};
@@ -1914,8 +2090,9 @@ function buildPools(c){
   if(c.topics.includes('vocab'))add('vocab',VOCAB,(it,t)=>({kind:'vocab',t,it,key:it.id+':'+t}));
   if(c.topics.includes('kanji')){
     P.kanji=[];
-    VK.filter(inR).forEach(it=>c.types.forEach(t=>P.kanji.push({kind:'kread',t,it,key:it.id+':kr:'+t})));
-    if(c.types.includes('trou'))KANJI.filter(inR).forEach(it=>P.kanji.push({kind:'kmean',t:'trou',it,key:it.id+':km'}));
+    const inK=x=>x.l>=(c.kfrom||1)&&x.l<=(c.kto||NU);
+    VK.filter(inK).forEach(it=>c.types.forEach(t=>P.kanji.push({kind:'kread',t,it,key:it.id+':kr:'+t})));
+    if(c.types.includes('trou'))KANJI.filter(inK).forEach(it=>P.kanji.push({kind:'kmean',t:'trou',it,key:it.id+':km'}));
   }
   Object.keys(P).forEach(k=>{if(!P[k].length)delete P[k]});
   return P;
@@ -1958,7 +2135,7 @@ function showQ(){
   $('#q-count').textContent=(Q.i+1)+' / '+Q.qs.length;
   paintStreak();
   const card=$('#q-card'),it=q.it;
-  const tag=`<div class="tag">${KIND_LABEL[q.kind]} · <span class="k">第${it.l}課</span> leçon ${it.l} · ${q.t==='trou'?'texte à trous':'réponse libre'}</div>`;
+  const tag=`<div class="tag">${KIND_LABEL[q.kind]} · ${it.u?`cahier, unité ${it.u}`:`<span class="k">第${it.l}課</span> leçon ${it.l}`} · ${q.t==='trou'?'texte à trous':'réponse libre'}</div>`;
   let h=tag;q.opts=null;
   if(q.kind==='part'||q.kind==='gram'){
     h+=`<div class="prompt">${q.t==='trou'?'Choisis ce qui va dans le trou':'Écris ce qui va dans le trou'}</div>`;
@@ -1976,7 +2153,7 @@ function showQ(){
     }
   }else if(q.kind==='kread'){
     h+=`<div class="prompt">${q.t==='trou'?'Quelle est la lecture ?':'Écris la lecture en hiragana (ou en romaji)'}</div><div class="kword">${esc(it.kanji)}</div><div class="sub">${esc(it.fr)}</div>`;
-    if(q.t==='trou'){const pool=VK.filter(x=>x.id!==it.id&&x.kana!==it.kana&&Math.abs(x.l-it.l)<=3);const ds=[];const seen=new Set([it.kana]);
+    if(q.t==='trou'){const pool=VK.filter(x=>x.id!==it.id&&!it.alts.includes(x.kana)&&Math.abs(x.l-it.l)<=3);const ds=[];const seen=new Set(it.alts);
       for(const x of shuffle(pool)){if(!seen.has(x.kana)){seen.add(x.kana);ds.push(x)}if(ds.length>=3)break}
       q.opts=shuffle([it,...ds]).map(x=>({v:x.kana,html:`<span class="jp">${esc(x.kana)}</span>`,ok:x.kana===it.kana}))}
   }else if(q.kind==='kmean'){
@@ -2021,7 +2198,7 @@ function answerFree(val){
   if(q.kind==='part'||q.kind==='gram'){const c=[it.a,...it.alt];if(it.a==='は')c.push('wa');if(it.a==='へ')c.push('e');ok=matchJP(val,c)}
   else if(q.kind==='vocab'&&q.dir==='jf')ok=matchFR(val,it.fr);
   else if(q.kind==='vocab')ok=matchJP(val,[it.kana,it.kanji]);
-  else if(q.kind==='kread')ok=matchJP(val,[it.kana]);
+  else if(q.kind==='kread')ok=matchJP(val,it.alts);
   $('#q-in').disabled=true;$('#q-form button').disabled=true;
   finish(q,ok,val);
   if(ok)FX.burst($('#q-in'));else FX.shake($('#q-in'));
@@ -2084,6 +2261,14 @@ function ficheHTML(l){
     <ul class="gx">${p.x.map(([jp,fr])=>`<li><div class="jp">${ruby(jp)}</div><div class="romaji">${esc(romajiSentence(jp))}</div><div class="fr tr">${esc(fr)}</div></li>`).join('')}</ul>
     ${p.p?`<div class="gpit"><b>Attention</b> ${esc(p.p)}</div>`:''}</section>`).join('')}</div>`;
 }
+function kcHTML(){
+  const u=Math.min(Math.max(prefs.ku||1,1),NU),kj=KANJI.filter(k=>k.l===u),ws=KW.filter(w=>w.l===u);
+  return `<div class="lessons kunits">${UNITS.map((x,i)=>`<button data-ku="${i+1}" aria-pressed="${i+1===u}" aria-label="Unité ${x}">${x}</button>`).join('')}</div>
+    <h3 class="kch">Unité ${uLab(u)} · ${kj.length} kanji</h3>
+    <div class="kgrid">${kj.map(k=>`<div class="kcell"><div class="genko"><span>${esc(k.k)}</span></div><div><b>${esc(k.fr)}</b><br><span class="jp">on : ${esc(k.on)}</span><br><span class="jp">kun : ${esc(k.kun)}</span></div></div>`).join('')}</div>
+    <div class="vlist">${ws.map(w=>vrow(w)).join('')}</div>
+    <div class="actions" style="margin:10px 0 14px"><button class="btn small" id="v-krev">Réviser les kanji de l’unité ${uLab(u)}</button></div>`;
+}
 function renderVocab(){
   $$('[data-mask]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mask===prefs.mask));
   const q=$('#v-search').value.trim();
@@ -2094,11 +2279,18 @@ function renderVocab(){
     const res=VOCAB.filter(v=>normF(v.fr).includes(nq)&&nq||normJ(v.kana).includes(hq)&&hq||v.kanji&&v.kanji.includes(q)||rq.length>1&&normR(romaji(v.kana)).includes(rq));
     body.innerHTML=`<p class="hint">${res.length} résultat${res.length>1?'s':''} pour « ${esc(q)} »</p><div class="vlist">${res.slice(0,150).map(v=>vrow(v,true)).join('')}</div>`;
   }else{
-    const l=prefs.vl,words=VOCAB.filter(v=>v.l===l),kj=KANJI.filter(k=>k.l===l);
+    const l=prefs.vl,words=VOCAB.filter(v=>v.l===l);
     body.innerHTML=`<div class="lhead"><h2><span class="dai">第${l}課</span>Leçon ${l}</h2><button class="btn small" id="v-rev">Réviser cette leçon</button></div>
+      <details id="v-kc" ${prefs.kcOpen?'open':''}><summary>Kanji du cahier <span class="hint">(unité ${uLab(prefs.ku)})</span></summary>${kcHTML()}</details>
       <details open class="fiche"><summary>Fiche de grammaire <span class="hint">(${(FICHES[l]||[]).length} points)</span></summary>${ficheHTML(l)}</details>
-      <details><summary>Kanji de la leçon (${kj.length})</summary><div class="kgrid">${kj.map(k=>`<div class="kcell"><div class="genko"><span>${esc(k.k)}</span></div><div><b>${esc(k.fr)}</b><br><span class="jp">${esc(k.on)}</span><br><span class="jp">${esc(k.kun)}</span></div></div>`).join('')}</div></details>
       <div><p class="hint" style="margin:0 0 6px">${words.length} mots${prefs.mask!=='none'?' · touche un mot caché pour le révéler':''}</p><div class="vlist">${words.map(v=>vrow(v)).join('')}</div></div>`;
+    $('#v-kc').ontoggle=e=>{prefs.kcOpen=e.target.open;savePrefs()};
+    $$('#v-kc [data-ku]').forEach(b=>b.onclick=()=>{prefs.ku=+b.dataset.ku;savePrefs();renderVocab()});
+    $('#v-krev').onclick=()=>{
+      const u=prefs.ku;prefs.topics=['kanji'];prefs.types=['trou','libre'];setK(u,u);
+      Object.entries(topicIds).forEach(([k,id])=>$(id).checked=k==='kanji');Object.entries(typeIds).forEach(([,id])=>$(id).checked=true);
+      readSetup();location.hash='quiz';setTimeout(()=>$('#q-start').click(),0);
+    };
     $('#v-rev').onclick=()=>{
       prefs.from=prefs.to=l;prefs.topics=['vocab'];prefs.types=['trou','libre'];savePrefs();
       $('#l-from').value=l;$('#l-to').value=l;Object.entries(topicIds).forEach(([k,id])=>$(id).checked=k==='vocab');Object.entries(typeIds).forEach(([,id])=>$(id).checked=true);
@@ -2208,7 +2400,7 @@ function startPaires(){
 function makeQ(inR,kinds){
   const pools={
     jf:()=>VOCAB.filter(v=>inR(v)&&usable(v)),fj:()=>VOCAB.filter(v=>inR(v)&&usable(v)),
-    part:()=>PART.filter(inR),gram:()=>GRAM.filter(inR),kanji:()=>KANJI.filter(inR)};
+    part:()=>PART.filter(inR),gram:()=>GRAM.filter(inR),kanji:()=>KANJI.filter(inKR)};
   const ks=kinds.filter(k=>pools[k]().length);const k=pick(ks),it=pick(pools[k]());
   if(k==='jf')return{key:it.id+':trou',label:'Que signifie ?',prompt:wordHTML(it),opts:shuffle([it,...distractVocab(it,'fr',3)]).map(x=>({html:esc(x.fr),ok:x===it})),sol:vocabSolution(it),it};
   if(k==='fj')return{key:it.id+':trou',label:'En japonais ?',prompt:`<div class="big fr-big">${esc(it.fr)}</div>`,opts:shuffle([it,...distractVocab(it,'kana',3)]).map(x=>({html:`<span class="jp">${esc(x.kanji||x.kana)}</span>${x.kanji?` <small class="hint jp">${esc(x.kana)}</small>`:''}`,ok:x===it})),sol:vocabSolution(it),it};
@@ -2765,7 +2957,7 @@ fillLessonSelect($('#c-from'),prefs.cfrom||1);fillLessonSelect($('#c-to'),prefs.
 let EX=null;
 const EXAMS=[
  {id:'gv',name:'Grammaire et vocabulaire',jp:'文法・語彙',min:30,desc:'Particules dans un texte, choix a / b, phrases à compléter, adjectifs, compteurs, positions, vocabulaire.'},
- {id:'kj',name:'Kanji',jp:'漢字',min:20,desc:'Lire les kanji, trouver leur sens, choisir la bonne écriture.'},
+ {id:'kj',name:'Kanji',jp:'漢字',min:20,desc:'Les kanji de ton cahier (unités choisies) : lecture, sens, bonne écriture.'},
  {id:'ce',name:'Compréhension écrite',jp:'読解',min:25,desc:'Lis des petits textes et des phrases, puis réponds, sans traduction.'},
  {id:'co',name:'Compréhension orale',jp:'聴解',min:20,desc:'Écoute des mots, des phrases et un petit texte lus en japonais.'}
 ];
@@ -2818,7 +3010,7 @@ function buildGV(R){
 function buildKJ(R){
   const vk=poolR(VK,R,6),kj=poolR(KANJI,R,6);
   return [
-   {t:'Lecture',c:'Écris la lecture de ces mots en hiragana (ou en romaji).',pts:30,items:takeN(vk,8).map(it=>inItem(`<div class="kword">${esc(it.kanji)}</div>`,v=>matchJP(v,[it.kana]),vocabSolution(it),it.id+':kr:libre','en hiragana'))},
+   {t:'Lecture',c:'Écris la lecture de ces mots en hiragana (ou en romaji).',pts:30,items:takeN(vk,8).map(it=>inItem(`<div class="kword">${esc(it.kanji)}</div>`,v=>matchJP(v,it.alts),vocabSolution(it),it.id+':kr:libre','en hiragana'))},
    {t:'Bonne lecture',c:'Attention aux sons longs, aux petits っ et aux ゛.',pts:18,items:takeN(vk.filter(x=>readingDistract(x,3).length>=3),6).map(it=>chItem(`<div class="kword">${esc(it.kanji)}</div>`,esc(it.kana),readingDistract(it,3).map(esc),vocabSolution(it),it.id+':kr:trou',{fr:0}))},
    {t:'Sens des kanji',c:'Que signifie ce kanji ? Attention aux kanji qui se ressemblent.',pts:18,items:takeN(kj,8).map(it=>chItem(`<div class="genko"><span>${esc(it.k)}</span></div>`,esc(it.fr),kanjiMeanDistract(it,3).map(esc),`<div class="sol"><span class="jp">${esc(it.k)}</span> — ${esc(it.fr)} <span class="hint jp">· ${esc(it.on)} · ${esc(it.kun)}</span></div>`,it.id+':km',{fr:1}))},
    {t:'Écriture',c:'Choisis la bonne écriture en kanji. Attention aux kanji qui se ressemblent.',pts:18,items:takeN(vk,6).map(it=>{
@@ -2860,7 +3052,7 @@ function kanaVariants(k){
   });
   out.delete(k);return [...out].filter(v=>!/^[っんゃゅょ]/.test(v));
 }
-const LOOK=['人入八','大太犬天','木本休体','日目白百','千午牛','土士王生','右石左','未末','力刀万方','待持特時','間聞問門','語話読説','買貸','先洗','書昼','名各','校交','朝明','東車','近遠道','雨両','円内肉','男田町','子字学','来米','魚黒','山出','上下止','金全会','母毎海','早草','新親','食飲','行待','言計','長帳','花化','水氷','気汽','耳取','少小','友反','休体','住注','使便','着差','知和','服報','強弱','動働','運連','転軽','熱勢','場易','都部','家室','建健','通道','歩走','勤動','館官','世出','曲由','角用','直真','思田','安字','正足','元先','夏夕','秋私','冬終','春森','週遊','習羽','切初','送近'];
+const LOOK=['人入八','大太犬天','木本休体','日目白百','千午牛','土士王生','右石左','未末','力刀万方','待持特時','間聞問門','語話読説','買貸','先洗','書昼','名各','校交','朝明','東車','近遠道','雨両','円内肉','男田町','子字学','来米','魚黒','山出','上下止','金全会','母毎海','早草','新親','食飲','行待','言計','長帳','花化','水氷','気汽','耳取','少小','友反','休体','住注','使便','着差','知和','服報','強弱','動働','運連','転軽','熱勢','場易','都部','家室','建健','通道','歩走','勤動','館官','世出','曲由','角用','直真','思田','安字','正足','元先','夏夕','秋私','冬終','春森','週遊','習羽','切初','送近','主王玉','映英','画面','員貝買','帰掃','教数','勉免','売読','作昨','旅族','達遠','肉内','右左友','見貝','午牛','昼書','借措','茶草','酒洒'];
 function lookAlikes(ch){const s=new Set();LOOK.forEach(g=>{if(g.includes(ch))[...g].forEach(c=>{if(c!==ch)s.add(c)})});return [...s]}
 const frParts=s=>s.split(/[,;\/]/).map(normF).filter(Boolean);
 function frClash(a,b){const A=frParts(a),B=frParts(b);return A.some(x=>B.some(y=>x===y||(x.length>3&&y.length>3&&(x.includes(y)||y.includes(x)))))}
@@ -2878,13 +3070,13 @@ function closeSents(it,pool,n){
   return out;
 }
 function readingDistract(it,n){
-  const valid=new Set(VOCAB.filter(x=>x.kanji===it.kanji).map(x=>x.kana.replace(/～/g,'')));
+  const valid=new Set([...VOCAB.filter(x=>x.kanji===it.kanji).map(x=>x.kana.replace(/～/g,'')),...(it.alts||[])]);
   return takeN(kanaVariants(it.kana).filter(v=>!valid.has(v)),n);
 }
 function writingDistract(it,n){
   const out=new Set(),A=[...it.kanji];
   A.forEach((c,i)=>lookAlikes(c).forEach(d=>out.add(A.slice(0,i).concat(d,A.slice(i+1)).join(''))));
-  const valid=new Set(VOCAB.filter(x=>x.kana===it.kana).map(x=>x.kanji));
+  const valid=new Set([...VOCAB.filter(x=>x.kana===it.kana).map(x=>x.kanji),...VK.filter(x=>x.alts.includes(it.kana)).map(x=>x.kanji)]);
   let r=takeN([...out].filter(v=>!valid.has(v)),n);
   if(r.length<n){const seen=new Set([it.kanji,...r]);for(const x of shuffle(VK.filter(x=>x.kana!==it.kana&&[...x.kanji].some(c=>it.kanji.includes(c))))){if(!seen.has(x.kanji)){seen.add(x.kanji);r.push(x.kanji)}if(r.length>=n)break}}
   if(r.length<n){const seen=new Set([it.kanji,...r]);for(const x of shuffle(VK.filter(x=>x.kana!==it.kana&&Math.abs(x.kanji.length-it.kanji.length)<=1))){if(!seen.has(x.kanji)){seen.add(x.kanji);r.push(x.kanji)}if(r.length>=n)break}}
@@ -2928,7 +3120,7 @@ if(window.speechSynthesis){findVoice();try{speechSynthesis.addEventListener('voi
 function say(t,slow){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';if(jaVoice)u.voice=jaVoice;u.rate=slow?.65:.9;speechSynthesis.speak(u)}
 /* déroulé */
 function startExam(id){
-  const R=xRange(),E=EXAMS.find(x=>x.id===id);
+  const R=id==='kj'?{a:prefs.kfrom,b:prefs.kto,k:1}:xRange(),E=EXAMS.find(x=>x.id===id);
   const secs=({gv:buildGV,kj:buildKJ,ce:buildCE,co:buildCO})[id](R).filter(s=>s.items.length);
   const tot=secs.reduce((a,s)=>a+s.pts,0);const items=[];
   secs.forEach(s=>{s.pts=s.pts*100/tot;s.items.forEach(it=>{it.pts=s.pts/s.items.length;it.sec=s;items.push(it)})});
@@ -2936,7 +3128,7 @@ function startExam(id){
   EX={id,E,R,secs,items,t0:Date.now(),done:false};
   const roman=['I','II','III','IV','V','VI','VII'];let n=0;
   $('#x-body').innerHTML=`<div class="xpaper">
-   <div class="xtop"><div><div class="eyebrow">Contrôle blanc · leçons ${R.a} à ${R.b}</div><h2 class="xtitle">${E.name} <span class="jp">${E.jp}</span></h2><p class="hint" style="margin:0">Noté sur 100 · durée conseillée ${E.min} min · sans aide ni traduction</p></div>
+   <div class="xtop"><div><div class="eyebrow">Contrôle blanc · ${R.k?`cahier, unités ${uLab(R.a)} à ${uLab(R.b)}`:`leçons ${R.a} à ${R.b}`}</div><h2 class="xtitle">${E.name} <span class="jp">${E.jp}</span></h2><p class="hint" style="margin:0">Noté sur 100 · durée conseillée ${E.min} min · sans aide ni traduction</p></div>
     <div class="xclock"><span id="x-time">0:00</span><button class="btn ghost small" id="x-quit">Abandonner</button></div></div>
    ${id==='co'?`<div class="fb ko" id="x-voice" ${window.speechSynthesis?'hidden':''}><div>Ton navigateur ne peut pas lire le japonais à voix haute. Essaie avec Safari ou Chrome.</div></div>`:''}
    ${secs.map((s,si)=>`<section class="xsec"><h3><span>${roman[si]}. ${esc(s.t)}</span><span class="xsp" data-s="${si}">/ ${fmtP(s.pts)}</span></h3><p class="hint">${esc(s.c)}</p>
@@ -2982,7 +3174,7 @@ function submitExam(){
   const score=Math.round(total),secs=EX.secs,dur=Math.round((Date.now()-EX.t0)/60000);
   $$('#x-body .xsp').forEach(e=>{const s=secs[+e.dataset.s];e.textContent=fmtP(secPts.get(s)||0)+' / '+fmtP(s.pts)});
   const key='x'+EX.id,rec=!best[key]||score>best[key];if(rec){best[key]=score;saveBest()}
-  const h=store.get('xhist',[]);h.unshift({id:EX.id,s:score,a:EX.R.a,b:EX.R.b,at:Date.now()});store.set('xhist',h.slice(0,20));
+  const h=store.get('xhist',[]);h.unshift({id:EX.id,s:score,a:EX.R.a,b:EX.R.b,k:EX.R.k?1:0,at:Date.now()});store.set('xhist',h.slice(0,20));
   const st=score>=90?FX.stamp('優','excellent'):score>=70?FX.stamp('良','bien'):score>=50?FX.stamp('可','passable'):FX.stamp('練','à retravailler');
   if(score>=70)setTimeout(()=>FX.petals(3500,40),250);
   $('#x-submit').closest('.actions').innerHTML=`<button class="btn" id="x-again">Refaire ce contrôle</button><button class="btn ghost" id="x-back">Autres contrôles</button>`;
@@ -2996,20 +3188,23 @@ function submitExam(){
 }
 /* erreurs */
 const isErr=s=>!!s&&s.ko>0&&(s.r!=null?s.r<2:s.ko>=s.ok);
-function errorPool(){const P=buildPools({from:1,to:NL,topics:['part','gram','vocab','kanji'],types:['trou','libre']});return Object.values(P).flat().filter(q=>isErr(stats[q.key]))}
+function errorPool(){const P=buildPools({from:1,to:NL,kfrom:1,kto:NU,topics:['part','gram','vocab','kanji'],types:['trou','libre']});return Object.values(P).flat().filter(q=>isErr(stats[q.key]))}
 function updErr(){const n=errorPool().length;['#q-err','#x-err'].forEach(s=>{const b=$(s);if(b){b.textContent=`Réviser mes erreurs (${n})`;b.disabled=!n;b.title=n?'Les questions ratées reviennent jusqu’à ce que tu les réussisses 2 fois de suite.':'Aucune erreur à revoir pour l’instant.'}})}
 function startErrors(){const p=errorPool();if(!p.length){updErr();return}if(location.hash!=='#quiz')location.hash='quiz';setTimeout(()=>{startQuiz(shuffle(p).slice(0,20));scrollTo({top:0})},30)}
 /* maîtrise */
-const MT=[['part','Particules'],['gram','Grammaire'],['vocab','Vocabulaire'],['kanji','Kanji'],['lect','Lecture']];
+const MT=[['part','Particules'],['gram','Grammaire'],['vocab','Vocabulaire'],['lect','Lecture']];
 function mastery(){
   const idx={},M={};
-  [[PART,'part'],[GRAM,'gram'],[VOCAB,'vocab'],[KANJI,'kanji'],[TEXTS,'lect'],[CTEXTS,'part'],[AB,'gram'],[ADJ,'gram']].forEach(([L,t])=>L.forEach(x=>idx[x.id]=[x.l,t]));
+  [[PART,'part'],[GRAM,'gram'],[VOCAB,'vocab'],[TEXTS,'lect'],[CTEXTS,'part'],[AB,'gram'],[ADJ,'gram']].forEach(([L,t])=>L.forEach(x=>idx[x.id]=[x.l,t]));
+  const kidx={};KANJI.forEach(x=>kidx[x.id]=x.l);VK.forEach(x=>kidx[x.id]=x.l);const MK=M._k={};
   for(const k in stats){
     const s=stats[k];if(!s||!(s.ok+s.ko))continue;let id=k,top=null;
+    if(k.includes(':kr:')||k.endsWith(':km')){const u=kidx[k.split(':')[0]];if(!u)continue;const t=k.includes(':kr:')?'read':'mean';
+      const c=(MK[u]||(MK[u]={}))[t]||(MK[u][t]={ok:0,n:0});c.ok+=s.ok;c.n+=s.ok+s.ko;continue}
     if(k.startsWith('x:ec:')||k.startsWith('x:co:')){id=k.slice(5);top='lect'}else if(k.startsWith('c:'))id=k.slice(2);
     id=id.split(':')[0];let m=idx[id];
     if(!m&&/^t[pg]\d+$/.test(id)){m=idx[id.slice(1)];top='lect'}
-    if(!m)continue;const t=k.includes(':kr:')?'kanji':top||m[1];
+    if(!m)continue;const t=top||m[1];
     const row=M[m[0]]||(M[m[0]]={});const c=row[t]||(row[t]={ok:0,n:0});c.ok+=s.ok;c.n+=s.ok+s.ko;
   }
   return M;
@@ -3019,7 +3214,12 @@ function masteryHTML(){
   const M=mastery();let rows='';
   for(let l=1;l<=NL;l++){const r=M[l]||{};const all=Object.values(r).reduce((a,c)=>({ok:a.ok+c.ok,n:a.n+c.n}),{ok:0,n:0});
     rows+=`<tr class="${all.n?'':'empty'}"><th>${l}</th>${MT.map(([k])=>mCell(r[k])).join('')}${mCell(all)}</tr>`}
+  let krows='';const MK=M._k||{};
+  for(let u=1;u<=NU;u++){const r=MK[u]||{};const all=Object.values(r).reduce((a,c)=>({ok:a.ok+c.ok,n:a.n+c.n}),{ok:0,n:0});
+    krows+=`<tr class="${all.n?'':'empty'}"><th>${uLab(u)}</th>${mCell(r.read)}${mCell(r.mean)}${mCell(all)}</tr>`}
   return `<div class="mtable-wrap"><table class="mtable"><thead><tr><th>Leçon</th>${MT.map(([,n])=>`<th>${n}</th>`).join('')}<th>Total</th></tr></thead><tbody>${rows}</tbody></table></div>
+   <h3 class="kch">Kanji du cahier, par unité</h3>
+   <div class="mtable-wrap"><table class="mtable"><thead><tr><th>Unité</th><th>Lecture</th><th>Sens</th><th>Total</th></tr></thead><tbody>${krows}</tbody></table></div>
    <p class="hint mlegend"><span class="m4">85 % et plus</span><span class="m3">70 à 84 %</span><span class="m2">50 à 69 %</span><span class="m1">moins de 50 %</span>Pourcentage de bonnes réponses dans tous les modes.</p>`;
 }
 function renderControle(){
@@ -3027,7 +3227,7 @@ function renderControle(){
   const h=store.get('xhist',[]).slice(0,6),nm=id=>(EXAMS.find(e=>e.id===id)||{}).name||id;
   $('#x-body').innerHTML=`<div class="games">${EXAMS.map(e=>`<button class="gcard" data-x="${e.id}" data-k="${e.jp[0]}"><span class="gk">${e.jp}</span><b>${e.name}</b><span class="hint">${e.desc} · ${e.min} min</span><span class="gbest">${best['x'+e.id]!=null?'Meilleure note : '+best['x'+e.id]+' / 100':''}</span></button>`).join('')}</div>
    <div class="group"><h2>Réviser mes erreurs</h2><p class="hint" style="margin:0 0 8px">Les questions que tu as ratées (quiz, contrôles) reviennent jusqu’à ce que tu les réussisses 2 fois de suite.</p><button class="btn" id="x-err">Réviser mes erreurs</button></div>
-   ${h.length?`<div class="group"><h2>Derniers contrôles</h2><ul class="xsecs">${h.map(x=>`<li><span>${esc(nm(x.id))} · leçons ${x.a}–${x.b} · ${new Date(x.at).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</span><b>${x.s} / 100</b></li>`).join('')}</ul></div>`:''}
+   ${h.length?`<div class="group"><h2>Derniers contrôles</h2><ul class="xsecs">${h.map(x=>`<li><span>${esc(nm(x.id))} · ${x.k?'unités '+uLab(x.a)+'–'+uLab(x.b):'leçons '+x.a+'–'+x.b} · ${new Date(x.at).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</span><b>${x.s} / 100</b></li>`).join('')}</ul></div>`:''}
    <div class="group"><h2>Tableau de maîtrise</h2>${masteryHTML()}</div>`;
   $$('#x-body .gcard').forEach(b=>b.onclick=()=>startExam(b.dataset.x));
   $('#x-err').onclick=startErrors;updErr();
