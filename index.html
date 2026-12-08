@@ -412,6 +412,36 @@ body.hide-tr .tr:not(.shown)::after{content:"";}
 .st-fr{font-size:13px;color:var(--muted)}
 .st-say{position:absolute;right:8px;top:8px;width:34px;height:34px;justify-content:center;padding:0}
 .sitcard .qhead .tg{margin-left:auto}
+.btsec{margin:6px 0 -6px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.sh-sent{display:flex;flex-direction:column;gap:4px}
+.sh-mk{font-size:20px;letter-spacing:.05em}
+.sh-ok{color:var(--matcha)}.sh-ko{color:var(--shu);text-decoration:underline wavy}
+.du-code{display:flex;flex-direction:column;align-items:center;gap:2px}
+.du-code b{font-size:44px;letter-spacing:.25em;font-family:ui-monospace,monospace;color:var(--ai)}
+.du-bars{display:flex;flex-direction:column;gap:8px}
+.du-p{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.du-p .bar{flex:none;height:8px}
+.du-count{font-size:72px;font-weight:800;text-align:center;color:var(--shu);line-height:1}
+textarea.btin{resize:vertical;line-height:1.7}
+.jr-note{display:flex;flex-direction:column;gap:2px;padding:6px 0;border-top:1px solid rgba(0,0,0,.06)}
+.jr-hist{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.jr-day{display:flex;flex-direction:column;gap:2px}
+.jr-day b{text-transform:capitalize}
+.cv-log{display:flex;flex-direction:column;gap:8px;max-height:min(55vh,460px);overflow-y:auto;padding:4px 2px}
+.cv-m{max-width:86%;padding:8px 12px;border-radius:14px;display:flex;flex-direction:column;gap:2px}
+.cv-m .jp{font-size:18px;line-height:1.9}
+.cv-m.npc{align-self:flex-start;background:var(--ai-soft);border-bottom-left-radius:4px}
+.cv-m.me{align-self:flex-end;background:var(--matcha-soft);border-bottom-right-radius:4px}
+.cv-m.tip{align-self:center;max-width:100%;background:var(--card);border:1px dashed var(--gold);font-size:13px}
+.cv-who{font-size:11px;font-weight:700;color:var(--shu)}
+.cv-fr{font-size:12px;color:var(--muted)}
+.pexp{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px;font-size:14.5px;line-height:1.6;color:var(--ink)}
+.pexp p{margin:0}
+.pexp-h{font-weight:700;color:var(--ai)}
+.pexp-s .jp{font-size:17px;line-height:2}.pexp-p{color:var(--shu);background:var(--shu-soft);border-radius:4px;padding:0 3px}
+.pexp-ex{display:flex;flex-direction:column;border-left:3px solid var(--gold);padding-left:10px}
+.pexp-ex .jp{font-size:18px;line-height:2}
+.pexp-d{margin-top:8px}.pexp-d summary{cursor:pointer;font-weight:600}
 </style>
 </head>
 <body>
@@ -2282,6 +2312,166 @@ function wordHTML(v){
   return `<div><div class="big jp">${main}</div><div class="romaji sub">${esc(romaji(v.kana.replace(/～/g,'~')))}</div></div>`;
 }
 function vocabSolution(v){return `<div class="sol"><span class="jp">${esc(v.kanji||v.kana)}</span>${v.kanji?` <span class="jp hint">${esc(v.kana)}</span>`:''} <span class="hint">· ${esc(romaji(v.kana.replace(/～/g,'~')))}</span> — ${esc(v.fr)}</div>`}
+/* ---------- Explications de particules « comme un professeur » ---------- */
+/* Chaque emploi : titre, explication de la règle, exemple original (furigana) */
+const PX={
+ wa:['は : le thème de la phrase','は (prononcé « wa ») annonce <b>de quoi on parle</b>. Tout ce qui suit est une information sur ce thème. C’est la particule de base des phrases « A は B です » : « A, c’est B ».','わたしは学[がく]生[せい]です。','Moi, je suis étudiant(e).'],
+ ga_subj:['が : le sujet mis en avant','が marque le <b>sujet</b> quand on présente une information nouvelle ou qu’on insiste sur « qui / quoi » fait l’action.','あ、バスが来[き]ました。','Ah, le bus arrive.'],
+ ga_qw:['が après un mot interrogatif','Quand le <b>sujet est un mot interrogatif</b> (だれ, 何, どれ, どこ…), il prend toujours が, jamais は : は annonce un thème déjà connu, alors qu’un mot interrogatif est par définition l’inconnu. La réponse reprend aussi が.','だれが来[き]ましたか。……田[た]中[なか]さんが来[き]ました。','Qui est venu ? — C’est M. Tanaka.'],
+ ga_exist:['が avec あります / います','Pour dire qu’une chose <b>existe</b> ou qu’on <b>a</b> quelque chose, la chose prend が : 〜が あります / います. あります et います ne prennent jamais を, car ce ne sont pas des actions faites sur un objet.','時[じ]間[かん]がありません。','Je n’ai pas le temps.'],
+ ga_obj:['が avec 好き, わかる, ほしい, できる…','Ces mots expriment un <b>goût, une capacité, un désir ou une compréhension</b>, pas une action. Ce qu’on aime, comprend, veut ou sait faire prend donc が, et non を : 〜が 好きです, 〜が わかります, 〜が ほしいです, 〜が できます.','わたしは猫[ねこ]が好[す]きです。','J’aime les chats.'],
+ ga_nature:['が pour un phénomène que l’on constate','Pour décrire <b>ce qui se passe</b> sous nos yeux (pluie, vent, neige…), le sujet prend が. On ne fait pas de « thème » : on constate un événement.','雪[ゆき]が降[ふ]っています。','Il neige.'],
+ ga_attr:['〜は 〜が + adjectif','Structure « A は B が adjectif » : A est le thème général, B est <b>la partie ou l’aspect</b> dont on parle. B prend が. Mot à mot : « Quant à A, B est … ».','京[きょう]都[と]はお寺[てら]が多[おお]いです。','À Kyoto, il y a beaucoup de temples.'],
+ ga_rel:['が dans une proposition qui décrit un nom','Quand une petite phrase décrit un nom (« la photo <b>que j’ai prise</b> », « la maison <b>où il habite</b> »), le sujet de cette petite phrase prend が (ou の), jamais は. は est réservé au thème de la phrase entière.','これは母[はは]が作[つく]ったケーキです。','C’est le gâteau que ma mère a fait.'],
+ ga_cond:['が dans la partie « si / quand » (〜たら, 〜と…)','Dans une proposition de condition ou de temps, le sujet prend が, pas は : は ne peut pas vivre à l’intérieur d’une subordonnée.','時[じ]間[かん]があったら、映[えい]画[が]を見[み]ます。','Si j’ai le temps, je regarderai un film.'],
+ ga_kureru:['が avec くれる (quelqu’un fait quelque chose pour moi)','Avec 〜て くれます, la personne qui rend service prend が (ou は) : c’est elle qui agit, et c’est moi qui en profite.','友[とも]達[だち]が手[て]伝[つだ]ってくれました。','Un ami m’a aidé.'],
+ ga_but:['が entre deux phrases : « mais »','Placé après une phrase complète (après です ou ます), が relie deux idées qui s’opposent : « …, mais … ».','この店[みせ]は安[やす]いですが、遠[とお]いです。','Ce magasin est bon marché, mais loin.'],
+ no:['の : relier deux noms','の relie <b>deux noms</b> : le premier précise le second (à qui, de quoi, d’où, quelle organisation). « A の B » = « le B de A ». Le nom principal est toujours le dernier.','日[に]本[ほん]語[ご]の本[ほん]','un livre de japonais'],
+ no_hou:['〜の ほうが : le choix dans une comparaison','Pour dire lequel des deux on choisit, on dit « nom + の ほう が ». の relie le nom à ほう (« le côté de »).','電[でん]車[しゃ]のほうが速[はや]いです。','Le train est plus rapide.'],
+ mo:['も : « aussi »','も remplace は (ou が) pour dire « <b>aussi</b> » : la même information s’applique à un nouvel élément. On ne dit jamais はも.','わたしもフランス人[じん]です。','Moi aussi, je suis français(e).'],
+ ka_q:['か : la question','か à la fin d’une phrase la transforme en <b>question</b>, comme un point d’interrogation oral. L’ordre des mots ne change pas.','これはペンですか。','Est-ce un stylo ?'],
+ ka_or:['〜ですか、〜ですか : « ou bien »','Deux questions à la suite, chacune avec か, demandent de <b>choisir</b> entre deux possibilités.','お茶[ちゃ]ですか、コーヒーですか。','Du thé ou du café ?'],
+ ne:['ね : chercher l’accord','ね à la fin de la phrase demande l’<b>accord de l’autre</b> ou partage une impression : « n’est-ce pas ? », « hein ».','いい天[てん]気[き]ですね。','Il fait beau, hein.'],
+ yo:['よ : apporter une information','よ à la fin de la phrase donne une information que l’autre <b>ne connaît pas encore</b>, ou insiste : « tu sais », « je t’assure ».','この映[えい]画[が]、おもしろいよ。','Ce film est super, tu sais.'],
+ ni_time:['に : un moment précis','に se met après un <b>moment précis</b> : une heure, une date, un jour de la semaine, « avant ~ ». Mais pas après les mots relatifs (きょう, あした, 毎朝…).','７時[じ]に起[お]きます。','Je me lève à 7 h.'],
+ ni_freq:['に : « par » (fréquence)','« Période + に + nombre de fois » : に indique la période dans laquelle on compte. 1週間に2回 = deux fois <b>par</b> semaine.','１日[にち]に３回[かい]薬[くすり]を飲[の]みます。','Je prends le médicament trois fois par jour.'],
+ ni_to:['に : la personne qui reçoit','Avec les verbes où quelque chose <b>va vers quelqu’un</b> (あげる, 送る, 貸す, 教える, 電話する, 書く), la personne qui reçoit prend に.','先[せん]生[せい]に手[て]紙[がみ]を書[か]きます。','J’écris une lettre au professeur.'],
+ ni_from:['に : la personne de qui l’on reçoit','Avec もらう, 借りる, 習う, et 〜て もらう, に marque la personne <b>de qui vient</b> la chose ou le service. (から est aussi possible avec もらう, 借りる, 習う.)','友[とも]達[だち]に辞[じ]書[しょ]を借[か]りました。','J’ai emprunté un dictionnaire à un ami.'],
+ ni_purpose:['に : le but d’un déplacement','« Verbe (forme ます sans ます) ou nom d’activité + に + 行く / 来る / 帰る » : に indique <b>pour quoi faire</b> on se déplace.','デパートへ靴[くつ]を買[か]いに行[い]きます。','Je vais au grand magasin acheter des chaussures.'],
+ ni_naru:['に + なる : devenir','Avec なる (devenir), le résultat prend に après un nom ou un adjectif en な : 先生に なる, 25歳に なる, 元気に なる. (Adjectif en い : 〜く なる.)','来[らい]年[ねん]、大[だい]学[がく]生[せい]になります。','L’an prochain, je deviens étudiant(e).'],
+ ni_tsuite:['〜に ついて : au sujet de','« Nom + に ついて » = <b>à propos de, au sujet de</b>. C’est une expression figée : toujours に.','日[に]本[ほん]の文[ぶん]化[か]について話[はな]します。','Je parle de la culture japonaise.'],
+ ni_live:['に + 住んで います','Avec 住む (habiter), le lieu prend に : on indique <b>où l’on se trouve</b> de façon durable, pas le lieu d’une action. On dit donc 東京に 住んで います, jamais で.','パリに住[す]んでいます。','J’habite à Paris.'],
+ ni_exist:['に : l’endroit où l’on se trouve','Avec あります / います, に indique <b>l’endroit où se trouve</b> une chose ou une personne. C’est un emplacement, pas un lieu où se déroule une action.','部[へ]屋[や]にテレビがあります。','Il y a une télé dans la chambre.'],
+ ni_point:['に : le point d’arrivée','に marque le <b>point où l’on arrive ou où l’on pose quelque chose</b> : entrer dans (入る), monter dans (乗る), s’asseoir sur (座る), arriver à (着く), gravir (登る), loger à (泊まる), poser sur (置く), garer à (止める). On pense à une cible.','電[でん]車[しゃ]に乗[の]ります。','Je monte dans le train.'],
+ de_place:['で : le lieu d’une action','で indique <b>où se déroule une action</b> (manger, acheter, étudier, lire, nager…). Truc : si on peut dire « c’est là que je fais … », c’est で.','図[と]書[しょ]館[かん]で勉[べん]強[きょう]します。','J’étudie à la bibliothèque.'],
+ de_event:['で : le lieu d’un événement','Avec あります au sens de « avoir lieu » (fête, réunion, concert), le lieu prend で, car un événement est quelque chose qui se déroule, comme une action. (Pour un objet qui se trouve quelque part : に あります.)','公[こう]園[えん]でコンサートがあります。','Il y a un concert au parc.'],
+ de_means:['で : le moyen de transport','で indique le <b>moyen</b> : en train, en bus, en voiture… (À pied : 歩いて, sans で.)','バスで学[がっ]校[こう]へ行[い]きます。','Je vais à l’école en bus.'],
+ de_tool:['で : l’outil, la langue','で indique <b>avec quoi</b> on fait l’action : un outil (はし, はさみ, ペン) ou une langue (日本語で).','はしでご飯[はん]を食[た]べます。','Je mange le riz avec des baguettes.'],
+ de_scope:['で : dans quel ensemble (superlatif)','Pour « le plus … parmi / dans », on délimite l’ensemble avec で : クラスで, 1年で, 日本料理の中で.','家[か]族[ぞく]でだれがいちばん背[せ]が高[たか]いですか。','Qui est le plus grand de ta famille ?'],
+ to_with:['と : avec quelqu’un','と après une personne = <b>avec</b> elle. (Seul : 一人で.)','母[はは]と買[か]い物[もの]に行[い]きます。','Je vais faire les courses avec ma mère.'],
+ to_and:['と : « et » (liste complète)','と relie des noms quand on donne <b>la liste complète</b> : « A et B, c’est tout ». Il ne relie que des noms, jamais des phrases.','パンと牛[ぎゅう]乳[にゅう]を買[か]いました。','J’ai acheté du pain et du lait.'],
+ to_comp:['A と B と どちらが : comparer deux choses','Pour demander de comparer deux choses : « A と B と どちらが … ? ». Chaque élément prend と.','犬[いぬ]と猫[ねこ]とどちらが好[す]きですか。','Tu préfères les chiens ou les chats ?'],
+ to_quote:['と : citer, rapporter ce qu’on dit ou pense','と après une phrase (à la forme simple) avec 言う ou 思う : c’est l’équivalent des <b>guillemets ou de « que »</b> : « il a dit que… », « je pense que… ».','あしたは雨[あめ]が降[ふ]ると思[おも]います。','Je pense qu’il pleuvra demain.'],
+ to_cond:['と : « quand / dès que » (conséquence automatique)','Verbe à la forme simple + と : chaque fois que la première chose arrive, la seconde suit <b>automatiquement</b> (mode d’emploi, nature).','このボタンを押[お]すと、お茶[ちゃ]が出[で]ます。','Quand on appuie sur ce bouton, le thé sort.'],
+ he:['へ : la direction','へ (prononcé « e ») indique la <b>direction</b> d’un déplacement avec 行く, 来る, 帰る. に est aussi possible, mais へ insiste sur la direction.','あした京[きょう]都[と]へ行[い]きます。','Demain, je vais à Kyoto.'],
+ wo_obj:['を : le complément d’objet direct','を (prononcé « o ») marque <b>ce sur quoi porte l’action</b> : ce qu’on mange, boit, achète, lit, prend… Question à se poser : « il mange <i>quoi</i> ? ».','コーヒーを飲[の]みます。','Je bois du café.'],
+ wo_qty:['を + quantité','L’objet prend を, puis la quantité se place juste <b>avant le verbe, sans particule</b> : りんごを 4つ 買います.','切[きっ]手[て]を２枚[まい]ください。','Deux timbres, s’il vous plaît.'],
+ wo_koto:['〜を V ことが できます','Dans « V ことが できます », できます porte sur こと (の fait de…) qui prend が. Mais à l’intérieur, le verbe garde son propre objet avec を : 日本語を 話す → 日本語を 話す ことが できます.','ピアノを弾[ひ]くことができます。','Je sais jouer du piano.'],
+ wo_leave:['を : le lieu que l’on quitte','Avec 降りる (descendre de), 出る (sortir de), 卒業する, を marque <b>le point de départ que l’on quitte</b>.','７時[じ]に家[いえ]を出[で]ます。','Je pars de chez moi à 7 h.'],
+ wo_path:['を : le lieu que l’on parcourt','Avec les verbes de déplacement (歩く, 渡る, 曲がる, まっすぐ行く, 散歩する), を marque <b>le lieu traversé ou parcouru</b> : la rue, le pont, le coin, le parc.','公[こう]園[えん]を散[さん]歩[ぽ]します。','Je me promène dans le parc.'],
+ made:['まで : jusqu’à','まで = <b>jusqu’à</b> (temps ou lieu). Souvent en paire avec から : 9時から 5時まで.','駅[えき]まで歩[ある]きます。','Je marche jusqu’à la gare.'],
+ made_ni:['までに : avant (date limite)','まで = jusqu’à (action qui continue). までに = <b>au plus tard</b> (date limite d’une action ponctuelle). Ici に suit déjà le trou : il manque まで.','金[きん]曜[よう]日[び]までにレポートを出[だ]してください。','Rendez le rapport d’ici vendredi.'],
+ madeni:['までに : au plus tard (date limite)','まで seul = « jusqu’à », pour une action qui <b>dure</b> jusqu’à ce moment. までに = « <b>au plus tard</b> », pour une action ponctuelle qui doit être faite avant une limite.','金[きん]曜[よう]日[び]までにレポートを出[だ]してください。','Rendez le rapport d’ici vendredi.'],
+ kara_reason:['から : parce que','Après une phrase, から donne <b>la raison</b> : « …, donc … ». La raison vient avant la conséquence.','寒[さむ]いですから、窓[まど]を閉[し]めます。','Il fait froid, alors je ferme la fenêtre.'],
+ kara_from:['から : à partir de','から = <b>à partir de, depuis</b> (temps ou lieu).','フランスから来[き]ました。','Je viens de France.'],
+ ya:['や : « et » (quelques exemples)','や relie des noms quand on donne <b>quelques exemples parmi d’autres</b> (souvent avec など) : « A, B, etc. ».','かばんの中[なか]に本[ほん]やペンなどがあります。','Dans le sac, il y a des livres, des stylos, etc.'],
+ yori:['より : « que » dans une comparaison','« A は B より adjectif » = A est plus … <b>que</b> B. より se met après l’élément auquel on compare.','夏[なつ]は冬[ふゆ]より暑[あつ]いです。','L’été est plus chaud que l’hiver.'],
+ gurai:['ぐらい : environ','ぐらい (ou くらい) après une quantité ou une durée = <b>environ</b>. (Pour une heure précise, on dit plutôt ごろ.)','３０分[ぷん]ぐらいかかります。','Ça prend environ 30 minutes.'],
+};
+/* ce que fait chaque particule, pour expliquer pourquoi la réponse choisie ne va pas */
+const PGEN={'は':'は présente le thème de la phrase (« quant à … »)','が':'が marque le sujet (ou l’objet de 好き, わかる, ある…)','を':'を marque l’objet direct d’une action (ou un lieu parcouru / quitté)','に':'に marque un point précis : heure, destination, endroit où l’on est, personne qui reçoit','で':'で marque le lieu où se déroule une action, ou le moyen / l’outil','へ':'へ marque la direction d’un déplacement','と':'と veut dire « avec » (une personne), « et » (liste complète) ou cite des paroles','や':'や veut dire « et » pour quelques exemples parmi d’autres','の':'の relie deux noms (« le B de A »)','も':'も veut dire « aussi »','か':'か transforme la phrase en question (ou veut dire « ou »)','から':'から veut dire « à partir de » ou « parce que »','まで':'まで veut dire « jusqu’à »','より':'より veut dire « que » dans une comparaison','ね':'ね cherche l’accord (« n’est-ce pas ? »)','よ':'よ apporte une information nouvelle (« tu sais »)','ぐらい':'ぐらい veut dire « environ »','ほう':'ほう n’est pas une particule : c’est un nom (« le côté »), qui a besoin de の avant lui','く':'く sert à transformer un adjectif en い (〜く なる), pas un nom'};
+/* contrastes fréquents : emploi|particule choisie */
+const PVS={
+ 'de_place|に':'に indique un <b>point d’arrivée ou un endroit où l’on est</b> (いる, ある, 住む, 行く…). Ici le verbe est une action qui se déroule dans le lieu : c’est donc で.',
+ 'de_place|を':'を marquerait l’objet de l’action ; ici le mot est le <b>lieu</b> où elle se passe, pas ce qu’on mange ou achète.',
+ 'de_event|に':'Piège classique : avec あります, on pense à に. Mais に あります, c’est pour un <b>objet</b> qui se trouve quelque part. Une fête, un concert, une réunion « ont lieu » : c’est un événement, donc で.',
+ 'ni_exist|で':'Avec あります / います, on ne fait pas d’action : on dit seulement <b>où se trouve</b> quelque chose. で est réservé au lieu d’une action.',
+ 'ni_live|で':'Piège très fréquent : en français « j’habite <i>à</i> Tokyo » ressemble à un lieu d’action, mais en japonais 住む se construit avec に (l’endroit où l’on se trouve).',
+ 'ni_point|で':'で dirait seulement « dans ce lieu se passe l’action ». Ici le verbe a une <b>cible</b> : on entre <i>dans</i>, on monte <i>dans</i>, on pose <i>sur</i>… c’est に.',
+ 'ni_point|を':'を est pour un objet ou un lieu qu’on quitte. Avec 乗る, 入る, 座る, 着く…, l’endroit est le <b>point d’arrivée</b> : に. (Inverse : バスを 降りる.)',
+ 'wo_leave|に':'に serait le point où l’on arrive. 降りる et 出る expriment au contraire <b>l’endroit que l’on quitte</b> : を. Comparez : バスに 乗る / バスを 降りる.',
+ 'wo_path|に':'に indiquerait une destination. Ici on <b>parcourt</b> le lieu (on le traverse, on le longe) : を.',
+ 'wo_path|で':'で serait le lieu d’une action sur place. Avec un verbe de déplacement, le lieu traversé prend を.',
+ 'ga_obj|を':'Piège classique : en français « j’aime <i>la</i> musique » ressemble à un objet direct, mais 好き, わかる, ほしい, できる ne sont pas des actions : leur « objet » prend が.',
+ 'ga_exist|を':'あります n’est pas une action que l’on fait sur quelque chose : la chose qui existe prend が.',
+ 'ga_qw|は':'は ne peut pas suivre un mot interrogatif : は présente quelque chose de connu, alors que だれ, 何, どれ… désignent justement l’inconnu.',
+ 'ga_rel|は':'は est réservé au thème de la phrase entière. À l’intérieur de la petite phrase qui décrit le nom, le sujet prend が.',
+ 'ga_cond|は':'は ne peut pas se mettre dans une proposition « si / quand » : le sujet y prend が.',
+ 'ga_subj|は':'は présenterait un thème déjà connu ; ici on décrit ce qui se passe, le sujet prend が.',
+ 'ga_nature|は':'は présenterait la pluie comme un thème dont on parle ; ici on constate simplement ce qui arrive : が.',
+ 'ga_attr|は':'Il y a déjà un は (le thème). La partie dont on parle prend が.',
+ 'wa|が':'が mettrait l’accent sur « c’est <i>lui</i> (et pas un autre) ». Pour une simple présentation, on utilise は.',
+ 'ni_time|で':'で ne s’emploie pas pour un moment. Pour une heure, une date ou un jour précis : に.',
+ 'ni_to|を':'を est déjà pris par la chose donnée ou envoyée. La personne qui reçoit prend に.',
+ 'ni_from|を':'を marque la chose reçue ; la personne de qui on la reçoit prend に.',
+ 'ni_from|が':'が ferait de cette personne le sujet ; or c’est moi qui reçois. La personne qui donne prend に avec もらう.',
+ 'ni_purpose|を':'を marquerait un objet ; ici on indique le <b>but</b> du déplacement : に + 行く.',
+ 'de_means|に':'に serait une destination ou un endroit où l’on monte (電車に 乗る). Pour dire <b>avec quel moyen</b> on se déplace : で.',
+ 'de_tool|と':'と veut dire « avec » une personne. Pour un outil ou une langue, « avec » se dit で.',
+ 'to_and|や':'や donnerait des exemples parmi d’autres. Ici la liste est complète, c’est と.',
+ 'ya|と':'と donnerait la liste complète. Le など / les exemples montrent qu’il y a d’autres choses : や.',
+ 'mo|は':'は présenterait un nouveau thème sans dire « aussi ». Pour reprendre la même information : も.',
+ 'no|は':'は présenterait un thème. Ici les deux noms forment un seul groupe (« le B de A ») : の.',
+ 'wo_obj|が':'が marquerait le sujet. Ici le mot est ce sur quoi porte l’action : を.',
+ 'wo_obj|に':'に indiquerait une destination ou une personne qui reçoit. Ici c’est l’objet de l’action : を.',
+ 'he|を':'を marque un objet ou un lieu parcouru ; pour la destination d’un déplacement : へ (ou に).',
+ 'he|で':'で serait le lieu d’une action. Pour une destination : へ (ou に).',
+ 'to_with|で':'で indique un moyen ou un lieu. Avec une personne, « avec » se dit と.',
+ 'kara_reason|まで':'まで veut dire « jusqu’à ». Pour donner une raison : から.',
+};
+function pUsage(bf,a,af){
+  bf=plain(bf).replace(/\s/g,'');af=plain(af).replace(/\s/g,'');
+  const QW=/(だれ|誰|何|なに|なん|どれ|どこ|どちら|いつ|どなた)$/;
+  switch(a){
+  case 'は':return 'wa';
+  case 'が':
+    if(/(です|ます|でした|ました)$/.test(bf))return 'ga_but';
+    if(QW.test(bf))return 'ga_qw';
+    if(/くれ/.test(af.split(/[。、]/)[0]))return 'ga_kureru';
+    if(/^[^。、]*?たら/.test(af))return 'ga_cond';
+    if(/^[^。、]*?(った|んだ|いた|した|てい[るた]|でい[るた]|作った|撮った)(写真|うち|家|かばん|本|人|ところ|もの|ケーキ|料理|手紙)/.test(af))return 'ga_rel';
+    if(/^(少し|すこし|よく|とても|全然|ぜんぜん|あまり|だいたい|たくさん|ちょっと|まだ)?(好き|嫌い|きらい|すき|上手|下手|じょうず|へた|わかり|分かり|ほしい|欲しい|でき|だいすき|大好き)/.test(af))return 'ga_obj';
+    if(/^[0-9０-９一二三四五六七八九十]+[^。、]{0,3}(います|あります)/.test(af))return 'ga_exist';
+    if(/^(あり|い[まる]|いない)/.test(af))return 'ga_exist';
+    if(/^(降|ふ)[っらりるれろ]/.test(af))return 'ga_nature';
+    if(/は/.test(bf)&&/^[㐀-鿿ぁ-ゖ]+(い|です|かった)/.test(af)&&!/^[^。]*ます/.test(af))return 'ga_attr';
+    return 'ga_subj';
+  case 'の':return /^ほう/.test(af)?'no_hou':'no';
+  case 'も':return 'mo';
+  case 'か':return /^、/.test(af)?'ka_or':'ka_q';
+  case 'ね':return 'ne';case 'よ':return 'yo';case 'へ':return 'he';case 'や':return 'ya';case 'より':return 'yori';case 'ぐらい':case 'くらい':return 'gurai';
+  case 'まで':return /^に/.test(af)?'made_ni':'made';
+  case 'までに':return 'madeni';
+  case 'から':return /(です|ます|ません|ました|だ|た|い)$/.test(bf)?'kara_reason':'kara_from';
+  case 'に':
+    if(/もらい|もらっ|借り|習/.test(af.split(/[。]/)[0]))return 'ni_from';
+    if(/[0-9０-９一二三四五六七八九十]+回/.test(af)||/(週間|か月|ヶ月|日|年)$/.test(bf)&&/^[0-9０-９一二三四五六七八九十]/.test(af))return 'ni_freq';
+    if(/(時|日|曜日|月|年|分|まえ|前|ごろ|半)$/.test(bf)&&!/(駅|家|うち|学校|銀行|店|ドア|机|部屋|公園|会社|テレビ|ビル|門)の前$/.test(bf))return 'ni_time';
+    if(/^ついて/.test(af))return 'ni_tsuite';
+    if(/^なり/.test(af))return 'ni_naru';
+    if(/^住/.test(af))return 'ni_live';
+    if(/^(行|来|帰|い[きっ]|き[まて]|かえ)/.test(af)&&/(見|買い|会い|遊び|食事|散歩|買い物|勉強|泳ぎ|迎え|飲み|食べ)$/.test(bf))return 'ni_purpose';
+    if(/^[^。]*を(あげ|送|おく|貸|か[しす]|教え|おしえ|書|かき|かい)/.test(af)||/^(電話|あげ|送|貸|教え)/.test(af)||/^[^。]*てあげ/.test(af))return 'ni_to';
+    if(!/こと/.test(af)&&/^[^。、をで]*(あります|います|ありますか|いますか|ある|いる)[。？]?/.test(af))return 'ni_exist';
+    return 'ni_point';
+  case 'で':
+    if(/(電車|バス|車|自転車|飛行機|タクシー|地下鉄|新幹線|船|バイク)$/.test(bf))return 'de_means';
+    if(/(はさみ|はし|箸|ペン|ナイフ|フォーク|スプーン|手|語|鉛筆|ボールペン|パソコン|メール|ファクス)$/.test(bf))return 'de_tool';
+    if(/^[^。]*いちばん|一番/.test(af))return 'de_scope';
+    if(/^[^。]*(祭り|パーティー|会議|試合|コンサート|大会|式)[^。]*あり/.test(af))return 'de_event';
+    return 'de_place';
+  case 'と':
+    if(/^[^。]*どちら/.test(af))return 'to_comp';
+    if(/^(言|い[いっ]|思|おも)/.test(af))return 'to_quote';
+    if(/^、/.test(af)&&/[うくぐすつぬぶむる]$/.test(bf))return 'to_cond';
+    if(/^(来|行|会|話|遊|結婚|一緒|いっしょ|日本へ|旅行|住|働|けんか|食べ|帰)/.test(af))return 'to_with';
+    return 'to_and';
+  case 'を':
+    if(/ことができ/.test(af))return 'wo_koto';
+    if(/^(降り|おり|出[まてた]|で[まて]|卒業)/.test(af))return 'wo_leave';
+    if(/^(まっすぐ|曲が|まが|渡|わた|散歩|歩|ある|走|通|とお|飛)/.test(af)||/^[^。、を]{0,6}(曲が|まが|渡り|わたり)/.test(af))return 'wo_path';
+    if(/^[0-9０-９一二三四五六七八九十]+(つ|枚|人|台|回|本|冊|個|杯)/.test(af))return 'wo_qty';
+    return 'wo_obj';
+  }
+  return null}
+/* HTML de l'explication ; chosen = particule donnée par l'élève ('' si rien) */
+function pExplainHTML(bf,a,af,chosen){
+  const u=pUsage(bf,a,af),X=u&&PX[u];if(!X)return '';
+  let c=(chosen||'').trim();if(/^[a-z]+$/i.test(c))c=toHira(romaToKana(c));c=toHira(c);
+  const vs=c&&c!==a?(PVS[u+'|'+c]||(PGEN[c]?PGEN[c]+'. Ce n’est pas ce dont la phrase a besoin ici.':'')):'';
+  const tail=af.split(/[。？！…]/)[0],head=bf.split(/[。？！…]/).pop();
+  return `<div class="pexp"><div class="pexp-h">👩‍🏫 ${X[0]}</div><p class="pexp-s"><span class="hint">Dans ta phrase :</span> <span class="jp">${ruby(head)}<b class="pexp-p">${esc(a)}</b>${ruby(tail)}</span></p><p>${X[1]}</p>${vs?`<p><b>Pourquoi pas ${esc(c)} ?</b> ${vs}</p>`:''}<p class="pexp-ex"><span class="jp">${ruby(X[2])}</span><span class="hint">${esc(X[3])}</span></p></div>`}
+
 function solutionHTML(q){
   const it=q.it;
   if(q.kind==='part'||q.kind==='gram')return `<div class="sol jp">${ruby(it.a)}${it.alt.length?` <span class="hint">(accepté aussi : ${it.alt.map(esc).join(', ')})</span>`:''}</div>`;
@@ -2291,7 +2481,7 @@ function solutionHTML(q){
 function answerChoice(i){
   if(Q.answered)return;const q=Q.qs[Q.i],o=q.opts[i];
   $$('#q-card .choice').forEach((b,j)=>{b.disabled=true;if(q.opts[j].ok)b.classList.add('ok');else if(j===i)b.classList.add('ko')});
-  finish(q,o.ok);
+  finish(q,o.ok,undefined,plain(String(o.v||'')));
   const btns=$$('#q-card .choice');if(o.ok)FX.burst(btns[i]);else FX.shake(btns[i]);
 }
 function answerFree(val){
@@ -2304,13 +2494,14 @@ function answerFree(val){
   finish(q,ok,val);
   if(ok)FX.burst($('#q-in'));else FX.shake($('#q-in'));
 }
-function finish(q,ok,typed){
+function finish(q,ok,typed,chosen){
   Q.answered=true;Q.ok=ok;record(q.key,ok);
   if(ok){Q.score++;Q.streak++}else{Q.missed.push(q);Q.streak=0}
   paintStreak(true);
   if(q.kind==='part'||q.kind==='gram')$('#q-sent').innerHTML=sentenceHTML(q.it.s,q.it.a,ok?'ok':'ko');
   const over=!ok&&typed!=null?`<button class="btn ghost small" id="q-over">J'avais juste</button>`:'';
-  $('#q-fb').innerHTML=`<div class="fb ${ok?'ok':'ko'}"><div class="verdict">${ok?'Correct':'Pas tout à fait'}${typed!=null&&!ok?` <span class="hint">— tu as écrit « ${esc(typed)} »</span>`:''}</div>${solutionHTML(q)}</div>
+  const pex=!ok&&q.kind==='part'?(()=>{const [bf,af]=q.it.s.split('＿');return pExplainHTML(bf,q.it.a,af||'',typed!=null?typed:chosen)})():'';
+  $('#q-fb').innerHTML=`<div class="fb ${ok?'ok':'ko'}"><div class="verdict">${ok?'Correct':'Pas tout à fait'}${typed!=null&&!ok?` <span class="hint">— tu as écrit « ${esc(typed)} »</span>`:''}</div>${solutionHTML(q)}${pex}</div>
    <div class="actions" style="margin-top:12px"><button class="btn" id="q-next">${Q.i+1<Q.qs.length?'Suivant':'Voir le résultat'}</button>${over}<span class="kbd">Entrée pour continuer</span></div>`;
   $('#q-next').onclick=next;$('#q-next').focus({preventScroll:true});
   if($('#q-over'))$('#q-over').onclick=()=>{const s=stats[q.key];if(s){s.ko=Math.max(0,s.ko-1);s.ok++;store.set('stats',stats)}Q.score++;Q.missed.pop();next()};
@@ -3011,7 +3202,10 @@ function cTexte(el){
   $('#c-check').onclick=()=>{
     let good=0;bl.forEach((b,i)=>{const ok=ans[i].includes(val[i]);if(ok)good++;b.classList.remove('sel');b.disabled=true;b.classList.add(ok?'ok':'ko');if(!ok)b.innerHTML=`<s>${esc(val[i]||'　')}</s> ${esc(ans[i].join(' / '))}`});
     el.querySelectorAll('.pal').forEach(p=>p.disabled=true);$('#c-check').remove();
-    cDone(it.key,good===ans.length,`<div>${good} / ${ans.length} trous justes.</div>`);
+    const full=i=>parts.map((p,j)=>j%2?ans[(j-1)/2][0]:p);
+    const exps=bl.map((b,i)=>{if(ans[i].includes(val[i]))return '';const F=full();const k=2*i+1;const bf=F.slice(0,k).join('').split(/[。…]/).pop(),af=F.slice(k+1).join('').split(/[。]/)[0];
+      return `<details class="pexp-d"><summary>Trou ${i+1} : <span class="jp">${esc(ans[i][0])}</span>${val[i]?` (tu as mis ${esc(val[i])})`:''}</summary>${pExplainHTML(bf,ans[i][0],af,val[i])}</details>`}).filter(Boolean).join('');
+    cDone(it.key,good===ans.length,`<div>${good} / ${ans.length} trous justes.</div>${exps}`);
   };
 }
 /* 2. positions */
@@ -3719,12 +3913,18 @@ function btShow(){
   if(BT.sub==='dico'){b.innerHTML=bar+btBack()+dicoHTML();dicoBind()}
   else if(BT.sub==='room'){b.innerHTML=bar+btBack()+roomHTML();roomBind()}
   else if(BT.sub==='sit'&&typeof sitHTML==='function'){b.innerHTML=bar+btBack()+sitHTML();sitBind()}
+  else if(['shadow','duel','conv','journal'].includes(BT.sub)){const M={shadow:[shadowHTML,shadowBind],duel:[duelHTML,duelBind],conv:[convHTML,convBind],journal:[journalHTML,journalBind]}[BT.sub];b.innerHTML=bar+btBack()+M[0]();M[1]()}
   else if(BT.sub==='users'&&BT.admin){b.innerHTML=bar+btBack()+'<div id="us-body" class="stack"><p class="hint">Un instant…</p></div>';usersRender()}
   else{BT.sub='home';
     b.innerHTML=bar+`<div class="games btgames">
       <button class="gcard" data-bt="sit" data-k="会"><span class="gk">会話</span><b>Situations</b><span class="hint">La vraie vie en 3D : parle avec des personnages pour acheter, commander, demander ton chemin…</span></button>
       <button class="gcard" data-bt="room" data-k="部"><span class="gk">わたしの部屋</span><b>Ma chambre</b><span class="hint">Une chambre vide. Chaque vraie phrase japonaise y fait apparaître un objet, en 3D.</span></button>
       <button class="gcard" data-bt="dico" data-k="辞"><span class="gk">辞書</span><b>Dictionnaire</b><span class="hint">Tape un mot en français (ou en japonais) et trouve comment le dire.</span></button>
+    </div><div class="btsec">Modes bêta</div><div class="games btgames">
+      <button class="gcard" data-bt="conv" data-k="話"><span class="gk">会話</span><b>Conversation</b><span class="hint">Discute par écrit avec Yuki : elle te pose des questions et te corrige.</span></button>
+      <button class="gcard" data-bt="shadow" data-k="声"><span class="gk">シャドーイング</span><b>Shadowing</b><span class="hint">Écoute une phrase, répète-la au micro, vois ce qui a été compris.</span></button>
+      <button class="gcard" data-bt="journal" data-k="日"><span class="gk">日記</span><b>Journal</b><span class="hint">2 ou 3 phrases par jour sur ta journée, corrigées et gardées.</span></button>
+      <button class="gcard" data-bt="duel" data-k="戦"><span class="gk">対戦</span><b>Duel</b><span class="hint">Un quiz en direct contre un ami : le plus rapide gagne.</span></button>
       ${BT.admin?`<button class="gcard" data-bt="users" data-k="人"><span class="gk">利用者</span><b>Suivi des utilisateurs</b><span class="hint">Qui utilise l’app, quand, et où en est chacun. Visible par toi seul.</span></button>`:''}
     </div>`;
     $$('[data-bt]').forEach(x=>x.onclick=()=>{BT.sub=x.dataset.bt;btShow();window.scrollTo({top:0})});
@@ -3735,7 +3935,7 @@ function btShow(){
     btShow()};
 }
 const btBack=()=>`<button class="btn small ghost btback">← Retour</button>`;
-function btStop(){roomStop();if(typeof sitStop==='function')sitStop()}
+function btStop(){roomStop();shStopRec();duClose();if(typeof sitStop==='function')sitStop()}
 
 /* ---------- Dictionnaire ---------- */
 const DICO_RAW=`enfin (après une longue attente);finalement|やっと|soulagement : « enfin ! » après une attente
@@ -4798,6 +4998,220 @@ function sitPerson(T,M,o){
   const armL=arm(-.25),armR=arm(.25);
   return{g,upper,body,head,mouth,armL,armR};
 }
+
+/* ---------- Bientôt, modes bêta : shadowing, duel ---------- */
+/* phrases pour le shadowing : exemples des fiches de grammaire (originaux), découpés aux « …… » */
+let SH_POOL=null;
+function shPool(){if(SH_POOL)return SH_POOL;const out=[];
+  Object.keys(FICHES).forEach(l=>FICHES[l].forEach(f=>(f.x||[]).forEach(([jp,fr])=>{
+    const parts=jp.split('……');const s=parts[0].replace(/\s+/g,'').trim();
+    if(!s||/[→・「]/.test(s)||plain(s).length<4||plain(s).length>26)return;out.push({l:+l,s,fr:parts.length>1?fr.split(' — ')[0]:fr})})));
+  return SH_POOL=out}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let SH={from:1,to:25,cur:null,rec:null,listening:false};
+function shadowHTML(){return `<div class="qcard"><div class="tag"><span class="k">シャドーイング</span>Shadowing · bêta</div>
+  <p class="lede" style="margin:0">Écoute la phrase, puis répète-la au micro le plus naturellement possible. L’app compare ce qu’elle a entendu avec la phrase.</p>
+  <div class="row"><label for="sh-from">Leçons</label><select id="sh-from"></select><label for="sh-to">à</label><select id="sh-to"></select></div>
+  <div id="sh-body" class="stack" style="gap:14px"></div></div>`}
+function shadowBind(){const opt=n=>Array.from({length:25},(_,i)=>`<option value="${i+1}"${i+1===n?' selected':''}>${i+1}</option>`).join('');
+  const P=store.get('shprefs',{from:1,to:25});SH.from=P.from;SH.to=P.to;$('#sh-from').innerHTML=opt(SH.from);$('#sh-to').innerHTML=opt(SH.to);
+  const ch=()=>{SH.from=+$('#sh-from').value;SH.to=Math.max(SH.from,+$('#sh-to').value);$('#sh-to').value=SH.to;store.set('shprefs',{from:SH.from,to:SH.to});shNext()};
+  $('#sh-from').onchange=ch;$('#sh-to').onchange=ch;shNext()}
+function shNext(){const pool=shPool().filter(x=>x.l>=SH.from&&x.l<=SH.to);SH.cur=pick(pool.length?pool:shPool());shPaint()}
+function shPaint(res){const b=$('#sh-body');if(!b)return;const c=SH.cur,h=store.get('shadow',{n:0,sum:0});
+  b.innerHTML=`<div class="sh-sent"><span class="tag"><span class="k">第${c.l}課</span></span><div class="sentence jp">${ruby(c.s)}</div><span class="romaji">${esc(romajiSentence(c.s))}</span><div class="tr fr">${esc(c.fr)}</div></div>
+   <div class="row"><button class="btn ghost" id="sh-play">🔊 Écouter</button><button class="btn ghost" id="sh-slow">🐢 Lentement</button>
+   ${SR?`<button class="btn" id="sh-mic">${SH.listening?'⏹ J’écoute…':'🎤 À toi'}</button>`:''}<button class="btn small ghost" id="sh-next">Autre phrase →</button></div>
+   ${SR?'':'<p class="hint">Ce navigateur ne sait pas reconnaître la voix. Ça marche avec Chrome (Android, ordinateur) et Safari sur iPhone récent (avec Siri activé).</p>'}
+   <div id="sh-res">${res||''}</div>
+   ${h.n?`<p class="hint">${h.n} phrase${h.n>1?'s':''} répétée${h.n>1?'s':''} · moyenne ${Math.round(h.sum/h.n)} %</p>`:''}`;
+  $('#sh-play').onclick=()=>say(kanaOf(c.s));$('#sh-slow').onclick=()=>say(kanaOf(c.s),true);$('#sh-next').onclick=()=>{shStopRec();shNext()};
+  const m=$('#sh-mic');if(m)m.onclick=()=>SH.listening?shStopRec():shListen();}
+function shStopRec(){if(SH.rec){try{SH.rec.stop()}catch(e){}}SH.listening=false}
+function shListen(){
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  const r=new SR();r.lang='ja-JP';r.interimResults=true;r.maxAlternatives=3;r.continuous=false;SH.rec=r;SH.listening=true;let finalAlts=null,interim='';
+  r.onresult=e=>{interim='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)finalAlts=[...x].map(a=>a.transcript);else interim+=x[0].transcript}
+    const live=$('#sh-res');if(live&&!finalAlts)live.innerHTML=`<p class="hint">J’entends : <span class="jp">${esc(interim)}</span></p>`};
+  r.onerror=e=>{SH.listening=false;shPaint(`<div class="fb ko"><span>${e.error==='not-allowed'||e.error==='service-not-allowed'?'Le micro est bloqué. Autorise-le dans les réglages du navigateur, puis réessaie.':e.error==='no-speech'?'Je n’ai rien entendu. Parle un peu plus fort, près du micro.':'La reconnaissance vocale n’a pas marché ('+esc(e.error)+').'}</span></div>`)};
+  r.onend=()=>{SH.listening=false;if(finalAlts)shScore(finalAlts);else if(!$('#sh-res .fb'))shPaint()};
+  try{r.start();shPaint('<p class="hint">🎤 Parle maintenant…</p>')}catch(e){SH.listening=false}}
+/* similarité : on compare les caractères (kanji ou kana), en gardant le meilleur des deux */
+function shSim(a,b){if(!a||!b)return 0;const d=lev(a,b);return Math.max(0,1-d/Math.max(a.length,b.length))}
+function shScore(alts){const c=SH.cur,tp=normJ(plain(c.s)),tk=normJ(kanaOf(c.s));
+  let best=0,heard=alts[0];alts.forEach(a=>{const n=normJ(a);const s=Math.max(shSim(n,tp),shSim(n,tk));if(s>best){best=s;heard=a}});
+  const pc=Math.round(best*100);const h=store.get('shadow',{n:0,sum:0});h.n++;h.sum+=pc;store.set('shadow',h);
+  // repère les caractères de la phrase retrouvés dans ce qui a été entendu (sous-suite commune)
+  const hn=normJ(heard),tgt=/[㐀-鿿]/.test(hn)?tp:tk,L=Array.from({length:tgt.length+1},()=>new Array(hn.length+1).fill(0));
+  for(let i=tgt.length-1;i>=0;i--)for(let j=hn.length-1;j>=0;j--)L[i][j]=tgt[i]===hn[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  let i=0,j=0,mk='';while(i<tgt.length){if(j<hn.length&&tgt[i]===hn[j]){mk+=`<span class="sh-ok">${esc(tgt[i])}</span>`;i++;j++}else if(j<hn.length&&L[i][j+1]>=L[i+1][j])j++;else{mk+=`<span class="sh-ko">${esc(tgt[i])}</span>`;i++}}
+  const v=pc>=90?['Excellent !','ok']:pc>=70?['Bien, encore un petit effort.','ok']:pc>=40?['On y est presque, réécoute et recommence.','ko']:['Pas encore. Écoute lentement, puis réessaie.','ko'];
+  shPaint(`<div class="fb ${v[1]}"><span class="verdict">${pc} % · ${v[0]}</span><span>J’ai entendu : <span class="jp">${esc(heard)}</span></span><span class="jp sh-mk">${mk}</span><span class="hint">En vert : ce que j’ai reconnu. En rouge : ce qui manque ou a été mal compris.</span></div>`);
+  if(pc>=90&&FX&&FX.stamp)try{FX.stamp($('#sh-res'))}catch(e){}}
+
+/* ---------- Duel : course de 10 questions contre un autre utilisateur, en direct (Supabase Realtime, canal de diffusion) ---------- */
+let DU=null;
+function duelHTML(){return `<div class="qcard"><div class="tag"><span class="k">対戦</span>Duel · bêta</div><div id="du-body" class="stack" style="gap:14px"></div></div>`}
+function duelBind(){if(!Supa||!Supa.on){$('#du-body').innerHTML=`<p>Le duel passe par la sauvegarde en ligne : connecte-toi d’abord (en haut de l’onglet Quiz).</p><a class="btn small" href="#quiz">Aller me connecter</a>`;return}
+  if(DU&&DU.ws)return duPaint();duLobby()}
+function duLobby(msg){const name=store.get('duelname','');
+  $('#du-body').innerHTML=`<p class="lede" style="margin:0">10 mots de vocabulaire, le même quiz pour les deux. Chaque bonne réponse vaut 1 point ; à égalité, le plus rapide gagne.</p>
+   <label class="hint" for="du-name">Ton nom pour le duel</label><input id="du-name" class="btin" maxlength="16" value="${esc(name)}" placeholder="Ton prénom ou pseudo">
+   <div class="row"><button class="btn" id="du-new">Créer un duel</button></div>
+   <div class="rm-form"><input id="du-code" class="btin" maxlength="4" placeholder="Code reçu (4 lettres)" autocapitalize="characters" style="text-transform:uppercase"><button class="btn ghost" id="du-join">Rejoindre</button></div>
+   ${msg?`<p class="hint">${msg}</p>`:''}`;
+  const nm=()=>{const n=$('#du-name').value.trim().slice(0,16)||'Joueur';store.set('duelname',n);return n};
+  $('#du-new').onclick=()=>{const code=Array.from({length:4},()=>'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.random()*23|0]).join('');duConnect(code,nm(),true)};
+  $('#du-join').onclick=()=>{const c=$('#du-code').value.trim().toUpperCase();if(!/^[A-Z]{4}$/.test(c)){$('#du-code').focus();return}duConnect(c,nm(),false)};}
+function duQuestions(){const pool=VOCAB.filter(v=>!v.fr.includes('～')&&!v.kana.includes('～')&&v.l<=25);const qs=[];const used=new Set();
+  while(qs.length<10){const v=pick(pool);if(used.has(v.id))continue;const d=distractVocab(v,'fr',3);if(d.length<3)continue;used.add(v.id);
+    const opts=shuffle([v.fr,...d.map(x=>x.fr)]);qs.push({k:v.kanji||'',r:v.kana,o:opts,a:opts.indexOf(v.fr)})}return qs}
+async function duConnect(code,name,host){
+  duClose();const me=Math.random().toString(36).slice(2,10);
+  DU={code,name,host,me,opp:null,qs:null,i:0,score:0,ms:0,t0:0,oppScore:0,oppI:0,oppDone:null,done:false,ref:0,ws:null,state:'wait'};
+  duPaint();
+  try{const tok=await Supa.token(),topic='realtime:duel-'+code;
+    const ws=new WebSocket(Supa.url.replace(/^http/,'ws')+'/realtime/v1/websocket?apikey='+encodeURIComponent(Supa.key)+'&vsn=1.0.0');DU.ws=ws;DU.topic=topic;
+    ws.onopen=()=>{duSend('phx_join',{config:{broadcast:{self:false,ack:false},presence:{key:''}},access_token:tok});DU.hb=setInterval(()=>{if(ws.readyState===1)ws.send(JSON.stringify({topic:'phoenix',event:'heartbeat',payload:{},ref:String(++DU.ref)}))},25000)};
+    ws.onmessage=m=>{let d;try{d=JSON.parse(m.data)}catch(e){return}if(!DU||d.topic!==topic)return;
+      if(d.event==='phx_reply'&&d.payload&&d.payload.status==='ok'&&DU.state==='wait'){DU.joined=1;duCast('hello',{id:me,name,host});duPaint()}
+      if(d.event==='phx_reply'&&d.payload&&d.payload.status==='error'){duLobby('Connexion au duel refusée. Réessaie dans un instant.');duClose()}
+      if(d.event==='broadcast')duOn(d.payload.event,d.payload.payload||{})};
+    ws.onclose=()=>{if(DU&&DU.ws===ws){clearInterval(DU.hb);if(DU.state!=='end'&&DU.state!=='closed'){DU.state='lost';duPaint()}}};
+  }catch(e){duLobby('Impossible de lancer le duel pour l’instant.')}
+}
+function duSend(event,payload){const w=DU&&DU.ws;if(w&&w.readyState===1)w.send(JSON.stringify({topic:DU.topic,event,payload,ref:String(++DU.ref),join_ref:'1'}))}
+function duCast(ev,p){duSend('broadcast',{type:'broadcast',event:ev,payload:p})}
+function duOn(ev,p){if(!DU)return;
+  if(ev==='hello'&&p.id!==DU.me){if(DU.opp&&DU.opp.id!==p.id){duCast('full',{to:p.id});return}
+    const first=!DU.opp;DU.opp={id:p.id,name:String(p.name||'Joueur').slice(0,16)};if(first)duCast('hello',{id:DU.me,name:DU.name,host:DU.host});
+    if(DU.host&&!DU.qs){DU.qs=duQuestions();duCast('start',{qs:DU.qs,at:Date.now()+3500,to:p.id});duGo(Date.now()+3500)}else duPaint()}
+  else if(ev==='full'&&p.to===DU.me){duLobby('Ce duel a déjà deux joueurs.');duClose()}
+  else if(ev==='start'&&p.to===DU.me&&!DU.qs){DU.qs=p.qs;duGo(Date.now()+3000)}
+  else if(ev==='prog'&&DU.opp&&p.id===DU.opp.id){DU.oppI=p.i;DU.oppScore=p.score;if(p.done)DU.oppDone={score:p.score,ms:p.ms};duPaint(true)}
+  else if(ev==='bye'&&DU.opp&&p.id===DU.opp.id){DU.oppLeft=1;duPaint(true)}}
+function duGo(at){DU.state='count';DU.startAt=at;duPaint();const tick=()=>{if(!DU||DU.state!=='count')return;if(Date.now()>=DU.startAt){DU.state='play';DU.t0=performance.now();duPaint()}else{duPaint();setTimeout(tick,250)}};tick()}
+function duPaint(light){const b=$('#du-body');if(!b||!DU)return;const D=DU;
+  const bars=`<div class="du-bars">${[[D.name+' (toi)',D.i,D.score],[D.opp?D.opp.name:'…',D.oppI,D.oppScore]].map(([n,i,s])=>`<div class="du-p"><span><b>${esc(n)}</b> · ${s} pt${s>1?'s':''}</span><div class="bar"><i style="width:${i*10}%"></i></div></div>`).join('')}</div>`;
+  if(D.state==='wait'){b.innerHTML=`<div class="du-code"><span class="hint">Code du duel</span><b>${D.code}</b></div><p class="lede" style="text-align:center;margin:0">${D.joined?(D.host?'Envoie ce code à ton ami : le duel commence dès qu’il le rejoint.':'Connexion… le duel commence dans un instant.'):'Connexion…'}</p><button class="btn small ghost" id="du-quit">Annuler</button>`;$('#du-quit').onclick=()=>{duClose();duLobby()};return}
+  if(D.state==='lost'){b.innerHTML=`<p>La connexion a été coupée.</p><button class="btn" id="du-back">Revenir</button>`;$('#du-back').onclick=()=>{duClose();duLobby()};return}
+  if(D.state==='count'){b.innerHTML=bars+`<div class="du-count">${Math.max(1,Math.ceil((D.startAt-Date.now())/1000))}</div><p class="hint" style="text-align:center">Contre ${esc(D.opp?D.opp.name:'')} · prêt ?</p>`;return}
+  if(D.state==='play'&&!D.done){if(light){const bb=$('.du-bars');if(bb)bb.outerHTML=bars;return}
+    const q=D.qs[D.i];b.innerHTML=bars+`<div class="tag">Question ${D.i+1} / 10</div><div class="sentence jp" style="text-align:center">${q.k?`<ruby>${esc(q.k)}<rt>${esc(q.r)}</rt></ruby>`:esc(q.r)}</div>
+      <div class="choices">${q.o.map((o,i)=>`<button class="choice" data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
+    $$('#du-body .choice').forEach(x=>x.onclick=()=>duAnswer(+x.dataset.i,x));return}
+  // fin (pour moi)
+  const od=D.oppDone,win=od?(D.score>od.score||D.score===od.score&&D.ms<=od.ms):null;
+  b.innerHTML=bars+`<div class="fb ${win===false?'ko':'ok'}"><span class="verdict">${od?(win?'🏆 Tu as gagné !':'Perdu… revanche ?'):D.oppLeft?'Ton adversaire est parti.':'Fini ! On attend '+esc(D.opp?D.opp.name:'l’autre')+'…'}</span>
+    <span>Toi : ${D.score} / 10 en ${(D.ms/1000).toFixed(1)} s${od?` · ${esc(D.opp.name)} : ${od.score} / 10 en ${(od.ms/1000).toFixed(1)} s`:''}</span></div>
+    <div class="row"><button class="btn" id="du-again">Nouveau duel</button></div>`;
+  if(od){DU.state='end';if(win&&FX&&FX.stamp)try{FX.stamp(b)}catch(e){}}
+  $('#du-again').onclick=()=>{duClose();duLobby()};}
+function duAnswer(i,btn){const D=DU,q=D.qs[D.i];$$('#du-body .choice').forEach(x=>x.disabled=true);const ok=i===q.a;
+  btn.classList.add(ok?'ok':'ko');if(!ok)$$('#du-body .choice')[q.a].classList.add('ok');
+  if(ok)D.score++;D.i++;const done=D.i>=10;if(done){D.done=true;D.ms=Math.round(performance.now()-D.t0)}
+  duCast('prog',{id:D.me,i:D.i,score:D.score,done,ms:D.ms});setTimeout(()=>duPaint(),ok?350:900)}
+function duClose(){if(!DU)return;const D=DU;if(D.ws){try{if(D.opp)duCast('bye',{id:D.me});D.ws.close()}catch(e){}}clearInterval(D.hb);D.state='closed';DU=null}
+
+/* ---------- Correcteur sans IA : fautes fréquentes des leçons 1-25 (journal et conversation) ---------- */
+const JADJ_I=['たのしい','おいしい','たかい','やすい','おおきい','ちいさい','あたらしい','ふるい','さむい','あつい','むずかしい','やさしい','おもしろい','いそがしい','ちかい','とおい','はやい','おそい','ながい','みじかい','おおい','すくない','あたたかい','すずしい','あまい','からい','ひろい','せまい','あかるい','くらい','つまらない','かわいい','わるい','うれしい','かなしい','ねむい','いたい','つめたい','つよい','よわい','おもい','かるい','きたない','わかい','ほしい','くろい','しろい','あかい','あおい'];
+const JADJ_NA=['きれい','しずか','にぎやか','ゆうめい','しんせつ','げんき','ひま','べんり','すてき','たいへん','かんたん','だいじょうぶ','すき','きらい','じょうず','へた','いろいろ','だめ','ざんねん','だいすき','たいせつ'];
+const JREL_T=['きのう','きょう','あした','あさって','おととい','まいにち','まいあさ','まいばん','こんしゅう','せんしゅう','らいしゅう','こんげつ','せんげつ','らいげつ','ことし','きょねん','らいねん','いま','けさ','こんばん','ゆうべ'];
+const JACT=['たべ','のみ','かい','かいま','べんきょう','はたらき','あそび','よみ','かき','み','まち','あい','およぎ','うたい','りょうり','さんぽ','かいもの','しごと','やすみ'];
+function jToKana(t){t=t.normalize('NFKC');if(/[a-z]/i.test(t)&&!/[぀-ヿ㐀-鿿]/.test(t))t=romaToKana(t);return t}
+function jSplit(t){return t.split(/(?<=[。！？!?\n])/).map(s=>s.trim()).filter(Boolean)}
+/* renvoie une liste de remarques {m: message en français, s: extrait} */
+function jCheck(raw){const notes=[];const add=(m,s)=>{if(!notes.some(n=>n.m===m))notes.push({m,s})};
+  const t0=jToKana(raw);const sents=jSplit(t0);if(!sents.length)return notes;
+  sents.forEach(s0=>{const s=toHira(s0).replace(/[\s　]/g,'');const body=s.replace(/[。！？!?.]+$/,'');if(!body)return;
+    const q=/[かね？?]$/.test(body);
+    if(!/[？?]$/.test(s0)&&!/(です|ます|ました|ません|ませんでした|でした|ましょう|ましょうか|ませんか|ください|か|ね|よ|でしょう|たい|ありがとうございます|ございます|いただきます|ごちそうさまでした|すみません|おねがいします|おはよう|こんにちは|こんばんは|さようなら|はじめまして|よろしく|ただいま|おやすみなさい)$/.test(body.replace(/[よねか]+$/,m=>m)))
+      add('Termine tes phrases par une forme polie : です, ます, ました, でした…',s0);
+    if(/いいでした/.test(s))add('Le passé de いい est よかったです (pas いいでした).',s0);
+    JADJ_I.forEach(a=>{const st=a.slice(0,-1);
+      if(s.includes(a+'でした'))add(`Adjectif en い au passé : ${st}かったです (pas ${a}でした).`,s0);
+      if(s.includes(a+'じゃありません')||s.includes(a+'ではありません'))add(`Adjectif en い à la négation : ${st}くないです (pas ${a}じゃありません).`,s0);
+      if(new RegExp(a+'な(?!あ)').test(s))add(`Devant un nom, un adjectif en い ne prend pas な : ${a} + nom.`,s0)});
+    JADJ_NA.forEach(a=>{if(s.includes(a+'くない'))add(`${a} est un adjectif en な : ${a}じゃありません (pas ${a}くない).`,s0);
+      if(s.includes(a+'かった'))add(`${a} est un adjectif en な : au passé ${a}でした.`,s0);
+      if(new RegExp(a+'(ひと|まち|ところ|へや|みせ|もの|こ)').test(s)&&!['すき','きらい','だいすき'].includes(a))add(`Devant un nom, un adjectif en な garde な : ${a}な + nom.`,s0)});
+    if(/(を)(すき|きらい|だいすき|じょうず|へた|わかり|あり|ほしい)/.test(s))add('Avec 好き, 嫌い, 上手, 下手, わかります, あります, ほしい, l’objet prend が (pas を).',s0);
+    JREL_T.forEach(w=>{if(new RegExp('(^|[、])'+w+'に').test(s))add(`Pas de に après ${w} (mot de temps relatif) : on dit juste « ${w} ».`,s0)});
+    if(/はも|もは/.test(s))add('も remplace は : on ne dit pas はも. Exemple : わたしも.',s0);
+    if(/(わたし|きょう|きのう|あした|これ|それ|あれ|ここ|にほん|ぼく)わ/.test(s))add('La particule « wa » s’écrit は (pas わ).',s0);
+    if(/(わたし|これ|それ|ほん|ごはん|にく|みず|おちゃ|てがみ|しゅくだい|えいが|てれび|しんぶん|ぱん)お(たべ|のみ|み|よみ|かい|かき|し)/.test(s))add('La particule « o » s’écrit を (pas お).',s0);
+    if(/^(わたし|ぼく)(のなまえ)?は[^、。]*さんです/.test(s))add('On ne met jamais さん après son propre nom.',s0);
+    {const m=s.match(/(レストラン|れすとらん|いえ|うち|がっこう|だいがく|こうえん|としょかん|へや|だいどころ|みせ|でぱーと|デパート|かいしゃ|えき|こんびに|コンビニ)に([^、。]{0,12}?)(を)?(たべ|のみ|かい|べんきょう|はたらき|あそび|よみ|かき|しごと|りょうり|みま|みた|まち|あいま)/);
+      if(m&&!/いき|き(ま|た)|かえり|すんで|い(ま|た)|あり/.test(m[0]))add('Le lieu d’une action (manger, acheter, étudier…) prend で, pas に. に, c’est pour l’endroit où l’on va ou où l’on se trouve.',s0)}
+    if(/(ました|ませんでした|でした)/.test(s)&&/(あした|らいしゅう|らいげつ|らいねん)/.test(s))add('Tu parles du futur (あした, らいしゅう…) : utilise ます, pas ました.',s0);
+    if(/(ます|です)$/.test(body)&&!/(ました|でした)/.test(s)&&/(きのう|せんしゅう|きょねん|せんげつ|おととい|けさ|ゆうべ)/.test(s)&&!/ません$/.test(body)&&!/たいです$/.test(body))add('Tu parles du passé (きのう, せんしゅう…) : mets le verbe au passé (ました, でした).',s0);
+  });
+  return notes}
+function jWords(raw){const t=toHira(jToKana(raw));const set=new Set();VOCAB.forEach(v=>{const k=v.kana.replace(/～/g,'');if(k.length>=3&&!/^[ぁ-ゖ]{0,2}$/.test(k)&&(t.includes(toHira(k))||(v.kanji&&!v.kanji.includes('～')&&raw.includes(v.kanji))))set.add(v.kanji||v.kana)});return [...set]}
+
+/* ---------- Journal ---------- */
+const jDay=(d=new Date())=>{const x=new Date(d);if(x.getHours()<4)x.setDate(x.getDate()-1);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const JPROMPTS=['今日[きょう]は何[なに]をしましたか。','きのうの晩[ばん]ご飯[はん]は何[なん]でしたか。','週[しゅう]末[まつ]は何[なに]をしますか。','今[いま]、何[なに]がほしいですか。','あなたの部[へ]屋[や]に何[なに]がありますか。','好[す]きな食[た]べ物[もの]は何[なん]ですか。どうしてですか。','今日[きょう]の天[てん]気[き]はどうでしたか。','今[いま]、だれと住[す]んでいますか。','日[に]本[ほん]で何[なに]をしたいですか。','きのうは何[なん]時[じ]に寝[ね]ましたか。'];
+function journalHTML(){return `<div class="qcard"><div class="tag"><span class="k">日記</span>Journal · bêta</div><div id="jr-body" class="stack" style="gap:14px"></div></div>`}
+function journalBind(){const J=store.get('journal',{}),day=jDay(),e=J[day];const days=Object.keys(J).sort().reverse();
+  let streak=0;{const d=new Date();if(d.getHours()<4)d.setDate(d.getDate()-1);if(!J[jDay(d)])d.setDate(d.getDate()-1);while(J[jDay(d)]){streak++;d.setDate(d.getDate()-1)}}
+  const pr=JPROMPTS[(new Date(day).getTime()/864e5|0)%JPROMPTS.length];
+  $('#jr-body').innerHTML=`<p class="lede" style="margin:0">Écris 2 ou 3 phrases sur ta journée, en kana, kanji ou rōmaji. Je repère les fautes fréquentes et je garde tout ici.</p>
+   <div class="statline"><div><b>${streak}</b><span>jour${streak>1?'s':''} de suite</span></div><div><b>${days.length}</b><span>jour${days.length>1?'s':''} écrits</span></div></div>
+   <div><span class="hint">Idée du jour :</span> <span class="jp">${ruby(pr)}</span></div>
+   <textarea id="jr-in" class="btin" rows="4" placeholder="きょうは がっこうへ いきました。ともだちと ひるごはんを たべました。">${esc(e?e.t:'')}</textarea>
+   <div class="row"><button class="btn" id="jr-ok">${e?'Corriger à nouveau':'Corriger et garder'}</button></div>
+   <div id="jr-fb">${e?jFb(e.t):''}</div>
+   <details class="rm-help"><summary>Mes jours précédents (${days.length})</summary><div class="jr-hist">${days.slice(0,60).map(d=>`<div class="jr-day"><b>${new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</b><div class="jp">${esc(J[d].t).replace(/\n/g,'<br>')}</div>${J[d].n?`<span class="hint">${J[d].n} remarque${J[d].n>1?'s':''}</span>`:'<span class="hint">✓ aucune faute repérée</span>'}</div>`).join('')||'<p class="hint">Rien pour l’instant.</p>'}</div></details>`;
+  $('#jr-ok').onclick=()=>{const v=$('#jr-in').value.trim();if(!v)return;const notes=jCheck(v);const J2=store.get('journal',{});J2[jDay()]={t:v,n:notes.length,at:Date.now()};store.set('journal',J2);journalBind();if(!notes.length&&FX&&FX.stamp)try{FX.stamp($('#jr-fb'))}catch(e){}}}
+function jFb(v){const notes=jCheck(v),words=jWords(v),n=jSplit(jToKana(v)).length;
+  return `<div class="fb ${notes.length?'ko':'ok'}"><span class="verdict">${notes.length?notes.length+' chose'+(notes.length>1?'s':'')+' à revoir':'✓ Je n’ai pas trouvé de faute fréquente.'}</span>
+   ${notes.map(x=>`<div class="jr-note"><span class="jp">« ${esc(x.s)} »</span><span>→ ${esc(x.m)}</span></div>`).join('')}
+   <span class="hint">${n} phrase${n>1?'s':''}${words.length?' · mots des leçons utilisés : '+words.slice(0,12).map(esc).join('、'):''}</span>
+   <span class="hint">Je ne vois que les fautes les plus courantes (particules, temps, adjectifs, politesse), pas toutes.</span></div>`}
+
+/* ---------- Conversation libre avec un personnage (sans IA : questions écrites à l'avance + correcteur) ---------- */
+const CV_Q=[
+ {q:'はじめまして。わたしはゆきです。お名[な]前[まえ]は？',fr:'Enchantée, je suis Yuki. Comment tu t’appelles ?',need:/(です|ともうします|といいます)$/,tip:'〜です。 (ex. クレムです。)',re:['いい名[な]前[まえ]ですね！','よろしくお願[ねが]いします！']},
+ {q:'お国[くに]はどちらですか。',fr:'Tu viens de quel pays ?',need:/(です|きました|来ました)$/,tip:'フランスです。 ou フランスから来ました。',re:['そうですか。いいですね！','へえ、行[い]きたいです！']},
+ {q:'お仕[し]事[ごと]は何[なん]ですか。',fr:'Qu’est-ce que tu fais dans la vie ?',need:/です$/,tip:'学生です。 / 会社員です。',re:['そうですか。大[たい]変[へん]ですか。','すごいですね！']},
+ {q:'きのうは何[なに]をしましたか。',fr:'Qu’as-tu fait hier ?',need:/(ました|でした|ませんでした)$/,tip:'Au passé : 〜ました (ex. 映画を見ました。)',re:['楽[たの]しそうですね！','いいですね。わたしは家[いえ]で寝[ね]ました。']},
+ {q:'週[しゅう]末[まつ]は何[なに]をしますか。',fr:'Que fais-tu ce week-end ?',need:/(ます|ません|たいです)$/,tip:'〜ます (ex. 友達と買い物をします。)',re:['いいですね！','わたしもしたいです！']},
+ {q:'どんな食[た]べ物[もの]が好[す]きですか。',fr:'Quelle nourriture aimes-tu ?',need:/(すき|好き|だいすき|大好き)です$/,tip:'〜が好きです。 (ex. すしが好きです。)',re:['わたしも好[す]きです！','おいしいですよね。']},
+ {q:'日[に]本[ほん]語[ご]の勉[べん]強[きょう]はどうですか。',fr:'Comment se passe ton japonais ?',need:/です$/,tip:'Adjectif + です (ex. むずかしいですが、おもしろいです。)',re:['がんばってください！','上[じょう]手[ず]ですよ！']},
+ {q:'毎[まい]朝[あさ]何[なん]時[じ]に起[お]きますか。',fr:'À quelle heure te lèves-tu le matin ?',need:/(じにおきます|時に起きます|ごろおきます|ごろ起きます|おきます|起きます)$/,tip:'〜時に起きます。 (ex. 7時に起きます。)',re:['早[はや]いですね！','わたしは８時[じ]ごろ起[お]きます。']},
+ {q:'あなたの部[へ]屋[や]に何[なに]がありますか。',fr:'Qu’y a-t-il dans ta chambre ?',need:/(あります|います)$/,tip:'〜があります。 (ex. ベッドと机があります。)',re:['いい部[へ]屋[や]ですね！','猫[ねこ]がいますか。いいなあ！']},
+ {q:'今[いま]、何[なに]がほしいですか。',fr:'Qu’est-ce que tu voudrais en ce moment ?',need:/(ほしいです|欲しいです|たいです)$/,tip:'〜がほしいです。',re:['わたしもほしいです！','いいですね。']},
+ {q:'日[に]本[ほん]へ行[い]ったことがありますか。',fr:'Es-tu déjà allé(e) au Japon ?',need:/(あります|ありません)$/,tip:'はい、あります。 / いいえ、ありません。',re:['ぜひ来[き]てください！','いいですね！']},
+ {q:'今[こん]度[ど]、いっしょに映[えい]画[が]を見[み]に行[い]きませんか。',fr:'Ça te dirait d’aller voir un film ensemble ?',need:/(ましょう|いいですね|いきます|行きます|ちょっと|ざんねん|残念)/,tip:'ええ、行きましょう。 / すみません、ちょっと…',re:['やった！楽[たの]しみです！','そうですか。じゃ、また今[こん]度[ど]。']},
+];
+/* ce que répond le personnage si on lui pose une question */
+const CV_ME=[[/なまえ|名前/,'ゆきです。'],[/くに|国|どこから|しゅっしん|出身/,'日[に]本[ほん]です。大[おお]阪[さか]から来[き]ました。'],[/しごと|仕事/,'大[だい]学[がく]生[せい]です。'],[/なんさい|何歳|いくつ/,'２０歳[さい]です。'],[/すき|好き/,'猫[ねこ]とラーメンが好[す]きです！'],[/しゅうまつ|週末/,'友[とも]達[だち]と京[きょう]都[と]へ行[い]きます。'],[/きのう/,'うちで本[ほん]を読[よ]みました。'],[/どこにすんで|どこに住んで|すんで/,'大[おお]阪[さか]に住[す]んでいます。'],[/げんき|元気/,'はい、元[げん]気[き]です！'],[/なんじ|何時/,'７時[じ]に起[お]きます。'],[/ふらんす|フランス/,'行[い]ったことはありませんが、行[い]きたいです！'],[/にほんご|日本語|えいご|英語/,'英[えい]語[ご]が少[すこ]しわかります。']];
+let CV=null;
+function convHTML(){return `<div class="qcard"><div class="tag"><span class="k">会話</span>Conversation · bêta</div><div class="cv-log" id="cv-log"></div>
+  <form class="rm-form" id="cv-form"><input id="cv-in" class="btin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ta réponse (kana, kanji ou rōmaji)"><button class="btn">Envoyer</button></form>
+  <div class="row"><button class="btn small ghost" id="cv-help">💡 Aide</button><button class="btn small ghost" id="cv-skip">Autre question</button><button class="btn small ghost" id="cv-new">Recommencer</button></div>
+  <p class="hint">Tu peux aussi lui poser des questions (お名前は？, 何が好きですか…). Le personnage suit une liste de questions : ce n’est pas une IA.</p></div>`}
+function convBind(){if(!CV)cvReset();cvPaint();
+  $('#cv-form').onsubmit=e=>{e.preventDefault();const v=$('#cv-in').value.trim();if(!v)return;$('#cv-in').value='';cvUser(v)};
+  $('#cv-help').onclick=()=>{const q=CV_Q[CV.order[CV.i]];CV.log.push({who:'tip',t:'Modèle : '+q.tip});cvPaint()};
+  $('#cv-skip').onclick=()=>{CV.i++;cvAsk()};$('#cv-new').onclick=()=>{cvReset();cvPaint()};$('#cv-in').focus({preventScroll:true})}
+function cvReset(){CV={order:[0,...shuffle(CV_Q.map((_,i)=>i).slice(1,-1)),CV_Q.length-1],i:0,log:[]};cvAsk(true)}
+function cvAsk(first){if(CV.i>=CV.order.length){CV.log.push({who:'npc',t:'今日[きょう]は楽[たの]しかったです。また話[はな]しましょう！',fr:'C’était sympa aujourd’hui. On reparle bientôt !'});CV.end=1;cvPaint();return}
+  const q=CV_Q[CV.order[CV.i]];CV.log.push({who:'npc',t:q.q,fr:q.fr});if(!first)cvPaint();say(kanaOf(q.q))}
+function cvUser(v){if(CV.end){cvReset()}
+  const k=toHira(jToKana(v)).replace(/[\s　。！？!?.、]/g,'');CV.log.push({who:'me',t:v});
+  const notes=jCheck(v);
+  // question posée au personnage ?
+  if(/(か|？|\?)$/.test(v.trim())||/は(？|\?)?$/.test(v.trim())){const a=CV_ME.find(([re])=>re.test(k)||re.test(v));
+    CV.log.push({who:'npc',t:a?a[1]:'うーん、わかりません。',fr:''});if(notes.length)CV.log.push({who:'tip',t:notes.map(n=>n.m).join(' ')});cvPaint();say(kanaOf(a?a[1]:'うーん、わかりません。'));return}
+  const q=CV_Q[CV.order[CV.i]];const okForm=q.need.test(k)||q.need.test(v.replace(/[\s。！？!?.]/g,''));
+  if(notes.length)CV.log.push({who:'tip',t:notes.map(n=>n.m).join(' ')});
+  if(!okForm){CV.log.push({who:'npc',t:'えっと…？',fr:''});CV.log.push({who:'tip',t:'Réponds avec une phrase complète, par exemple : '+q.tip});cvPaint();return}
+  record('cv:'+CV.order[CV.i],!notes.length);
+  const r=pick(q.re);CV.log.push({who:'npc',t:r,fr:''});CV.i++;cvPaint();say(kanaOf(r));setTimeout(()=>{if(CV&&$('#cv-log'))cvAsk()},1300)}
+function cvPaint(){const L=$('#cv-log');if(!L)return;L.innerHTML=CV.log.slice(-40).map(m=>m.who==='npc'?`<div class="cv-m npc"><span class="cv-who">ゆき</span><span class="jp">${ruby(m.t)}</span>${m.fr?`<span class="tr cv-fr">${esc(m.fr)}</span>`:''}</div>`
+  :m.who==='me'?`<div class="cv-m me"><span class="jp">${esc(m.t)}</span></div>`:`<div class="cv-m tip">💡 ${esc(m.t)}</div>`).join('');L.scrollTop=L.scrollHeight}
 
 /* ---------- démarrage ---------- */
 readSetup();route();
