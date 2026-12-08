@@ -453,6 +453,19 @@ textarea.btin{resize:vertical;line-height:1.7}
 .pd-w{font-size:19px;line-height:1.9;grid-row:span 2}
 .pd-k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
 .pd-e{font-size:14px}
+.pb-sec{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.pb-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pb-ok,.pb-x{padding:3px 10px;border-radius:999px;font-size:15px}
+.pb-ok{background:var(--matcha-soft);color:var(--matcha)}.pb-x{background:var(--shu-soft);color:var(--shu)}
+.pb-miss{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:2px 12px}
+.pb-miss .jp{font-size:17px;line-height:2}
+.gen-words{display:flex;flex-wrap:wrap;gap:10px}
+.gen-w{display:flex;flex-direction:column;align-items:center;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+.gen-w .jp{font-size:22px;line-height:2}
+.ic-big{font-size:96px;text-align:center;line-height:1.2}
+.ic-word{font-size:30px;text-align:center;line-height:2.2}
+.ic-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ic-emo{font-size:52px;justify-content:center;min-height:96px}
 </style>
 </head>
 <body>
@@ -3924,7 +3937,7 @@ function btShow(){
   if(BT.sub==='dico'){b.innerHTML=bar+btBack()+dicoHTML();dicoBind()}
   else if(BT.sub==='room'){b.innerHTML=bar+btBack()+roomHTML();roomBind()}
   else if(BT.sub==='sit'&&typeof sitHTML==='function'){b.innerHTML=bar+btBack()+sitHTML();sitBind()}
-  else if(['shadow','duel','conv','journal','pdj','dictee'].includes(BT.sub)){const M={pdj:[pdjHTML,()=>pdjBind()],dictee:[dicteeHTML,dicteeBind],shadow:[shadowHTML,shadowBind],duel:[duelHTML,duelBind],conv:[convHTML,convBind],journal:[journalHTML,journalBind]}[BT.sub];b.innerHTML=bar+btBack()+M[0]();M[1]()}
+  else if(['shadow','duel','conv','journal','pdj','dictee','pblanche','gen','img'].includes(BT.sub)){const M={pblanche:[pblancheHTML,pblancheBind],gen:[genHTML,genBind],img:[imgHTML,imgBind],pdj:[pdjHTML,()=>pdjBind()],dictee:[dicteeHTML,dicteeBind],shadow:[shadowHTML,shadowBind],duel:[duelHTML,duelBind],conv:[convHTML,convBind],journal:[journalHTML,journalBind]}[BT.sub];b.innerHTML=bar+btBack()+M[0]();M[1]()}
   else if(BT.sub==='users'&&BT.admin){b.innerHTML=bar+btBack()+'<div id="us-body" class="stack"><p class="hint">Un instant…</p></div>';usersRender()}
   else{BT.sub='home';
     b.innerHTML=bar+`<div class="games btgames">
@@ -3933,6 +3946,9 @@ function btShow(){
       <button class="gcard" data-bt="dico" data-k="辞"><span class="gk">辞書</span><b>Dictionnaire</b><span class="hint">Tape un mot en français (ou en japonais) et trouve comment le dire.</span></button>
     </div><div class="btsec">Modes bêta</div><div class="games btgames">
       <button class="gcard" data-bt="pdj" data-k="文"><span class="gk">今日の一文</span><b>Phrase du jour</b><span class="hint">Une longue phrase par jour : devine le sens, puis vois chaque mot et chaque particule expliqués.</span></button>
+      <button class="gcard" data-bt="pblanche" data-k="白"><span class="gk">白紙</span><b>Page blanche</b><span class="hint">Écris de mémoire tout le vocabulaire d’une leçon, puis compare.</span></button>
+      <button class="gcard" data-bt="gen" data-k="作"><span class="gk">作文</span><b>Ta phrase</b><span class="hint">3 mots imposés : invente ta propre phrase avec.</span></button>
+      <button class="gcard" data-bt="img" data-k="絵"><span class="gk">絵カード</span><b>Images et mots</b><span class="hint">Une image, un mot japonais, sans passer par le français.</span></button>
       <button class="gcard" data-bt="dictee" data-k="書"><span class="gk">書き取り</span><b>Dictée</b><span class="hint">L’app lit une phrase, tu l’écris en kana ou en kanji.</span></button>
       <button class="gcard" data-bt="conv" data-k="話"><span class="gk">会話</span><b>Conversation</b><span class="hint">Discute par écrit avec Yuki : elle te pose des questions et te corrige.</span></button>
       <button class="gcard" data-bt="shadow" data-k="声"><span class="gk">シャドーイング</span><b>Shadowing</b><span class="hint">Écoute une phrase, répète-la au micro, vois ce qui a été compris.</span></button>
@@ -5337,6 +5353,186 @@ function dcCheck(v){const c=DC.cur;let x=v.normalize('NFKC');if(/[a-z]/i.test(x)
     :`<div class="fb ko"><span class="verdict">${Math.round(sim*100)} % juste</span><span class="jp sh-mk">${mk}</span><span class="hint">En rouge : ce qui manque ou ne va pas.</span>${DC.tries>=2?sol:'<span class="hint">Réécoute et réessaie, ou passe à la suite.</span>'}</div><div class="row"><button class="btn ghost" id="dc-again">Réessayer</button><button class="btn" id="dc-next">Phrase suivante</button></div>`);
   if(ok&&FX&&FX.stamp)try{FX.stamp($('#dc-res'))}catch(e){}
   $('#dc-in').value=ok?'':v;$('#dc-next').onclick=dcNext;const a=$('#dc-again');if(a)a.onclick=()=>{$('#dc-in').focus();say(kanaOf(c.s),true)}}
+
+/* ---------- Page blanche : écrire de mémoire le vocabulaire d'une leçon (récupération active) ---------- */
+const lessonSel=(id,n)=>`<select id="${id}">${Array.from({length:25},(_,i)=>`<option value="${i+1}"${i+1===n?' selected':''}>Leçon ${i+1}</option>`).join('')}</select>`;
+const pbWords=l=>VOCAB.filter(v=>v.l===l&&!v.kana.includes('～')&&!v.kana.startsWith('～'));
+function pblancheHTML(){return `<div class="qcard"><div class="tag"><span class="k">白紙</span>Page blanche · bêta</div><div id="pb-body" class="stack" style="gap:14px"></div></div>`}
+function pblancheBind(){const P=store.get('pbprefs',{l:1});const W=pbWords(P.l),best=store.get('pbbest',{});
+  $('#pb-body').innerHTML=`<p class="lede" style="margin:0">Sans regarder, écris tous les mots de la leçon dont tu te souviens (un par ligne, ou séparés par des espaces). Se forcer à retrouver, c’est ce qui fait le mieux retenir.</p>
+   <div class="row">${lessonSel('pb-l',P.l)}<span class="hint">${W.length} mots dans cette leçon${best[P.l]!=null?' · record : '+best[P.l]+' / '+W.length:''}</span></div>
+   <div class="row"><button class="tg" id="pb-hint">Indice : les thèmes de la leçon</button></div><div id="pb-hints" class="hint" hidden></div>
+   <textarea id="pb-in" class="btin" rows="8" placeholder="わたし&#10;がくせい&#10;せんせい&#10;…"></textarea>
+   <div class="row"><button class="btn" id="pb-ok">Comparer avec la leçon</button></div><div id="pb-res"></div>`;
+  $('#pb-l').onchange=()=>{store.set('pbprefs',{l:+$('#pb-l').value});pblancheBind()};
+  $('#pb-hint').onclick=()=>{const h=$('#pb-hints');h.hidden=!h.hidden;h.textContent='Quelques sens en français : '+shuffle(W.map(v=>v.fr.split(',')[0])).slice(0,8).join(' · ')+'…'};
+  $('#pb-ok').onclick=()=>{const raw=$('#pb-in').value;const toks=raw.split(/[\n\s、,，・/]+/).map(t=>t.trim()).filter(Boolean);if(!toks.length)return;
+    const found=new Set(),extra=[];
+    toks.forEach(t=>{const hit=W.find(v=>!found.has(v.id)&&matchJP(t,[v.kana,v.kanji].filter(Boolean)))||W.find(v=>matchJP(t,[v.kana,v.kanji].filter(Boolean)));if(hit)found.add(hit.id);else extra.push(t)});
+    W.forEach(v=>record('pb:'+v.id,found.has(v.id)));
+    const n=found.size,b=store.get('pbbest',{});const rec=b[P.l]==null||n>b[P.l];if(rec){b[P.l]=n;store.set('pbbest',b)}
+    const miss=W.filter(v=>!found.has(v.id));
+    $('#pb-res').innerHTML=`<div class="fb ${n>=W.length*.6?'ok':'ko'}"><span class="verdict">${n} / ${W.length} mots retrouvés${rec&&n?' · nouveau record':''}</span>
+      <span class="hint">${n/W.length>=.8?'Impressionnant !':n/W.length>=.5?'Très bien : refais-la dans quelques jours pour ancrer le reste.':'C’est normal au début : relis les mots oubliés, puis recommence demain.'}</span></div>
+      ${n?`<div class="pb-sec"><b>✓ Retrouvés</b><div class="pb-chips">${W.filter(v=>found.has(v.id)).map(v=>`<span class="pb-ok jp">${esc(v.kanji||v.kana)}</span>`).join('')}</div></div>`:''}
+      ${miss.length?`<div class="pb-sec"><b>À revoir (${miss.length})</b><div class="pb-miss">${miss.map(v=>`<div><span class="jp">${v.kanji?`<ruby>${esc(v.kanji)}<rt>${esc(v.kana)}</rt></ruby>`:esc(v.kana)}</span> <span class="hint">${esc(v.fr)}</span></div>`).join('')}</div></div>`:''}
+      ${extra.length?`<div class="pb-sec"><b>Pas dans cette leçon (ou mal écrits)</b><div class="pb-chips">${extra.map(t=>`<span class="pb-x jp">${esc(t)}</span>`).join('')}</div></div>`:''}`;
+    if(rec&&n&&FX&&FX.stamp)try{FX.stamp($('#pb-res'))}catch(e){}};
+}
+
+/* ---------- Ta phrase avec 3 mots (effet de génération) ---------- */
+const genPOS=v=>/ます$/.test(v.kana)?'v':(v.kanji&&/[㐀-鿿]い$/.test(v.kanji)&&/い$/.test(v.kana))?'a':'n';
+function genPool(f,t){return VOCAB.filter(v=>v.l>=f&&v.l<=t&&!v.kana.includes('～')&&!/[!！?？…]/.test(v.fr)&&v.kana.length>=2&&!/^(はい|いいえ|どうも|どうぞ|すみません|ありがとう|おはよう|こんにちは|こんばんは|さようなら|はじめまして|しつれい|ごちそう|いただきます|いってきます|ただいま|おやすみ|そうですか|わかりました)/.test(v.kana))}
+function genPick(){const P=store.get('genprefs',{from:1,to:25});const pool=genPool(P.from,P.to);
+  const by=k=>pool.filter(v=>genPOS(v)===k);const n=shuffle(by('n')),vb=shuffle(by('v')),a=shuffle(by('a'));
+  return [n[0],vb[0],(a.length&&Math.random()<.6?a[0]:n[1])].filter(Boolean)}
+/* le mot est-il présent, même conjugué ? */
+function genHas(v,txt,raw){const k=toHira(v.kana),t=txt;
+  if(v.kanji&&!v.kanji.includes('～')){const kj=genPOS(v)==='v'?v.kanji.replace(/ます$/,'').replace(/[ぁ-ゖ]+$/,''):genPOS(v)==='a'?v.kanji.slice(0,-1):v.kanji;if(kj&&raw.includes(kj))return true}
+  if(genPOS(v)==='a')return t.includes(k.slice(0,-1));
+  if(genPOS(v)==='v'){const st=k.replace(/ます$/,'');if(st==='し'||st==='き')return /(し|す|さ|せ|き|く|こ|来)/.test(t);if(/します$/.test(k)){const nn=k.replace(/します$/,'');return t.includes(nn)}
+    const root=st.slice(0,-1),last=st.slice(-1),cons=(romaji(last).match(/^[^aiueo]*/)||[''])[0];
+    if(root.length>=2&&t.includes(root))return true;
+    const row=Object.keys(KM).filter(c=>(KM[c].match(/^[^aiueo]*/)||[''])[0]===cons&&!/[ぁぃぅぇぉゃゅょゎ]/.test(c));
+    return [...row,'っ','ん','い'].some(c=>t.includes(root+c))||t.includes(st)}
+  return t.includes(k)}
+let GEN=null;
+function genHTML(){return `<div class="qcard"><div class="tag"><span class="k">作文</span>Ta phrase · bêta</div><div id="gen-body" class="stack" style="gap:14px"></div></div>`}
+function genBind(){const P=store.get('genprefs',{from:1,to:25});if(!GEN)GEN={w:genPick()};const H=store.get('genhist',[]);
+  const opt=n=>Array.from({length:25},(_,i)=>`<option value="${i+1}"${i+1===n?' selected':''}>${i+1}</option>`).join('');
+  $('#gen-body').innerHTML=`<p class="lede" style="margin:0">Invente ta propre phrase avec ces 3 mots (tu peux les conjuguer). On retient bien mieux ce qu’on a produit soi-même.</p>
+   <div class="row"><label for="gen-f">Leçons</label><select id="gen-f">${opt(P.from)}</select><label for="gen-t">à</label><select id="gen-t">${opt(P.to)}</select><button class="tg" id="gen-new">Autres mots</button></div>
+   <div class="gen-words">${GEN.w.map(v=>`<div class="gen-w"><span class="jp">${v.kanji?`<ruby>${esc(v.kanji)}<rt>${esc(v.kana)}</rt></ruby>`:esc(v.kana)}</span><span class="tr hint">${esc(v.fr)}</span></div>`).join('')}</div>
+   <textarea id="gen-in" class="btin" rows="3" placeholder="Ta phrase en japonais (kana, kanji ou rōmaji)"></textarea>
+   <div class="row"><button class="btn" id="gen-ok">Vérifier</button></div><div id="gen-res"></div>
+   ${H.length?`<details class="rm-help"><summary>Mes phrases (${H.length})</summary><ol class="rm-log">${H.slice(-30).reverse().map(x=>`<li class="jp">${esc(x.t)}</li>`).join('')}</ol></details>`:''}`;
+  const ch=()=>{const f=+$('#gen-f').value,t=Math.max(f,+$('#gen-t').value);store.set('genprefs',{from:f,to:t});GEN={w:genPick()};genBind()};
+  $('#gen-f').onchange=ch;$('#gen-t').onchange=ch;$('#gen-new').onclick=()=>{GEN={w:genPick()};genBind()};
+  $('#gen-ok').onclick=()=>{const raw=$('#gen-in').value.trim();if(!raw)return;const kana=toHira(jToKana(raw)).replace(/[\s　]/g,'');
+    const have=GEN.w.map(v=>genHas(v,kana,raw.normalize('NFKC'))),notes=jCheck(raw),allIn=have.every(Boolean);
+    if(allIn&&!notes.length){const H2=store.get('genhist',[]);H2.push({t:raw,at:Date.now()});store.set('genhist',H2.slice(-200));GEN.w.forEach(v=>record('gen:'+v.id,true))}
+    $('#gen-res').innerHTML=`<div class="fb ${allIn&&!notes.length?'ok':'ko'}"><span class="verdict">${allIn&&!notes.length?'✓ Bravo, ta phrase est gardée dans « Mes phrases ».':allIn?'Les 3 mots y sont, mais regarde ces remarques :':'Il manque '+(have.filter(x=>!x).length>1?'des mots':'un mot')+' :'}</span>
+      ${GEN.w.map((v,i)=>have[i]?'':`<span>✗ <span class="jp">${esc(v.kanji||v.kana)}</span> n’apparaît pas.</span>`).join('')}
+      ${notes.map(x=>`<div class="jr-note"><span class="jp">« ${esc(x.s)} »</span><span>→ ${esc(x.m)}</span></div>`).join('')}
+      <span class="hint">Je vérifie les mots et les fautes fréquentes, pas le sens de toute la phrase.</span></div>
+      ${allIn&&!notes.length?'<button class="btn" id="gen-next">3 nouveaux mots</button>':''}`;
+    const nx=$('#gen-next');if(nx)nx.onclick=()=>{GEN={w:genPick()};genBind()};if(allIn&&!notes.length&&FX&&FX.stamp)try{FX.stamp($('#gen-res'))}catch(e){}};
+}
+
+/* ---------- Cartes image + mot (double codage) : pas de français ---------- */
+const IMG_RAW=`📖|本[ほん]
+✏️|鉛[えん]筆[ぴつ]
+🖊️|ボールペン
+📓|ノート
+🎒|かばん
+☂️|傘[かさ]
+🔑|鍵[かぎ]
+⌚|時[と]計[けい]
+📱|携[けい]帯[たい]電[でん]話[わ]
+💻|パソコン
+📷|カメラ
+📺|テレビ
+☎️|電[でん]話[わ]
+🚗|車[くるま]
+🚃|電[でん]車[しゃ]
+🚌|バス
+🚲|自[じ]転[てん]車[しゃ]
+✈️|飛[ひ]行[こう]機[き]
+🚕|タクシー
+🚅|新[しん]幹[かん]線[せん]
+🚢|船[ふね]
+🏫|学[がっ]校[こう]
+🏥|病[びょう]院[いん]
+🏦|銀[ぎん]行[こう]
+🏤|郵[ゆう]便[びん]局[きょく]
+🚉|駅[えき]
+🏠|家[いえ]
+🏢|会[かい]社[しゃ]
+🌳|木[き]
+🌸|桜[さくら]
+🌺|花[はな]
+⛰️|山[やま]
+🌊|海[うみ]
+☀️|太[たい]陽[よう]
+🌙|月[つき]
+⭐|星[ほし]
+☔|雨[あめ]
+❄️|雪[ゆき]
+🐈|猫[ねこ]
+🐕|犬[いぬ]
+🐟|魚[さかな]
+🐦|鳥[とり]
+🐎|馬[うま]
+🍎|りんご
+🍊|みかん
+🍌|バナナ
+🍞|パン
+🍚|ご飯[はん]
+🍣|すし
+🍜|ラーメン
+🍛|カレー
+🥪|サンドイッチ
+🍦|アイスクリーム
+🍰|ケーキ
+🥚|卵[たまご]
+🥩|肉[にく]
+🥬|野[や]菜[さい]
+🍵|お茶[ちゃ]
+☕|コーヒー
+🥛|牛[ぎゅう]乳[にゅう]
+💧|水[みず]
+🍺|ビール
+🍷|ワイン
+👟|靴[くつ]
+👔|ネクタイ
+👕|シャツ
+👗|服[ふく]
+🎩|帽[ぼう]子[し]
+👓|眼[め]鏡[がね]
+🪑|椅[い]子[す]
+🛏️|ベッド
+🚪|ドア
+🪟|窓[まど]
+🧊|冷[れい]蔵[ぞう]庫[こ]
+✉️|手[て]紙[がみ]
+📮|ポスト
+🎁|プレゼント
+💰|お金[かね]
+🎸|ギター
+🎹|ピアノ
+⚽|サッカー
+🎾|テニス
+🏊|水[すい]泳[えい]
+🎤|カラオケ
+🎬|映[えい]画[が]
+🎵|音[おん]楽[がく]
+👨‍⚕️|医[い]者[しゃ]
+👩‍🏫|先[せん]生[せい]
+👶|赤[あか]ちゃん
+👀|目[め]
+👂|耳[みみ]
+👄|口[くち]
+✋|手[て]
+🦶|足[あし]`;
+const IMGS=IMG_RAW.trim().split('\n').map((l,i)=>{const [e,j]=l.split('|');return{id:'img'+i,e,j,kana:kanaOf(j),plain:plain(j)}});
+let IC=null;
+function imgHTML(){return `<div class="qcard"><div class="tag"><span class="k">絵カード</span>Images et mots · bêta</div><div id="ic-body" class="stack" style="gap:14px"></div></div>`}
+function imgBind(){IC={qs:shuffle(IMGS).slice(0,12).map((x,i)=>({x,t:['ej','je','type'][i%3]})),i:0,ok:0};icShow()}
+function icShow(){const b=$('#ic-body');if(!b||!IC)return;
+  if(IC.i>=IC.qs.length){b.innerHTML=`<div class="fb ok"><span class="verdict">${IC.ok} / ${IC.qs.length}</span><span class="hint">Image + mot japonais, sans passer par le français : ton cerveau garde deux chemins vers le même mot.</span></div><button class="btn" id="ic-again">Encore une série</button>`;$('#ic-again').onclick=imgBind;return}
+  const q=IC.qs[IC.i],x=q.x,others=shuffle(IMGS.filter(o=>o.id!==x.id&&o.kana!==x.kana)).slice(0,3);
+  let h=`<div class="qhead"><div class="bar"><i style="width:${100*IC.i/IC.qs.length}%"></i></div><span class="count">${IC.i+1} / ${IC.qs.length}</span></div>`;
+  if(q.t==='je')h+=`<div class="ic-word jp">${ruby(x.j)} <button class="tg" id="ic-say">🔊</button></div><div class="ic-grid">${shuffle([x,...others]).map(o=>`<button class="choice ic-emo" data-id="${o.id}">${o.e}</button>`).join('')}</div>`;
+  else{h+=`<div class="ic-big">${x.e}</div>`;
+    if(q.t==='ej')h+=`<div class="choices">${shuffle([x,...others]).map(o=>`<button class="choice jp" data-id="${o.id}">${ruby(o.j)}</button>`).join('')}</div>`;
+    else h+=`<form class="rm-form" id="ic-form"><input id="ic-in" class="btin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Le mot en japonais (kana, kanji ou rōmaji)"><button class="btn">OK</button></form>`}
+  h+=`<div id="ic-fb"></div>`;b.innerHTML=h;
+  if(q.t==='je'){say(x.kana);$('#ic-say').onclick=()=>say(x.kana)}
+  const done=(ok,btn)=>{record('img:'+x.plain,ok);if(ok)IC.ok++;$$('#ic-body .choice').forEach(c=>{c.disabled=true;if(c.dataset.id===x.id)c.classList.add('ok')});if(btn&&!ok)btn.classList.add('ko');
+    $('#ic-fb').innerHTML=`<div class="fb ${ok?'ok':'ko'}"><span class="verdict">${ok?'✓':'✗'} <span style="font-size:28px">${x.e}</span> <span class="jp" style="font-size:22px">${ruby(x.j)}</span></span></div><button class="btn" id="ic-next">Suivant</button>`;
+    say(x.kana);$('#ic-next').onclick=()=>{IC.i++;icShow()};$('#ic-next').focus({preventScroll:true})};
+  $$('#ic-body .choice').forEach(c=>c.onclick=()=>done(c.dataset.id===x.id,c));
+  const f=$('#ic-form');if(f){f.onsubmit=e=>{e.preventDefault();const v=$('#ic-in').value.trim();if(!v)return;$('#ic-in').disabled=true;done(matchJP(v,[x.j]))};$('#ic-in').focus({preventScroll:true})}}
 
 /* ---------- démarrage ---------- */
 readSetup();route();
