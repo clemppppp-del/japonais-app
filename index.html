@@ -442,6 +442,17 @@ textarea.btin{resize:vertical;line-height:1.7}
 .pexp-ex{display:flex;flex-direction:column;border-left:3px solid var(--gold);padding-left:10px}
 .pexp-ex .jp{font-size:18px;line-height:2}
 .pexp-d{margin-top:8px}.pexp-d summary{cursor:pointer;font-weight:600}
+.pd-sent{font-size:22px;line-height:2.2}
+.pd-color{font-size:20px;line-height:2.2;padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.pd-color .pk-p,.pd-row.pk-p .pd-w{color:var(--shu);font-weight:700}
+.pd-color .pk-v,.pd-row.pk-v .pd-w{color:var(--ai)}
+.pd-color .pk-a,.pd-row.pk-a .pd-w{color:var(--matcha)}
+.pd-list{display:flex;flex-direction:column;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.pd-row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:2px 12px;padding:8px 12px;border-top:1px solid var(--line);align-items:baseline}
+.pd-row:first-child{border-top:0}
+.pd-w{font-size:19px;line-height:1.9;grid-row:span 2}
+.pd-k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.pd-e{font-size:14px}
 </style>
 </head>
 <body>
@@ -3913,7 +3924,7 @@ function btShow(){
   if(BT.sub==='dico'){b.innerHTML=bar+btBack()+dicoHTML();dicoBind()}
   else if(BT.sub==='room'){b.innerHTML=bar+btBack()+roomHTML();roomBind()}
   else if(BT.sub==='sit'&&typeof sitHTML==='function'){b.innerHTML=bar+btBack()+sitHTML();sitBind()}
-  else if(['shadow','duel','conv','journal'].includes(BT.sub)){const M={shadow:[shadowHTML,shadowBind],duel:[duelHTML,duelBind],conv:[convHTML,convBind],journal:[journalHTML,journalBind]}[BT.sub];b.innerHTML=bar+btBack()+M[0]();M[1]()}
+  else if(['shadow','duel','conv','journal','pdj','dictee'].includes(BT.sub)){const M={pdj:[pdjHTML,()=>pdjBind()],dictee:[dicteeHTML,dicteeBind],shadow:[shadowHTML,shadowBind],duel:[duelHTML,duelBind],conv:[convHTML,convBind],journal:[journalHTML,journalBind]}[BT.sub];b.innerHTML=bar+btBack()+M[0]();M[1]()}
   else if(BT.sub==='users'&&BT.admin){b.innerHTML=bar+btBack()+'<div id="us-body" class="stack"><p class="hint">Un instant…</p></div>';usersRender()}
   else{BT.sub='home';
     b.innerHTML=bar+`<div class="games btgames">
@@ -3921,6 +3932,8 @@ function btShow(){
       <button class="gcard" data-bt="room" data-k="部"><span class="gk">わたしの部屋</span><b>Ma chambre</b><span class="hint">Une chambre vide. Chaque vraie phrase japonaise y fait apparaître un objet, en 3D.</span></button>
       <button class="gcard" data-bt="dico" data-k="辞"><span class="gk">辞書</span><b>Dictionnaire</b><span class="hint">Tape un mot en français (ou en japonais) et trouve comment le dire.</span></button>
     </div><div class="btsec">Modes bêta</div><div class="games btgames">
+      <button class="gcard" data-bt="pdj" data-k="文"><span class="gk">今日の一文</span><b>Phrase du jour</b><span class="hint">Une longue phrase par jour : devine le sens, puis vois chaque mot et chaque particule expliqués.</span></button>
+      <button class="gcard" data-bt="dictee" data-k="書"><span class="gk">書き取り</span><b>Dictée</b><span class="hint">L’app lit une phrase, tu l’écris en kana ou en kanji.</span></button>
       <button class="gcard" data-bt="conv" data-k="話"><span class="gk">会話</span><b>Conversation</b><span class="hint">Discute par écrit avec Yuki : elle te pose des questions et te corrige.</span></button>
       <button class="gcard" data-bt="shadow" data-k="声"><span class="gk">シャドーイング</span><b>Shadowing</b><span class="hint">Écoute une phrase, répète-la au micro, vois ce qui a été compris.</span></button>
       <button class="gcard" data-bt="journal" data-k="日"><span class="gk">日記</span><b>Journal</b><span class="hint">2 ou 3 phrases par jour sur ta journée, corrigées et gardées.</span></button>
@@ -5212,6 +5225,118 @@ function cvUser(v){if(CV.end){cvReset()}
   const r=pick(q.re);CV.log.push({who:'npc',t:r,fr:''});CV.i++;cvPaint();say(kanaOf(r));setTimeout(()=>{if(CV&&$('#cv-log'))cvAsk()},1300)}
 function cvPaint(){const L=$('#cv-log');if(!L)return;L.innerHTML=CV.log.slice(-40).map(m=>m.who==='npc'?`<div class="cv-m npc"><span class="cv-who">ゆき</span><span class="jp">${ruby(m.t)}</span>${m.fr?`<span class="tr cv-fr">${esc(m.fr)}</span>`:''}</div>`
   :m.who==='me'?`<div class="cv-m me"><span class="jp">${esc(m.t)}</span></div>`:`<div class="cv-m tip">💡 ${esc(m.t)}</div>`).join('');L.scrollTop=L.scrollHeight}
+
+/* ---------- Phrase du jour : longues phrases originales décortiquées (morceau | type | explication) ---------- */
+/* types : n nom, p particule, v verbe, a adjectif, d adverbe / mot de temps, c liaison ; la ponctuation s'écrit seule */
+const PDJ=[
+{fr:'Samedi dernier, je suis allé(e) à Kyoto en train avec un ami : on a visité de vieux temples, bu un bon matcha, entre autres.',s:[
+ ['先[せん]週[しゅう]','d','la semaine dernière'],['の','p','relie 先週 et 土曜日 : « le samedi de la semaine dernière »'],['土[ど]曜[よう]日[び]','n','samedi'],['に','p','moment précis (un jour de la semaine) → に'],['、'],
+ ['わたし','n','moi, je'],['は','p','thème : on parle de moi'],['友[とも]達[だち]','n','ami(e)'],['と','p','« avec » une personne'],['電[でん]車[しゃ]','n','train'],['で','p','moyen de transport → で'],
+ ['京[きょう]都[と]','n','Kyoto'],['へ','p','direction du déplacement (lu « e »)'],['行[い]って','v','forme て de 行きます (exception : 行って). La forme て enchaîne : « je suis allé(e), et… »'],['、'],
+ ['古[ふる]い','a','vieux, ancien : adjectif en い, placé directement devant le nom'],['お寺[てら]','n','temple bouddhiste (お = politesse)'],['を','p','objet de 見る'],['見[み]たり','v','見る → forme た 見た + り'],['、'],
+ ['おいしい','a','bon, délicieux'],['抹[まっ]茶[ちゃ]','n','matcha, thé vert en poudre'],['を','p','objet de 飲む'],['飲[の]んだり','v','飲む → 飲んだ + り'],['しました','v','« 〜たり 〜たり します » = faire entre autres A et B. C’est します à la fin qui porte le temps : ici le passé.'],['。']]},
+{fr:'Quand j’irai au Japon, j’aimerais gravir le mont Fuji et prendre plein de photos de beaux paysages.',s:[
+ ['日[に]本[ほん]','n','le Japon'],['へ','p','direction'],['行[い]ったら','v','行った + ら : « quand / si je vais ». 〜たら place la première action avant la seconde.'],['、'],
+ ['富[ふ]士[じ]山[さん]','n','le mont Fuji'],['に','p','avec 登る (gravir), le sommet visé est un point d’arrivée → に'],['登[のぼ]って','v','forme て de 登ります : enchaîne avec la suite'],['、'],
+ ['きれいな','a','beau : adjectif en な, qui garde な devant un nom'],['景[け]色[しき]','n','paysage'],['の','p','« photos DE paysages »'],['写[しゃ]真[しん]','n','photo'],['を','p','objet de 撮る'],['たくさん','d','beaucoup'],
+ ['撮[と]りたい','v','撮る (prendre une photo) → radical 撮り + たい = « vouloir prendre »'],['と','p','と cite ce que l’on pense'],['思[おも]っています','v','思う à la forme ている : « je pense (depuis un moment), j’ai l’intention »'],['。']]},
+{fr:'Tous les matins, je me lève à 7 h, et après avoir pris une douche, je mange du pain acheté à la boulangerie devant la gare.',s:[
+ ['毎[まい]朝[あさ]','d','tous les matins : mot de temps relatif, donc sans に'],['７時[じ]','n','7 heures'],['に','p','heure précise → に'],['起[お]きて','v','forme て de 起きます : « je me lève, et… »'],['、'],
+ ['シャワー','n','douche'],['を','p','objet de 浴びる'],['浴[あ]びてから','v','浴びて + から = « après avoir pris ». 〜てから insiste sur l’ordre.'],['、'],
+ ['駅[えき]','n','gare'],['の','p','relie gare et devant'],['前[まえ]','n','devant'],['の','p','« la boulangerie DE devant la gare »'],['パン屋[や]','n','boulangerie (屋 = boutique)'],['で','p','lieu de l’action 買う → で'],
+ ['買[か]った','v','forme た de 買う, placée devant パン : « le pain que j’ai acheté »'],['パン','n','pain'],['を','p','objet de 食べる'],['食[た]べます','v','manger, forme polie'],['。']]},
+{fr:'Hier, comme il pleuvait, je suis resté(e) toute la journée à la maison à lire des livres et écouter de la musique.',s:[
+ ['きのう','d','hier : sans に'],['は','p','thème : « hier, … »'],['雨[あめ]','n','pluie'],['が','p','phénomène constaté → が'],['降[ふ]っていました','v','降る à la forme ている au passé : « il était en train de pleuvoir »'],['から','p','parce que : la raison vient avant'],['、'],
+ ['一[いち]日[にち]中[じゅう]','d','toute la journée'],['うち','n','la maison, chez moi'],['で','p','lieu des actions (lire, écouter) → で'],['本[ほん]','n','livre'],['を','p','objet'],['読[よ]んだり','v','読む → 読んだ + り'],['、'],
+ ['音[おん]楽[がく]','n','musique'],['を','p','objet'],['聞[き]いたり','v','聞く → 聞いた + り'],['しました','v','〜たり 〜たり しました : j’ai fait entre autres ces choses'],['。']]},
+{fr:'L’ami japonais que j’ai rencontré à Paris l’an dernier étudie maintenant l’histoire du Japon dans une université d’Osaka.',s:[
+ ['わたし','n','moi'],['が','p','sujet DANS la petite phrase qui décrit 友達 → が (pas は)'],['去[きょ]年[ねん]','d','l’an dernier'],['パリ','n','Paris'],['で','p','lieu de la rencontre (action) → で'],['会[あ]った','v','forme た de 会う ; avec ce qui précède, elle décrit le nom : « que j’ai rencontré »'],
+ ['日[に]本[ほん]人[じん]','n','Japonais (personne)'],['の','p','« l’ami japonais »'],['友[とも]達[だち]','n','ami : c’est le nom principal de tout le début'],['は','p','thème de la phrase entière'],['、'],
+ ['今[いま]','d','maintenant'],['、'],['大[おお]阪[さか]','n','Osaka'],['の','p','« l’université d’Osaka »'],['大[だい]学[がく]','n','université'],['で','p','lieu de l’action étudier → で'],
+ ['日[に]本[ほん]','n','le Japon'],['の','p','« l’histoire DU Japon »'],['歴[れき]史[し]','n','histoire'],['を','p','objet'],['勉[べん]強[きょう]しています','v','forme ている : action qui dure en ce moment'],['。']]},
+{fr:'À une dizaine de minutes à pied de la gare, il y a un restaurant de ramen pas cher et délicieux : ça te dirait qu’on aille y manger ensemble la prochaine fois ?',s:[
+ ['駅[えき]','n','gare'],['から','p','à partir de'],['歩[ある]いて','v','forme て de 歩く : « à pied »'],['十[じゅっ]分[ぷん]','n','dix minutes'],['ぐらい','p','environ'],['の','p','relie « 10 min environ » et « endroit »'],['ところ','n','endroit'],['に','p','endroit où se trouve quelque chose (avec あります) → に'],['、'],
+ ['安[やす]くて','a','安い → 安くて : forme て d’un adjectif en い = « bon marché ET … »'],['おいしい','a','délicieux'],['ラーメン屋[や]','n','restaurant de ramen'],['が','p','ce qui existe → が'],['あります','v','il y a (objet, lieu)'],['から','p','parce que'],['、'],
+ ['今[こん]度[ど]','d','la prochaine fois'],['いっしょに','d','ensemble'],['食[た]べ','v','radical de 食べます'],['に','p','but du déplacement : radical + に + 行く'],['行[い]きませんか','v','〜ませんか = invitation polie : « ça te dirait de… ? »'],['。']]},
+{fr:'Enfant, je n’aimais pas les légumes, mais je mangeais toujours tout le repas que ma mère me préparait.',s:[
+ ['子[こ]ども','n','enfant'],['の','p','relie enfant et とき'],['とき','n','« quand, à l’époque où »'],['、'],['わたし','n','moi'],['は','p','thème'],['野[や]菜[さい]','n','légumes'],['が','p','ce qu’on n’aime pas prend が avec 嫌い'],['嫌[きら]いでした','a','嫌い est un adjectif en な (malgré le い final !) → passé でした'],['が','p','« mais » entre deux phrases'],['、'],
+ ['母[はは]','n','ma mère'],['が','p','sujet dans la petite phrase qui décrit 料理'],['作[つく]ってくれた','v','作って + くれた : « qu’elle a fait POUR MOI » (service reçu)'],['料[りょう]理[り]','n','plat, cuisine'],['は','p','thème, avec une nuance de contraste : « les plats de ma mère, eux… »'],['いつも','d','toujours'],['全[ぜん]部[ぶ]','d','tout, en entier'],['食[た]べました','v','passé de 食べます'],['。']]},
+{fr:'Si vous allez tout droit dans cette rue et tournez à droite au deuxième feu, vous verrez un grand hôpital blanc sur votre gauche.',s:[
+ ['この','c','ce… -ci (toujours suivi d’un nom)'],['道[みち]','n','rue, chemin'],['を','p','lieu que l’on parcourt → を'],['まっすぐ','d','tout droit'],['行[い]って','v','forme て : enchaîne les actions'],['、'],
+ ['二[ふた]つ目[め]','n','le deuxième'],['の','p','« le deuxième feu »'],['信[しん]号[ごう]','n','feu (de circulation)'],['を','p','endroit où l’on tourne (on le traverse) → を'],['右[みぎ]','n','la droite'],['へ','p','direction'],['曲[ま]がると','v','曲がる + と : « quand on tourne… (alors automatiquement) »'],['、'],
+ ['左[ひだり]側[がわ]','n','le côté gauche'],['に','p','endroit où se trouve ce que l’on voit → に'],['大[おお]きい','a','grand'],['白[しろ]い','a','blanc'],['病[びょう]院[いん]','n','hôpital'],['が','p','avec 見える, ce qu’on voit prend が'],['見[み]えます','v','« se voir, être visible »'],['。']]},
+{fr:'Le japonais est difficile car il a beaucoup de kanji, mais je pense que si on étudie un peu chaque jour, on devient bon.',s:[
+ ['日[に]本[ほん]語[ご]','n','la langue japonaise'],['は','p','thème : « quant au japonais »'],['漢[かん]字[じ]','n','kanji'],['が','p','structure « A は B が adjectif » : B est l’aspect dont on parle'],['多[おお]くて','a','多い → 多くて : « nombreux, et (donc)… »'],['難[むずか]しいです','a','difficile'],['が','p','mais'],['、'],
+ ['毎[まい]日[にち]','d','tous les jours'],['少[すこ]しずつ','d','petit à petit (ずつ = « chaque fois un peu »)'],['勉[べん]強[きょう]したら','v','勉強した + ら : « si on étudie »'],['、'],
+ ['上[じょう]手[ず]','a','doué : adjectif en な'],['に','p','résultat de なる après un adjectif en な → に'],['なる','v','devenir (forme du dictionnaire, nécessaire devant と思います)'],['と','p','cite la pensée'],['思[おも]います','v','je pense'],['。']]},
+{fr:'Ce week-end, s’il fait beau, j’aimerais aller avec ma famille dans le parc près de la mer et manger un bentō.',s:[
+ ['週[しゅう]末[まつ]','d','le week-end'],['は','p','thème : « ce week-end, … »'],['天[てん]気[き]','n','le temps (météo)'],['が','p','sujet dans la partie « si » → が'],['よかったら','a','いい → よかった + ら : « s’il fait beau » (いい devient よ- quand on le conjugue)'],['、'],
+ ['家[か]族[ぞく]','n','famille'],['と','p','avec'],['海[うみ]','n','la mer'],['の','p','relie'],['近[ちか]く','n','près, les environs'],['の','p','« le parc PRÈS DE la mer »'],['公[こう]園[えん]','n','parc'],['へ','p','direction'],['行[い]って','v','forme て : enchaîne'],['、'],
+ ['お弁[べん]当[とう]','n','bentō, repas à emporter'],['を','p','objet'],['食[た]べたいです','v','食べ + たい : vouloir manger'],['。']]},
+{fr:'Le professeur a dit « Rendez les devoirs d’ici vendredi », mais je ne les ai pas encore tous finis.',s:[
+ ['先[せん]生[せい]','n','le professeur'],['は','p','thème'],['「'],['宿[しゅく]題[だい]','n','devoirs'],['は','p','thème de la phrase citée'],['金[きん]曜[よう]日[び]','n','vendredi'],['までに','p','« au plus tard » : date limite (まで seul = « jusqu’à »)'],['出[だ]してください','v','出す (remettre) → 出して + ください : demande polie'],['」'],
+ ['と','p','cite les paroles (comme des guillemets)'],['言[い]いました','v','a dit'],['が','p','mais'],['、'],['わたし','n','moi'],['は','p','thème'],['まだ','d','pas encore (avec une forme négative)'],['全[ぜん]部[ぶ]','d','tout'],['終[お]わっていません','v','まだ 〜ていません = « ce n’est pas encore fait »'],['。']]},
+{fr:'Quand je suis allé(e) skier à Hokkaidō pendant les vacances d’hiver, il a beaucoup neigé et il faisait très froid, mais c’était super.',s:[
+ ['冬[ふゆ]休[やす]み','n','vacances d’hiver'],['に','p','moment → に'],['北[ほっ]海[かい]道[どう]','n','Hokkaidō'],['へ','p','direction'],['スキー','n','ski'],['に','p','but du déplacement (nom d’activité + に + 行く)'],['行[い]った','v','forme た, devant とき : l’action est déjà faite'],['とき','n','quand, au moment où'],['、'],
+ ['雪[ゆき]','n','neige'],['が','p','phénomène constaté → が'],['たくさん','d','beaucoup'],['降[ふ]って','v','forme て : « il a neigé, et… »'],['、'],['とても','d','très'],['寒[さむ]かったです','a','寒い → 寒かった : passé d’un adjectif en い'],['が','p','mais'],['、'],['楽[たの]しかったです','a','楽しい → 楽しかった : c’était agréable'],['。']]},
+{fr:'Dans ma chambre, il y a un bureau près de la fenêtre, et dessus il y a entre autres un ordinateur, un dictionnaire et une photo de chat.',s:[
+ ['部[へ]屋[や]','n','chambre'],['の','p','« la fenêtre DE la chambre »'],['窓[まど]','n','fenêtre'],['の','p','relie fenêtre et près'],['近[ちか]く','n','près de'],['に','p','endroit où se trouve le bureau → に'],['机[つくえ]','n','bureau (meuble)'],['が','p','ce qui existe → が'],['あって','v','あります → forme て あって : « il y a…, et »'],['、'],
+ ['その','c','ce… (dont on vient de parler)'],['上[うえ]','n','dessus'],['に','p','endroit → に'],['パソコン','n','ordinateur'],['や','p','« et » pour quelques exemples parmi d’autres'],['辞[じ]書[しょ]','n','dictionnaire'],['や','p','idem'],['猫[ねこ]','n','chat'],['の','p','« photo DE chat »'],['写[しゃ]真[しん]','n','photo'],['が','p','ce qui existe → が'],['あります','v','il y a (objets)'],['。']]},
+{fr:'Le mois prochain, ma grande sœur qui habite à Tokyo se marie, alors j’aimerais aller à Tokyo en shinkansen et lui donner un cadeau.',s:[
+ ['来[らい]月[げつ]','d','le mois prochain : sans に'],['、'],['東[とう]京[きょう]','n','Tokyo'],['に','p','avec 住む (habiter) → に'],['住[す]んでいる','v','forme ている de 住む, devant 姉 : « qui habite »'],['姉[あね]','n','ma grande sœur'],['が','p','sujet (de 結婚します)'],['結[けっ]婚[こん]します','v','se marier'],['から','p','parce que'],['、'],
+ ['新[しん]幹[かん]線[せん]','n','shinkansen (TGV japonais)'],['で','p','moyen de transport'],['東[とう]京[きょう]','n','Tokyo'],['へ','p','direction'],['行[い]って','v','forme て : enchaîne'],['、'],['プレゼント','n','cadeau'],['を','p','objet'],['渡[わた]したいです','v','渡す (remettre en main propre) → 渡し + たい'],['。']]},
+];
+const PK={n:'nom',p:'particule',v:'verbe',a:'adjectif',d:'temps / adverbe',c:'démonstratif'};
+function pdjIndex(day){return Math.floor(new Date(day+'T12:00').getTime()/864e5)%PDJ.length}
+function pdjHTML(){return `<div class="qcard"><div class="tag"><span class="k">今日の一文</span>Phrase du jour · bêta</div><div id="pd-body" class="stack" style="gap:14px"></div></div>`}
+function pdjBind(day){const today=jDay();day=day||today;const P=PDJ[pdjIndex(day)],seen=store.get('pdj',{});const full=P.s.map(x=>x[0]).join('');
+  const prev=[1,2,3,4,5,6].map(k=>{const d=new Date(today+'T12:00');d.setDate(d.getDate()-k);return jDay(d)});
+  $('#pd-body').innerHTML=`<div class="row" style="justify-content:space-between"><span class="hint">${day===today?'Aujourd’hui':new Date(day+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</span><span><button class="tg" id="pd-say">🔊</button> <button class="tg" id="pd-slow">🐢</button></span></div>
+   <div class="sentence jp pd-sent">${ruby(full)}</div><span class="romaji">${esc(romajiSentence(full))}</span>
+   ${seen[day]?'':`<label class="hint" for="pd-guess">Que veut dire cette phrase, d’après toi ? (tu peux écrire en français)</label><textarea id="pd-guess" class="btin" rows="3" style="font-family:var(--f-ui)"></textarea>`}
+   <button class="btn" id="pd-show" ${seen[day]?'hidden':''}>Voir l’explication</button>
+   <div id="pd-exp" ${seen[day]?'':'hidden'}>${pdjExp(P,seen[day])}</div>
+   <details class="rm-help"><summary>Les phrases des jours précédents</summary><div class="row" style="margin-top:8px">${prev.map(d=>`<button class="tg" data-d="${d}">${new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'})}</button>`).join('')}${day!==today?`<button class="tg" data-d="${today}">Aujourd’hui</button>`:''}</div></details>`;
+  $('#pd-say').onclick=()=>say(kanaOf(full));$('#pd-slow').onclick=()=>say(kanaOf(full),true);
+  $('#pd-show').onclick=()=>{const g=($('#pd-guess')||{}).value||'';const S=store.get('pdj',{});S[day]={g:g.trim(),at:Date.now()};store.set('pdj',S);pdjBind(day)};
+  $$('#pd-body [data-d]').forEach(b=>b.onclick=()=>pdjBind(b.dataset.d))}
+function pdjExp(P,mine){const parts=P.s.filter(x=>x.length>1);
+  return `<div class="fb ok"><span class="verdict">Traduction</span><span>${esc(P.fr)}</span>${mine&&mine.g?`<span class="hint">Ta proposition : ${esc(mine.g)}</span>`:''}</div>
+   <p class="hint" style="margin:10px 0 6px">La phrase, morceau par morceau (particules en rouge, verbes en bleu, adjectifs en vert) :</p>
+   <div class="pd-color jp">${P.s.map(x=>x.length>1?`<span class="pk-${x[1]}">${ruby(x[0])}</span>`:esc(x[0])).join('')}</div>
+   <div class="pd-list">${parts.map(x=>`<div class="pd-row pk-${x[1]}"><span class="jp pd-w">${ruby(x[0])}</span><span class="pd-k">${PK[x[1]]||''}</span><span class="pd-e">${esc(x[2])}</span></div>`).join('')}</div>`}
+
+/* ---------- Dictée ---------- */
+let DC={from:1,to:25,cur:null,tries:0};
+function dicteeHTML(){return `<div class="qcard"><div class="tag"><span class="k">書き取り</span>Dictée · bêta</div>
+  <p class="lede" style="margin:0">Écoute la phrase (autant de fois que tu veux), puis écris-la en kana ou en kanji. Le rōmaji est accepté aussi.</p>
+  <div class="row"><label for="dc-from">Leçons</label><select id="dc-from"></select><label for="dc-to">à</label><select id="dc-to"></select></div>
+  <div id="dct-body" class="stack" style="gap:14px"></div></div>`}
+function dicteeBind(){const opt=n=>Array.from({length:25},(_,i)=>`<option value="${i+1}"${i+1===n?' selected':''}>${i+1}</option>`).join('');
+  const P=store.get('dcprefs',{from:1,to:25});DC.from=P.from;DC.to=P.to;$('#dc-from').innerHTML=opt(DC.from);$('#dc-to').innerHTML=opt(DC.to);
+  const ch=()=>{DC.from=+$('#dc-from').value;DC.to=Math.max(DC.from,+$('#dc-to').value);$('#dc-to').value=DC.to;store.set('dcprefs',{from:DC.from,to:DC.to});dcNext()};
+  $('#dc-from').onchange=ch;$('#dc-to').onchange=ch;dcNext()}
+function dcNext(){const pool=shPool().filter(x=>x.l>=DC.from&&x.l<=DC.to);DC.cur=pick(pool.length?pool:shPool());DC.tries=0;dcPaint();setTimeout(()=>say(kanaOf(DC.cur.s)),300)}
+function dcPaint(res){const b=$('#dct-body');if(!b)return;const h=store.get('dictee',{n:0,ok:0});
+  b.innerHTML=`<div class="row"><button class="btn" id="dc-play">🔊 Écouter</button><button class="btn ghost" id="dc-slow">🐢 Lentement</button><span class="hint">${h.n?`${h.ok} / ${h.n} phrases justes`:''}</span></div>
+   <div class="tr fr">Indice : ${esc(DC.cur.fr)}</div>
+   <form class="rm-form" id="dc-form"><input id="dc-in" class="btin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Écris ce que tu entends"><button class="btn">Vérifier</button></form>
+   <div id="dc-res">${res||''}</div>`;
+  $('#dc-play').onclick=()=>say(kanaOf(DC.cur.s));$('#dc-slow').onclick=()=>say(kanaOf(DC.cur.s),true);
+  $('#dc-form').onsubmit=e=>{e.preventDefault();const v=$('#dc-in').value.trim();if(v)dcCheck(v)};$('#dc-in').focus({preventScroll:true})}
+function dcCheck(v){const c=DC.cur;let x=v.normalize('NFKC');if(/[a-z]/i.test(x)&&!/[぀-ヿ㐀-鿿]/.test(x))x=romaToKana(x);
+  const n=normJ(x),tp=normJ(plain(c.s)),tk=normJ(kanaOf(c.s));
+  // le texte tapé peut mélanger kana et kanji : on compare avec la version kana et la version écrite, et on garde la meilleure
+  const ok=n===tp||n===tk||matchJP(x,[c.s]);const sim=Math.max(shSim(n,tp),shSim(n,tk));DC.tries++;
+  const h=store.get('dictee',{n:0,ok:0});if(DC.tries===1){h.n++;if(ok)h.ok++;store.set('dictee',h);record('dc:'+c.s,ok)}
+  const tgt=/[㐀-鿿]/.test(n)?tp:tk,L=Array.from({length:tgt.length+1},()=>new Array(n.length+1).fill(0));
+  for(let i=tgt.length-1;i>=0;i--)for(let j=n.length-1;j>=0;j--)L[i][j]=tgt[i]===n[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  let i=0,j=0,mk='';while(i<tgt.length){if(j<n.length&&tgt[i]===n[j]){mk+=`<span class="sh-ok">${esc(tgt[i])}</span>`;i++;j++}else if(j<n.length&&L[i][j+1]>=L[i+1][j])j++;else{mk+=`<span class="sh-ko">${esc(tgt[i])}</span>`;i++}}
+  const sol=`<span>La phrase : <span class="jp">${ruby(c.s)}</span></span><span class="romaji">${esc(romajiSentence(c.s))}</span><span class="fr">${esc(c.fr)}</span>`;
+  dcPaint(ok?`<div class="fb ok"><span class="verdict">✓ Parfait !</span>${sol}</div><button class="btn" id="dc-next">Phrase suivante</button>`
+    :`<div class="fb ko"><span class="verdict">${Math.round(sim*100)} % juste</span><span class="jp sh-mk">${mk}</span><span class="hint">En rouge : ce qui manque ou ne va pas.</span>${DC.tries>=2?sol:'<span class="hint">Réécoute et réessaie, ou passe à la suite.</span>'}</div><div class="row"><button class="btn ghost" id="dc-again">Réessayer</button><button class="btn" id="dc-next">Phrase suivante</button></div>`);
+  if(ok&&FX&&FX.stamp)try{FX.stamp($('#dc-res'))}catch(e){}
+  $('#dc-in').value=ok?'':v;$('#dc-next').onclick=dcNext;const a=$('#dc-again');if(a)a.onclick=()=>{$('#dc-in').focus();say(kanaOf(c.s),true)}}
 
 /* ---------- démarrage ---------- */
 readSetup();route();
