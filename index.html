@@ -286,6 +286,35 @@ h1,h2{font-family:var(--f-ui)}
 .adjline input{max-width:220px}
 input.ok{border-color:var(--matcha)!important;background:var(--matcha-soft)}input.ko{border-color:var(--shu)!important;background:var(--shu-soft)}
 .gcard:disabled{opacity:.5}
+.tabs{overflow-x:auto;scrollbar-width:none;max-width:100%}.tabs::-webkit-scrollbar{display:none}.tabs a{white-space:nowrap}
+.xhero{display:flex;gap:16px;align-items:center;padding:20px;border-radius:18px;background:linear-gradient(135deg,#1D3D6E,#2b4f86);color:#fff}
+.xhero .kj{font-family:var(--f-kanji);font-weight:800;font-size:40px;line-height:1;padding:10px 12px;border:2px solid rgba(255,255,255,.7);border-radius:12px}
+.xhero h1{color:#fff;font-size:22px;margin:0}.xhero .lede{color:rgba(255,255,255,.88);margin:2px 0 0}
+.xpaper{display:flex;flex-direction:column;gap:18px}
+.xtop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.xtitle{margin:2px 0}.xclock{display:flex;gap:10px;align-items:center}#x-time{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px}
+.xsec{display:flex;flex-direction:column;gap:10px}.xsec h3{display:flex;justify-content:space-between;gap:10px;margin:0;font-size:17px;border-left:4px solid var(--shu);padding-left:10px}.xsec>.hint{margin:0}
+.xsp{color:var(--muted);font-weight:600;white-space:nowrap}
+.xq{display:grid;grid-template-columns:28px 1fr auto;gap:10px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);align-items:start}
+.xq .xb{display:flex;flex-direction:column;gap:8px;min-width:0}.xn{font-weight:800;color:var(--ai)}.xpts{font-size:12px;color:var(--muted);white-space:nowrap}
+.xq.ok{border-color:var(--matcha)}.xq.ko{border-color:var(--shu)}.xq.part{border-color:var(--gold)}
+.xq .choice.sel{border-color:var(--ai);background:var(--ai-soft,rgba(29,61,110,.1));box-shadow:inset 0 0 0 1px var(--ai)}
+.xch.vf{grid-template-columns:1fr 1fr}.xvf{font-style:italic}
+.xin{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:17px;background:var(--card);max-width:320px}
+select.xs{font:inherit;font-size:17px;margin:0 3px;border:1.5px solid var(--ai);border-radius:8px;background:var(--card);padding:0 2px}
+select.xs.ok{border-color:var(--matcha);background:var(--matcha-soft)}select.xs.ko{border-color:var(--shu);background:var(--shu-soft)}
+.xok{color:var(--matcha);text-decoration:underline}.xpre{font-size:18px}
+.xtext{padding:14px;border-radius:12px;background:var(--paper);border:1.5px dashed var(--line)}
+.xresult{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;padding:16px;border-radius:14px;background:var(--card);border:1.5px solid var(--line)}
+.xresult .score{font-size:34px;font-weight:800}
+.xsecs{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;min-width:240px}.xsecs li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:4px 0}
+.mtable-wrap{overflow-x:auto}.mtable{border-collapse:separate;border-spacing:3px;width:100%;font-size:13px;text-align:center}
+.mtable th{font-weight:600;color:var(--muted);padding:4px}.mtable td{border-radius:6px;padding:6px 2px;font-weight:700;min-width:44px}.mtable td small{font-weight:500}
+.mtable tr.empty th{opacity:.45}
+.m-{color:var(--muted);opacity:.5}.m1{background:var(--shu-soft);color:var(--shu)}.m2{background:#F3E3C0;color:#7A5A12}.m3{background:#DCEBDD;color:#2F6B3A}.m4{background:var(--matcha);color:#fff}
+.mlegend{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mlegend span{padding:2px 8px;border-radius:6px;font-size:12px}
+@media (max-width:520px){.xq{grid-template-columns:22px 1fr}.xpts{grid-column:2}}
+
 @media (max-width:440px){.tabs a{padding:6px 7px;font-size:13px}.tabs{gap:1px}}
 body.hide-tr .tr:not(.shown){filter:blur(6px);opacity:.7;cursor:pointer;user-select:none;-webkit-user-select:none;transition:filter .2s}
 body.hide-tr .tr:not(.shown)::after{content:"";}
@@ -310,6 +339,7 @@ body.hide-tr .tr:not(.shown)::after{content:"";}
     <a href="#lecture" data-tab="lecture">Lecture</a>
     <a href="#jeux" data-tab="jeux">Jeux</a>
     <a href="#cahier" data-tab="cahier">Cahier</a>
+    <a href="#controle" data-tab="controle">Contrôle</a>
   </nav>
   <div class="toggles">
     <button class="tg" id="tg-furi" aria-pressed="true" title="Afficher les furigana"><span class="jp">ふりがな</span></button>
@@ -360,7 +390,7 @@ body.hide-tr .tr:not(.shown)::after{content:"";}
         </div>
         <div class="chips"><label class="chk"><input type="checkbox" id="q-prio" checked><span>Priorité à mes erreurs</span></label></div>
       </div>
-      <div class="actions"><button class="btn" id="q-start">Commencer</button><span class="hint" id="q-avail"></span></div>
+      <div class="actions"><button class="btn" id="q-start">Commencer</button><button class="btn ghost" id="q-err">Réviser mes erreurs</button><span class="hint" id="q-avail"></span></div>
     </div>
 
     <div id="q-play" class="stack" hidden>
@@ -409,6 +439,13 @@ body.hide-tr .tr:not(.shown)::after{content:"";}
     </div>
     <div id="g-body" class="stack"></div>
   </section>
+  <!-- CONTRÔLE -->
+  <section id="v-controle" class="stack" hidden>
+    <div class="xhero"><span class="kj">試験</span><div><h1>Contrôles blancs</h1><p class="lede">Quatre examens notés sur 100, ton tableau de maîtrise et la révision de tes erreurs.</p></div></div>
+    <div class="row"><label for="x-from">Leçons</label><select id="x-from"></select><label for="x-to">à</label><select id="x-to"></select></div>
+    <div id="x-body" class="stack"></div>
+  </section>
+
   <!-- CAHIER -->
   <section id="v-cahier" class="stack" hidden>
     <figure class="hero"><img src="img/snow.webp" alt="" loading="lazy"><figcaption>Hiroshige, <i>Neige nocturne à Kambara</i>, 1833</figcaption><div class="txt"><span class="kj">練習</span><h1>Cahier d'exercices</h1><p class="lede">Des exercices comme dans le cahier du Minna no Nihongo : particules, positions, compteurs, adjectifs.</p></div></figure>
@@ -1767,7 +1804,7 @@ function matchFR(input,fr){
 
 /* ---------- progression ---------- */
 let stats=store.get('stats',{});
-function record(key,ok){const s=stats[key]||{ok:0,ko:0};ok?s.ok++:s.ko++;s.t=Date.now();stats[key]=s;store.set('stats',stats)}
+function record(key,ok){const s=stats[key]||{ok:0,ko:0};ok?s.ok++:s.ko++;s.r=ok?(s.r||0)+1:0;s.t=Date.now();stats[key]=s;store.set('stats',stats)}
 function weight(key){const s=stats[key];if(!s)return 1.3;return Math.min(8,Math.max(.25,1+2.5*s.ko-.6*s.ok))}
 
 /* ---------- réglages globaux ---------- */
@@ -1787,7 +1824,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 applyToggles();
 
 /* ---------- navigation ---------- */
-const VIEWS=['quiz','vocab','lecture','jeux','cahier'];
+const VIEWS=['quiz','vocab','lecture','jeux','cahier','controle'];
 function route(){
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'quiz';
   VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
@@ -1797,6 +1834,7 @@ function route(){
   if(v==='quiz')renderStats();
   if(v==='jeux')renderGames();else stopGame();
   if(v==='cahier'&&!CX)renderCahier();
+  if(v==='controle'&&(!EX||EX.done))renderControle();
 }
 window.addEventListener('hashchange',route);
 
@@ -2016,6 +2054,7 @@ function endQuiz(){
   scrollTo({top:0});
 }
 function renderStats(){
+  updErr();
   const vals=Object.entries(stats).filter(([k])=>!k.startsWith('t'));
   const ok=vals.reduce((a,[,s])=>a+s.ok,0),ko=vals.reduce((a,[,s])=>a+s.ko,0);
   const weak=vals.filter(([,s])=>s.ko>s.ok).length;
@@ -2715,6 +2754,195 @@ function cAB(el){
 }
 fillLessonSelect($('#c-from'),prefs.cfrom||1);fillLessonSelect($('#c-to'),prefs.cto||12);
 ['#c-from','#c-to'].forEach(s=>$(s).addEventListener('change',renderCahier));
+
+/* ---------- CONTRÔLES BLANCS, MAÎTRISE, ERREURS ---------- */
+let EX=null;
+const EXAMS=[
+ {id:'gv',name:'Grammaire et vocabulaire',jp:'文法・語彙',min:30,desc:'Particules dans un texte, choix a / b, phrases à compléter, adjectifs, compteurs, positions, vocabulaire.'},
+ {id:'kj',name:'Kanji',jp:'漢字',min:20,desc:'Lire les kanji, trouver leur sens, choisir la bonne écriture.'},
+ {id:'ce',name:'Compréhension écrite',jp:'読解',min:25,desc:'Lis des petits textes et des phrases, puis réponds, sans traduction.'},
+ {id:'co',name:'Compréhension orale',jp:'聴解',min:20,desc:'Écoute des mots, des phrases et un petit texte lus en japonais.'}
+];
+function xRange(){let a=+$('#x-from').value,b=+$('#x-to').value;if(a>b){[a,b]=[b,a];$('#x-from').value=a;$('#x-to').value=b}prefs.xfrom=a;prefs.xto=b;savePrefs();return{a,b}}
+function poolR(list,R,min){const r=list.filter(x=>x.l>=R.a&&x.l<=R.b);return r.length>=(min||4)?r:list.filter(x=>x.l<=R.b)}
+const takeN=(list,n)=>shuffle(list).slice(0,n);
+const fullS=it=>it.s.split('＿').join(it.a);
+const fmtP=p=>(Math.round(p*10)/10).toString().replace('.',',');
+function chItem(prompt,right,wrongs,sol,key,o){const opts=shuffle([right,...wrongs]);return Object.assign({kind:'ch',prompt,opts,okIdx:opts.indexOf(right),sol,key},o||{})}
+function inItem(prompt,check,sol,key,ph){return{kind:'in',prompt,check,sol,key,ph:ph||'Ta réponse (kana ou romaji)'}}
+const sayBtn=t=>`<div class="actions xplay-row"><button class="btn small xplay" data-say="${esc(t)}">▶ Écouter</button><button class="btn ghost small xplay" data-say="${esc(t)}" data-slow="1">Lentement</button></div>`;
+function frSents(t){return t.fr.split(/(?<=[.!?])\s+|\s+—\s+/).map(s=>s.trim()).filter(s=>s.length>10)}
+function vfItems(t,others,n,pre){
+  const tr=takeN(frSents(t),Math.ceil(n/2)),own=new Set(frSents(t));
+  const fa=takeN(others.filter(o=>o!==t).flatMap(frSents).filter(s=>!own.has(s)),n-tr.length);
+  return shuffle([...tr.map(s=>[s,true]),...fa.map(s=>[s,false])]).map(([s,v],i)=>chItem(`<div class="xvf">« ${esc(s)} »</div>`,v?'Vrai':'Faux',[v?'Faux':'Vrai'],`<div class="sol">${v?'Vrai':'Faux'} : ${v?'c’est dit dans le texte.':'ce n’est pas dans le texte.'}</div>`,'x:vf',{fr:1,pre:i===0?pre:'',vf:1}));
+}
+function sentOpts(it,pool,key,prompt){
+  const ds=takeN(pool.filter(x=>x.fr!==it.fr),3).map(x=>esc(x.fr));
+  return chItem(prompt,esc(it.fr),ds,`<div class="sol jp">${ruby(fullS(it))}</div><div class="fr">${esc(it.fr)}</div>`,key,{fr:1});
+}
+function buildGV(R){
+  const S=[];
+  const tx=takeN(poolR(CTEXTS,R,1),2);
+  S.push({t:'Particules dans un texte',c:'Choisis la bonne particule pour chaque trou.',pts:20,items:tx.map(t=>{
+    const parts=t.t.split(/\{([^}]+)\}/),ans=[];let h='',sol='';
+    parts.forEach((p,i)=>{if(i%2){ans.push(p.split('|'));h+=`<select class="xs"><option value="">…</option>${PAL.map(x=>`<option>${x}</option>`).join('')}</select>`;sol+=`<b class="xok">${esc(p.split('|').join(' / '))}</b>`}else{h+=ruby(p);sol+=ruby(p)}});
+    return{kind:'tx',prompt:`<div class="ptext jp">${h}</div>`,ans,sol:`<div class="sol jp">${sol}</div><div class="fr">${esc(t.fr)}</div>`,key:'c:'+t.id};
+  })});
+  S.push({t:'Choisis a ou b',c:'Choisis la forme qui convient.',pts:18,items:takeN(poolR(AB,R),6).map(it=>chItem(`<div class="sentence jp">${sentenceHTML(it.s)}</div>`,ruby(it.a),[ruby(it.b)],`<div class="sol jp">${sentenceHTML(it.s,it.a,'ok')}</div><div class="fr">${esc(it.fr)}</div>`,'c:'+it.id,{ab:1}))});
+  S.push({t:'Complète la phrase',c:'Écris ce qui manque (kana, kanji ou romaji). La traduction est donnée pour le sens.',pts:20,items:takeN(poolR(GRAM,R),5).map(it=>inItem(`<div class="sentence jp">${sentenceHTML(it.s)}</div><div class="fr">${esc(it.fr)}</div>`,v=>{const c=[it.a,...it.alt];if(it.a==='は')c.push('wa');if(it.a==='へ')c.push('e');return matchJP(v,c)},`<div class="sol jp">${sentenceHTML(it.s,it.a,'ok')}</div>`,it.id+':libre'))});
+  if(R.b>=8)S.push({t:'Réponds « non »',c:'Écris la forme négative de l’adjectif.',pts:12,items:takeN(poolR(ADJ,R,3),3).map(it=>{
+    const past=R.b>=12&&Math.random()<.45,q=it.s+' '+adjForm(it.w,past?'past':'pos')[0]+'か。',neg=adjForm(it.w,past?'pastneg':'neg');
+    return inItem(`<div class="sentence jp">${ruby(q)}</div><div class="jp xpre">……いいえ、</div>`,v=>matchJP(v,neg),`<div class="sol jp">……いいえ、${ruby(neg[0])}。</div>`,'c:'+it.id,'forme négative');
+  })});
+  const V=[];
+  if(R.b>=11)for(let i=0;i<2;i++){const k=pick(['tsu','nin','mai','dai']),C=CNT[k],[w,e]=pick(C.items),n=1+(Math.random()*8|0),sent=`${w}が（　）${C.v}。`,reads=C.r[n-1].split('|');
+    V.push(inItem(`<div class="cntpic">${Array(n).fill(`<span>${e}</span>`).join('')}</div><div class="sentence jp">${ruby(sent)}</div>`,v=>matchJP(v,[...reads,n+C.c]),`<div class="sol jp">${ruby(sent.replace('（　）',reads[0]))}</div>`,'c:cnt:'+k+n,'ex. みっつ'))}
+  if(R.b>=10)for(let i=0;i<2;i++){const q=makePos();V.push(Object.assign({kind:'ch',prompt:`${q.svg}<div class="sentence jp">${ruby(q.sent)}</div>`,opts:q.opts.map(o=>ruby(POS[o])),okIdx:q.opts.indexOf(q.rel),sol:`<div class="sol jp">${ruby(q.sent.replace('（　）',POS[q.rel]))}</div>`,key:q.key}))}
+  if(V.length)S.push({t:R.b>=11?'Compteurs et positions':'Positions',c:'Regarde le dessin. Pour les compteurs, écris le nombre avec le bon compteur.',pts:12,items:V});
+  S.push({t:'Vocabulaire',c:'Choisis le mot japonais qui correspond.',pts:18,items:takeN(poolR(VOCAB.filter(usable),R),6).map(it=>{
+    const w=x=>`${esc(x.kanji||x.kana)}${x.kanji?` <small class="hint">${esc(x.kana)}</small>`:''}`;
+    return chItem(`<div class="big fr-big">${esc(it.fr)}</div>`,w(it),distractVocab(it,'kana',3).map(w),vocabSolution(it),it.id+':trou');
+  })});
+  return S;
+}
+function buildKJ(R){
+  const vk=poolR(VK,R,6),kj=poolR(KANJI,R,6);
+  return [
+   {t:'Lecture',c:'Écris la lecture de ces mots en hiragana (ou en romaji).',pts:40,items:takeN(vk,10).map(it=>inItem(`<div class="kword">${esc(it.kanji)}</div>`,v=>matchJP(v,[it.kana]),vocabSolution(it),it.id+':kr:libre','en hiragana'))},
+   {t:'Sens des kanji',c:'Que signifie ce kanji ?',pts:30,items:takeN(kj,10).map(it=>chItem(`<div class="genko"><span>${esc(it.k)}</span></div>`,esc(it.fr),takeN(KANJI.filter(x=>x.fr!==it.fr&&Math.abs(x.l-it.l)<=4),3).map(x=>esc(x.fr)),`<div class="sol"><span class="jp">${esc(it.k)}</span> — ${esc(it.fr)} <span class="hint jp">· ${esc(it.on)} · ${esc(it.kun)}</span></div>`,it.id+':km',{fr:1}))},
+   {t:'Écriture',c:'Choisis la bonne écriture en kanji.',pts:30,items:takeN(vk,6).map(it=>{
+     const ds=[],seen=new Set([it.kanji]);for(const x of shuffle(VK.filter(x=>Math.abs(x.kanji.length-it.kanji.length)<=1&&Math.abs(x.l-it.l)<=5))){if(!seen.has(x.kanji)){seen.add(x.kanji);ds.push(esc(x.kanji))}if(ds.length===3)break}
+     return chItem(`<div class="big jp">${esc(it.kana)}</div><div class="fr">${esc(it.fr)}</div>`,esc(it.kanji),ds,vocabSolution(it),it.id+':kr:trou');
+   })}
+  ];
+}
+function buildCE(R){
+  const tp=poolR(TEXTS,R,3),tx=takeN(tp,2),sp=poolR(PART.concat(GRAM),R,8);
+  return [
+   {t:'Lecture de textes',c:'Lis chaque texte, puis dis si les phrases sont vraies ou fausses d’après le texte.',pts:40,items:tx.flatMap(t=>vfItems(t,tp.length>2?tp:TEXTS,4,`<div class="xtext"><div class="eyebrow">${esc(t.t)}</div><div class="jp ptext">${ruby(t.jp)}</div></div>`))},
+   {t:'Compréhension de phrases',c:'Choisis la traduction qui correspond à la phrase.',pts:60,items:takeN(sp,12).map(it=>sentOpts(it,sp,'x:ec:'+it.id,`<div class="sentence jp">${ruby(fullS(it))}</div>`))}
+  ];
+}
+function buildCO(R){
+  const vp=poolR(VOCAB.filter(usable),R),sp=poolR(PART.concat(GRAM),R,8),tp=poolR(TEXTS,R,3),t=pick(tp);
+  return [
+   {t:'Mots',c:'Écoute le mot et choisis sa traduction.',pts:40,items:takeN(vp,10).map(it=>chItem(sayBtn(it.kana.replace(/～/g,'')),esc(it.fr),distractVocab(it,'fr',3).map(x=>esc(x.fr)),vocabSolution(it),it.id+':trou',{fr:1}))},
+   {t:'Phrases',c:'Écoute la phrase et choisis sa traduction.',pts:40,items:takeN(sp,8).map(it=>sentOpts(it,sp,'x:co:'+it.id,sayBtn(plain(fullS(it)))))},
+   {t:'Petit texte',c:'Écoute le texte (autant de fois que tu veux), puis dis si les phrases sont vraies ou fausses.',pts:20,items:vfItems(t,tp.length>2?tp:TEXTS,4,`<div class="xtext"><div class="eyebrow">${esc(t.t)}</div>${sayBtn(plain(t.jp).replace(/…/g,'、'))}</div>`)}
+  ];
+}
+/* voix */
+let jaVoice=null;
+function findVoice(){if(!window.speechSynthesis)return null;jaVoice=speechSynthesis.getVoices().find(v=>/^ja/i.test(v.lang))||null;return jaVoice}
+if(window.speechSynthesis){findVoice();try{speechSynthesis.addEventListener('voiceschanged',findVoice)}catch(e){}}
+function say(t,slow){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';if(jaVoice)u.voice=jaVoice;u.rate=slow?.65:.9;speechSynthesis.speak(u)}
+/* déroulé */
+function startExam(id){
+  const R=xRange(),E=EXAMS.find(x=>x.id===id);
+  const secs=({gv:buildGV,kj:buildKJ,ce:buildCE,co:buildCO})[id](R).filter(s=>s.items.length);
+  const tot=secs.reduce((a,s)=>a+s.pts,0);const items=[];
+  secs.forEach(s=>{s.pts=s.pts*100/tot;s.items.forEach(it=>{it.pts=s.pts/s.items.length;it.sec=s;items.push(it)})});
+  if(EX&&EX.timer)clearInterval(EX.timer);
+  EX={id,E,R,secs,items,t0:Date.now(),done:false};
+  const roman=['I','II','III','IV','V','VI','VII'];let n=0;
+  $('#x-body').innerHTML=`<div class="xpaper">
+   <div class="xtop"><div><div class="eyebrow">Contrôle blanc · leçons ${R.a} à ${R.b}</div><h2 class="xtitle">${E.name} <span class="jp">${E.jp}</span></h2><p class="hint" style="margin:0">Noté sur 100 · durée conseillée ${E.min} min · sans aide ni traduction</p></div>
+    <div class="xclock"><span id="x-time">0:00</span><button class="btn ghost small" id="x-quit">Abandonner</button></div></div>
+   ${id==='co'?`<div class="fb ko" id="x-voice" ${window.speechSynthesis?'hidden':''}><div>Ton navigateur ne peut pas lire le japonais à voix haute. Essaie avec Safari ou Chrome.</div></div>`:''}
+   ${secs.map((s,si)=>`<section class="xsec"><h3><span>${roman[si]}. ${esc(s.t)}</span><span class="xsp" data-s="${si}">/ ${fmtP(s.pts)}</span></h3><p class="hint">${esc(s.c)}</p>
+     ${s.items.map(it=>{const i=n++;return `${it.pre||''}<div class="xq" data-i="${i}"><div class="xn">${i+1}</div><div class="xb">${it.prompt}
+       ${it.kind==='ch'?`<div class="choices xch ${it.vf?'vf':''}">${it.opts.map((o,j)=>`<button class="choice" data-j="${j}"><span class="n">${it.ab?'ab'[j]:j+1}</span><span class="${it.fr?'':'jp'}">${o}</span></button>`).join('')}</div>`:''}
+       ${it.kind==='in'?`<input class="xin jpin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(it.ph)}">`:''}
+       <div class="xsol" hidden></div></div><div class="xpts">${fmtP(it.pts)} pt</div></div>`}).join('')}</section>`).join('')}
+   <div class="actions"><button class="btn" id="x-submit">Rendre ma copie</button><span class="hint" id="x-msg"></span></div></div>`;
+  const body=$('#x-body');
+  body.querySelectorAll('.xch').forEach(g=>g.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{if(EX.done)return;g.querySelectorAll('.choice').forEach(x=>x.classList.toggle('sel',x===b))}));
+  body.querySelectorAll('.xplay').forEach(b=>b.onclick=()=>say(b.dataset.say,!!b.dataset.slow));
+  $('#x-quit').onclick=()=>{if(EX.timer)clearInterval(EX.timer);if(window.speechSynthesis)speechSynthesis.cancel();EX=null;renderControle()};
+  $('#x-submit').onclick=submitExam;
+  EX.timer=setInterval(()=>{const e=$('#x-time');if(!e||!EX){return}const s=(Date.now()-EX.t0)/1000|0;e.textContent=(s/60|0)+':'+String(s%60).padStart(2,'0')},1000);
+  if(id==='co'&&window.speechSynthesis)setTimeout(()=>{if(!findVoice()&&$('#x-voice')){$('#x-voice').hidden=false;$('#x-voice').innerHTML='<div>Aucune voix japonaise n’a été trouvée sur cet appareil. Sur iPhone : Réglages › Accessibilité › Contenu énoncé › Voix › Japonais. Le texte sera peut-être mal prononcé.</div>'}},1200);
+  scrollTo({top:0});
+}
+function answered(it,el){
+  if(it.kind==='ch')return !!el.querySelector('.choice.sel');
+  if(it.kind==='in')return !!el.querySelector('.xin').value.trim();
+  return [...el.querySelectorAll('select.xs')].every(s=>s.value);
+}
+function submitExam(){
+  if(!EX||EX.done)return;const els=$$('#x-body .xq');
+  const left=EX.items.filter((it,i)=>!answered(it,els[i])).length;
+  const btn=$('#x-submit');
+  if(left&&!btn.dataset.c){btn.dataset.c=1;btn.textContent='Rendre quand même';$('#x-msg').textContent=`Il reste ${left} question${left>1?'s':''} sans réponse.`;return}
+  EX.done=true;clearInterval(EX.timer);if(window.speechSynthesis)speechSynthesis.cancel();
+  let total=0;const secPts=new Map();
+  EX.items.forEach((it,i)=>{
+    const el=els[i];let r=0;
+    if(it.kind==='ch'){const s=el.querySelector('.choice.sel'),j=s?+s.dataset.j:-1;el.querySelectorAll('.choice').forEach((b,k)=>{b.disabled=true;if(k===it.okIdx)b.classList.add('ok');else if(k===j)b.classList.add('ko')});r=j===it.okIdx?1:0}
+    else if(it.kind==='in'){const inp=el.querySelector('.xin'),v=inp.value;inp.disabled=true;r=v.trim()&&it.check(v)?1:0;inp.classList.add(r?'ok':'ko')}
+    else{const ss=[...el.querySelectorAll('select.xs')];let g=0;ss.forEach((s,k)=>{const ok=it.ans[k].includes(s.value);if(ok)g++;s.disabled=true;s.classList.add(ok?'ok':'ko')});r=ss.length?g/ss.length:0}
+    if(it.key&&it.key!=='x:vf')record(it.key,r===1);
+    const e=it.pts*r;total+=e;secPts.set(it.sec,(secPts.get(it.sec)||0)+e);
+    el.classList.add(r===1?'ok':r>0?'part':'ko');el.querySelector('.xpts').textContent=fmtP(e)+' / '+fmtP(it.pts);
+    if(r<1){const so=el.querySelector('.xsol');so.innerHTML=it.sol;so.hidden=false}
+  });
+  const score=Math.round(total),secs=EX.secs,dur=Math.round((Date.now()-EX.t0)/60000);
+  $$('#x-body .xsp').forEach(e=>{const s=secs[+e.dataset.s];e.textContent=fmtP(secPts.get(s)||0)+' / '+fmtP(s.pts)});
+  const key='x'+EX.id,rec=!best[key]||score>best[key];if(rec){best[key]=score;saveBest()}
+  const h=store.get('xhist',[]);h.unshift({id:EX.id,s:score,a:EX.R.a,b:EX.R.b,at:Date.now()});store.set('xhist',h.slice(0,20));
+  const st=score>=90?FX.stamp('優','excellent'):score>=70?FX.stamp('良','bien'):score>=50?FX.stamp('可','passable'):FX.stamp('練','à retravailler');
+  if(score>=70)setTimeout(()=>FX.petals(3500,40),250);
+  $('#x-submit').closest('.actions').innerHTML=`<button class="btn" id="x-again">Refaire ce contrôle</button><button class="btn ghost" id="x-back">Autres contrôles</button>`;
+  $('#x-again').onclick=()=>startExam(EX.id);$('#x-back').onclick=()=>{EX=null;renderControle()};
+  $('#x-body .xtop').insertAdjacentHTML('afterend',`<div class="xresult">${st}<div><div class="score">${score} / 100</div><p class="lede" style="margin:0">${rec?'Nouveau record ! ':''}En ${dur} min. ${score>=70?'Bravo.':'Les corrections sont sous chaque question.'}</p>
+    <ul class="xsecs">${secs.map(s=>`<li><span>${esc(s.t)}</span><b>${fmtP(secPts.get(s)||0)} / ${fmtP(s.pts)}</b></li>`).join('')}</ul>
+    <div class="actions"><button class="btn small" id="x-err2">Réviser mes erreurs</button></div></div></div>`);
+  $('#x-err2').onclick=startErrors;
+  $('#x-time').closest('.xclock').querySelector('#x-quit').remove();
+  scrollTo({top:0});
+}
+/* erreurs */
+const isErr=s=>!!s&&s.ko>0&&(s.r!=null?s.r<2:s.ko>=s.ok);
+function errorPool(){const P=buildPools({from:1,to:NL,topics:['part','gram','vocab','kanji'],types:['trou','libre']});return Object.values(P).flat().filter(q=>isErr(stats[q.key]))}
+function updErr(){const n=errorPool().length;['#q-err','#x-err'].forEach(s=>{const b=$(s);if(b){b.textContent=`Réviser mes erreurs (${n})`;b.disabled=!n;b.title=n?'Les questions ratées reviennent jusqu’à ce que tu les réussisses 2 fois de suite.':'Aucune erreur à revoir pour l’instant.'}})}
+function startErrors(){const p=errorPool();if(!p.length){updErr();return}if(location.hash!=='#quiz')location.hash='quiz';setTimeout(()=>{startQuiz(shuffle(p).slice(0,20));scrollTo({top:0})},30)}
+/* maîtrise */
+const MT=[['part','Particules'],['gram','Grammaire'],['vocab','Vocabulaire'],['kanji','Kanji'],['lect','Lecture']];
+function mastery(){
+  const idx={},M={};
+  [[PART,'part'],[GRAM,'gram'],[VOCAB,'vocab'],[KANJI,'kanji'],[TEXTS,'lect'],[CTEXTS,'part'],[AB,'gram'],[ADJ,'gram']].forEach(([L,t])=>L.forEach(x=>idx[x.id]=[x.l,t]));
+  for(const k in stats){
+    const s=stats[k];if(!s||!(s.ok+s.ko))continue;let id=k,top=null;
+    if(k.startsWith('x:ec:')||k.startsWith('x:co:')){id=k.slice(5);top='lect'}else if(k.startsWith('c:'))id=k.slice(2);
+    id=id.split(':')[0];let m=idx[id];
+    if(!m&&/^t[pg]\d+$/.test(id)){m=idx[id.slice(1)];top='lect'}
+    if(!m)continue;const t=k.includes(':kr:')?'kanji':top||m[1];
+    const row=M[m[0]]||(M[m[0]]={});const c=row[t]||(row[t]={ok:0,n:0});c.ok+=s.ok;c.n+=s.ok+s.ko;
+  }
+  return M;
+}
+function mCell(c){if(!c||!c.n)return '<td class="m-">—</td>';const p=Math.round(c.ok/c.n*100);return `<td class="m${p>=85?4:p>=70?3:p>=50?2:1}" title="${c.n} réponse${c.n>1?'s':''}">${p}<small>%</small></td>`}
+function masteryHTML(){
+  const M=mastery();let rows='';
+  for(let l=1;l<=NL;l++){const r=M[l]||{};const all=Object.values(r).reduce((a,c)=>({ok:a.ok+c.ok,n:a.n+c.n}),{ok:0,n:0});
+    rows+=`<tr class="${all.n?'':'empty'}"><th>${l}</th>${MT.map(([k])=>mCell(r[k])).join('')}${mCell(all)}</tr>`}
+  return `<div class="mtable-wrap"><table class="mtable"><thead><tr><th>Leçon</th>${MT.map(([,n])=>`<th>${n}</th>`).join('')}<th>Total</th></tr></thead><tbody>${rows}</tbody></table></div>
+   <p class="hint mlegend"><span class="m4">85 % et plus</span><span class="m3">70 à 84 %</span><span class="m2">50 à 69 %</span><span class="m1">moins de 50 %</span>Pourcentage de bonnes réponses dans tous les modes.</p>`;
+}
+function renderControle(){
+  if(EX&&EX.timer)clearInterval(EX.timer);EX=null;const R=xRange();
+  const h=store.get('xhist',[]).slice(0,6),nm=id=>(EXAMS.find(e=>e.id===id)||{}).name||id;
+  $('#x-body').innerHTML=`<div class="games">${EXAMS.map(e=>`<button class="gcard" data-x="${e.id}" data-k="${e.jp[0]}"><span class="gk">${e.jp}</span><b>${e.name}</b><span class="hint">${e.desc} · ${e.min} min</span><span class="gbest">${best['x'+e.id]!=null?'Meilleure note : '+best['x'+e.id]+' / 100':''}</span></button>`).join('')}</div>
+   <div class="group"><h2>Réviser mes erreurs</h2><p class="hint" style="margin:0 0 8px">Les questions que tu as ratées (quiz, contrôles) reviennent jusqu’à ce que tu les réussisses 2 fois de suite.</p><button class="btn" id="x-err">Réviser mes erreurs</button></div>
+   ${h.length?`<div class="group"><h2>Derniers contrôles</h2><ul class="xsecs">${h.map(x=>`<li><span>${esc(nm(x.id))} · leçons ${x.a}–${x.b} · ${new Date(x.at).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</span><b>${x.s} / 100</b></li>`).join('')}</ul></div>`:''}
+   <div class="group"><h2>Tableau de maîtrise</h2>${masteryHTML()}</div>`;
+  $$('#x-body .gcard').forEach(b=>b.onclick=()=>startExam(b.dataset.x));
+  $('#x-err').onclick=startErrors;updErr();
+}
+fillLessonSelect($('#x-from'),prefs.xfrom||1);fillLessonSelect($('#x-to'),prefs.xto||Math.min(NL,prefs.cto||12));
+['#x-from','#x-to'].forEach(s=>$(s).addEventListener('change',()=>{if(!EX||EX.done)renderControle()}));
+$('#q-err').onclick=startErrors;
 
 /* ---------- démarrage ---------- */
 readSetup();route();
