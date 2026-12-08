@@ -373,6 +373,7 @@ body.hide-tr .tr:not(.shown)::after{content:"";}
     <a href="#cahier" data-tab="cahier">Cahier</a>
     <a href="#controle" data-tab="controle">Contrôle</a>
     <a href="#classement" data-tab="classement">Classement</a>
+    <a href="#bientot" data-tab="bientot">Bientôt</a>
   </nav>
   <div class="toggles">
     <button class="tg" id="tg-furi" aria-pressed="true" title="Afficher les furigana"><span class="jp">ふりがな</span></button>
@@ -494,6 +495,12 @@ body.hide-tr .tr:not(.shown)::after{content:"";}
     <div class="xhero"><span class="kj">漢字</span><div><h1>Kanji</h1><p class="lede">Les 131 kanji de ton cahier : une histoire pour chacun, l’ordre des traits et des révisions au bon moment.</p></div></div>
     <div id="kk-body" class="stack"></div>
     <p class="hint">Ordre des traits : <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a> (Ulrich Apel), licence CC BY-SA 3.0.</p>
+  </section>
+
+  <!-- BIENTÔT (réservé au propriétaire) -->
+  <section id="v-bientot" class="stack" hidden>
+    <div class="xhero"><span class="kj">準備中</span><div><h1>Bientôt</h1><p class="lede">Un nouvel espace est en préparation.</p></div></div>
+    <div id="bt-body" class="stack"></div>
   </section>
 
   <!-- CLASSEMENT -->
@@ -2035,7 +2042,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 applyToggles();
 
 /* ---------- navigation ---------- */
-const VIEWS=['quiz','vocab','kanji','lecture','jeux','cahier','controle','classement'];
+const VIEWS=['quiz','vocab','kanji','lecture','jeux','cahier','controle','classement','bientot'];
 function route(){
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'quiz';
   VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
@@ -2048,6 +2055,7 @@ function route(){
   if(v==='controle'&&(!EX||EX.done))renderControle();
   if(v==='classement')renderClassement();else lbStop();
   if(v==='kanji')renderKanji();
+  if(v==='bientot')renderBientot();
 }
 window.addEventListener('hashchange',route);
 
@@ -3628,6 +3636,23 @@ function lbPaint(){
     <table class="lbt"><thead><tr><th>#</th><th>Pseudo</th><th>Réussite</th><th>Réponses</th></tr></thead><tbody>${ranked.map((r,i)=>tr(r,i)).join('')||'<tr><td colspan="4" class="hint">Personne n’est encore classé.</td></tr>'}</tbody></table>
     ${wait.length?`<p class="hint" style="margin:14px 0 4px">Pas encore classés (moins de ${LB_MIN} réponses) :</p><table class="lbt"><tbody>${wait.map(r=>tr(r,null)).join('')}</tbody></table>`:''}
     <p class="hint" style="margin-top:12px">Réussite = bonnes réponses sur toutes les réponses (quiz, jeux, cahier, contrôles), calculée par le serveur à partir de ta progression synchronisée. Il faut au moins ${LB_MIN} réponses pour être classé.</p></div>`;
+}
+
+/* ---------- BIENTÔT : onglet réservé (table public.admins dans Supabase) ---------- */
+let BT={uid:null,admin:null};
+async function btIsAdmin(){
+  if(!Supa||!Supa.on)return false;
+  if(BT.uid===Supa.uid&&BT.admin!=null)return BT.admin;
+  try{const r=await Supa.q('admins?select=user_id&user_id=eq.'+encodeURIComponent(Supa.uid));BT={uid:Supa.uid,admin:Array.isArray(r)&&r.length>0}}
+  catch(e){BT={uid:Supa.uid,admin:null};return false}
+  return BT.admin;
+}
+async function renderBientot(){
+  const b=$('#bt-body');b.innerHTML='<p class="hint">Un instant…</p>';
+  const ok=await btIsAdmin();
+  if(location.hash!=='#bientot')return;
+  b.innerHTML=ok?`<div class="qcard"><div class="tag">Réservé à toi</div><h2 style="margin:0">Ton espace</h2><p class="lede">Toi seul peux ouvrir cet onglet : les autres voient « Reviens plus tard, ce n’est pas encore dispo ». Il est prêt à accueillir la prochaine nouveauté.</p></div>`
+    :`<div class="qcard" style="text-align:center"><div style="font-size:44px">🚧</div><h2 style="margin:4px 0">Pas encore disponible</h2><p class="lede">Reviens plus tard, ce n’est pas encore dispo !</p></div>`;
 }
 
 /* ---------- démarrage ---------- */
