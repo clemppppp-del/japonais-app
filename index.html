@@ -314,6 +314,12 @@ select.xs.ok{border-color:var(--matcha);background:var(--matcha-soft)}select.xs.
 .m-{color:var(--muted);opacity:.5}.m1{background:var(--shu-soft);color:var(--shu)}.m2{background:#F3E3C0;color:#7A5A12}.m3{background:#DCEBDD;color:#2F6B3A}.m4{background:var(--matcha);color:#fff}
 .mlegend{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mlegend span{padding:2px 8px;border-radius:6px;font-size:12px}
 @media (max-width:520px){.xq{grid-template-columns:22px 1fr}.xpts{grid-column:2}}
+.xmulti{display:inline-block;align-self:flex-start;background:var(--gold,#B8862F);color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px}
+.xmu .n.box{width:20px;height:20px;border:2px solid var(--line);border-radius:5px;flex:none}
+.xmu .choice.sel .n.box{background:var(--ai);border-color:var(--ai);box-shadow:inset 0 0 0 3px var(--card)}
+.xq .choice.miss{border-color:var(--matcha);border-style:dashed}
+.xq .choice.sel.ko{border-color:var(--shu);background:var(--shu-soft);box-shadow:inset 0 0 0 1px var(--shu)}
+.xq .choice.sel.ok{border-color:var(--matcha);background:var(--matcha-soft);box-shadow:inset 0 0 0 1px var(--matcha)}
 
 @media (max-width:440px){.tabs a{padding:6px 7px;font-size:13px}.tabs{gap:1px}}
 body.hide-tr .tr:not(.shown){filter:blur(6px);opacity:.7;cursor:pointer;user-select:none;-webkit-user-select:none;transition:filter .2s}
@@ -2771,14 +2777,14 @@ const fmtP=p=>(Math.round(p*10)/10).toString().replace('.',',');
 function chItem(prompt,right,wrongs,sol,key,o){const opts=shuffle([right,...wrongs]);return Object.assign({kind:'ch',prompt,opts,okIdx:opts.indexOf(right),sol,key},o||{})}
 function inItem(prompt,check,sol,key,ph){return{kind:'in',prompt,check,sol,key,ph:ph||'Ta réponse (kana ou romaji)'}}
 const sayBtn=t=>`<div class="actions xplay-row"><button class="btn small xplay" data-say="${esc(t)}">▶ Écouter</button><button class="btn ghost small xplay" data-say="${esc(t)}" data-slow="1">Lentement</button></div>`;
-function frSents(t){return t.fr.split(/(?<=[.!?])\s+|\s+—\s+/).map(s=>s.trim()).filter(s=>s.length>10)}
+function frSents(t){return t.fr.split(/(?<=[.!?])\s+|\s+—\s+/).map(s=>s.trim().replace(/^[—–-]\s*/,'')).filter(s=>s.length>16&&!/^[«“"]/.test(s))}
 function vfItems(t,others,n,pre){
   const tr=takeN(frSents(t),Math.ceil(n/2)),own=new Set(frSents(t));
   const fa=takeN(others.filter(o=>o!==t).flatMap(frSents).filter(s=>!own.has(s)),n-tr.length);
   return shuffle([...tr.map(s=>[s,true]),...fa.map(s=>[s,false])]).map(([s,v],i)=>chItem(`<div class="xvf">« ${esc(s)} »</div>`,v?'Vrai':'Faux',[v?'Faux':'Vrai'],`<div class="sol">${v?'Vrai':'Faux'} : ${v?'c’est dit dans le texte.':'ce n’est pas dans le texte.'}</div>`,'x:vf',{fr:1,pre:i===0?pre:'',vf:1}));
 }
 function sentOpts(it,pool,key,prompt){
-  const ds=takeN(pool.filter(x=>x.fr!==it.fr),3).map(x=>esc(x.fr));
+  const ds=closeSents(it,pool,3).map(x=>esc(x.fr));
   return chItem(prompt,esc(it.fr),ds,`<div class="sol jp">${ruby(fullS(it))}</div><div class="fr">${esc(it.fr)}</div>`,key,{fr:1});
 }
 function buildGV(R){
@@ -2789,8 +2795,8 @@ function buildGV(R){
     parts.forEach((p,i)=>{if(i%2){ans.push(p.split('|'));h+=`<select class="xs"><option value="">…</option>${PAL.map(x=>`<option>${x}</option>`).join('')}</select>`;sol+=`<b class="xok">${esc(p.split('|').join(' / '))}</b>`}else{h+=ruby(p);sol+=ruby(p)}});
     return{kind:'tx',prompt:`<div class="ptext jp">${h}</div>`,ans,sol:`<div class="sol jp">${sol}</div><div class="fr">${esc(t.fr)}</div>`,key:'c:'+t.id};
   })});
-  S.push({t:'Choisis a ou b',c:'Choisis la forme qui convient.',pts:18,items:takeN(poolR(AB,R),6).map(it=>chItem(`<div class="sentence jp">${sentenceHTML(it.s)}</div>`,ruby(it.a),[ruby(it.b)],`<div class="sol jp">${sentenceHTML(it.s,it.a,'ok')}</div><div class="fr">${esc(it.fr)}</div>`,'c:'+it.id,{ab:1}))});
-  S.push({t:'Complète la phrase',c:'Écris ce qui manque (kana, kanji ou romaji). La traduction est donnée pour le sens.',pts:20,items:takeN(poolR(GRAM,R),5).map(it=>inItem(`<div class="sentence jp">${sentenceHTML(it.s)}</div><div class="fr">${esc(it.fr)}</div>`,v=>{const c=[it.a,...it.alt];if(it.a==='は')c.push('wa');if(it.a==='へ')c.push('e');return matchJP(v,c)},`<div class="sol jp">${sentenceHTML(it.s,it.a,'ok')}</div>`,it.id+':libre'))});
+  S.push({t:'Choisis a ou b',c:'Choisis la forme qui convient.',pts:15,items:takeN(poolR(AB,R),6).map(it=>chItem(`<div class="sentence jp">${sentenceHTML(it.s)}</div>`,ruby(it.a),[ruby(it.b)],`<div class="sol jp">${sentenceHTML(it.s,it.a,'ok')}</div><div class="fr">${esc(it.fr)}</div>`,'c:'+it.id,{ab:1}))});
+  S.push({t:'Complète la phrase',c:'Écris ce qui manque (kana, kanji ou romaji). La traduction est donnée pour le sens.',pts:18,items:takeN(poolR(GRAM,R),5).map(it=>inItem(`<div class="sentence jp">${sentenceHTML(it.s)}</div><div class="fr">${esc(it.fr)}</div>`,v=>{const c=[it.a,...it.alt];if(it.a==='は')c.push('wa');if(it.a==='へ')c.push('e');return matchJP(v,c)},`<div class="sol jp">${sentenceHTML(it.s,it.a,'ok')}</div>`,it.id+':libre'))});
   if(R.b>=8)S.push({t:'Réponds « non »',c:'Écris la forme négative de l’adjectif.',pts:12,items:takeN(poolR(ADJ,R,3),3).map(it=>{
     const past=R.b>=12&&Math.random()<.45,q=it.s+' '+adjForm(it.w,past?'past':'pos')[0]+'か。',neg=adjForm(it.w,past?'pastneg':'neg');
     return inItem(`<div class="sentence jp">${ruby(q)}</div><div class="jp xpre">……いいえ、</div>`,v=>matchJP(v,neg),`<div class="sol jp">……いいえ、${ruby(neg[0])}。</div>`,'c:'+it.id,'forme négative');
@@ -2802,19 +2808,24 @@ function buildGV(R){
   if(V.length)S.push({t:R.b>=11?'Compteurs et positions':'Positions',c:'Regarde le dessin. Pour les compteurs, écris le nombre avec le bon compteur.',pts:12,items:V});
   S.push({t:'Vocabulaire',c:'Choisis le mot japonais qui correspond.',pts:18,items:takeN(poolR(VOCAB.filter(usable),R),6).map(it=>{
     const w=x=>`${esc(x.kanji||x.kana)}${x.kanji?` <small class="hint">${esc(x.kana)}</small>`:''}`;
-    return chItem(`<div class="big fr-big">${esc(it.fr)}</div>`,w(it),distractVocab(it,'kana',3).map(w),vocabSolution(it),it.id+':trou');
+    const fk=takeN(kanaVariants(it.kana).filter(v=>!VOCAB.some(x=>x.kana===v)),1).map(v=>esc(v));
+    return chItem(`<div class="big fr-big">${esc(it.fr)}</div>`,w(it),[...fk,...closeVocab(it,3-fk.length).map(w)],vocabSolution(it),it.id+':trou');
   })});
+  const MU=[muVerbs(R)];if(R.b>=8){const a=takeN(poolR(ADJ,R,3),2);a.forEach(x=>MU.push(muNeg(x,R.b>=12&&Math.random()<.5)))}else MU.push(muVerbs(R));
+  S.push({t:'Plusieurs réponses possibles',c:'Il peut y avoir une, deux ou trois bonnes réponses. Une case fausse enlève des points.',pts:16,items:MU});
   return S;
 }
 function buildKJ(R){
   const vk=poolR(VK,R,6),kj=poolR(KANJI,R,6);
   return [
-   {t:'Lecture',c:'Écris la lecture de ces mots en hiragana (ou en romaji).',pts:40,items:takeN(vk,10).map(it=>inItem(`<div class="kword">${esc(it.kanji)}</div>`,v=>matchJP(v,[it.kana]),vocabSolution(it),it.id+':kr:libre','en hiragana'))},
-   {t:'Sens des kanji',c:'Que signifie ce kanji ?',pts:30,items:takeN(kj,10).map(it=>chItem(`<div class="genko"><span>${esc(it.k)}</span></div>`,esc(it.fr),takeN(KANJI.filter(x=>x.fr!==it.fr&&Math.abs(x.l-it.l)<=4),3).map(x=>esc(x.fr)),`<div class="sol"><span class="jp">${esc(it.k)}</span> — ${esc(it.fr)} <span class="hint jp">· ${esc(it.on)} · ${esc(it.kun)}</span></div>`,it.id+':km',{fr:1}))},
-   {t:'Écriture',c:'Choisis la bonne écriture en kanji.',pts:30,items:takeN(vk,6).map(it=>{
-     const ds=[],seen=new Set([it.kanji]);for(const x of shuffle(VK.filter(x=>Math.abs(x.kanji.length-it.kanji.length)<=1&&Math.abs(x.l-it.l)<=5))){if(!seen.has(x.kanji)){seen.add(x.kanji);ds.push(esc(x.kanji))}if(ds.length===3)break}
+   {t:'Lecture',c:'Écris la lecture de ces mots en hiragana (ou en romaji).',pts:30,items:takeN(vk,8).map(it=>inItem(`<div class="kword">${esc(it.kanji)}</div>`,v=>matchJP(v,[it.kana]),vocabSolution(it),it.id+':kr:libre','en hiragana'))},
+   {t:'Bonne lecture',c:'Attention aux sons longs, aux petits っ et aux ゛.',pts:18,items:takeN(vk.filter(x=>readingDistract(x,3).length>=3),6).map(it=>chItem(`<div class="kword">${esc(it.kanji)}</div>`,esc(it.kana),readingDistract(it,3).map(esc),vocabSolution(it),it.id+':kr:trou',{fr:0}))},
+   {t:'Sens des kanji',c:'Que signifie ce kanji ? Attention aux kanji qui se ressemblent.',pts:18,items:takeN(kj,8).map(it=>chItem(`<div class="genko"><span>${esc(it.k)}</span></div>`,esc(it.fr),kanjiMeanDistract(it,3).map(esc),`<div class="sol"><span class="jp">${esc(it.k)}</span> — ${esc(it.fr)} <span class="hint jp">· ${esc(it.on)} · ${esc(it.kun)}</span></div>`,it.id+':km',{fr:1}))},
+   {t:'Écriture',c:'Choisis la bonne écriture en kanji. Attention aux kanji qui se ressemblent.',pts:18,items:takeN(vk,6).map(it=>{
+     const ds=writingDistract(it,3).map(esc);
      return chItem(`<div class="big jp">${esc(it.kana)}</div><div class="fr">${esc(it.fr)}</div>`,esc(it.kanji),ds,vocabSolution(it),it.id+':kr:trou');
-   })}
+   })},
+   {t:'Plusieurs réponses possibles',c:'Il peut y avoir une, deux ou trois bonnes réponses. Une case fausse enlève des points.',pts:16,items:[muKanji(R),muKanji(R),muKanji(R)].filter(Boolean)}
   ];
 }
 function buildCE(R){
@@ -2827,10 +2838,88 @@ function buildCE(R){
 function buildCO(R){
   const vp=poolR(VOCAB.filter(usable),R),sp=poolR(PART.concat(GRAM),R,8),tp=poolR(TEXTS,R,3),t=pick(tp);
   return [
-   {t:'Mots',c:'Écoute le mot et choisis sa traduction.',pts:40,items:takeN(vp,10).map(it=>chItem(sayBtn(it.kana.replace(/～/g,'')),esc(it.fr),distractVocab(it,'fr',3).map(x=>esc(x.fr)),vocabSolution(it),it.id+':trou',{fr:1}))},
+   {t:'Mots',c:'Écoute le mot et choisis sa traduction.',pts:40,items:takeN(vp,10).map(it=>chItem(sayBtn(it.kana.replace(/～/g,'')),esc(it.fr),closeVocab(it,3,'fr').map(x=>esc(x.fr)),vocabSolution(it),it.id+':trou',{fr:1}))},
    {t:'Phrases',c:'Écoute la phrase et choisis sa traduction.',pts:40,items:takeN(sp,8).map(it=>sentOpts(it,sp,'x:co:'+it.id,sayBtn(plain(fullS(it)))))},
    {t:'Petit texte',c:'Écoute le texte (autant de fois que tu veux), puis dis si les phrases sont vraies ou fausses.',pts:20,items:vfItems(t,tp.length>2?tp:TEXTS,4,`<div class="xtext"><div class="eyebrow">${esc(t.t)}</div>${sayBtn(plain(t.jp).replace(/…/g,'、'))}</div>`)}
   ];
+}
+/* --- pièges : variantes proches --- */
+const DAK={'か':'が','き':'ぎ','く':'ぐ','け':'げ','こ':'ご','さ':'ざ','し':'じ','す':'ず','せ':'ぜ','そ':'ぞ','た':'だ','て':'で','と':'ど','は':'ば','ひ':'び','ふ':'ぶ','へ':'べ','ほ':'ぼ'};
+const UNDAK=Object.fromEntries(Object.entries(DAK).map(([a,b])=>[b,a]));
+const OROW='おこそとのほもよろごぞどぼぽょ',EROW='えけせてねへめれげぜでべぺ',UROW='うくすつぬふむゆるぐずぶぷゅ',IROW='きしちにひみりぎじびぴ';
+function kanaVariants(k){
+  const out=new Set(),A=[...k],put=(i,del,ins)=>out.add(A.slice(0,i).concat(ins||[],A.slice(i+del)).join(''));
+  A.forEach((c,i)=>{const nx=A[i+1];
+    if(OROW.includes(c)||UROW.includes(c)){if(nx==='う')put(i+1,1);else if(nx!=='お')put(i+1,0,['う'])}
+    if(EROW.includes(c)){if(nx==='い')put(i+1,1);else put(i+1,0,['い'])}
+    if(i>0&&'かきくけこさしすせそたちつてとぱぴぷぺぽ'.includes(c)&&!'っんー'.includes(A[i-1]))put(i,0,['っ']);
+    if(c==='っ')put(i,1);
+    if(DAK[c])put(i,1,[DAK[c]]);if(UNDAK[c])put(i,1,[UNDAK[c]]);
+    if('ゃゅょ'.includes(c))put(i,1,[{'ゃ':'や','ゅ':'ゆ','ょ':'よ'}[c]]);
+    if('やゆよ'.includes(c)&&i>0&&IROW.includes(A[i-1]))put(i,1,[{'や':'ゃ','ゆ':'ゅ','よ':'ょ'}[c]]);
+  });
+  out.delete(k);return [...out].filter(v=>!/^[っんゃゅょ]/.test(v));
+}
+const LOOK=['人入八','大太犬天','木本休体','日目白百','千午牛','土士王生','右石左','未末','力刀万方','待持特時','間聞問門','語話読説','買貸','先洗','書昼','名各','校交','朝明','東車','近遠道','雨両','円内肉','男田町','子字学','来米','魚黒','山出','上下止','金全会','母毎海','早草','新親','食飲','行待','言計','長帳','花化','水氷','気汽','耳取','少小','友反','休体','住注','使便','着差','知和','服報','強弱','動働','運連','転軽','熱勢','場易','都部','家室','建健','通道','歩走','勤動','館官','世出','曲由','角用','直真','思田','安字','正足','元先','夏夕','秋私','冬終','春森','週遊','習羽','切初','送近'];
+function lookAlikes(ch){const s=new Set();LOOK.forEach(g=>{if(g.includes(ch))[...g].forEach(c=>{if(c!==ch)s.add(c)})});return [...s]}
+const frParts=s=>s.split(/[,;\/]/).map(normF).filter(Boolean);
+function frClash(a,b){const A=frParts(a),B=frParts(b);return A.some(x=>B.some(y=>x===y||(x.length>3&&y.length>3&&(x.includes(y)||y.includes(x)))))}
+function closeVocab(it,n,field){
+  const seen=new Set([it.kana,it.fr]);const out=[];
+  for(const [,x] of VOCAB.filter(x=>usable(x)&&x.kana!==it.kana&&x.fr!==it.fr&&!frClash(x.fr,it.fr)&&Math.abs(x.l-it.l)<=10).map(x=>[lev(x.kana,it.kana)+Math.random()*1.2,x]).sort((a,b)=>a[0]-b[0])){
+    if(seen.has(x[field||'kana'])||seen.has(x.fr))continue;seen.add(x.kana);seen.add(x.fr);out.push(x);if(out.length>=n)break}
+  return out;
+}
+const fw=s=>new Set(normF(s).split(' ').filter(w=>w.length>2));
+function closeSents(it,pool,n){
+  const A=fw(it.fr),seen=new Set([it.fr]),out=[];
+  for(const [,x] of pool.filter(x=>x.fr!==it.fr&&fullS(x)!==fullS(it)).map(x=>{const B=fw(x.fr);let i=0;B.forEach(w=>A.has(w)&&i++);const j=i/((A.size+B.size-i)||1);return [j<.7?j+Math.random()*.15:-1,x]}).filter(a=>a[0]>=0).sort((a,b)=>b[0]-a[0])){
+    if(seen.has(x.fr))continue;seen.add(x.fr);out.push(x);if(out.length>=n)break}
+  return out;
+}
+function readingDistract(it,n){
+  const valid=new Set(VOCAB.filter(x=>x.kanji===it.kanji).map(x=>x.kana.replace(/～/g,'')));
+  return takeN(kanaVariants(it.kana).filter(v=>!valid.has(v)),n);
+}
+function writingDistract(it,n){
+  const out=new Set(),A=[...it.kanji];
+  A.forEach((c,i)=>lookAlikes(c).forEach(d=>out.add(A.slice(0,i).concat(d,A.slice(i+1)).join(''))));
+  const valid=new Set(VOCAB.filter(x=>x.kana===it.kana).map(x=>x.kanji));
+  let r=takeN([...out].filter(v=>!valid.has(v)),n);
+  if(r.length<n){const seen=new Set([it.kanji,...r]);for(const x of shuffle(VK.filter(x=>x.kana!==it.kana&&[...x.kanji].some(c=>it.kanji.includes(c))))){if(!seen.has(x.kanji)){seen.add(x.kanji);r.push(x.kanji)}if(r.length>=n)break}}
+  if(r.length<n){const seen=new Set([it.kanji,...r]);for(const x of shuffle(VK.filter(x=>x.kana!==it.kana&&Math.abs(x.kanji.length-it.kanji.length)<=1))){if(!seen.has(x.kanji)){seen.add(x.kanji);r.push(x.kanji)}if(r.length>=n)break}}
+  return r;
+}
+function kanjiMeanDistract(it,n){
+  const seen=new Set([it.fr]),out=[];
+  const cand=[...lookAlikes(it.k).map(c=>KANJI.find(x=>x.k===c)).filter(Boolean),...shuffle(KANJI.filter(x=>Math.abs(x.l-it.l)<=3))];
+  for(const x of cand){if(x.k===it.k||seen.has(x.fr)||frClash(x.fr,it.fr))continue;seen.add(x.fr);out.push(x.fr);if(out.length>=n)break}
+  return out;
+}
+/* questions à plusieurs réponses */
+function muItem(prompt,good,bad,sol,key){
+  const opts=shuffle([...good.map(h=>({h,ok:true})),...bad.map(h=>({h,ok:false}))]);
+  return{kind:'mu',prompt:`<div class="xmulti">Plusieurs réponses possibles : coche toutes les bonnes.</div>${prompt}`,opts:opts.map(o=>o.h),oks:opts.map(o=>o.ok),sol,key};
+}
+function muNeg(it,past){
+  const w=it.w,i=adjType(w)==='i',st=w==='いい'?'よ':w.slice(0,-1),good=takeN(adjForm(w,past?'pastneg':'neg'),i?2:1+(Math.random()*2|0));
+  const bad=i?(past?[st+'くないでした',w+'じゃ ありませんでした',st+'くないです',w+'くなかったです']:[w+'じゃ ありません',st+'くなかったです',w+'くないです',st+'くないでした'])
+            :(past?[w+'くなかったです',w+'じゃ ありません',w+'じゃ ありませんです',w+'でしたじゃ ありません']:[w+'くないです',w+'く ありません',w+'じゃ ありませんでした',w+'ないです']);
+  return muItem(`<div class="sentence jp">${ruby(w)}　→　${past?'négatif poli au passé':'négatif poli au présent'}</div>`,good.map(ruby),takeN(bad,5-good.length).map(ruby),`<div class="sol jp">${adjForm(w,past?'pastneg':'neg').map(ruby).join('　/　')}</div>`,'c:'+it.id);
+}
+function muVerbs(R){
+  const P=poolR(VOCAB.filter(usable),R,20),V=P.filter(x=>/ます$/.test(x.kana)),N=P.filter(x=>!/ます$/.test(x.kana)&&!/[るうくすつぬむぶぐ]$/.test(x.kana));
+  const g=takeN(V,1+(Math.random()*3|0)),b=takeN(N,5-g.length),w=x=>`${esc(x.kanji||x.kana)}${x.kanji?` <small class="hint">${esc(x.kana)}</small>`:''}`;
+  return muItem('<div class="prompt">Coche tous les verbes.</div>',g.map(w),b.map(w),`<div class="sol">Verbes : <span class="jp">${g.map(x=>esc(x.kanji||x.kana)).join('、')}</span></div>`,'x:mu:verbes');
+}
+function muKanji(R){
+  for(let t=0;t<30;t++){
+    const k=pick(poolR(KANJI,R,6)),has=VK.filter(x=>x.kanji.includes(k.k)&&x.l<=R.b);if(!has.length)continue;
+    const look=lookAlikes(k.k),hasL=VK.filter(x=>!x.kanji.includes(k.k)&&look.some(c=>x.kanji.includes(c))&&x.l<=R.b);
+    const g=takeN(has,Math.min(has.length,1+(Math.random()*3|0)));const seen=new Set(g.map(x=>x.kanji));
+    const b=[];for(const x of [...shuffle(hasL),...shuffle(VK.filter(x=>!x.kanji.includes(k.k)&&x.l<=R.b))]){if(!seen.has(x.kanji)){seen.add(x.kanji);b.push(x)}if(b.length>=5-g.length)break}
+    return muItem(`<div class="prompt">Coche tous les mots qui s’écrivent avec le kanji qui veut dire « ${esc(k.fr)} » (lecture on : <span class="jp">${esc(k.on)}</span>).</div>`,g.map(x=>`<span class="jp">${esc(x.kanji)}</span>`),b.map(x=>`<span class="jp">${esc(x.kanji)}</span>`),`<div class="sol">Le kanji était <span class="jp">${esc(k.k)}</span> : <span class="jp">${g.map(x=>esc(x.kanji)+'（'+esc(x.kana)+'）').join('、')}</span></div>`,k.id+':km');
+  }
 }
 /* voix */
 let jaVoice=null;
@@ -2852,12 +2941,14 @@ function startExam(id){
    ${id==='co'?`<div class="fb ko" id="x-voice" ${window.speechSynthesis?'hidden':''}><div>Ton navigateur ne peut pas lire le japonais à voix haute. Essaie avec Safari ou Chrome.</div></div>`:''}
    ${secs.map((s,si)=>`<section class="xsec"><h3><span>${roman[si]}. ${esc(s.t)}</span><span class="xsp" data-s="${si}">/ ${fmtP(s.pts)}</span></h3><p class="hint">${esc(s.c)}</p>
      ${s.items.map(it=>{const i=n++;return `${it.pre||''}<div class="xq" data-i="${i}"><div class="xn">${i+1}</div><div class="xb">${it.prompt}
+       ${it.kind==='mu'?`<div class="choices xmu">${it.opts.map((o,j)=>`<button class="choice" data-j="${j}"><span class="n box"></span><span class="${it.fr?'':'jp'}">${o}</span></button>`).join('')}</div>`:''}
        ${it.kind==='ch'?`<div class="choices xch ${it.vf?'vf':''}">${it.opts.map((o,j)=>`<button class="choice" data-j="${j}"><span class="n">${it.ab?'ab'[j]:j+1}</span><span class="${it.fr?'':'jp'}">${o}</span></button>`).join('')}</div>`:''}
        ${it.kind==='in'?`<input class="xin jpin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(it.ph)}">`:''}
        <div class="xsol" hidden></div></div><div class="xpts">${fmtP(it.pts)} pt</div></div>`}).join('')}</section>`).join('')}
    <div class="actions"><button class="btn" id="x-submit">Rendre ma copie</button><span class="hint" id="x-msg"></span></div></div>`;
   const body=$('#x-body');
   body.querySelectorAll('.xch').forEach(g=>g.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{if(EX.done)return;g.querySelectorAll('.choice').forEach(x=>x.classList.toggle('sel',x===b))}));
+  body.querySelectorAll('.xmu .choice').forEach(b=>b.onclick=()=>{if(!EX.done)b.classList.toggle('sel')});
   body.querySelectorAll('.xplay').forEach(b=>b.onclick=()=>say(b.dataset.say,!!b.dataset.slow));
   $('#x-quit').onclick=()=>{if(EX.timer)clearInterval(EX.timer);if(window.speechSynthesis)speechSynthesis.cancel();EX=null;renderControle()};
   $('#x-submit').onclick=submitExam;
@@ -2866,7 +2957,7 @@ function startExam(id){
   scrollTo({top:0});
 }
 function answered(it,el){
-  if(it.kind==='ch')return !!el.querySelector('.choice.sel');
+  if(it.kind==='ch'||it.kind==='mu')return !!el.querySelector('.choice.sel');
   if(it.kind==='in')return !!el.querySelector('.xin').value.trim();
   return [...el.querySelectorAll('select.xs')].every(s=>s.value);
 }
@@ -2880,6 +2971,7 @@ function submitExam(){
   EX.items.forEach((it,i)=>{
     const el=els[i];let r=0;
     if(it.kind==='ch'){const s=el.querySelector('.choice.sel'),j=s?+s.dataset.j:-1;el.querySelectorAll('.choice').forEach((b,k)=>{b.disabled=true;if(k===it.okIdx)b.classList.add('ok');else if(k===j)b.classList.add('ko')});r=j===it.okIdx?1:0}
+    else if(it.kind==='mu'){const bs=[...el.querySelectorAll('.choice')];let g=0,w=0;const n=it.oks.filter(Boolean).length;bs.forEach((b,k)=>{const s=b.classList.contains('sel');b.disabled=true;if(it.oks[k]){b.classList.add(s?'ok':'miss');if(s)g++}else if(s){b.classList.add('ko');w++}});r=g===n&&!w?1:Math.max(0,(g-w)/n)}
     else if(it.kind==='in'){const inp=el.querySelector('.xin'),v=inp.value;inp.disabled=true;r=v.trim()&&it.check(v)?1:0;inp.classList.add(r?'ok':'ko')}
     else{const ss=[...el.querySelectorAll('select.xs')];let g=0;ss.forEach((s,k)=>{const ok=it.ans[k].includes(s.value);if(ok)g++;s.disabled=true;s.classList.add(ok?'ok':'ko')});r=ss.length?g/ss.length:0}
     if(it.key&&it.key!=='x:vf')record(it.key,r===1);
