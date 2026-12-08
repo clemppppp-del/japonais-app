@@ -291,6 +291,25 @@ input.ok{border-color:var(--matcha)!important;background:var(--matcha-soft)}inpu
 .tabs{overflow-x:auto;scrollbar-width:none;max-width:100%}.tabs::-webkit-scrollbar{display:none}.tabs a{white-space:nowrap}
 .xhero{display:flex;gap:16px;align-items:center;padding:20px;border-radius:18px;background:linear-gradient(135deg,#1D3D6E,#2b4f86);color:#fff}
 .xhero .kj{font-family:var(--f-kanji);font-weight:800;font-size:40px;line-height:1;padding:10px 12px;border:2px solid rgba(255,255,255,.7);border-radius:12px}
+.kstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.kstats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}.kstats b{display:block;font-size:24px;color:var(--ai)}.kstats span{font-size:11px;color:var(--muted);line-height:1.2;display:block}
+.kmethod summary{cursor:pointer;font-weight:600}.kmethod ol{margin:8px 0 0;padding-left:20px}.kmethod li{margin:6px 0;line-height:1.45}
+.kunit{display:flex;gap:10px;align-items:flex-start;margin:6px 0}.kunit>.hint{width:30px;flex:none;padding-top:9px;font-weight:600}.kchips{display:flex;flex-wrap:wrap;gap:6px}
+.kl{display:inline-grid;place-items:center;border-radius:8px;border:1.5px solid var(--line);background:var(--card);font-size:12px;padding:2px 8px}
+.kchips .kl{width:40px;height:40px;font-size:22px;font-family:var(--f-kanji);padding:0;cursor:pointer}
+.kl0{color:var(--muted)}.kl1{background:#f6dfe3;border-color:#e2aab5;color:#7a2333}.kl2{background:#f6ecd0;border-color:#dcc07a;color:#6b5210}.kl3{background:#d9efe4;border-color:#8cc7aa;color:#1d5c40}
+.klearn{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;justify-content:center}
+.kanim{width:150px;height:150px;flex:none;border:2px solid var(--grid);border-radius:10px;background:var(--card)}
+.kanim path{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.kanim .bg{stroke:var(--line)}.kanim .fg{stroke:var(--ink)}.kanim .num text{font-size:7px;fill:var(--shu);font-family:system-ui;font-weight:700}
+.kinfo{flex:1;min-width:200px;display:flex;flex-direction:column;gap:8px}.kmean{font-size:20px;font-weight:700}.kread{display:flex;gap:14px;flex-wrap:wrap}.kread small{color:var(--muted)}
+.kmemo{background:var(--ai-soft);border-radius:10px;padding:8px 10px;line-height:1.45;font-size:14px}.kmemo b{display:block;font-size:12px;color:var(--ai)}
+.kws{display:flex;flex-direction:column;gap:4px;font-size:15px}.kws rt{font-size:.55em}
+.kpad{position:relative;width:min(240px,78vw);aspect-ratio:1;margin:6px auto 0;border:2px solid var(--grid);border-radius:10px;background:var(--card) linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}
+.kpad::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat;pointer-events:none}
+.kpad canvas,.kguide{position:absolute;inset:0;width:100%;height:100%}.kpad canvas{touch-action:none;cursor:crosshair}.kguide path{fill:none;stroke:var(--ink);stroke-opacity:.16;stroke-width:4;stroke-linecap:round}
+.kpadbar{justify-content:center}
+.kgrade{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.kgrade .btn{display:flex;flex-direction:column;align-items:center;padding:8px 4px;gap:2px}.kgrade small{font-size:11px;opacity:.8;font-weight:500}
+.kdone{text-align:center}
+@media (max-width:440px){.kgrade{grid-template-columns:repeat(2,1fr)}.kstats b{font-size:20px}}
 .lbt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.lbt th{font-size:12px;color:var(--muted);text-align:left;font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
 .lbt td{padding:10px 8px;border-bottom:1px solid var(--line)}.lbt .rk{width:36px;font-weight:700;text-align:center}.lbt .pc{font-weight:700;color:var(--ai)}.lbt .nb{color:var(--muted);font-size:13px;text-align:right}.lbt th:last-child{text-align:right}
 .lbt tr.me td{background:var(--ai-soft)}.lbt .ps{word-break:break-word}.lblive{font-size:12px;font-weight:600;color:var(--muted);margin-left:8px}.lblive.on{color:#2e8b57}
@@ -348,6 +367,7 @@ body.hide-tr .tr:not(.shown)::after{content:"";}
   <nav class="tabs" aria-label="Modes">
     <a href="#quiz" data-tab="quiz">Quiz</a>
     <a href="#vocab" data-tab="vocab">Vocabulaire</a>
+    <a href="#kanji" data-tab="kanji">Kanji</a>
     <a href="#lecture" data-tab="lecture">Lecture</a>
     <a href="#jeux" data-tab="jeux">Jeux</a>
     <a href="#cahier" data-tab="cahier">Cahier</a>
@@ -467,6 +487,13 @@ body.hide-tr .tr:not(.shown)::after{content:"";}
     <div class="row"><label for="x-from">Leçons</label><select id="x-from"></select><label for="x-to">à</label><select id="x-to"></select></div>
     <div class="row"><label for="xk-from">Contrôle kanji : unités</label><select id="xk-from"></select><label for="xk-to">à</label><select id="xk-to"></select></div>
     <div id="x-body" class="stack"></div>
+  </section>
+
+  <!-- KANJI -->
+  <section id="v-kanji" class="stack" hidden>
+    <div class="xhero"><span class="kj">漢字</span><div><h1>Kanji</h1><p class="lede">Les 131 kanji de ton cahier : une histoire pour chacun, l’ordre des traits et des révisions au bon moment.</p></div></div>
+    <div id="kk-body" class="stack"></div>
+    <p class="hint">Ordre des traits : <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a> (Ulrich Apel), licence CC BY-SA 3.0.</p>
   </section>
 
   <!-- CLASSEMENT -->
@@ -1992,7 +2019,7 @@ function record(key,ok){const s=stats[key]||{ok:0,ko:0};ok?s.ok++:s.ko++;s.r=ok?
 function weight(key){const s=stats[key];if(!s)return 1.3;return Math.min(8,Math.max(.25,1+2.5*s.ko-.6*s.ok))}
 
 /* ---------- réglages globaux ---------- */
-let prefs=Object.assign({furi:true,romaji:false,tr:true,from:1,to:5,n:20,dir:'mix',prio:true,topics:['part','vocab','gram'],types:['trou','libre'],vl:1,mask:'none',rmode:'texts',rfrom:1,rto:25,kfrom:1,kto:24,ku:1},store.get('prefs',{}));
+let prefs=Object.assign({furi:true,romaji:false,tr:true,from:1,to:5,n:20,dir:'mix',prio:true,topics:['part','vocab','gram'],types:['trou','libre'],vl:1,mask:'none',rmode:'texts',rfrom:1,rto:25,kfrom:1,kto:24,ku:1,knew:5},store.get('prefs',{}));
 const savePrefs=()=>store.set('prefs',prefs);
 function applyToggles(){
   document.body.classList.toggle('no-furi',!prefs.furi);
@@ -2008,7 +2035,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 applyToggles();
 
 /* ---------- navigation ---------- */
-const VIEWS=['quiz','vocab','lecture','jeux','cahier','controle','classement'];
+const VIEWS=['quiz','vocab','kanji','lecture','jeux','cahier','controle','classement'];
 function route(){
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'quiz';
   VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
@@ -2020,6 +2047,7 @@ function route(){
   if(v==='cahier'&&!CX)renderCahier();
   if(v==='controle'&&(!EX||EX.done))renderControle();
   if(v==='classement')renderClassement();else lbStop();
+  if(v==='kanji')renderKanji();
 }
 window.addEventListener('hashchange',route);
 
@@ -3255,6 +3283,288 @@ function renderControle(){
 fillLessonSelect($('#x-from'),prefs.xfrom||1);fillLessonSelect($('#x-to'),prefs.xto||Math.min(NL,prefs.cto||12));
 ['#x-from','#x-to'].forEach(s=>$(s).addEventListener('change',()=>{if(!EX||EX.done)renderControle()}));
 $('#q-err').onclick=startErrors;
+
+const KK_MNEMO=`日|Un soleil dessiné dans un cadre, avec un trait au milieu : le soleil, et donc le jour.
+月|Un croissant de lune un peu penché, avec deux traits à l’intérieur : la lune, qui compte les mois.
+火|Un feu de camp : les flammes montent au centre et deux étincelles sautent de chaque côté.
+水|Un torrent (le trait du milieu avec son crochet) et des éclaboussures à gauche et à droite : l’eau.
+木|Un arbre : le tronc vertical, une branche horizontale et deux racines qui partent en biais.
+金|Sous un toit pointu, deux pépites brillent dans la terre (土) : l’or, et donc l’argent.
+土|Une petite pousse (十) qui sort du sol (le long trait du bas) : la terre.
+山|Trois sommets côte à côte, le plus haut au milieu : la montagne.
+川|Trois traits qui coulent vers le bas, comme le courant : la rivière.
+田|Un champ vu du ciel, découpé en quatre parcelles : la rizière.
+一|Un seul trait : un.
+二|Deux traits, celui du bas plus long : deux.
+三|Trois traits, le plus long en bas : trois.
+四|Une fenêtre (囗) avec deux rideaux à l’intérieur : quatre côtés, quatre.
+五|Un 5 coincé entre deux barres : un trait en haut, un long trait en bas, et un zigzag au milieu.
+六|Un petit toit (亠) posé sur deux pieds écartés : six.
+七|Un 7 à l’envers : un trait horizontal coupé par un crochet qui part vers la droite.
+八|Deux traits qui s’écartent vers le bas, comme une porte qui s’ouvre : huit.
+九|Un bras qui se plie et un crochet : un 9 tordu, juste avant dix.
+十|Une croix : dix (comme le X romain qu’on aurait redressé).
+百|Un (一) posé sur blanc (白) : cent.
+千|Un petit trait penché posé sur dix (十) : mille.
+万|Un trait en haut et un grand crochet comme une vague : dix mille, une foule immense.
+円|Un guichet (冂) où l’on glisse des pièces : le yen, et aussi le cercle.
+学|Un enfant (子) sous un toit (冖) surmonté de trois traits : l’école où l’enfant étudie.
+生|Une plante qui sort de la terre (土) et pousse une feuille : la vie, naître.
+先|Une tête qui dépasse au-dessus de deux jambes (儿) qui avancent : celui qui marche devant, avant.
+会|Des gens sous un même toit (𠆢) qui discutent (云) : une réunion, se rencontrer.
+社|L’autel (礻) et la terre (土) : le sanctuaire du village, puis la société.
+員|Une bouche (口) au-dessus d’un coquillage-monnaie (貝) : celui qu’on paye, l’employé.
+医|Une flèche (矢) rangée dans une boîte (匚) : on soigne la blessure, la médecine.
+者|Un vieil homme (耂) au-dessus du soleil (日) : quelqu’un qui fait quelque chose, une personne.
+本|Un arbre (木) avec un trait qui marque ses racines : l’origine, puis le livre (fait de bois).
+中|Une flèche qui traverse le milieu d’une cible (口) : le milieu, dedans.
+国|Un joyau (玉) à l’intérieur de frontières (囗) : le pays.
+人|Deux jambes qui marchent : une personne.
+今|Sous un toit (𠆢), on se met à l’abri tout de suite : maintenant.
+朝|Le soleil (日) se lève entre les herbes (十 en haut et en bas) alors que la lune (月) est encore là : le matin.
+昼|Une règle (尺) au-dessus du soleil (日) posé sur l’horizon : le soleil au plus haut, midi.
+晩|Le soleil (日) qui s’échappe (免) : le soir.
+時|Le soleil (日) et le temple (寺) : au temple, on sonne les heures.
+分|Un couteau (刀) qui sépare en deux (八) : diviser, la minute, comprendre.
+半|Un grand trait vertical coupe la chose en deux, avec deux petits morceaux en haut : la moitié.
+午|Comme vache (牛) sans sa corne : à midi, la vache a perdu sa corne. (Seulement dans 午前, 午後.)
+前|Deux cornes en haut, puis la chair (月) et un couteau (刂) : on coupe le chemin devant soi, devant, avant.
+後|Le pas (彳), un fil (幺) et un pied qui traîne (夂) : celui qui traîne derrière, après.
+休|Une personne (亻) adossée à un arbre (木) : se reposer.
+毎|Quelqu’un avec un chapeau au-dessus de maman (母) : chaque jour, maman.
+何|Une personne (亻) qui porte un paquet (可) : « Qu’est-ce que tu portes ? » Quoi ?
+行|Un carrefour : un pas à gauche (彳) et un pas à droite (亍) : aller.
+来|Un arbre (木) avec deux petits épis en haut : la récolte vient, venir.
+校|Un arbre (木) et un croisement (交) : l’école où l’on se croise sous les arbres.
+週|Un tour complet (周) sur le chemin (⻌) : la semaine fait le tour des jours.
+去|La terre (土) et un petit nez (ム) : quelqu’un qui quitte sa terre, partir, le passé.
+年|Un homme qui porte une gerbe de riz : la récolte revient chaque année.
+駅|Le cheval (馬) et la mesure (尺) : le relais où l’on changeait de cheval, la gare.
+電|La pluie (雨) et un éclair en dessous : l’électricité.
+車|Une charrette vue d’en haut : la caisse (日) et l’essieu qui la traverse.
+自|Un nez : au Japon on montre son nez pour dire « moi ». Soi-même.
+転|Une roue (車) qui tourne comme un nuage (云) : tourner, rouler.
+高|Une haute tour à étages, avec un toit pointu : haut, cher.
+安|Une femme (女) sous le toit (宀) : la maison est calme ; puis bon marché.
+大|Une personne qui écarte grand les bras : grand.
+小|Un petit trait au milieu et deux miettes de chaque côté : petit.
+新|Debout (立) près d’un arbre (木), on coupe du bois neuf avec une hache (斤) : nouveau.
+古|Dix (十) bouches (口) racontent la même histoire : c’est vieux, ancien.
+青|Une jeune pousse au-dessus de la lune (月) : bleu-vert, comme une feuille au clair de lune.
+白|Un rayon de lumière au-dessus du soleil (日) : blanc.
+赤|La terre (土) au-dessus du feu : rouge comme la braise.
+黒|Une cheminée pleine de suie au-dessus du feu (灬) : noir.
+上|Un trait qui pointe vers le haut au-dessus d’une ligne : dessus, en haut.
+下|Un trait qui pend sous une ligne : dessous, en bas.
+父|Deux haches croisées (乂) sous deux traits : le père qui travaille.
+母|Une femme avec deux points (la poitrine) : la mère qui nourrit.
+子|Un bébé emmailloté, les bras ouverts : l’enfant.
+手|Une main : trois traits pour les doigts et le crochet du poignet.
+好|Une femme (女) et son enfant (子) : aimer.
+主|Une flamme (丶) au-dessus d’un chandelier : le maître de maison garde la lampe.
+肉|Un morceau de viande (冂) avec ses fibres (deux 人) : la viande.
+魚|La tête, le corps avec ses écailles (田) et la queue (灬) : un poisson.
+食|Un couvercle (𠆢) sur une marmite pleine : manger.
+飲|Manger (飠) en ouvrant grand la bouche (欠) : boire.
+物|Une vache (牛) et un drapeau (勿) : une chose, un objet.
+近|Une hache (斤) au bord du chemin (⻌) : elle n’est pas loin, proche.
+間|Le soleil (日) qui passe entre les deux battants d’une porte (門) : entre, intervalle.
+右|Une main (𠂇) qui porte à la bouche (口) : la main droite, celle qui mange. Droite.
+左|Une main (𠂇) qui tient un outil (工) : la gauche.
+外|Le soir (夕) et la divination (卜) : on lit l’avenir dehors, la nuit. Dehors, étranger.
+男|La rizière (田) et la force (力) : l’homme qui travaille aux champs.
+女|Une femme agenouillée, les bras croisés : femme.
+犬|Grand (大) avec un point pour l’oreille : le chien.
+書|Une main qui tient un pinceau (聿) au-dessus du soleil (日) : écrire.
+聞|Une oreille (耳) collée à la porte (門) : écouter, entendre.
+読|Dire (言) et vendre (売) : le marchand lit sa liste à voix haute. Lire.
+見|Un grand œil (目) sur deux jambes (儿) : voir.
+話|Dire (言) avec la langue (舌) : parler.
+買|Un filet (罒) au-dessus d’un coquillage-monnaie (貝) : on attrape la marchandise avec l’argent, acheter.
+起|Courir (走) et soi-même (己) : on se lève et on part. Se lever.
+帰|Un balai (帚) : on rentre à la maison pour faire le ménage. Rentrer.
+友|Deux mains qui se serrent (𠂇 et 又) : l’ami.
+達|Un mouton (羊) sur le chemin (⻌) qui arrive au but : atteindre ; dans 友達, le pluriel.
+茶|Les herbes (艹) d’un arbuste (木) sous un toit (𠆢) : le thé.
+酒|De l’eau (氵) et une jarre (酉) : l’alcool, le saké.
+写|Un couvercle (冖) posé sur une feuille : on recopie, photographier.
+真|Un œil (目) qui regarde droit, posé sur un socle : vrai.
+紙|Le fil (糸) et le clan (氏) : les fibres qui font le papier.
+映|Le soleil (日) au centre (央) : il se reflète, on projette.
+画|Une parcelle (田) dans un cadre (凵) avec un trait au-dessus : un dessin, une image.
+店|Un abri (广) où l’on dispose la marchandise (占) : le magasin.
+英|La fleur (艹) au centre (央) : la plus belle, excellent ; puis l’Angleterre.
+語|Dire (言) et moi (吾) : ma langue, les mots.
+送|Le chemin (⻌) et un paquet (关) qu’on fait partir : envoyer.
+切|Sept (七) et un couteau (刀) : couper.
+貸|Remplacer (代) de l’argent (貝) : prêter.
+借|Une personne (亻) et autrefois (昔) : ce qu’on a pris autrefois, emprunter.
+旅|Un drapeau (方 et ⺁) et des gens qui le suivent : le voyage.
+教|Un vieux (耂) et un enfant (子), avec une main qui frappe (攵) : enseigner.
+習|Des ailes (羽) au-dessus du blanc (白) : l’oisillon s’entraîne à voler, apprendre.
+勉|S’échapper (免) avec force (力) : faire un effort.
+強|Un arc (弓) puissant et un insecte (虫) : fort.
+花|L’herbe (艹) qui se transforme (化) : la fleur.
+歩|S’arrêter (止) puis faire un petit pas : marcher.
+待|Le pas (彳) devant le temple (寺) : attendre.
+立|Une personne debout sur le sol, les bras ouverts : être debout.
+止|Un pied posé au sol : s’arrêter.
+雨|Le ciel (一) et un nuage (冂) d’où tombent quatre gouttes : la pluie.
+入|Une flèche qui entre (l’inverse de 人 : le trait de droite est le plus fort) : entrer.
+出|Deux montagnes (山) empilées : on sort de la vallée, sortir.
+売|Un samouraï (士) derrière son étal : vendre.
+使|Une personne (亻) qui donne des ordres à un fonctionnaire (吏) : utiliser.
+作|Une personne (亻) qui façonne (乍) : fabriquer, faire.`;
+/* ---------- KANJI : apprendre par répétition espacée ---------- */
+const MNEMO={};KK_MNEMO.trim().split('\n').forEach(l=>{const i=l.indexOf('|');MNEMO[l.slice(0,i)]=l.slice(i+1)});
+const SRS_DAYS=[0,1,3,7,14,30,60,120];
+let KVG=null,KVGp=null,KS=null;
+function loadKVG(){if(KVG)return Promise.resolve(KVG);if(!KVGp)KVGp=fetch('kanjivg.json').then(r=>r.json()).then(j=>KVG=j.k).catch(()=>{KVGp=null;return null});return KVGp}
+const skey=(d,k)=>'srs:'+d+':'+k,kcard=(d,k)=>stats[skey(d,k)];
+function dayStart(){const t=new Date();t.setHours(4,0,0,0);if(Date.now()<+t)t.setDate(t.getDate()-1);return +t}
+function dueAt(b){const t=new Date(dayStart());t.setDate(t.getDate()+SRS_DAYS[Math.min(Math.max(b,1),7)]);return +t}
+function nextBox(c,g){const b=c&&c.b||0;return g===0?1:g===1?Math.max(1,b):g===2?Math.min(7,b+1):Math.min(7,b+2)}
+const ivLabel=b=>{const n=SRS_DAYS[Math.min(Math.max(b,1),7)];return n===1?'demain':n<30?n+' j':Math.round(n/30)+' mois'};
+function kGrade(d,k,g){
+  const key=skey(d,k),c=stats[key]||{ok:0,ko:0,b:0,i:Date.now()};
+  if(g===0){c.ko++;c.r=0}else{c.ok++;c.r=(c.r||0)+1}
+  c.b=nextBox(c,g);c.d=dueAt(c.b);c.t=Date.now();stats[key]=c;
+  if(d==='r'&&c.b>=2&&!kcard('w',k))stats[skey('w',k)]={ok:0,ko:0,b:1,d:Date.now(),i:Date.now(),t:Date.now()};
+  store.set('stats',stats);
+}
+function kIntro(k){const key=skey('r',k);if(!stats[key]){stats[key]={ok:0,ko:0,b:0,d:Date.now(),i:Date.now(),t:Date.now()};store.set('stats',stats)}}
+function kState(){
+  const now=Date.now(),due=[];
+  KANJI.forEach(k=>['r','w'].forEach(d=>{const c=kcard(d,k.k);if(c&&c.b>0&&c.d<=now)due.push({d,k,at:c.d})}));
+  due.sort((a,b)=>a.at-b.at);
+  const ds=dayStart(),newToday=KANJI.filter(k=>{const c=kcard('r',k.k);return c&&c.i>=ds}).length;
+  const pend=KANJI.filter(k=>{const c=kcard('r',k.k);return c&&!c.b});
+  const quota=(prefs.knew||5)+(prefs.kb&&prefs.kb.d===ds?prefs.kb.n:0);
+  const unseen=KANJI.filter(k=>inKR(k)&&!kcard('r',k.k)).slice(0,Math.max(0,quota-newToday));
+  return{due,fresh:pend.concat(unseen),newToday};
+}
+const kBox=k=>{const c=kcard('r',k.k);return c?c.b||0:-1};
+const kLevel=k=>{const b=kBox(k);return b<0?0:b<2?1:b<5?2:3};
+function kWords(k){return KW.filter(w=>w.kanji.includes(k.k)).slice(0,4)}
+const kRuby=w=>`<ruby>${esc(w.kanji)}<rt>${esc(w.kana)}</rt></ruby>`;
+function kInfoHTML(k){
+  const ws=kWords(k);
+  return `<div class="kinfo"><div class="kmean">${esc(k.fr)}</div>
+    <div class="kread"><span><small>on</small> <b class="jp">${esc(k.on)}</b></span><span><small>kun</small> <b class="jp">${esc(k.kun)}</b></span></div>
+    ${MNEMO[k.k]?`<div class="kmemo"><b>Pour retenir</b> ${esc(MNEMO[k.k])}</div>`:''}
+    ${ws.length?`<div class="kws">${ws.map(w=>`<div><span class="jp">${kRuby(w)}</span> <span class="hint">${esc(w.fr)}</span></div>`).join('')}</div>`:''}
+    <div class="hint">Cahier, unité ${esc(k.u)}</div></div>`;
+}
+function animSVG(){return `<svg class="kanim" viewBox="0 0 109 109" aria-hidden="true"></svg>`}
+function playAnim(svg,k){
+  if(!svg)return;loadKVG().then(V=>{
+    const ds=V&&V[k];if(!ds){svg.outerHTML=`<div class="genko"><span>${esc(k)}</span></div>`;return}
+    const nums=ds.map((d,i)=>{const m=d.match(/^[Mm]\s*([\d.]+)[,\s]+([\d.]+)/);return m?`<text x="${(+m[1]-4).toFixed(1)}" y="${(+m[2]-2).toFixed(1)}">${i+1}</text>`:''}).join('');
+    svg.innerHTML=ds.map(d=>`<path class="bg" d="${d}"/>`).join('')+ds.map(d=>`<path class="fg" d="${d}"/>`).join('')+`<g class="num">${nums}</g>`;
+    let t=200;svg.querySelectorAll('.fg').forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;const dur=Math.max(280,L*9);
+      if(p.animate)p.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:dur,delay:t,fill:'forwards',easing:'ease-in-out'});else p.style.strokeDashoffset=0;t+=dur+180});
+  });
+}
+function padHTML(){return `<div class="kpad"><svg class="kguide" viewBox="0 0 109 109" aria-hidden="true"></svg><canvas width="436" height="436"></canvas></div>
+  <div class="actions kpadbar"><button class="btn ghost small" data-clear>Effacer</button><button class="btn ghost small" data-guide>Modèle</button></div>`}
+function bindPad(root,k,guide){
+  const cv=root.querySelector('.kpad canvas'),g=root.querySelector('.kguide');if(!cv)return;
+  const c=cv.getContext('2d');c.lineCap='round';c.lineJoin='round';c.lineWidth=16;
+  const col=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#222';c.strokeStyle=c.fillStyle=col;
+  let dn=false,lx=0,ly=0,show=!!guide;
+  const paintG=()=>loadKVG().then(V=>{g.innerHTML=show&&V&&V[k]?V[k].map(d=>`<path d="${d}"/>`).join(''):''});paintG();
+  const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+  cv.onpointerdown=e=>{e.preventDefault();dn=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}[lx,ly]=pos(e);c.beginPath();c.arc(lx,ly,c.lineWidth/2,0,7);c.fill()};
+  cv.onpointermove=e=>{if(!dn)return;const [x,y]=pos(e);c.beginPath();c.moveTo(lx,ly);c.lineTo(x,y);c.stroke();lx=x;ly=y};
+  cv.onpointerup=cv.onpointercancel=()=>{dn=false};
+  root.querySelector('[data-clear]').onclick=()=>c.clearRect(0,0,cv.width,cv.height);
+  root.querySelector('[data-guide]').onclick=()=>{show=!show;paintG()};
+}
+/* tableau de bord */
+function renderKanji(){
+  if(KS&&!KS.done)return kShow();
+  KS=null;const st=kState(),body=$('#kk-body');
+  const learned=KANJI.filter(k=>kBox(k)>=2).length,solid=KANJI.filter(k=>kBox(k)>=5).length,seen=KANJI.filter(k=>kBox(k)>=0).length;
+  const n=st.due.length+st.fresh.length;
+  body.innerHTML=`<div class="kstats">
+     <div><b>${st.due.length}</b><span>à réviser</span></div><div><b>${st.fresh.length}</b><span>nouveaux aujourd’hui</span></div>
+     <div><b>${learned}</b><span>appris / ${KANJI.length}</span></div><div><b>${solid}</b><span>bien ancrés</span></div></div>
+   <div class="actions"><button class="btn" id="kk-go" ${n?'':'disabled'}>${n?`Commencer la séance (${Math.min(n,KS_MAX)} cartes)`:'Rien à faire : reviens demain'}</button></div>
+   ${!n&&seen<KANJI.length?`<p class="hint" style="margin:0">Tu as vu tes nouveaux kanji du jour. Tu peux en ajouter : <button class="btn ghost small" id="kk-more">+ 3 nouveaux kanji</button></p>`:''}
+   <div class="group"><div class="eyebrow">Réglages</div>
+     <div class="row"><label for="kk-from">Apprendre les unités de</label><select id="kk-from"></select><label for="kk-to">à</label><select id="kk-to"></select></div>
+     <div class="row"><label for="kk-new">Nouveaux kanji par jour</label><select id="kk-new">${[3,5,8,10].map(x=>`<option ${x===(prefs.knew||5)?'selected':''}>${x}</option>`).join('')}</select></div></div>
+   <details class="group kmethod"><summary>La méthode (pourquoi ça marche)</summary><ol>
+     <li><b>Une histoire pour chaque kanji.</b> Le kanji est découpé en morceaux qui racontent son sens : une image se retient bien mieux qu’une forme abstraite.</li>
+     <li><b>Le tracer dans le bon ordre.</b> Écrire avec la main grave la forme dans la mémoire.</li>
+     <li><b>Se tester sans regarder.</b> Chercher la réponse dans sa tête avant de la voir, c’est ce qui fixe le souvenir.</li>
+     <li><b>Revoir juste avant d’oublier.</b> Si tu sais, le kanji revient de plus en plus tard (demain, 3 j, 7 j, 14 j, 1 mois…). Si tu oublies, il revient demain.</li>
+     <li><b>Peu mais tous les jours.</b> Quelques nouveaux kanji par jour et 10 minutes de révision valent mieux qu’une longue séance par semaine.</li></ol></details>
+   <div class="group"><h2>Tes 131 kanji</h2><p class="hint" style="margin:0 0 8px"><span class="kl kl0">pas vu</span> <span class="kl kl1">en cours</span> <span class="kl kl2">appris</span> <span class="kl kl3">bien ancré</span> · touche un kanji pour sa fiche.</p>
+     ${UNITS.map((u,i)=>`<div class="kunit"><span class="hint">${u}</span><div class="kchips">${KANJI.filter(k=>k.l===i+1).map(k=>`<button class="kl kl${kLevel(k)} jp" data-k="${k.k}">${k.k}</button>`).join('')}</div></div>`).join('')}</div>`;
+  fillUnitSelect($('#kk-from'),prefs.kfrom);fillUnitSelect($('#kk-to'),prefs.kto);
+  ['#kk-from','#kk-to'].forEach(s=>$(s).onchange=()=>{setK(+$('#kk-from').value,+$('#kk-to').value);renderKanji()});
+  $('#kk-new').onchange=()=>{prefs.knew=+$('#kk-new').value;savePrefs();renderKanji()};
+  $('#kk-go').onclick=()=>kStart();
+  const more=$('#kk-more');if(more)more.onclick=()=>{const d=dayStart();prefs.kb={d,n:(prefs.kb&&prefs.kb.d===d?prefs.kb.n:0)+3};savePrefs();renderKanji()};
+  body.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>kDetail(b.dataset.k));
+  loadKVG();
+}
+const KS_MAX=25;
+function kStart(){
+  const st=kState(),fresh=st.fresh.slice(0,KS_MAX),due=st.due.slice(0,Math.max(0,KS_MAX-fresh.length));
+  const q=[];fresh.forEach(k=>q.push({t:'learn',k}));
+  const tests=shuffle([...due.map(x=>({t:'test',d:x.d,k:x.k})),...fresh.map(k=>({t:'test',d:'r',k}))]);
+  // les nouveaux sont testés après au moins 2 autres cartes
+  q.push(...tests);
+  KS={q,i:0,ok:0,ko:0,done:false,n:fresh.length+due.length};kShow();scrollTo({top:0});
+}
+function kShow(){
+  const body=$('#kk-body');
+  if(KS.i>=KS.q.length){KS.done=true;
+    body.innerHTML=`<div class="qcard kdone"><div class="stamp-wrap">${FX.stamp('済','fini')}</div><h2>Séance terminée</h2><p class="lede">${KS.ok} réussite${KS.ok>1?'s':''} · ${KS.ko} à revoir. Les kanji oubliés reviendront demain, les autres plus tard.</p><div class="actions"><button class="btn" id="kk-back">Retour</button></div></div>`;
+    $('#kk-back').onclick=()=>{KS=null;renderKanji()};return}
+  const it=KS.q[KS.i],k=it.k,pct=Math.round(KS.i/KS.q.length*100);
+  const head=`<div class="qhead"><div class="bar"><i style="width:${pct}%"></i></div><span class="count">${KS.i+1} / ${KS.q.length}</span><button class="btn ghost small" id="kk-quit">Arrêter</button></div>`;
+  if(it.t==='learn'){
+    kIntro(k.k);
+    body.innerHTML=head+`<div class="qcard"><div class="tag">Nouveau kanji · unité ${esc(k.u)}</div>
+      <div class="klearn">${animSVG()}${kInfoHTML(k)}</div>
+      <div class="actions"><button class="btn ghost small" id="kk-replay">Revoir l’ordre des traits</button></div>
+      <div class="prompt">À toi : trace-le dans le bon ordre (le modèle est en gris).</div>${padHTML()}
+      <div class="actions"><button class="btn" id="kk-next">Je l’ai, suivant</button></div></div>`;
+    const sv=body.querySelector('.kanim');playAnim(sv,k.k);$('#kk-replay').onclick=()=>playAnim(body.querySelector('.kanim'),k.k);bindPad(body,k.k,true);
+    $('#kk-next').onclick=()=>{KS.i++;kShow();scrollTo({top:0})};
+  }else{
+    const w=it.d==='w',ws=kWords(k);
+    body.innerHTML=head+`<div class="qcard"><div class="tag">${w?'Écrire de mémoire':'Reconnaître'} · unité ${esc(k.u)}${it.again?' · encore une fois':''}</div>
+      ${w?`<div class="prompt">Écris le kanji qui veut dire :</div><div class="big fr-big">${esc(k.fr)}</div><div class="sub jp">${esc(k.kun!=='—'?k.kun:k.on)}${ws[0]?` · ${esc(ws[0].kana)}`:''}</div>${padHTML()}`
+         :`<div class="prompt">Dis dans ta tête son sens et sa lecture, puis vérifie.</div><div class="genko"><span>${esc(k.k)}</span></div>`}
+      <div id="kk-ans"><div class="actions"><button class="btn" id="kk-show">Voir la réponse</button></div></div></div>`;
+    if(w)bindPad(body,k.k,false);
+    $('#kk-show').onclick=()=>{
+      const c=kcard(it.d,k.k),g=[[0,'Oublié','ko'],[1,'Difficile',''],[2,'Je savais','ok'],[3,'Facile','ok']];
+      $('#kk-ans').innerHTML=`<div class="klearn">${w?animSVG():''}${kInfoHTML(k)}</div>
+        <div class="prompt">Tu savais ?</div><div class="kgrade">${g.map(([v,l,cl])=>`<button class="btn ${v===0?'ghost':''} ${cl}" data-g="${v}"><b>${l}</b><small>${it.again&&v?'':v===0?'demain':ivLabel(nextBox(c,v))}</small></button>`).join('')}</div>`;
+      if(w)playAnim($('#kk-ans .kanim'),k.k);
+      $$('#kk-ans [data-g]').forEach(b=>b.onclick=()=>{const v=+b.dataset.g;
+        if(!it.again)kGrade(it.d,k.k,v);
+        if(v===0){KS.ko++;KS.q.splice(Math.min(KS.q.length,KS.i+4),0,{t:'test',d:it.d,k,again:1})}else if(!it.again)KS.ok++;
+        KS.i++;kShow();scrollTo({top:0})});
+    };
+  }
+  $('#kk-quit').onclick=()=>{KS=null;renderKanji()};
+}
+function kDetail(ch){
+  const k=KANJI.find(x=>x.k===ch);if(!k)return;const c=kcard('r',ch);
+  $('#kk-body').innerHTML=`<div class="qcard"><div class="tag">Fiche · unité ${esc(k.u)}${c&&c.b?` · prochaine révision : ${c.d<=Date.now()?'maintenant':new Date(c.d).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}`:''}</div>
+    <div class="klearn">${animSVG()}${kInfoHTML(k)}</div>
+    <div class="actions"><button class="btn ghost small" id="kk-replay">Revoir l’ordre des traits</button></div>
+    <div class="prompt">Entraîne-toi à le tracer :</div>${padHTML()}
+    <div class="actions"><button class="btn" id="kk-back">Retour à la liste</button></div></div>`;
+  playAnim($('#kk-body .kanim'),ch);$('#kk-replay').onclick=()=>playAnim($('#kk-body .kanim'),ch);bindPad($('#kk-body'),ch,true);
+  $('#kk-back').onclick=()=>renderKanji();scrollTo({top:0});
+}
 
 /* ---------- CLASSEMENT (version installable : Supabase, table leaderboard) ---------- */
 const LB_MIN=20,LB={rows:null,err:'',ws:null,poll:null,hb:null,ref:0,live:false,meKey:null};

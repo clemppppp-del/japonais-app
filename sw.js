@@ -1,5 +1,5 @@
-const CACHE='japonais-classement-1';
-const ASSETS=["./", "index.html", "manifest.webmanifest", "img/fuji.webp", "img/icon-180.png", "img/icon-192.png", "img/icon-512.png", "img/plum.webp", "img/rain.webp", "img/snow.webp", "img/wave.webp"];
+const CACHE='japonais-kanji-srs-1';
+const ASSETS=["./", "index.html", "manifest.webmanifest", "img/fuji.webp", "img/icon-180.png", "img/icon-192.png", "img/icon-512.png", "img/plum.webp", "img/rain.webp", "img/snow.webp", "img/wave.webp", "kanjivg.json"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
