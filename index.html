@@ -291,6 +291,10 @@ input.ok{border-color:var(--matcha)!important;background:var(--matcha-soft)}inpu
 .tabs{overflow-x:auto;scrollbar-width:none;max-width:100%}.tabs::-webkit-scrollbar{display:none}.tabs a{white-space:nowrap}
 .xhero{display:flex;gap:16px;align-items:center;padding:20px;border-radius:18px;background:linear-gradient(135deg,#1D3D6E,#2b4f86);color:#fff}
 .xhero .kj{font-family:var(--f-kanji);font-weight:800;font-size:40px;line-height:1;padding:10px 12px;border:2px solid rgba(255,255,255,.7);border-radius:12px}
+.lbt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.lbt th{font-size:12px;color:var(--muted);text-align:left;font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+.lbt td{padding:10px 8px;border-bottom:1px solid var(--line)}.lbt .rk{width:36px;font-weight:700;text-align:center}.lbt .pc{font-weight:700;color:var(--ai)}.lbt .nb{color:var(--muted);font-size:13px;text-align:right}.lbt th:last-child{text-align:right}
+.lbt tr.me td{background:var(--ai-soft)}.lbt .ps{word-break:break-word}.lblive{font-size:12px;font-weight:600;color:var(--muted);margin-left:8px}.lblive.on{color:#2e8b57}
+#lb-pseudo{flex:1;min-width:140px}
 .xhero h1{color:#fff;font-size:22px;margin:0}.xhero .lede{color:rgba(255,255,255,.88);margin:2px 0 0}
 .xpaper{display:flex;flex-direction:column;gap:18px}
 .xtop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:12px}
@@ -348,6 +352,7 @@ body.hide-tr .tr:not(.shown)::after{content:"";}
     <a href="#jeux" data-tab="jeux">Jeux</a>
     <a href="#cahier" data-tab="cahier">Cahier</a>
     <a href="#controle" data-tab="controle">Contrôle</a>
+    <a href="#classement" data-tab="classement">Classement</a>
   </nav>
   <div class="toggles">
     <button class="tg" id="tg-furi" aria-pressed="true" title="Afficher les furigana"><span class="jp">ふりがな</span></button>
@@ -462,6 +467,12 @@ body.hide-tr .tr:not(.shown)::after{content:"";}
     <div class="row"><label for="x-from">Leçons</label><select id="x-from"></select><label for="x-to">à</label><select id="x-to"></select></div>
     <div class="row"><label for="xk-from">Contrôle kanji : unités</label><select id="xk-from"></select><label for="xk-to">à</label><select id="xk-to"></select></div>
     <div id="x-body" class="stack"></div>
+  </section>
+
+  <!-- CLASSEMENT -->
+  <section id="v-classement" class="stack" hidden>
+    <div class="xhero"><span class="kj">順位</span><div><h1>Classement</h1><p class="lede">Le pourcentage de réussite de tous ceux qui utilisent l’app, en direct.</p></div></div>
+    <div id="lb-body" class="stack"><div id="lb-me"></div><div id="lb-list"></div></div>
   </section>
 
   <!-- CAHIER -->
@@ -1997,7 +2008,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 applyToggles();
 
 /* ---------- navigation ---------- */
-const VIEWS=['quiz','vocab','lecture','jeux','cahier','controle'];
+const VIEWS=['quiz','vocab','lecture','jeux','cahier','controle','classement'];
 function route(){
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'quiz';
   VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
@@ -2008,6 +2019,7 @@ function route(){
   if(v==='jeux')renderGames();else stopGame();
   if(v==='cahier'&&!CX)renderCahier();
   if(v==='controle'&&(!EX||EX.done))renderControle();
+  if(v==='classement')renderClassement();else lbStop();
 }
 window.addEventListener('hashchange',route);
 
@@ -2610,7 +2622,15 @@ const Supa=(()=>{
     },
     logout(){ses=null;store.set('sb',null)},
     async get(){const a=await rest('GET','?select=data&user_id=eq.'+encodeURIComponent(ses.uid));return a[0]?a[0].data:null},
-    async set(d){await rest('POST','',{user_id:ses.uid,data:d,updated_at:new Date().toISOString()})}
+    async set(d){await rest('POST','',{user_id:ses.uid,data:d,updated_at:new Date().toISOString()})},
+    get uid(){return ses&&ses.uid},token,url:C.url,key:C.key,
+    async q(path,o){o=o||{};
+      const r=await fetch(C.url+'/rest/v1/'+path,{method:o.method||'GET',headers:H({Authorization:'Bearer '+await token(),Prefer:'return=minimal'}),body:o.body&&JSON.stringify(o.body)});
+      if(r.status===401&&ses&&!o.again){ses.exp=0;return this.q(path,Object.assign({},o,{again:1}))}
+      const j=await r.json().catch(()=>null);
+      if(!r.ok){const e=new Error('rest '+r.status);e.status=r.status;e.code=j&&j.code||'';throw e}
+      return j;
+    }
   };
 })();
 const Cloud=(()=>{
@@ -3235,6 +3255,70 @@ function renderControle(){
 fillLessonSelect($('#x-from'),prefs.xfrom||1);fillLessonSelect($('#x-to'),prefs.xto||Math.min(NL,prefs.cto||12));
 ['#x-from','#x-to'].forEach(s=>$(s).addEventListener('change',()=>{if(!EX||EX.done)renderControle()}));
 $('#q-err').onclick=startErrors;
+
+/* ---------- CLASSEMENT (version installable : Supabase, table leaderboard) ---------- */
+const LB_MIN=20,LB={rows:null,err:'',ws:null,poll:null,hb:null,ref:0,live:false,meKey:null};
+if(!Supa){const a=document.querySelector('.tabs a[data-tab="classement"]');a&&a.remove()}
+function lbStop(){clearInterval(LB.poll);clearInterval(LB.hb);LB.poll=LB.hb=null;if(LB.ws){LB.ws.onclose=null;try{LB.ws.close()}catch(e){}LB.ws=null}LB.live=false}
+async function lbLoad(){
+  if(!Supa||!Supa.on)return;
+  try{LB.rows=await Supa.q('leaderboard?select=user_id,pseudo,ok,total&limit=1000');LB.err=''}
+  catch(e){LB.err=(e.status===404||e.code==='PGRST205'||e.code==='42P01')?'missing':'net'}
+  if(location.hash==='#classement')lbPaint();
+}
+async function lbLive(){
+  if(LB.ws||!Supa||!Supa.on||!window.WebSocket)return;
+  try{
+    const tok=await Supa.token(),topic='realtime:classement';
+    const ws=new WebSocket(Supa.url.replace(/^http/,'ws')+'/realtime/v1/websocket?apikey='+encodeURIComponent(Supa.key)+'&vsn=1.0.0');LB.ws=ws;
+    const send=(tp,event,payload)=>{if(ws.readyState===1)ws.send(JSON.stringify({topic:tp,event,payload,ref:String(++LB.ref),join_ref:tp===topic?'1':null}))};
+    let t=null;
+    ws.onopen=()=>{send(topic,'phx_join',{config:{broadcast:{self:false},presence:{key:''},postgres_changes:[{event:'*',schema:'public',table:'leaderboard'}]},access_token:tok});LB.hb=setInterval(()=>send('phoenix','heartbeat',{}),25000)};
+    ws.onmessage=m=>{let d;try{d=JSON.parse(m.data)}catch(e){return}
+      if(d.topic!==topic)return;
+      if(d.event==='phx_reply'){LB.live=!!(d.payload&&d.payload.status==='ok');lbPaint()}
+      else if(d.event==='system'&&d.payload&&d.payload.status==='error'){LB.live=false;lbPaint()}
+      else if(d.event==='postgres_changes'){clearTimeout(t);t=setTimeout(lbLoad,300)}};
+    ws.onclose=()=>{clearInterval(LB.hb);LB.ws=null;LB.live=false;if(location.hash==='#classement')setTimeout(()=>{if(location.hash==='#classement')lbLive()},5000)};
+  }catch(e){}
+}
+function renderClassement(){
+  const me=$('#lb-me'),list=$('#lb-list');LB.meKey=null;
+  if(!Supa){me.innerHTML='';list.innerHTML='<p class="hint">Le classement existe dans la version installable de l’app.</p>';return}
+  if(!Supa.on){lbStop();me.innerHTML='';list.innerHTML=`<div class="fb"><div>Connecte-toi d’abord à la sauvegarde automatique (en haut de l’onglet Quiz) pour voir le classement.</div><div class="actions" style="margin-top:8px"><a class="btn small" href="#quiz">Aller me connecter</a></div></div>`;return}
+  lbPaint();lbLoad();lbLive();
+  clearInterval(LB.poll);LB.poll=setInterval(()=>{if(document.visibilityState==='visible'&&location.hash==='#classement')lbLoad()},20000);
+}
+function lbPaint(){
+  if(!Supa||!Supa.on)return;const list=$('#lb-list'),box=$('#lb-me');
+  if(LB.err==='missing'){box.innerHTML='';LB.meKey=null;list.innerHTML='<div class="fb ko"><div class="verdict">Classement pas encore activé</div><div>Il faut lancer une fois le petit script SQL dans Supabase.</div></div>';return}
+  const rows=(LB.rows||[]).map(r=>Object.assign({},r,{p:r.total?r.ok/r.total:0})),uid=Supa.uid,me=rows.find(r=>r.user_id===uid);
+  const key=LB.rows==null?'load':me?'in:'+me.pseudo:'out';
+  if(key!==LB.meKey){LB.meKey=key;
+    box.innerHTML=LB.rows==null?'':`<div class="group">${me?`<p style="margin:0">Tu participes sous le pseudo <b>${esc(me.pseudo)}</b>. Les autres voient seulement ton pseudo et ton score.</p>
+      <div class="actions" id="lb-acts"><button class="btn ghost small" id="lb-ren">Changer de pseudo</button><button class="btn ghost small" id="lb-out">Me retirer du classement</button></div>`
+      :`<div class="eyebrow">Participer au classement</div><p class="hint" style="margin:0 0 8px">Choisis un pseudo. Les autres ne voient que ton pseudo et ton score, jamais ton e-mail. Tu peux te retirer quand tu veux.</p>`}
+      <form id="lb-form" class="row" ${me?'hidden':''}><input id="lb-pseudo" maxlength="20" placeholder="Ton pseudo" autocomplete="nickname" value="${me?esc(me.pseudo):''}"><button class="btn small" type="submit">${me?'Enregistrer':'Participer'}</button></form>
+      <p class="hint" id="lb-msg" style="margin:6px 0 0"></p></div>`;
+    const msg=t=>{const m=$('#lb-msg');if(m)m.textContent=t};
+    const f=$('#lb-form');if(f)f.onsubmit=async e=>{e.preventDefault();const ps=$('#lb-pseudo').value.trim().replace(/\s+/g,' ');
+      if(ps.length<2||ps.length>20){msg('Ton pseudo doit faire entre 2 et 20 caractères.');return}
+      msg('Un instant…');
+      try{if(me)await Supa.q('leaderboard?user_id=eq.'+encodeURIComponent(uid),{method:'PATCH',body:{pseudo:ps}});else await Supa.q('leaderboard',{method:'POST',body:{user_id:uid,pseudo:ps}});LB.meKey=null;await lbLoad()}
+      catch(err){msg(err.code==='23505'?'Ce pseudo est déjà pris, choisis-en un autre.':err.code==='23514'?'Ton pseudo doit faire entre 2 et 20 caractères.':'Impossible pour le moment (hors ligne ?). Réessaie.')}};
+    const rn=$('#lb-ren');if(rn)rn.onclick=()=>{$('#lb-form').hidden=false;$('#lb-acts').hidden=true;$('#lb-pseudo').focus()};
+    const out=$('#lb-out');if(out)out.onclick=async()=>{
+      if(out.dataset.sure!=='1'){out.dataset.sure='1';out.textContent='Confirmer : me retirer';return}
+      try{await Supa.q('leaderboard?user_id=eq.'+encodeURIComponent(uid),{method:'DELETE'});LB.meKey=null;await lbLoad()}catch(err){msg('Impossible pour le moment (hors ligne ?). Réessaie.')}};
+  }
+  if(LB.rows==null){list.innerHTML=LB.err?'<p class="hint">Classement indisponible pour le moment (hors ligne ?).</p>':'<p class="hint">Chargement du classement…</p>';return}
+  const ranked=rows.filter(r=>r.total>=LB_MIN).sort((a,b)=>b.p-a.p||b.total-a.total),wait=rows.filter(r=>r.total<LB_MIN).sort((a,b)=>b.total-a.total);
+  const tr=(r,i)=>`<tr class="${r.user_id===uid?'me':''}"><td class="rk">${i==null?'·':i<3?['🥇','🥈','🥉'][i]:i+1}</td><td class="ps">${esc(r.pseudo)}${r.user_id===uid?' <small class="hint">(toi)</small>':''}</td><td class="pc">${r.total?fmtP(r.p*100)+' %':'—'}</td><td class="nb">${r.total}</td></tr>`;
+  list.innerHTML=`<div class="group"><h2>Classement <span class="lblive ${LB.live?'on':''}">● ${LB.live?'en direct':'mis à jour toutes les 20 s'}</span></h2>
+    <table class="lbt"><thead><tr><th>#</th><th>Pseudo</th><th>Réussite</th><th>Réponses</th></tr></thead><tbody>${ranked.map((r,i)=>tr(r,i)).join('')||'<tr><td colspan="4" class="hint">Personne n’est encore classé.</td></tr>'}</tbody></table>
+    ${wait.length?`<p class="hint" style="margin:14px 0 4px">Pas encore classés (moins de ${LB_MIN} réponses) :</p><table class="lbt"><tbody>${wait.map(r=>tr(r,null)).join('')}</tbody></table>`:''}
+    <p class="hint" style="margin-top:12px">Réussite = bonnes réponses sur toutes les réponses (quiz, jeux, cahier, contrôles), calculée par le serveur à partir de ta progression synchronisée. Il faut au moins ${LB_MIN} réponses pour être classé.</p></div>`;
+}
 
 /* ---------- démarrage ---------- */
 readSetup();route();
