@@ -2152,7 +2152,7 @@ function showQ(){
       if(q.t==='trou')q.opts=shuffle([it,...distractVocab(it,'kana',3)]).map(x=>({v:x.kana,html:`<span class="jp">${esc(x.kanji||x.kana)}</span>${x.kanji?` <small class="hint jp">${esc(x.kana)}</small>`:''}`,ok:x.kana===it.kana}));
     }
   }else if(q.kind==='kread'){
-    h+=`<div class="prompt">${q.t==='trou'?'Quelle est la lecture ?':'Écris la lecture en hiragana (ou en romaji)'}</div><div class="kword">${esc(it.kanji)}</div><div class="sub">${esc(it.fr)}</div>`;
+    h+=`<div class="prompt">${q.t==='trou'?'Quelle est la lecture ?':'Écris la lecture en hiragana (ou en romaji)'}</div><div class="kword">${esc(it.kanji)}</div>`;
     if(q.t==='trou'){const pool=VK.filter(x=>x.id!==it.id&&!it.alts.includes(x.kana)&&Math.abs(x.l-it.l)<=3);const ds=[];const seen=new Set(it.alts);
       for(const x of shuffle(pool)){if(!seen.has(x.kana)){seen.add(x.kana);ds.push(x)}if(ds.length>=3)break}
       q.opts=shuffle([it,...ds]).map(x=>({v:x.kana,html:`<span class="jp">${esc(x.kana)}</span>`,ok:x.kana===it.kana}))}
