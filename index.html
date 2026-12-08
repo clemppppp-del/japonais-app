@@ -2050,11 +2050,11 @@ function renderVocab(){
     body.innerHTML=`<p class="hint">${res.length} résultat${res.length>1?'s':''} pour « ${esc(q)} »</p><div class="vlist">${res.slice(0,150).map(v=>vrow(v,true)).join('')}</div>`;
   }else{
     const l=prefs.vl,words=VOCAB.filter(v=>v.l===l),kj=KANJI.filter(k=>k.l===l);
-    body.innerHTML=`<div class="lhead"><h2><span class="dai">第${l}課</span>Leçon ${l}</h2><button class="btn small" id="v-quiz">Réviser cette leçon</button></div>
+    body.innerHTML=`<div class="lhead"><h2><span class="dai">第${l}課</span>Leçon ${l}</h2><button class="btn small" id="v-rev">Réviser cette leçon</button></div>
       <details open class="fiche"><summary>Fiche de grammaire <span class="hint">(${(FICHES[l]||[]).length} points)</span></summary>${ficheHTML(l)}</details>
       <details><summary>Kanji de la leçon (${kj.length})</summary><div class="kgrid">${kj.map(k=>`<div class="kcell"><div class="genko"><span>${esc(k.k)}</span></div><div><b>${esc(k.fr)}</b><br><span class="jp">${esc(k.on)}</span><br><span class="jp">${esc(k.kun)}</span></div></div>`).join('')}</div></details>
       <div><p class="hint" style="margin:0 0 6px">${words.length} mots${prefs.mask!=='none'?' · touche un mot caché pour le révéler':''}</p><div class="vlist">${words.map(v=>vrow(v)).join('')}</div></div>`;
-    $('#v-quiz').onclick=()=>{
+    $('#v-rev').onclick=()=>{
       prefs.from=prefs.to=l;prefs.topics=['vocab'];prefs.types=['trou','libre'];savePrefs();
       $('#l-from').value=l;$('#l-to').value=l;Object.entries(topicIds).forEach(([k,id])=>$(id).checked=k==='vocab');Object.entries(typeIds).forEach(([,id])=>$(id).checked=true);
       readSetup();location.hash='quiz';setTimeout(()=>$('#q-start').click(),0);
