@@ -2125,7 +2125,12 @@ const FICHES={"1": [{"t": "N1 は N2 です", "e": "Phrase de base pour présent
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const NL=25;
+var JPTZ=false;const JPMS=9*36e5;
 const store={get(k,d){try{const v=localStorage.getItem('jpr:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('jpr:'+k,JSON.stringify(v))}catch(e){}}};
+JPTZ=store.get('homeok',false);
+/* heure de Tokyo : Date dont les getters UTC donnent l'heure japonaise */
+const jpWall=(ms=Date.now())=>new Date(+ms+JPMS);
+const dayAdd=(day,k)=>{const x=new Date(day+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+k);return x.toISOString().slice(0,10)};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.random()*a.length|0];
@@ -2243,7 +2248,7 @@ function matchFR(input,fr){
 
 /* ---------- progression ---------- */
 let stats=store.get('stats',{});
-function record(key,ok){const s=stats[key]||{ok:0,ko:0};ok?s.ok++:s.ko++;s.r=ok?(s.r||0)+1:0;s.t=Date.now();stats[key]=s;store.set('stats',stats);markDay()}
+function record(key,ok){const s=stats[key]||{ok:0,ko:0};ok?s.ok++:s.ko++;s.r=ok?(s.r||0)+1:0;s.t=Date.now();stats[key]=s;store.set('stats',stats);markDay(!!ok)}
 function weight(key){const s=stats[key];if(!s)return 1.3;return Math.min(8,Math.max(.25,1+2.5*s.ko-.6*s.ok))}
 
 /* ---------- réglages globaux ---------- */
@@ -2765,7 +2770,7 @@ function renderReading(reset){
     $('#r-fb').innerHTML=`<div class="stack" style="gap:12px">${mine?`<div class="yours">${esc(mine)}</div>`:''}<div class="model">${esc(t.fr)}</div>
       <div class="actions"><span class="hint">Tu avais compris ?</span><button class="btn small" id="r-ok">Oui, compris</button><button class="btn ghost small" id="r-ko">À revoir</button></div></div>`;
     $('#r-show').hidden=true;
-    const go=ok=>{stats[t.id]={ok:ok?1:0,ko:ok?0:1,t:Date.now()};store.set('stats',stats);if(R.i<R.list.length-1){R.i++;renderReading();scrollTo({top:0})}else{$('#r-fb').insertAdjacentHTML('beforeend','<p class="hint">Tu as terminé cette série.</p>')}};
+    const go=ok=>{stats[t.id]={ok:ok?1:0,ko:ok?0:1,t:Date.now()};store.set('stats',stats);markDay();if(R.i<R.list.length-1){R.i++;renderReading();scrollTo({top:0})}else{$('#r-fb').insertAdjacentHTML('beforeend','<p class="hint">Tu as terminé cette série.</p>')}};
     $('#r-ok').onclick=()=>go(true);$('#r-ko').onclick=()=>go(false);
   };
 }
@@ -3054,7 +3059,7 @@ const Supa=(()=>{
   };
 })();
 const Cloud=(()=>{
-  let be=null,label='',timer=null,busy=false,again=false,listening=false;
+  let be=null,label='',timer=null,busy=false,again=false,listening=false,lastX=null;
   const line=()=>{let p=$('#cloud');if(!p){p=document.createElement('div');p.id='cloud';p.className='cloudbox';const s=$('#sync');s&&s.parentNode.insertBefore(p,s)}return p};
   const say=t=>{const p=line();if(!p)return;let m=p.querySelector('.cloudline');if(!m){m=document.createElement('p');m.className='hint cloudline';p.prepend(m)}m.textContent=t};
   const withTimeout=(pr,ms)=>Promise.race([pr,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
@@ -3063,18 +3068,27 @@ const Cloud=(()=>{
     const out={};
     for(const src of [stats,r.stats||{}])for(const k in src){const s=src[k];if(!s||(s.t||0)<=ra&&ra)continue;if(!out[k]||(s.t||0)>(out[k].t||0))out[k]=s}
     stats=out;for(const k in (r.best||{}))if(!(best[k]>=r.best[k]))best[k]=r.best[k];
-    store.set('stats',stats);saveBest();
+    store.set('stats',stats);saveBest();if(r.x)mergeX(r.x);
+  }
+  const XK=['actdays','daylog','homename','pdj','journal'];
+  function mergeX(x){
+    if(Array.isArray(x.actdays)){const A=[...new Set(store.get('actdays',[]).concat(x.actdays))].sort().slice(-400);store.set('actdays',A)}
+    if(x.daylog&&typeof x.daylog==='object'){const L=store.get('daylog',{});for(const d in x.daylog){const e=L[d]=L[d]||{};for(const dv in x.daylog[d]){const c=x.daylog[d][dv]||{};if(!e[dv]||(c.n||0)>(e[dv].n||0))e[dv]={n:c.n||0,ok:c.ok||0}}}store.set('daylog',L)}
+    if(typeof x.homename==='string'&&!store.get('homename',''))store.set('homename',x.homename.slice(0,20));
+    for(const k of ['pdj','journal'])if(x[k]&&typeof x[k]==='object'){const o=store.get(k,{});for(const d in x[k]){const a=o[d],b=x[k][d];if(!a||((b&&b.at)||0)>((a&&a.at)||0))o[d]=b}store.set(k,o)}
   }
   async function push(){
     if(!be)return;if(busy){again=true;return}busy=true;
-    try{await be.set({v:1,stats,best,resetAt:store.get('resetAt',0),at:new Date().toISOString()});say('☁︎ Progression synchronisée'+label+'.')}
+    const doc={v:1,stats,best,resetAt:store.get('resetAt',0),at:new Date().toISOString()};
+    if(JPTZ){doc.x={};XK.forEach(k=>{const v=store.get(k,null);if(v!=null)doc.x[k]=v})}else if(lastX)doc.x=lastX;
+    try{await be.set(doc);say('☁︎ Progression synchronisée'+label+'.')}
     catch(e){if(Supa&&be===Supa&&!Supa.on){stop();return}say('☁︎ Synchro en pause (hors ligne ?). Ta progression reste enregistrée ici.')}
     busy=false;if(again){again=false;push()}
   }
   async function pull(){
     if(!be)return;
     try{const raw=await withTimeout(be.get(),10000);const r=raw?JSON.parse(JSON.stringify(raw)):null;
-      if(r&&r.stats){merge(r);if(!$('#v-quiz').hidden&&!$('#q-setup').hidden)renderStats();$('#g-body .games')&&renderGames()}
+      if(r)lastX=r.x||null;if(r&&r.stats){merge(r);if(!$('#v-quiz').hidden&&!$('#q-setup').hidden)renderStats();$('#g-body .games')&&renderGames()}
       await push()}
     catch(e){if(Supa&&be===Supa&&!Supa.on){stop();return}say('☁︎ Synchro indisponible pour le moment. Ta progression reste enregistrée ici.')}
   }
@@ -3112,7 +3126,7 @@ const Cloud=(()=>{
   }
   return {init,schedule};
 })();
-{const _set=store.set;store.set=(k,v)=>{_set(k,v);if(k==='stats'||k==='best')Cloud.schedule()}}
+{const _set=store.set;store.set=(k,v)=>{_set(k,v);if(k==='stats'||k==='best'||(JPTZ&&['actdays','daylog','homename','pdj','journal'].includes(k)))Cloud.schedule()}}
 Cloud.init();
 
 /* ---------- CAHIER D'EXERCICES ---------- */
@@ -3816,20 +3830,20 @@ const SRS_DAYS=[0,1,3,7,14,30,60,120];
 let KVG=null,KVGp=null,KS=null;
 function loadKVG(){if(KVG)return Promise.resolve(KVG);if(!KVGp)KVGp=fetch('kanjivg.json').then(r=>r.json()).then(j=>KVG=j.k).catch(()=>{KVGp=null;return null});return KVGp}
 const skey=(d,k)=>'srs:'+d+':'+k,kcard=(d,k)=>stats[skey(d,k)];
-function dayStart(){const t=new Date();t.setHours(4,0,0,0);if(Date.now()<+t)t.setDate(t.getDate()-1);return +t}
-function dueAt(b){const t=new Date(dayStart());t.setDate(t.getDate()+SRS_DAYS[Math.min(Math.max(b,1),7)]);return +t}
+function dayStart(){if(JPTZ){const x=jpWall();x.setUTCHours(0,0,0,0);return +x-JPMS}const t=new Date();t.setHours(4,0,0,0);if(Date.now()<+t)t.setDate(t.getDate()-1);return +t}
+function dueAt(b){if(JPTZ)return dayStart()+SRS_DAYS[Math.min(Math.max(b,1),7)]*864e5;const t=new Date(dayStart());t.setDate(t.getDate()+SRS_DAYS[Math.min(Math.max(b,1),7)]);return +t}
 function nextBox(c,g){const b=c&&c.b||0;return g===0?1:g===1?Math.max(1,b):g===2?Math.min(7,b+1):Math.min(7,b+2)}
 const ivLabel=b=>{const n=SRS_DAYS[Math.min(Math.max(b,1),7)];return n===1?'demain':n<30?n+' j':Math.round(n/30)+' mois'};
 function kGrade(d,k,g){
   const key=skey(d,k),c=stats[key]||{ok:0,ko:0,b:0,i:Date.now()};
   if(g===0){c.ko++;c.r=0}else{c.ok++;c.r=(c.r||0)+1}
-  c.b=nextBox(c,g);c.d=dueAt(c.b);c.t=Date.now();stats[key]=c;markDay();
+  c.b=nextBox(c,g);c.d=dueAt(c.b);c.t=Date.now();stats[key]=c;markDay(g>0);
   if(d==='r'&&c.b>=2&&!kcard('w',k))stats[skey('w',k)]={ok:0,ko:0,b:1,d:Date.now(),i:Date.now(),t:Date.now()};
   store.set('stats',stats);
 }
 function kIntro(k){const key=skey('r',k);if(!stats[key]){stats[key]={ok:0,ko:0,b:0,d:Date.now(),i:Date.now(),t:Date.now()};store.set('stats',stats)}}
 function kState(){
-  const now=Date.now(),due=[];
+  const now=JPTZ?dayStart()+864e5-1:Date.now(),due=[];
   KANJI.forEach(k=>['r','w'].forEach(d=>{const c=kcard(d,k.k);if(c&&c.b>0&&c.d<=now)due.push({d,k,at:c.d})}));
   due.sort((a,b)=>a.at-b.at);
   const ds=dayStart(),newToday=KANJI.filter(k=>{const c=kcard('r',k.k);return c&&c.i>=ds}).length;
@@ -5295,11 +5309,11 @@ function jCheck(raw){const notes=[];const add=(m,s)=>{if(!notes.some(n=>n.m===m)
 function jWords(raw){const t=toHira(jToKana(raw));const set=new Set();VOCAB.forEach(v=>{const k=v.kana.replace(/～/g,'');if(k.length>=3&&!/^[ぁ-ゖ]{0,2}$/.test(k)&&(t.includes(toHira(k))||(v.kanji&&!v.kanji.includes('～')&&raw.includes(v.kanji))))set.add(v.kanji||v.kana)});return [...set]}
 
 /* ---------- Journal ---------- */
-const jDay=(d=new Date())=>{const x=new Date(d);if(x.getHours()<4)x.setDate(x.getDate()-1);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const jDay=(d=new Date())=>{if(JPTZ)return jpWall(+d).toISOString().slice(0,10);const x=new Date(d);if(x.getHours()<4)x.setDate(x.getDate()-1);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const JPROMPTS=['今日[きょう]は何[なに]をしましたか。','きのうの晩[ばん]ご飯[はん]は何[なん]でしたか。','週[しゅう]末[まつ]は何[なに]をしますか。','今[いま]、何[なに]がほしいですか。','あなたの部[へ]屋[や]に何[なに]がありますか。','好[す]きな食[た]べ物[もの]は何[なん]ですか。どうしてですか。','今日[きょう]の天[てん]気[き]はどうでしたか。','今[いま]、だれと住[す]んでいますか。','日[に]本[ほん]で何[なに]をしたいですか。','きのうは何[なん]時[じ]に寝[ね]ましたか。'];
 function journalHTML(){return `<div class="qcard"><div class="tag"><span class="k">日記</span>Journal · bêta</div><div id="jr-body" class="stack" style="gap:14px"></div></div>`}
 function journalBind(){const J=store.get('journal',{}),day=jDay(),e=J[day];const days=Object.keys(J).sort().reverse();
-  let streak=0;{const d=new Date();if(d.getHours()<4)d.setDate(d.getDate()-1);if(!J[jDay(d)])d.setDate(d.getDate()-1);while(J[jDay(d)]){streak++;d.setDate(d.getDate()-1)}}
+  let streak=0;{let d=jDay();if(!J[d])d=dayAdd(d,-1);while(J[d]){streak++;d=dayAdd(d,-1)}}
   const pr=JPROMPTS[(new Date(day).getTime()/864e5|0)%JPROMPTS.length];
   $('#jr-body').innerHTML=`<p class="lede" style="margin:0">Écris 2 ou 3 phrases sur ta journée, en kana, kanji ou rōmaji. Je repère les fautes fréquentes et je garde tout ici.</p>
    <div class="statline"><div><b>${streak}</b><span>jour${streak>1?'s':''} de suite</span></div><div><b>${days.length}</b><span>jour${days.length>1?'s':''} écrits</span></div></div>
@@ -5434,7 +5448,7 @@ const PK={n:'nom',p:'particule',v:'verbe',a:'adjectif',d:'temps / adverbe',c:'d�
 function pdjIndex(day){return Math.floor(new Date(day+'T12:00').getTime()/864e5)%PDJ.length}
 function pdjHTML(){return `<div class="qcard"><div class="tag"><span class="k">今日の一文</span>Phrase du jour · bêta</div><div id="pd-body" class="stack" style="gap:14px"></div></div>`}
 function pdjBind(day){const today=jDay();day=day||today;const P=PDJ[pdjIndex(day)],seen=store.get('pdj',{});const full=P.s.map(x=>x[0]).join('');
-  const prev=[1,2,3,4,5,6].map(k=>{const d=new Date(today+'T12:00');d.setDate(d.getDate()-k);return jDay(d)});
+  const prev=[1,2,3,4,5,6].map(k=>dayAdd(today,-k));
   $('#pd-body').innerHTML=`<div class="row" style="justify-content:space-between"><span class="hint">${day===today?'Aujourd’hui':new Date(day+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</span><span><button class="tg" id="pd-say">🔊</button> <button class="tg" id="pd-slow">🐢</button></span></div>
    <div class="sentence jp pd-sent">${ruby(full)}</div><span class="romaji">${esc(romajiSentence(full))}</span>
    ${seen[day]?'':`<label class="hint" for="pd-guess">Que veut dire cette phrase, d’après toi ? (tu peux écrire en français)</label><textarea id="pd-guess" class="btin" rows="3" style="font-family:var(--f-ui)"></textarea>`}
@@ -5696,12 +5710,16 @@ function menuSync(){const d=$('#dock');if(!d)return;const v=location.hash.slice(
   document.querySelectorAll('#dock-sheet a').forEach(a=>a.classList.toggle('on',a.dataset.v===v))}
 async function homeCheck(){const [ad,op,mo]=await Promise.all([btIsAdmin(),appSetting('accueil_ouvert'),appSetting('menu_ouvert')]);HOME.admin=ad;HOME.open=op;MENU.open=mo;
   const mk=ad||mo===true;if(mk!==MENU.ok){MENU.ok=mk;store.set('menuok',mk)}
-  const ok=ad||op===true;if(ok!==HOME.ok){HOME.ok=ok;store.set('homeok',ok)}homeNav();menuBuild();
+  const ok=ad||op===true;if(ok!==HOME.ok){HOME.ok=ok;store.set('homeok',ok)}JPTZ=ok;homeNav();menuBuild();
   const h=location.hash;if(!ok&&h==='#accueil')location.hash='#quiz';else if(h==='#accueil'||!VIEWS.includes(h.slice(1)))route()}
 function homeNav(){const a=$('.tabs a[data-tab="accueil"]');if(a)a.hidden=!HOME.ok}
 /* jours d'activité (pour la série) */
-function markDay(){const d=jDay(),A=store.get('actdays',[]);if(A[A.length-1]!==d){A.push(d);store.set('actdays',A.slice(-400))}}
-function streakDays(){const A=new Set(store.get('actdays',[]));let n=0;const d=new Date();if(!A.has(jDay(d)))d.setDate(d.getDate()-1);while(A.has(jDay(d))){n++;d.setDate(d.getDate()-1)}return n}
+function devId(){let d=store.get('dev','');if(!d){d=Math.random().toString(36).slice(2,10);store.set('dev',d)}return d}
+function markDay(ok){const d=jDay(),A=store.get('actdays',[]);if(!A.includes(d)){A.push(d);A.sort();store.set('actdays',A.slice(-400))}
+  if(ok===undefined)return;const L=store.get('daylog',{}),dv=devId(),e=L[d]=L[d]||{},c=e[dv]=e[dv]||{n:0,ok:0};c.n++;if(ok)c.ok++;
+  const ks=Object.keys(L).sort();ks.slice(0,-60).forEach(k=>delete L[k]);store.set('daylog',L)}
+function dayCount(d){const e=store.get('daylog',{})[d||jDay()]||{};return Object.values(e).reduce((a,c)=>({n:a.n+(c.n||0),ok:a.ok+(c.ok||0)}),{n:0,ok:0})}
+function streakDays(){const A=new Set(store.get('actdays',[]));let n=0,d=jDay();if(!A.has(d))d=dayAdd(d,-1);while(A.has(d)){n++;d=dayAdd(d,-1)}return n}
 const KOTO=[['七[なな]転[ころ]び八[や]起[お]き','Tomber sept fois, se relever huit.','Peu importe combien de fois on échoue : on se relève toujours une fois de plus.'],
  ['継[けい]続[ぞく]は力[ちから]なり','La persévérance est une force.','Un petit peu chaque jour finit par donner un vrai pouvoir.'],
  ['塵[ちり]も積[つ]もれば山[やま]となる','Même la poussière, accumulée, devient montagne.','Dix mots par jour, c’est 3 650 mots en un an.'],
@@ -5718,13 +5736,13 @@ const KOTO=[['七[なな]転[ころ]び八[や]起[お]き','Tomber sept fois, s
  ['花[はな]より団[だん]子[ご]','Les dango plutôt que les fleurs.','On préfère l’utile à l’agréable… (et les dango sont délicieux).']];
 const WDAY=['日[にち]','月[げつ]','火[か]','水[すい]','木[もく]','金[きん]','土[ど]'];
 function homeGreet(){const h=new Date().getHours();return h<4||h>=18?['こんばんは','Bonsoir']:h<11?['おはようございます','Bonjour']:['こんにちは','Bonjour']}
-function homeSeason(){const m=new Date().getMonth()+1;return m<=2||m===12?['冬[ふゆ]','snow']:m<=5?['春[はる]','sakura']:m<=8?['夏[なつ]','fire']:['秋[あき]','momiji']}
+function homeSeason(){const m=JPTZ?jpWall().getUTCMonth()+1:new Date().getMonth()+1;return m<=2||m===12?['冬[ふゆ]','snow']:m<=5?['春[はる]','sakura']:m<=8?['夏[なつ]','fire']:['秋[あき]','momiji']}
 function renderHome(){
   const b=$('#home-body');if(!b)return;homeStop();
   const now=new Date(),day=jDay(),di=Math.floor(new Date(day+'T12:00').getTime()/864e5);
   const [gj,gf]=homeGreet(),[sk]=homeSeason(),name=store.get('homename','');
   const kst=typeof kState==='function'?kState():{due:[],fresh:[]};const kd=kst.due.length,kf=kst.fresh.length;
-  const ds=dayStart();let today=0,tot=0,ok=0;for(const k in stats){const s=stats[k];if(!s)continue;ok+=s.ok||0;tot+=(s.ok||0)+(s.ko||0);if(s.t>=ds)today++}
+  const dc=dayCount(),today=dc.n;let tot=0,ok=0;for(const k in stats){const s=stats[k];if(!s||k.startsWith('t'))continue;ok+=s.ok||0;tot+=(s.ok||0)+(s.ko||0)}
   const pct=tot?Math.round(100*ok/tot):null,learned=KANJI.filter(k=>{const c=kcard('r',k.k);return c&&c.b>=2}).length;
   const streak=streakDays();
   const K=KANJI[di%KANJI.length],mn=MNEMO[K.k]||'',P=KOTO[di%KOTO.length];
@@ -5733,14 +5751,14 @@ function renderHome(){
     {k:'漢字',t:kd+kf?`Réviser ${kd+kf} carte${kd+kf>1?'s':''} de kanji`:'Kanji : tout est à jour',done:!(kd+kf),go:'#kanji'},
     {k:'問題',t:today>=10?'Quiz du jour fait':'Faire un quiz de 10 questions',done:today>=10,go:'#quiz'},
     {k:'一文',t:'Décortiquer la phrase du jour',done:!!store.get('pdj',{})[day],go:'#bientot',sub:'pdj'}];
-  const date=`${now.getMonth()+1}月[がつ]${now.getDate()}日[にち]（${WDAY[now.getDay()]}）`;
+  const W=JPTZ?jpWall():null,date=W?`${W.getUTCMonth()+1}月[がつ]${W.getUTCDate()}日[にち]（${WDAY[W.getUTCDay()]}）`:`${now.getMonth()+1}月[がつ]${now.getDate()}日[にち]（${WDAY[now.getDay()]}）`,tk=W?`東[とう]京[きょう] ${W.getUTCHours()}:${String(W.getUTCMinutes()).padStart(2,'0')}`:'';
   b.innerHTML=`
   ${HOME.admin?`<div class="btadmin"><div><b>${HOME.open?'🔓 Accueil visible par tout le monde':'🔒 Accueil visible seulement par toi'}</b><span class="hint">${HOME.open===null?'Pour pouvoir l’ouvrir aux autres, lance une fois accueil.sql dans Supabase.':HOME.open?'Tout le monde arrive ici en ouvrant l’app.':'Les autres arrivent toujours sur le Quiz.'}</span></div>${HOME.open===null?'':`<button class="btn small ${HOME.open?'ghost':''}" id="hm-switch">${HOME.open?'Refermer':'Ouvrir à tout le monde'}</button>`}</div>`:''}
   ${HOME.admin?`<div class="btadmin"><div><b>${MENU.open?'🔓 Nouveau menu pour tout le monde':'🔒 Nouveau menu visible seulement par toi'}</b><span class="hint">${MENU.open===null?'Pour pouvoir l’ouvrir aux autres, relance accueil.sql dans Supabase.':MENU.open?'Tout le monde a la barre du bas.':'Les autres gardent les onglets en haut.'}</span></div>${MENU.open===null?'':`<button class="btn small ${MENU.open?'ghost':''}" id="hm-mswitch">${MENU.open?'Refermer':'Ouvrir à tout le monde'}</button>`}</div>`:''}
   <section class="hm-hero">
     <img src="img/wave.webp" alt=""><canvas id="hm-fx" aria-hidden="true"></canvas>
     <div class="hm-hero-in">
-      <div class="hm-date jp">${ruby(date)} · ${ruby(sk)}</div>
+      <div class="hm-date jp">${ruby(date)} · ${ruby(sk)}${tk?` · ${ruby(tk)}`:''}</div>
       <div class="hm-greet jp">${gj}</div>
       <div class="hm-name">${gf}${name?' '+esc(name):''} <button class="hm-edit" id="hm-name" aria-label="Changer ton prénom">✎</button></div>
       <div class="hm-seal" title="Jours de suite"><span class="jp">連続</span><b>${streak}</b><span>jour${streak>1?'s':''}</span></div>
@@ -5751,7 +5769,7 @@ function renderHome(){
     <div class="hm-tasks">${tasks.map((t,i)=>`<a class="hm-task ${t.done?'done':''}" href="${t.go}" data-sub="${t.sub||''}"><span class="hm-tk jp">${t.k}</span><span class="hm-tt">${t.t}</span><span class="hm-tc">${t.done?'✓':'→'}</span></a>`).join('')}</div>
   </section>
   <section class="hm-stats">
-    <div><b>${today}</b><span>aujourd’hui</span></div><div><b>${pct==null?'—':pct+'%'}</b><span>de réussite</span></div>
+    <div><b>${today}</b><span>réponse${today>1?'s':''} aujourd’hui</span></div><div><b>${pct==null?'—':pct+'%'}</b><span>de bonnes réponses (sur ${tot})</span></div>
     <div><b>${learned}<small>/${KANJI.length}</small></b><span>kanji appris</span></div><div><b>${streak}</b><span>jour${streak>1?'s':''} de suite</span></div>
   </section>
   <div class="hm-two">
