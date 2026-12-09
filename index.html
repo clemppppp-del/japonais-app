@@ -666,6 +666,64 @@ body.nm #upd{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
 .ct-chips>span{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-size:15px}
 .ct-chips small{color:var(--muted);font-size:12px}
 
+/* ---------- FOCUS ---------- */
+.fo-hero{position:relative;overflow:hidden;border-radius:22px;padding:20px;display:flex;gap:16px;align-items:center;justify-content:space-between;color:#fff;
+ background:radial-gradient(circle at 85% 20%,rgba(184,64,44,.55),transparent 55%),linear-gradient(135deg,#132A4E,#1D3D6E 55%,#24497F);box-shadow:0 18px 40px -24px rgba(20,30,60,.7)}
+.fo-hero::after{content:"集";position:absolute;right:-16px;bottom:-60px;font-family:var(--f-kanji);font-weight:800;font-size:200px;opacity:.06;pointer-events:none}
+.fo-hero h1{color:#fff;font-size:22px;margin:0}
+.fo-hero p{margin:4px 0 0;color:rgba(255,255,255,.88);line-height:1.5;font-size:14px}
+.fo-kj{font-family:var(--f-kanji);font-weight:800;font-size:30px;letter-spacing:.1em;color:#F4D9A0}
+.fo-ring{flex:none;width:96px;height:96px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+ background:radial-gradient(closest-side,#16305A 78%,transparent 79% 100%),conic-gradient(#F4D9A0 calc(var(--p)*1%),rgba(255,255,255,.15) 0)}
+.fo-ring b{font-size:22px;font-family:var(--f-kanji)}
+.fo-ring small{font-size:10px;line-height:1.2;opacity:.85}
+.fo-how{background:var(--card);border:1px dashed var(--gold);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.55}
+.fo-days{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.fo-days button{position:relative;overflow:hidden;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:6px 2px 9px;display:flex;flex-direction:column;align-items:center;gap:1px;color:inherit}
+.fo-days small{font-size:10.5px;color:var(--muted)}
+.fo-days b{font-family:var(--f-kanji);font-size:12px;white-space:nowrap}
+.fo-days i{position:absolute;left:0;bottom:0;height:4px;background:var(--matcha)}
+.fo-days .today{border-color:var(--shu)}
+.fo-days .today small{color:var(--shu);font-weight:700}
+.fo-days .on{background:var(--ai);border-color:var(--ai);color:#fff}
+.fo-days .on small{color:#fff}
+.fo-day{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.fo-dh{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.fo-dh h2{margin:2px 0 4px;font-size:19px}
+.fo-dh .hint{margin:0}
+.fo-parts{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.fo-parts span{min-width:30px;text-align:center;padding:3px 8px;border-radius:8px;background:var(--shu-soft);color:var(--shu);font-weight:700}
+.fo-prog{flex:none;text-align:right;display:flex;flex-direction:column}
+.fo-prog b{font-family:var(--f-kanji);font-size:24px;color:var(--ai)}
+.fo-prog small{font-size:11.5px;color:var(--muted)}
+.fo-timer{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fo-clock{font-family:var(--f-kanji);font-weight:800;font-size:26px;color:var(--shu);min-width:76px}
+.fo-blocks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.fo-blocks li{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:12px;background:var(--paper);border:1px solid var(--line)}
+.fo-blocks li.next{border:2px solid var(--shu);background:var(--card);box-shadow:0 8px 20px -14px var(--shu)}
+.fo-blocks li.done{opacity:.72}
+.fo-blocks li.done .fo-k{background:var(--matcha)}
+.fo-k{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--ai);color:#fff;font-family:var(--f-kanji);font-weight:800;font-size:18px}
+.fo-bt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fo-bt b{font-size:14.5px;line-height:1.3}
+.fo-bt small{font-size:12px;color:var(--muted)}
+.fo-bt .hint{margin:4px 0 0;font-size:12.5px;line-height:1.45}
+.fo-act{flex:none;display:flex;gap:6px;align-items:center}
+.fo-chk{width:30px;height:30px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:#fff;font-weight:800}
+.fo-chk[aria-pressed="true"]{background:var(--matcha);border-color:var(--matcha)}
+.fo-ready{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.fo-ready h2{margin:0;font-size:18px}.fo-ready .hint{margin:0}
+.fo-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.fo-sum div{background:var(--paper);border-radius:12px;padding:8px 4px;text-align:center;display:flex;flex-direction:column}
+.fo-sum b{font-family:var(--f-kanji);font-size:20px;color:var(--ai)}
+.fo-sum small{font-size:10.5px;color:var(--muted);line-height:1.25}
+.fo-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.fo-grid.k{grid-template-columns:repeat(8,1fr)}
+.fo-cell{border:0;border-radius:9px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;background:color-mix(in srgb,var(--c) 30%,var(--card));border-bottom:4px solid var(--c);color:inherit}
+.fo-cell b{font-size:14px}.fo-cell small{font-size:10.5px;color:var(--muted)}
+.fo-endbox{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:14px;border-radius:14px;background:var(--matcha-soft);border:1.5px solid var(--matcha);margin-bottom:12px}
+.fo-endbox span{font-size:14px;color:var(--muted)}
+@media (max-width:420px){.fo-days b{font-size:10.5px}.fo-hero{padding:16px}.fo-ring{width:80px;height:80px}}
 </style>
 </head>
 <body>
@@ -673,6 +731,7 @@ body.nm #upd{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
   <div class="brand"><div class="hanko" aria-hidden="true">日</div><div><b>Révisions de japonais</b><small>Minna no Nihongo · leçons 1 à 25</small></div></div>
   <nav class="tabs" aria-label="Modes">
     <a href="#accueil" data-tab="accueil" hidden>Accueil</a>
+    <a href="#focus" data-tab="focus" hidden>Focus</a>
     <a href="#quiz" data-tab="quiz">Quiz</a>
     <a href="#vocab" data-tab="vocab">Vocabulaire</a>
     <a href="#kanji" data-tab="kanji">Kanji</a>
@@ -815,6 +874,8 @@ body.nm #upd{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
     <div class="seg" id="ct-tabs" role="group" aria-label="Partie"><button data-t="learn" aria-pressed="true">Apprendre</button><button data-t="practice" aria-pressed="false">S’entraîner</button><button data-t="list" aria-pressed="false">Tous les compteurs</button></div>
     <div id="ct-body" class="stack"></div>
   </section>
+  <!-- FOCUS -->
+  <section id="v-focus" class="stack" hidden><div id="fo-body" class="stack"></div></section>
   <section id="v-bientot" class="stack" hidden>
     <div class="xhero"><span class="kj">準備中</span><div><h1>Bientôt</h1><p class="lede" id="bt-lede">Un nouvel espace est en préparation.</p></div></div>
     <div id="bt-body" class="stack"></div>
@@ -2364,9 +2425,9 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 applyToggles();
 
 /* ---------- navigation ---------- */
-const VIEWS=['accueil','compteurs','quiz','vocab','kanji','lecture','jeux','cahier','controle','classement','bientot'];
+const VIEWS=['accueil','focus','compteurs','quiz','vocab','kanji','lecture','jeux','cahier','controle','classement','bientot'];
 function route(){
-  let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):(HOME.ok?'accueil':'quiz');if(v==='accueil'&&!HOME.ok)v='quiz';
+  let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):(HOME.ok?'accueil':'quiz');if((v==='accueil'||v==='focus')&&!HOME.ok)v='quiz';
   VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
   $$('.tabs a').forEach(a=>{if(a.dataset.tab===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(v==='vocab')renderVocab();
@@ -2380,6 +2441,7 @@ function route(){
   if(v==='bientot')renderBientot();else btStop();
   if(v==='accueil')renderHome();else homeStop();
   if(v==='compteurs')renderCompteurs();
+  if(v==='focus')renderFocus();else if(typeof fStop==='function')fStop();
   if(typeof menuSync==='function'&&document.body.classList.contains('nm'))menuSync();
 }
 window.addEventListener('hashchange',route);
@@ -2508,7 +2570,7 @@ function showQ(){
   $('#q-count').textContent=(Q.i+1)+' / '+Q.qs.length;
   paintStreak();
   const card=$('#q-card'),it=q.it;
-  const tag=`<div class="tag">${KIND_LABEL[q.kind]} · ${it.u?`cahier, unité ${it.u}`:`<span class="k">第${it.l}課</span> leçon ${it.l}`} · ${q.t==='trou'?'texte à trous':'réponse libre'}</div>`;
+  const tag=`<div class="tag">${q.retry?'<span class="k">🔁 je refais</span> · ':''}${Q.focus?'<span class="k">集中</span> · ':''}${KIND_LABEL[q.kind]} · ${it.u?`cahier, unité ${it.u}`:`<span class="k">第${it.l}課</span> leçon ${it.l}`} · ${q.t==='trou'?'texte à trous':'réponse libre'}</div>`;
   let h=tag;q.opts=null;
   if(q.kind==='part'||q.kind==='gram'){
     h+=`<div class="prompt">${q.t==='trou'?'Choisis ce qui va dans le trou':'Écris ce qui va dans le trou'}</div>`;
@@ -2739,6 +2801,9 @@ function answerFree(val){
 function finish(q,ok,typed,chosen){
   Q.answered=true;Q.ok=ok;record(q.key,ok);
   if(ok){Q.score++;Q.streak++}else{Q.missed.push(q);Q.streak=0}
+  if(Q.focus){const F=Q.focus,k=q.key;if(ok&&!q.retry)F.first++;
+    if(!F.exam){const ins=g=>{const pos=Math.min(Q.qs.length,Q.i+1+g+Math.floor(Math.random()*2));Q.qs.splice(pos,0,Object.assign({},q,{opts:null,retry:true}))};
+      if(!ok){F.need[k]=2;ins(2)}else if(F.need[k]){F.need[k]--;if(F.need[k]>0)ins(3)}}}
   paintStreak(true);
   if(q.kind==='part'||q.kind==='gram')$('#q-sent').innerHTML=sentenceHTML(q.it.s,q.it.a,ok?'ok':'ko');
   const over=!ok&&typed!=null?`<button class="btn ghost small" id="q-over">J'avais juste</button>`:'';
@@ -2746,7 +2811,7 @@ function finish(q,ok,typed,chosen){
   $('#q-fb').innerHTML=`<div class="fb ${ok?'ok':'ko'}"><div class="verdict">${ok?'Correct':'Pas tout à fait'}${typed!=null&&!ok?` <span class="hint">— tu as écrit « ${esc(typed)} »</span>`:''}</div>${solutionHTML(q)}${pex}</div>
    <div class="actions" style="margin-top:12px"><button class="btn" id="q-next">${Q.i+1<Q.qs.length?'Suivant':'Voir le résultat'}</button>${over}<span class="kbd">Entrée pour continuer</span></div>`;
   $('#q-next').onclick=next;$('#q-next').focus({preventScroll:true});
-  if($('#q-over'))$('#q-over').onclick=()=>{const s=stats[q.key];if(s){s.ko=Math.max(0,s.ko-1);s.ok++;store.set('stats',stats)}Q.score++;Q.missed.pop();next()};
+  if($('#q-over'))$('#q-over').onclick=()=>{const s=stats[q.key];if(s){s.ko=Math.max(0,s.ko-1);s.ok++;store.set('stats',stats)}Q.score++;Q.missed.pop();if(Q.focus){if(!q.retry)Q.focus.first++;Q.focus.need[q.key]=0;Q.qs=Q.qs.filter((x,j)=>j<=Q.i||x.key!==q.key)}next()};
 }
 function paintStreak(anim){const e=$('#q-streak');if(!e||!Q)return;e.hidden=Q.streak<3;e.innerHTML=`<span class="jp">連続</span>${Q.streak}`;if(anim&&Q.streak>=3)FX.pop(e)}
 function next(){if(!Q)return;Q.i++;if(Q.i>=Q.qs.length)endQuiz();else showQ()}
@@ -2756,7 +2821,7 @@ document.addEventListener('keydown',e=>{
   if(!Q.answered&&Q.qs[Q.i].opts&&/^[1-4]$/.test(e.key))answerChoice(+e.key-1);
 });
 function endQuiz(){
-  if(!Q)return;const done=Math.min(Q.qs.length,Q.answered?Q.i+1:Q.i);
+  if(!Q)return;const done=Math.min(Q.qs.length,Q.answered?Q.i+1:Q.i),FQ=Q.focus,FSC=Q.score,FOK=Q.i>=Q.qs.length;
   $('#q-play').hidden=true;const el=$('#q-end');el.hidden=false;
   const pct=done?Math.round(Q.score/done*100):0;
   const msg=!done?'Aucune question répondue.':pct>=90?'Excellent, tu maîtrises ces leçons.':pct>=70?'Bon travail, encore un petit effort sur les erreurs.':pct>=50?'Pas mal. Refais les erreurs pour les fixer.':'Courage : revois le vocabulaire de ces leçons puis réessaie.';
@@ -2768,6 +2833,7 @@ function endQuiz(){
   const missed=Q.missed.map(q=>Object.assign({},q,{opts:null}));Q=null;
   if($('#e-retry'))$('#e-retry').onclick=()=>startQuiz(shuffle(missed));
   $('#e-new').onclick=()=>{el.hidden=true;$('#q-setup').hidden=false;renderStats()};
+  if(FQ){if(FOK)fEnd(FQ,FSC,done,el);else{const bx=document.createElement('div');bx.className='fo-endbox';bx.innerHTML='<b>Bloc interrompu</b><span>Il n’est pas coché : tu pourras le reprendre depuis le début.</span><button class="btn" id="fo-back">Retour au programme Focus</button>';el.prepend(bx);$('#fo-back').onclick=()=>{location.hash='#focus'}}}
   scrollTo({top:0});
 }
 function renderStats(){
@@ -6047,6 +6113,124 @@ function ctAsk(){const S=CT.q,b=$('#ct-body'),q=S.list[S.i];
       done(q.ans.some(a=>normJ(a).replace(/ー/g,'')===k),i)}}
   else $$('.ct-q .choice').forEach(x=>x.onclick=()=>{const ok=q.ans.includes(x.dataset.o);$$('.ct-q .choice').forEach(y=>{y.disabled=true;if(q.ans.includes(y.dataset.o))y.classList.add('ok')});if(!ok)x.classList.add('ko');done(ok,x)})}
 
+/* ---------- FOCUS : programme intensif avant les examens (version admin) ---------- */
+const FDAYS=[
+ {d:'2026-12-09',t:'Les bases : se présenter, les objets, les lieux',L:[1,3],K:[1,4]},
+ {d:'2026-12-10',t:'Le temps, les déplacements, les actions',L:[4,6],K:[5,8]},
+ {d:'2026-12-11',t:'Donner et recevoir, les adjectifs, les goûts',L:[7,9],K:[9,12]},
+ {d:'2026-12-12',t:'Il y a, les quantités, les comparaisons',L:[10,12],K:[13,16]},
+ {d:'2026-12-13',t:'Envies et forme て',L:[13,14],K:[17,20]},
+ {d:'2026-12-14',t:'Grande révision : tout réunir',L:[1,14],K:[21,24],big:1},
+ {d:'2026-12-15',t:'Jour J : premier examen',L:[1,14],K:[1,24],exam:1},
+ {d:'2026-12-16',t:'Jour J : deuxième examen',L:[1,14],K:[1,24],exam:1}];
+const FX_EXAM='2026-12-15',FL=14;
+const FS=()=>store.get('focus',{b:{}});
+const fKey=(d,id)=>d+':'+id;
+let FSEL=null;
+function fToday(){const t=jDay();const i=FDAYS.findIndex(x=>x.d===t);return i>=0?i:t<FDAYS[0].d?0:FDAYS.length-1}
+function fDaysLeft(){const a=Date.parse(jDay()+'T00:00:00Z'),b=Date.parse(FX_EXAM+'T00:00:00Z');return Math.round((b-a)/864e5)}
+function fRange(a,b){prefs.from=a;prefs.to=b;const f=$('#l-from'),t=$('#l-to');if(f)f.value=a;if(t)t.value=b;savePrefs()}
+/* pools */
+const fPool=(c)=>Object.values(buildPools(Object.assign({kfrom:1,kto:NU,types:['trou']},c))).flat();
+function fWeighted(pool,n){return weightedSample(pool,Math.min(n,pool.length),true)}
+function fWarm(D){const cum=FDAYS.indexOf(D);const maxL=cum<=0?D.L[1]:Math.min(FL,FDAYS[cum-1].L[1]),maxK=cum<=0?D.K[1]:FDAYS[cum-1].K[1];
+  const err=errorPool().filter(q=>q.kind==='kread'||q.kind==='kmean'?q.it.l<=maxK:q.it.l<=FL);
+  const rest=fPool({from:1,to:maxL,kto:maxK,topics:['part','gram','vocab','kanji'],types:['trou','libre']}).filter(q=>!err.some(e=>e.key===q.key));
+  return shuffle(err).slice(0,12).concat(fWeighted(rest,20-Math.min(12,err.length)))}
+function fBlocks(D){const [a,b]=D.L,[ka,kb]=D.K,lab=a===b?'leçon '+a:`leçons ${a} à ${b}`,ul=`unités ${UNITS[ka-1]||ka} à ${UNITS[kb-1]||kb}`;
+  const quiz=(id,k,t,min,mk,o={})=>Object.assign({id,k,t,min,type:'quiz',mk},o);
+  const link=(id,k,t,min,go,hint)=>({id,k,t,min,type:'link',go,hint});
+  const game=(id)=>link(id,'遊','Pause jeu (10 min) : un jeu au choix',10,()=>{fRange(D.exam?1:a,D.exam?FL:b);location.hash='#jeux'},'Paires, Mémoire ou Vitesse sur les mêmes leçons. Ça repose et ça fixe le vocabulaire.');
+  if(D.exam)return [
+    quiz('warm','復','Échauffement : tes dernières erreurs',15,()=>fWarm(D)),
+    quiz('part','助','Particules éclair (20 phrases, leçons 1 à 14)',10,()=>fWeighted(fPool({from:1,to:FL,topics:['part']}),20)),
+    quiz('kan','漢','Kanji éclair (20 lectures et sens)',10,()=>fWeighted(fPool({from:1,to:1,kfrom:1,kto:NU,topics:['kanji']}),20)),
+    link('tips','心','Avant d’entrer : relis tes notes, respire',5,null,'Dors bien, mange, arrive en avance. Pendant l’examen : lis toute la phrase avant de choisir la particule, et repère le verbe à la fin.')];
+  if(D.big)return [
+    quiz('warm','復','Échauffement : toutes tes erreurs et les points fragiles',25,()=>fWarm(D),{n:'25'}),
+    link('kcards','漢',`Kanji : cartes et tracé (${ul})`,25,()=>{setK(ka,kb);prefs.knew=Math.max(prefs.knew||5,30);savePrefs();location.hash='#kanji'},'Les derniers kanji du cahier. Le nombre de nouveaux kanji par jour est monté à 30 pour la semaine.'),
+    quiz('kread','読',`Kanji : lectures et sens (${ul})`,20,()=>fPool({from:1,to:1,kfrom:ka,kto:kb,topics:['kanji']})),
+    quiz('part1','助','Toutes les particules, leçons 1 à 14 : choix',25,()=>shuffle(fPool({from:1,to:FL,topics:['part']}))),
+    game('game1'),
+    quiz('part2','助','Toutes les particules : réponse libre',25,()=>fWeighted(fPool({from:1,to:FL,topics:['part'],types:['libre']}),30)),
+    quiz('gram','文','Grammaire des leçons 1 à 14',25,()=>fWeighted(fPool({from:1,to:FL,topics:['gram'],types:['trou','libre']}),30)),
+    quiz('voc','語','Vocabulaire 1 à 14 : les 40 mots les plus fragiles',25,()=>fWeighted(fPool({from:1,to:FL,topics:['vocab'],types:['trou','libre']}),40)),
+    game('game2'),
+    link('ctrl','試','Contrôle blanc complet (leçons 1 à 14)',30,()=>{const f=$('#x-from'),t=$('#x-to');if(f){f.value=1;t.value=FL}prefs.xfrom=1;prefs.xto=FL;savePrefs();location.hash='#controle'},'Dans Contrôle, choisis « Grammaire et vocabulaire », puis fais aussi le contrôle de kanji si tu as le temps.'),
+    quiz('kall','漢','Tous les kanji du cahier : 30 lectures',15,()=>fWeighted(fPool({from:1,to:1,kfrom:1,kto:NU,topics:['kanji']}),30)),
+    quiz('bilan','試','Bilan final : 30 questions sans aide, objectif 90 %',15,()=>fWeighted(fPool({from:1,to:FL,kto:NU,topics:['part','gram','vocab','kanji'],types:['trou','libre']}),30),{exam:1})];
+  return [
+    quiz('warm','復',FDAYS.indexOf(D)?'Échauffement : tes erreurs et les points fragiles des jours précédents':'Échauffement : premier tour des leçons du jour',20,()=>FDAYS.indexOf(D)?fWarm(D):fWeighted(fPool({from:a,to:b,topics:['part','vocab']}),20)),
+    link('fiche','読',`Lire les fiches de grammaire (${lab})`,25,()=>{prefs.vl=a;savePrefs();location.hash='#vocab'},'Lis chaque point à voix haute, cache la traduction des exemples et essaie de la retrouver. Passe ensuite à la leçon suivante avec les numéros en haut.'),
+    quiz('part1','助',a===1?`Particules (${lab}) : choix`:`Particules des leçons 1 à ${b} : choix (celles du jour en premier)`,20,()=>shuffle(fPool({from:a,to:b,topics:['part']})).concat(a>1?fWeighted(fPool({from:1,to:a-1,topics:['part']}),12):[])),
+    quiz('part2','助',`Particules : réponse libre, sans aide`,20,()=>shuffle(fPool({from:a,to:b,topics:['part'],types:['libre']})).concat(a>1?fWeighted(fPool({from:1,to:a-1,topics:['part'],types:['libre']}),8):[])),
+    game('game1'),
+    quiz('gram','文',`Grammaire du jour (${lab})`,25,()=>shuffle(fPool({from:a,to:b,topics:['gram'],types:['trou','libre']})).slice(0,30)),
+    quiz('voc','語',`Vocabulaire du jour : 30 mots, les plus fragiles d’abord`,25,()=>fWeighted(fPool({from:a,to:b,topics:['vocab'],types:['trou','libre']}),30)),
+    link('kcards','漢',`Kanji du jour : cartes et tracé (${ul})`,25,()=>{setK(ka,kb);prefs.knew=Math.max(prefs.knew||5,30);savePrefs();location.hash='#kanji'},'Apprends les nouveaux kanji avec les histoires et le tracé, puis fais tes révisions du jour. (Nouveaux kanji par jour : 30 pendant la semaine.)'),
+    quiz('kread','読',`Kanji du jour : lectures et sens (${ul})`,20,()=>shuffle(fPool({from:1,to:1,kfrom:ka,kto:kb,topics:['kanji']})).slice(0,40)),
+    game('game2'),
+    link('cahier','練','Cahier : textes à trous de particules',15,()=>{location.hash='#cahier'},'Fais les textes à trous : chaque faute t’explique pourquoi c’est telle particule.'),
+    quiz('mix','混',`Mélange : leçons 1 à ${b} et kanji déjà vus`,25,()=>fWeighted(fPool({from:1,to:b,kto:kb,topics:['part','gram','vocab','kanji'],types:['trou','libre']}),30)),
+    quiz('bilan','試','Bilan du jour : 20 questions sans aide, objectif 90 %',15,()=>fWeighted(fPool({from:a,to:b,kfrom:ka,kto:kb,topics:['part','gram','vocab','kanji'],types:['trou','libre']}),20),{exam:1})]}
+/* lancer un bloc */
+function fStart(D,B){if(B.type==='link'){if(B.go)B.go();return}
+  const qs=B.mk().filter(Boolean);if(!qs.length)return;
+  location.hash='#quiz';setTimeout(()=>{startQuiz(qs.map(q=>Object.assign({},q,{opts:null})));Q.focus={d:D.d,id:B.id,t:B.t,need:{},first:0,n0:qs.length,exam:!!B.exam};scrollTo({top:0})},30)}
+function fMark(d,id,v){const F=FS();if(v)F.b[fKey(d,id)]=v;else delete F.b[fKey(d,id)];store.set('focus',F)}
+/* niveau de préparation : éléments maîtrisés (réussis, pas en erreur) */
+function fMastered(id,types){return types.some(t=>{const s=stats[id+':'+t];return s&&s.ok>0&&!isErr(s)})}
+function fReady(){const L={};for(let l=1;l<=FL;l++){const it=[...PART.filter(x=>x.l===l).map(x=>[x.id,['trou','libre']]),...GRAM.filter(x=>x.l===l).map(x=>[x.id,['trou','libre']]),...VOCAB.filter(x=>x.l===l).map(x=>[x.id,['trou','libre']])];
+    const p=PART.filter(x=>x.l===l);L[l]={n:it.length,m:it.filter(([id,t])=>fMastered(id,t)).length,pn:p.length,pm:p.filter(x=>fMastered(x.id,['trou','libre'])).length}}
+  const K={};KANJI.forEach(k=>{const u=k.l,c=kcard('r',k.k),s=stats[k.id+':km'];const ok=(c&&c.b>=2)||(s&&s.ok>0&&!isErr(s));const e=K[u]||(K[u]={n:0,m:0});e.n++;if(ok)e.m++});
+  return {L,K}}
+/* minuteur */
+let FTI=0;
+function fTimerPaint(){const el=$('#fo-timer');if(!el)return;const end=store.get('ftimer',0),left=end-Date.now();
+  if(!end){el.innerHTML=`<button class="btn small" id="fo-t25">⏱ Lancer 25 min</button><button class="btn ghost small" id="fo-t5">☕ Pause 5 min</button>`;
+    $('#fo-t25').onclick=()=>{store.set('ftimer',Date.now()+25*6e4);fTimerPaint()};$('#fo-t5').onclick=()=>{store.set('ftimer',Date.now()+5*6e4);fTimerPaint()};return}
+  if(left<=0){store.set('ftimer',0);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}say('おつかれさまでした');el.innerHTML=`<b>Temps écoulé : bravo !</b> <button class="btn small" id="fo-t5">☕ Pause 5 min</button>`;$('#fo-t5').onclick=()=>{store.set('ftimer',Date.now()+5*6e4);fTimerPaint()};return}
+  const m=Math.floor(left/6e4),s=Math.floor(left/1e3)%60;el.innerHTML=`<span class="fo-clock">${m}:${String(s).padStart(2,'0')}</span><button class="btn ghost small" id="fo-tx">Arrêter</button>`;$('#fo-tx').onclick=()=>{store.set('ftimer',0);fTimerPaint()}}
+function fStop(){clearInterval(FTI);FTI=0}
+function renderFocus(){const b=$('#fo-body');if(!b)return;fStop();
+  const ti=fToday(),di=FSEL==null?ti:FSEL,D=FDAYS[di],B=fBlocks(D),F=FS(),left=fDaysLeft();
+  const done=B.filter(x=>F.b[fKey(D.d,x.id)]),mins=B.filter(x=>!F.b[fKey(D.d,x.id)]).reduce((a,x)=>a+x.min,0),nx=B.find(x=>!F.b[fKey(D.d,x.id)]);
+  const parts=[...new Set(PART.filter(x=>x.l>=D.L[0]&&x.l<=D.L[1]).map(x=>x.a))];
+  const R=fReady();const tot=Object.values(R.L).reduce((a,x)=>({n:a.n+x.n,m:a.m+x.m}),{n:0,m:0}),kt=Object.values(R.K).reduce((a,x)=>({n:a.n+x.n,m:a.m+x.m}),{n:0,m:0}),pt=Object.values(R.L).reduce((a,x)=>({n:a.n+x.pn,m:a.m+x.pm}),{n:0,m:0});
+  const pc=x=>x.n?Math.round(100*x.m/x.n):0,col=p=>p>=85?'var(--matcha)':p>=60?'#E0B45C':p>=30?'#E58F7C':'var(--line)';
+  const dlab=d=>new Date(d+'T12:00:00Z').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+  b.innerHTML=`
+  <section class="fo-hero"><div><span class="jp fo-kj">集中</span><h1>Focus examens</h1><p>${left>0?`Plus que <b>${left} jour${left>1?'s':''}</b> avant le premier examen (15 décembre). Leçons 1 à 14 et les ${KANJI.length} kanji du cahier.`:left===0?'<b>C’est aujourd’hui !</b> Juste un échauffement léger, tu es prêt(e).':'Examens passés : tu peux continuer à réviser ici.'}</p></div>
+   <div class="fo-ring" style="--p:${pc(tot)}"><b>${pc(tot)}%</b><small>leçons<br>maîtrisées</small></div></section>
+  <div class="fo-how"><b>Comment ça marche.</b> Chaque jour a son programme d’environ 4 h, en blocs de 20 à 25 min. Dans les blocs d’exercices, <b>une question ratée revient jusqu’à ce que tu la réussisses 2 fois</b> : tu ne quittes pas le bloc sans l’avoir comprise. Le lendemain, l’échauffement te repose tes erreurs (répétition espacée). Entre deux blocs : pause jeu.</div>
+  <div class="fo-days">${FDAYS.map((x,i)=>{const bb=fBlocks(x),dn=bb.filter(y=>F.b[fKey(x.d,y.id)]).length;return `<button data-i="${i}" class="${i===di?'on':''} ${i===ti?'today':''} ${dn===bb.length?'full':''}"><small>${x.d.slice(8)}/12</small><b>${x.exam?'試験':x.big?'総復習':'第'+(i+1)+'日'}</b><i style="width:${Math.round(100*dn/bb.length)}%"></i></button>`}).join('')}</div>
+  <section class="fo-day">
+   <div class="fo-dh"><div><div class="eyebrow">${di===ti?'Aujourd’hui':'Programme du'} · ${dlab(D.d)}</div><h2>${esc(D.t)}</h2>
+    <p class="hint">${D.exam?'Révision légère, pas de nouveauté.':`Leçons ${D.L[0]} à ${D.L[1]} · kanji unités ${UNITS[D.K[0]-1]} à ${UNITS[D.K[1]-1]}`}</p>
+    ${!D.exam&&!D.big?`<div class="fo-parts">${parts.map(p=>`<span class="jp">${esc(p)}</span>`).join('')}</div>`:''}</div>
+    <div class="fo-prog"><b>${done.length}/${B.length}</b><small>blocs faits</small><small>${mins?`≈ ${Math.floor(mins/60)} h ${String(mins%60).padStart(2,'0')} restantes`:'Journée terminée !'}</small></div></div>
+   <div class="fo-timer" id="fo-timer"></div>
+   <ol class="fo-blocks">${B.map(x=>{const r=F.b[fKey(D.d,x.id)];return `<li class="${r?'done':''} ${x===nx?'next':''}"><span class="fo-k jp">${x.k}</span><div class="fo-bt"><b>${esc(x.t)}</b><small>${x.min} min${x.type==='quiz'?(x.exam?' · sans 2e chance':' · jusqu’à maîtrise'):''}${r&&r.n?` · ${r.first!=null?`du 1er coup : ${r.first}/${r.n}`:`${r.s}/${r.n}`}`:''}</small>${x.hint&&x===nx?`<p class="hint">${esc(x.hint)}</p>`:''}</div>
+     <div class="fo-act">${x.type==='quiz'||x.go?`<button class="btn small ${x===nx?'':'ghost'}" data-go="${x.id}">${r?'Refaire':x.type==='quiz'?'Commencer':'Y aller'}</button>`:''}${x.type==='link'?`<button class="fo-chk" data-chk="${x.id}" aria-pressed="${!!r}" aria-label="Marquer comme fait">${r?'✓':''}</button>`:''}</div></li>`}).join('')}</ol>
+  </section>
+  <section class="fo-ready"><h2>Où tu en es</h2><p class="hint">Un élément compte comme maîtrisé quand tu l’as réussi et qu’il n’est plus dans tes erreurs.</p>
+   <div class="fo-sum"><div><b>${pc(pt)}%</b><small>particules (${pt.m}/${pt.n})</small></div><div><b>${pc(tot)}%</b><small>leçons 1-14 (${tot.m}/${tot.n})</small></div><div><b>${pc(kt)}%</b><small>kanji (${kt.m}/${kt.n})</small></div><div><b>${errorPool().filter(q=>q.kind.startsWith('k')||q.it.l<=FL).length}</b><small>erreurs à revoir</small></div></div>
+   <div class="fo-grid">${Object.entries(R.L).map(([l,x])=>`<button class="fo-cell" data-l="${l}" style="--c:${col(pc(x))}"><b>${l}</b><small>${pc(x)}%</small></button>`).join('')}</div>
+   <div class="fo-grid k">${Object.entries(R.K).map(([u,x])=>`<div class="fo-cell" style="--c:${col(pc(x))}"><b>${esc(UNITS[u-1]||u)}</b><small>${pc(x)}%</small></div>`).join('')}</div>
+   <p class="hint">En haut : leçons (touche une case pour un quiz de cette leçon jusqu’à maîtrise). En bas : unités de kanji.</p></section>`;
+  $$('.fo-days button').forEach(x=>x.onclick=()=>{FSEL=+x.dataset.i;renderFocus()});
+  $$('[data-go]').forEach(x=>x.onclick=()=>fStart(D,B.find(y=>y.id===x.dataset.go)));
+  $$('[data-chk]').forEach(x=>x.onclick=()=>{const k=fKey(D.d,x.dataset.chk);fMark(D.d,x.dataset.chk,FS().b[k]?null:{at:Date.now()});renderFocus()});
+  $$('.fo-cell[data-l]').forEach(x=>x.onclick=()=>{const l=+x.dataset.l;const qs=shuffle(fPool({from:l,to:l,topics:['part','gram','vocab'],types:['trou','libre']}).filter(q=>!fMastered(q.it.id,[q.t]))).slice(0,30);
+    fStart(D,{type:'quiz',id:'L'+l,t:'Leçon '+l,mk:()=>qs.length?qs:fWeighted(fPool({from:l,to:l,topics:['part','gram','vocab']}),20)})});
+  fTimerPaint();FTI=setInterval(()=>{if($('#v-focus').hidden)return fStop();fTimerPaint()},1000)}
+/* fin d'un bloc Focus (appelé depuis endQuiz) */
+function fEnd(FQ,score,done,el){if(!FQ)return;const id=FQ.id;
+  if(!id.startsWith('L'))fMark(FQ.d,id,{s:score,n:FQ.n0,first:FQ.first,at:Date.now()});
+  const box=document.createElement('div');box.className='fo-endbox';
+  box.innerHTML=`<b>${FQ.exam?'Bilan terminé':'Bloc terminé : tout est maîtrisé ✓'}</b><span>${esc(FQ.t)} · du premier coup : ${FQ.first}/${FQ.n0}${FQ.exam&&FQ.first/FQ.n0<.9?' · objectif 90 % pas encore atteint : tes erreurs reviendront dans l’échauffement.':''}</span><button class="btn" id="fo-back">Retour au programme Focus</button>`;
+  el.prepend(box);$('#fo-back').onclick=()=>{location.hash='#focus'}}
+
 /* ---------- ACCUEIL : page d'accueil (réservée aux admins tant que app_settings.accueil_ouvert = false) ---------- */
 const HOME={ok:store.get('homeok',false),admin:null,open:null};
 async function appSetting(key){if(!Supa)return false;
@@ -6055,12 +6239,12 @@ async function appSetting(key){if(!Supa)return false;
     const j=await r.json();return j.length?j[0].value===true:null}catch(e){return false}}
 /* ---------- MENU stylé (réservé aux admins tant que app_settings.menu_ouvert = false) ---------- */
 const MENU={ok:store.get('menuok',false),open:null};
-const NAVT=[['accueil','家','Accueil','Ta page du jour'],['quiz','問','Quiz','Questions sur les leçons choisies'],['vocab','語','Vocabulaire','Mots, fiches de grammaire'],['kanji','漢','Kanji','Répétition espacée, tracé'],['lecture','読','Lecture','Petits textes traduits'],['jeux','遊','Jeux','Paires, mémoire, vitesse'],['cahier','練','Cahier','Exercices comme le cahier'],['compteurs','数','Compteurs','Compter les objets, exercices'],['controle','試','Contrôle','Contrôles blancs sur 100'],['classement','順','Classement','Les scores en direct'],['bientot','新','Bientôt','Situations 3D, modes bêta']];
-function navList(){return NAVT.filter(([v])=>(v!=='accueil'||HOME.ok)&&(v!=='classement'||Supa))}
+const NAVT=[['accueil','家','Accueil','Ta page du jour'],['focus','集','Focus','Programme intensif examens'],['quiz','問','Quiz','Questions sur les leçons choisies'],['vocab','語','Vocabulaire','Mots, fiches de grammaire'],['kanji','漢','Kanji','Répétition espacée, tracé'],['lecture','読','Lecture','Petits textes traduits'],['jeux','遊','Jeux','Paires, mémoire, vitesse'],['cahier','練','Cahier','Exercices comme le cahier'],['compteurs','数','Compteurs','Compter les objets, exercices'],['controle','試','Contrôle','Contrôles blancs sur 100'],['classement','順','Classement','Les scores en direct'],['bientot','新','Bientôt','Situations 3D, modes bêta']];
+function navList(){return NAVT.filter(([v])=>(!['accueil','focus'].includes(v)||HOME.ok)&&(v!=='classement'||Supa))}
 function menuBuild(){
   document.body.classList.toggle('nm',MENU.ok);
   let d=$('#dock');if(!MENU.ok){if(d)d.remove();const sh=$('#dock-sheet');if(sh)sh.remove();return}
-  const L=navList(),main=(HOME.ok?['accueil','quiz','kanji','jeux']:['quiz','vocab','kanji','jeux']).map(v=>L.find(t=>t[0]===v)).filter(Boolean);
+  const L=navList(),main=(HOME.ok?['accueil','focus','quiz','kanji']:['quiz','vocab','kanji','jeux']).map(v=>L.find(t=>t[0]===v)).filter(Boolean);
   if(!d){d=document.createElement('nav');d.id='dock';d.setAttribute('aria-label','Menu');document.body.appendChild(d)}
   d.innerHTML=main.map(([v,k,n])=>`<a href="#${v}" data-v="${v}"><span class="dk-k">${k}</span><span class="dk-n">${n}</span></a>`).join('')+
     `<button id="dk-more" aria-expanded="false" aria-controls="dock-sheet"><span class="dk-k" id="dk-mk">他</span><span class="dk-n">Tout</span></button>`;
@@ -6081,8 +6265,8 @@ function menuSync(){const d=$('#dock');if(!d)return;const v=location.hash.slice(
 async function homeCheck(){const [ad,op,mo]=await Promise.all([btIsAdmin(),appSetting('accueil_ouvert'),appSetting('menu_ouvert')]);HOME.admin=ad;HOME.open=op;MENU.open=mo;
   const mk=ad||mo===true;if(mk!==MENU.ok){MENU.ok=mk;store.set('menuok',mk)}
   const ok=ad||op===true,chg=ok!==HOME.ok;if(chg){HOME.ok=ok;store.set('homeok',ok)}JPTZ=ok;homeNav();menuBuild();
-  const h=location.hash,gated=h==='#accueil';if(!ok&&gated)location.hash='#quiz';else if(gated||chg||!VIEWS.includes(h.slice(1)))route()}
-function homeNav(){['accueil'].forEach(t=>{const a=$('.tabs a[data-tab="'+t+'"]');if(a)a.hidden=!HOME.ok})}
+  const h=location.hash,gated=h==='#accueil'||h==='#focus';if(!ok&&gated)location.hash='#quiz';else if(gated||chg||!VIEWS.includes(h.slice(1)))route()}
+function homeNav(){['accueil','focus'].forEach(t=>{const a=$('.tabs a[data-tab="'+t+'"]');if(a)a.hidden=!HOME.ok})}
 /* jours d'activité (pour la série) */
 function devId(){let d=store.get('dev','');if(!d){d=Math.random().toString(36).slice(2,10);store.set('dev',d)}return d}
 function markDay(ok){const d=jDay(),A=store.get('actdays',[]);if(!A.includes(d)){A.push(d);A.sort();store.set('actdays',A.slice(-400))}
@@ -6117,7 +6301,8 @@ function renderHome(){
   const streak=streakDays();
   const K=KANJI[di%KANJI.length],mn=MNEMO[K.k]||'',P=KOTO[di%KOTO.length];
   const M=mastery();const lp=l=>{const r=M[l]||{};const a=Object.values(r).reduce((x,c)=>({ok:x.ok+c.ok,n:x.n+c.n}),{ok:0,n:0});return a.n?Math.round(100*a.ok/a.n):null};
-  const tasks=[
+  const fD=FDAYS[fToday()],fB=fBlocks(fD),fF=FS(),fN=fB.find(x=>!fF.b[fKey(fD.d,x.id)]);
+  const tasks=[{k:'集中',t:fN?'Focus : '+fN.t:'Focus : programme du jour terminé',done:!fN,go:'#focus'},
     {k:'漢字',t:kd+kf?`Réviser ${kd+kf} carte${kd+kf>1?'s':''} de kanji`:'Kanji : tout est à jour',done:!(kd+kf),go:'#kanji'},
     {k:'問題',t:today>=10?'Quiz du jour fait':'Faire un quiz de 10 questions',done:today>=10,go:'#quiz'},
     {k:'一文',t:'Décortiquer la phrase du jour',done:!!store.get('pdj',{})[day],go:'#bientot',sub:'pdj'}];
