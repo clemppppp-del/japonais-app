@@ -639,6 +639,23 @@ body.nm #upd{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
 .ct-big{font-family:var(--f-kanji);font-weight:800;font-size:44px;text-align:center;color:var(--ai);letter-spacing:.02em}
 .ct-big small{font-size:20px;color:var(--muted)}
 .ct-end{align-items:center;text-align:center}
+.ct-hl{border:1.5px solid var(--shu);background:linear-gradient(180deg,var(--shu-soft),var(--card) 140px)}
+.ct-lgrp{display:flex;flex-direction:column;gap:8px}
+.ct-lh{margin:6px 0 0;font-size:14px;display:flex;align-items:center;gap:8px}
+.ct-lh span{background:var(--ai);color:#fff;border-radius:99px;padding:3px 12px;font-size:13px}
+.ct-lh::after{content:"";flex:1;height:1px;background:var(--line)}
+.ct-sec{display:flex;flex-direction:column;gap:8px}
+.ct-item.les{border-left:4px solid var(--shu)}
+.ct-kk rt{font-size:10px;font-weight:600;opacity:.9}
+.ct-sm b{font-size:14px;line-height:1.3}
+.ct-les{color:var(--shu)!important;font-weight:700}
+.ct-use{display:flex;flex-direction:column;gap:6px}
+.ct-use p{margin:0;line-height:1.55}
+.ct-lab{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--shu)}
+.ct-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ct-chips>span{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-size:15px}
+.ct-chips small{color:var(--muted);font-size:12px}
+
 </style>
 </head>
 <body>
@@ -5753,66 +5770,129 @@ nin|人|にん|les personnes|L|ひとり,ふたり,さんにん,よにん,ごに
 dai|台|だい|machines et véhicules : voitures, vélos, ordinateurs, télés|L|いちだい,にだい,さんだい,よんだい,ごだい,ろくだい,ななだい,はちだい,きゅうだい,じゅうだい,なんだい|🚗:車[くるま]:voitures;🚲:自[じ]転[てん]車[しゃ]:vélos;💻:パソコン:ordinateurs;📺:テレビ:télés|Aucun changement de son : facile !
 mai|枚|まい|objets plats et fins : papier, timbres, chemises, assiettes, photos|L|いちまい,にまい,さんまい,よんまい,ごまい,ろくまい,ななまい,はちまい,きゅうまい,じゅうまい,なんまい|📄:紙[かみ]:feuilles;🎫:切[きっ]手[て]:timbres;👕:シャツ:chemises;🍽️:お皿[さら]:assiettes|Aucun changement de son.
 kai|回|かい|le nombre de fois|L|いっかい,にかい,さんかい,よんかい,ごかい,ろっかい,ななかい,はっかい/はちかい,きゅうかい,じゅっかい/じっかい,なんかい|🔁:回[かい]:fois;🏊:泳[およ]ぐ:fois où l’on nage;✈️:旅[りょ]行[こう]:voyages (nombre de fois)|Comme tous les compteurs en k : 1, 6, 8 et 10 prennent un petit っ.
-sai|歳|さい|l’âge|L|いっさい,にさい,さんさい,よんさい,ごさい,ろくさい,ななさい,はっさい,きゅうさい,じゅっさい/じっさい,なんさい|🎂:誕[たん]生[じょう]日[び]:ans;👶:赤[あか]ちゃん:bébé;🐶:犬[いぬ]:âge du chien|20 ans se dit はたち (二十歳). Pour demander : なんさい ou, plus poli, おいくつ.
-gai|階|かい|les étages|L|いっかい,にかい,さんがい,よんかい,ごかい,ろっかい,ななかい,はっかい/はちかい,きゅうかい,じゅっかい/じっかい,なんがい|🏢:ビル:étages;🛗:エレベーター:étages;🏬:デパート:étages|Attention : 3階 = さんがい et 何階 = なんがい. Au Japon, 1階 est le rez-de-chaussée : 2階 = notre 1er étage.
-en|円|えん|les yens|L|いちえん,にえん,さんえん,よえん,ごえん,ろくえん,ななえん,はちえん,きゅうえん,じゅうえん,なんえん/いくら|💴:お金[かね]:yens|4円 = よえん. Pour demander le prix : いくらですか.
+sai|歳|さい|l’âge|L|いっさい,にさい,さんさい,よんさい,ごさい,ろくさい,ななさい,はっさい,きゅうさい,じゅっさい/じっさい,なんさい|🎂:誕[たん]生[じょう]日[び]:ans;👶:赤[あか]ちゃん:bébé;🐶:犬[いぬ]:âge du chien|20 ans se dit はたち (二十[はた]歳[ち]). Pour demander : なんさい ou, plus poli, おいくつ.
+gai|階|かい|les étages|L|いっかい,にかい,さんがい,よんかい,ごかい,ろっかい,ななかい,はっかい/はちかい,きゅうかい,じゅっかい/じっかい,なんがい|🏢:ビル:étages;🛗:エレベーター:étages;🏬:デパート:étages|Attention : 3階[がい] = さんがい et 何[なん]階[がい] = なんがい. Au Japon, 1階[かい] est le rez-de-chaussée : 2階[かい] = notre 1er étage.
+en|円|えん|les yens|L|いちえん,にえん,さんえん,よえん,ごえん,ろくえん,ななえん,はちえん,きゅうえん,じゅうえん,なんえん/いくら|💴:お金[かね]:yens|4円[えん] = よえん. Pour demander le prix : いくらですか.
 ji|時|じ|l’heure (quelle heure il est)|L|いちじ,にじ,さんじ,よじ,ごじ,ろくじ,しちじ,はちじ,くじ,じゅうじ,なんじ|🕐:時[と]計[けい]:heures;⏰:目[め]覚[ざ]まし:réveil|4 h = よじ, 7 h = しちじ, 9 h = くじ : trois pièges !
-fun|分|ふん|les minutes|L|いっぷん,にふん,さんぷん,よんぷん,ごふん,ろっぷん,ななふん,はっぷん/はちふん,きゅうふん,じゅっぷん/じっぷん,なんぷん|⏱️:分[ふん]:minutes;🍜:ラーメン:minutes de cuisson|ふん devient ぷん après 1, 3, 4, 6, 8, 10 et 何.
+fun|分|ふん|les minutes|L|いっぷん,にふん,さんぷん,よんぷん,ごふん,ろっぷん,ななふん,はっぷん/はちふん,きゅうふん,じゅっぷん/じっぷん,なんぷん|⏱️:分[ふん]:minutes;🍜:ラーメン:minutes de cuisson|ふん devient ぷん après 1, 3, 4, 6, 8, 10 et 何[なん].
 jikan|時間|じかん|la durée en heures|L|いちじかん,にじかん,さんじかん,よじかん,ごじかん,ろくじかん,ななじかん/しちじかん,はちじかん,くじかん,じゅうじかん,なんじかん|⏳:時[じ]間[かん]:heures;🚄:新[しん]幹[かん]線[せん]:heures de trajet|Mêmes pièges que pour l’heure : よじかん, くじかん.
-hi|日|か|les jours du mois (dates) et les durées en jours|L|ついたち/いちにち,ふつか,みっか,よっか,いつか,むいか,なのか,ようか,ここのか,とおか,なんにち|📅:カレンダー:jours;🏖️:休[やす]み:jours de vacances|Le 1er du mois = ついたち ; « un jour » (durée) = いちにち. Aussi : 14日 じゅうよっか, 20日 はつか, 24日 にじゅうよっか.
+hi|日|か|les jours du mois (dates) et les durées en jours|L|ついたち/いちにち,ふつか,みっか,よっか,いつか,むいか,なのか,ようか,ここのか,とおか,なんにち|📅:カレンダー:jours;🏖️:休[やす]み:jours de vacances|Le 1er du mois = ついたち ; « un jour » (durée) = いちにち. Aussi : 14日[か] じゅうよっか, 20日[はつか] はつか, 24日[か] にじゅうよっか.
 shukan|週間|しゅうかん|les semaines (durée)|L|いっしゅうかん,にしゅうかん,さんしゅうかん,よんしゅうかん,ごしゅうかん,ろくしゅうかん,ななしゅうかん,はっしゅうかん,きゅうしゅうかん,じゅっしゅうかん/じっしゅうかん,なんしゅうかん|🗓️:週[しゅう]:semaines;✈️:旅[りょ]行[こう]:semaines de voyage|Compteur en s : 1, 8 et 10 prennent っ.
-kagetsu|か月|かげつ|les mois (durée)|L|いっかげつ,にかげつ,さんかげつ,よんかげつ,ごかげつ,ろっかげつ,ななかげつ,はっかげつ/はちかげつ,きゅうかげつ,じゅっかげつ/じっかげつ,なんかげつ|🗓️:月[つき]:mois;🌱:留[りゅう]学[がく]:mois d’études|Ne pas confondre avec 月 (がつ) qui nomme le mois : 3月 = mars, 3か月 = trois mois.
-nen|年|ねん|les années|L|いちねん,にねん,さんねん,よねん,ごねん,ろくねん,ななねん/しちねん,はちねん,きゅうねん,じゅうねん,なんねん|🎍:年[ねん]:ans;🏫:学[がっ]校[こう]:années d’école|4年 = よねん. Pour une durée on dit aussi 〜年間 (ねんかん).
+kagetsu|か月|かげつ|les mois (durée)|L|いっかげつ,にかげつ,さんかげつ,よんかげつ,ごかげつ,ろっかげつ,ななかげつ,はっかげつ/はちかげつ,きゅうかげつ,じゅっかげつ/じっかげつ,なんかげつ|🗓️:月[つき]:mois;🌱:留[りゅう]学[がく]:mois d’études|Ne pas confondre avec 月[がつ] (がつ) qui nomme le mois : 3月[がつ] = mars, 3か月[がつ] = trois mois.
+nen|年|ねん|les années|L|いちねん,にねん,さんねん,よねん,ごねん,ろくねん,ななねん/しちねん,はちねん,きゅうねん,じゅうねん,なんねん|🎍:年[ねん]:ans;🏫:学[がっ]校[こう]:années d’école|4年[ねん] = よねん. Pour une durée on dit aussi 〜年[ねん]間[かん] (ねんかん).
 gatsu|月|がつ|les mois de l’année (janvier, février…)|L|いちがつ,にがつ,さんがつ,しがつ,ごがつ,ろくがつ,しちがつ,はちがつ,くがつ,じゅうがつ,なんがつ|🌸:春[はる]:avril;🎄:冬[ふゆ]:décembre|Avril = しがつ, juillet = しちがつ, septembre = くがつ.
 ban|番|ばん|les numéros, l’ordre (numéro 1, numéro 2…)|L|いちばん,にばん,さんばん,よんばん,ごばん,ろくばん,ななばん,はちばん,きゅうばん,じゅうばん,なんばん|🔢:番[ばん]号[ごう]:numéros;🚌:のりば:quais|いちばん veut aussi dire « le plus ».
-hon|本|ほん|objets longs et fins : crayons, bouteilles, parapluies, arbres, films|X|いっぽん,にほん,さんぼん,よんほん,ごほん,ろっぽん,ななほん,はっぽん,きゅうほん,じゅっぽん/じっぽん,なんぼん|✏️:鉛[えん]筆[ぴつ]:crayons;🍾:瓶[びん]:bouteilles;🌂:傘[かさ]:parapluies;🌳:木[き]:arbres;🎬:映[えい]画[が]:films;🍌:バナナ:bananes|Le compteur modèle des changements : ぽん (1, 6, 8, 10), ぼん (3, 何), ほん ailleurs.
+hon|本|ほん|objets longs et fins : crayons, bouteilles, parapluies, arbres, films|X|いっぽん,にほん,さんぼん,よんほん,ごほん,ろっぽん,ななほん,はっぽん,きゅうほん,じゅっぽん/じっぽん,なんぼん|✏️:鉛[えん]筆[ぴつ]:crayons;🍾:瓶[びん]:bouteilles;🌂:傘[かさ]:parapluies;🌳:木[き]:arbres;🎬:映[えい]画[が]:films;🍌:バナナ:bananes|Le compteur modèle des changements : ぽん (1, 6, 8, 10), ぼん (3, 何[なん]), ほん ailleurs.
 satsu|冊|さつ|livres, cahiers, magazines|X|いっさつ,にさつ,さんさつ,よんさつ,ごさつ,ろくさつ,ななさつ,はっさつ,きゅうさつ,じゅっさつ/じっさつ,なんさつ|📕:本[ほん]:livres;📓:ノート:cahiers;📰:雑[ざっ]誌[し]:magazines|Compteur en s : いっさつ, はっさつ, じゅっさつ.
 hai|杯|はい|verres, tasses, bols (le contenu)|X|いっぱい,にはい,さんばい,よんはい,ごはい,ろっぱい,ななはい,はっぱい,きゅうはい,じゅっぱい/じっぱい,なんばい|☕:コーヒー:tasses;🍺:ビール:verres;🍚:ご飯[はん]:bols de riz;🍵:お茶[ちゃ]:tasses de thé|いっぱい veut aussi dire « plein, beaucoup » !
-hiki|匹|ひき|petits animaux : chats, chiens, poissons, insectes|X|いっぴき,にひき,さんびき,よんひき,ごひき,ろっぴき,ななひき,はっぴき,きゅうひき,じゅっぴき/じっぴき,なんびき|🐱:猫[ねこ]:chats;🐕:犬[いぬ]:chiens;🐟:魚[さかな]:poissons;🐞:虫[むし]:insectes;🐸:かえる:grenouilles|Même schéma que 本 : ぴき / びき / ひき.
-tou|頭|とう|grands animaux : vaches, chevaux, éléphants|X|いっとう,にとう,さんとう,よんとう,ごとう,ろくとう,ななとう,はっとう,きゅうとう,じゅっとう/じっとう,なんとう|🐘:象[ぞう]:éléphants;🐄:牛[うし]:vaches;🐎:馬[うま]:chevaux;🐋:くじら:baleines|Un animal plus grand qu’un humain → 頭. Plus petit → 匹.
+hiki|匹|ひき|petits animaux : chats, chiens, poissons, insectes|X|いっぴき,にひき,さんびき,よんひき,ごひき,ろっぴき,ななひき,はっぴき,きゅうひき,じゅっぴき/じっぴき,なんびき|🐱:猫[ねこ]:chats;🐕:犬[いぬ]:chiens;🐟:魚[さかな]:poissons;🐞:虫[むし]:insectes;🐸:かえる:grenouilles|Même schéma que 本[ほん] : ぴき / びき / ひき.
+tou|頭|とう|grands animaux : vaches, chevaux, éléphants|X|いっとう,にとう,さんとう,よんとう,ごとう,ろくとう,ななとう,はっとう,きゅうとう,じゅっとう/じっとう,なんとう|🐘:象[ぞう]:éléphants;🐄:牛[うし]:vaches;🐎:馬[うま]:chevaux;🐋:くじら:baleines|Un animal plus grand qu’un humain → 頭[とう]. Plus petit → 匹[ひき].
 wa|羽|わ|oiseaux (et traditionnellement les lapins)|X|いちわ,にわ,さんわ/さんば,よんわ,ごわ,ろくわ/ろっぱ,ななわ,はちわ/はっぱ,きゅうわ,じゅうわ/じゅっぱ/じっぱ,なんわ/なんば|🐦:鳥[とり]:oiseaux;🐔:にわとり:poules;🦆:かも:canards;🐇:うさぎ:lapins|Les formes ば / ぱ existent aussi (さんば, ろっぱ) ; わ est le plus courant aujourd’hui.
 ko|個|こ|petits objets compacts : œufs, pommes, gâteaux, pièces, glaçons|X|いっこ,にこ,さんこ,よんこ,ごこ,ろっこ,ななこ,はっこ/はちこ,きゅうこ,じゅっこ/じっこ,なんこ|🥚:卵[たまご]:œufs;🍰:ケーキ:gâteaux;🧊:氷[こおり]:glaçons;🍬:あめ:bonbons|Très utilisé à l’oral à la place de つ, surtout au-delà de 10.
 chaku|着|ちゃく|vêtements (costumes, robes, manteaux) ; aussi la place d’arrivée dans une course|X|いっちゃく,にちゃく,さんちゃく,よんちゃく,ごちゃく,ろくちゃく,ななちゃく,はっちゃく/はちちゃく,きゅうちゃく,じゅっちゃく/じっちゃく,なんちゃく|👗:ドレス:robes;🧥:コート:manteaux;🥋:着[き]物[もの]:kimonos;🏃:レース:place à l’arrivée|Compteur en ch : いっちゃく, はっちゃく, じゅっちゃく.
-soku|足|そく|paires de chaussures, de chaussettes|X|いっそく,にそく,さんぞく,よんそく,ごそく,ろくそく,ななそく,はっそく,きゅうそく,じゅっそく/じっそく,なんぞく|👟:靴[くつ]:paires de chaussures;🧦:靴[くつ]下[した]:paires de chaussettes;👡:サンダル:paires de sandales|3 = さんぞく et 何 = なんぞく (son adouci).
-ken|軒|けん|maisons, boutiques, restaurants (bâtiments où l’on vit ou commerce)|X|いっけん,にけん,さんげん,よんけん,ごけん,ろっけん,ななけん,はっけん/はちけん,きゅうけん,じゅっけん/じっけん,なんげん|🏠:家[いえ]:maisons;🏪:店[みせ]:boutiques;🍣:すし屋[や]:restaurants de sushis|3 = さんげん et 何 = なんげん, comme 階.
-jou|畳|じょう|les tatamis, et la taille d’une pièce japonaise|X|いちじょう,にじょう,さんじょう,よじょう/よんじょう,ごじょう,ろくじょう,ななじょう/しちじょう,はちじょう,きゅうじょう,じゅうじょう,なんじょう|🟩:たたみ:tatamis;🛏️:部[へ]屋[や]:pièce de N tatamis;🍵:茶[ちゃ]室[しつ]:salle de thé|Un tatami ≈ 1,6 m². Une chambre de 6畳 (ろくじょう) ≈ 10 m². La pièce de thé classique fait 4畳半 : よじょうはん.
-do|度|ど|les fois (plus soutenu que 回) et les degrés|X|いちど,にど,さんど,よんど,ごど,ろくど,ななど,はちど,きゅうど,じゅうど,なんど|🌡️:気[き]温[おん]:degrés;🔁:もう一[いち]度[ど]:encore une fois;🤒:熱[ねつ]:degrés de fièvre|Aucun changement de son. もう一度 = encore une fois.
-banme|番目|ばんめ|le rang : le 1er, le 2e, le 3e…|X|いちばんめ,にばんめ,さんばんめ,よんばんめ,ごばんめ,ろくばんめ,ななばんめ,はちばんめ,きゅうばんめ,じゅうばんめ,なんばんめ|🥇:順[じゅん]番[ばん]:rang;🚪:ドア:la Ne porte|〜目 ajouté à un compteur donne l’ordre : 二つ目 (le 2e), 三人目 (la 3e personne), 二回目 (la 2e fois).
+soku|足|そく|paires de chaussures, de chaussettes|X|いっそく,にそく,さんぞく,よんそく,ごそく,ろくそく,ななそく,はっそく,きゅうそく,じゅっそく/じっそく,なんぞく|👟:靴[くつ]:paires de chaussures;🧦:靴[くつ]下[した]:paires de chaussettes;👡:サンダル:paires de sandales|3 = さんぞく et 何[なん] = なんぞく (son adouci).
+ken|軒|けん|maisons, boutiques, restaurants (bâtiments où l’on vit ou commerce)|X|いっけん,にけん,さんげん,よんけん,ごけん,ろっけん,ななけん,はっけん/はちけん,きゅうけん,じゅっけん/じっけん,なんげん|🏠:家[いえ]:maisons;🏪:店[みせ]:boutiques;🍣:すし屋[や]:restaurants de sushis|3 = さんげん et 何[なん] = なんげん, comme 階[かい].
+jou|畳|じょう|les tatamis, et la taille d’une pièce japonaise|X|いちじょう,にじょう,さんじょう,よじょう/よんじょう,ごじょう,ろくじょう,ななじょう/しちじょう,はちじょう,きゅうじょう,じゅうじょう,なんじょう|🟩:たたみ:tatamis;🛏️:部[へ]屋[や]:pièce de N tatamis;🍵:茶[ちゃ]室[しつ]:salle de thé|Un tatami ≈ 1,6 m². Une chambre de 6畳[じょう] (ろくじょう) ≈ 10 m². La pièce de thé classique fait 4畳[じょう]半[はん] : よじょうはん.
+do|度|ど|les fois (plus soutenu que 回) et les degrés|X|いちど,にど,さんど,よんど,ごど,ろくど,ななど,はちど,きゅうど,じゅうど,なんど|🌡️:気[き]温[おん]:degrés;🔁:もう一[いち]度[ど]:encore une fois;🤒:熱[ねつ]:degrés de fièvre|Aucun changement de son. もう一[いち]度[ど] = encore une fois.
+banme|番目|ばんめ|le rang : le 1er, le 2e, le 3e…|X|いちばんめ,にばんめ,さんばんめ,よんばんめ,ごばんめ,ろくばんめ,ななばんめ,はちばんめ,きゅうばんめ,じゅうばんめ,なんばんめ|🥇:順[じゅん]番[ばん]:rang;🚪:ドア:la Ne porte|〜目[め] ajouté à un compteur donne l’ordre : 二[ふた]つ目[め] (le 2e), 三[さん]人[にん]目[め] (la 3e personne), 二[に]回[かい]目[め] (la 2e fois).
 tsuu|通|つう|lettres, e-mails, documents envoyés|X|いっつう,につう,さんつう,よんつう,ごつう,ろくつう,ななつう,はっつう,きゅうつう,じゅっつう/じっつう,なんつう|✉️:手[て]紙[がみ]:lettres;📧:メール:e-mails|Compteur en t : いっつう, はっつう, じゅっつう.
-kenn|件|けん|affaires, cas, messages, réservations|X|いっけん,にけん,さんけん,よんけん,ごけん,ろっけん,ななけん,はっけん,きゅうけん,じゅっけん/じっけん,なんけん|📩:メッセージ:messages;📋:予[よ]約[やく]:réservations;🚨:事[じ]件[けん]:affaires|Se prononce comme 軒 mais 3 = さんけん (pas de son adouci).
-haku|泊|はく|les nuits passées quelque part (hôtel, voyage)|X|いっぱく,にはく,さんぱく,よんはく/よんぱく,ごはく,ろっぱく,ななはく,はっぱく,きゅうはく,じゅっぱく/じっぱく,なんぱく|🏨:ホテル:nuits;⛺:キャンプ:nuits de camping|Attention : 3 = さんぱく (avec p !). On dit souvent 二泊三日 : 2 nuits, 3 jours.
-ho|歩|ほ|les pas|X|いっぽ,にほ,さんぽ,よんほ,ごほ,ろっぽ,ななほ,はっぽ,きゅうほ,じゅっぽ/じっぽ,なんぽ|👣:歩[ある]く:pas|散歩 (さんぽ, la promenade) contient le même son !
+kenn|件|けん|affaires, cas, messages, réservations|X|いっけん,にけん,さんけん,よんけん,ごけん,ろっけん,ななけん,はっけん,きゅうけん,じゅっけん/じっけん,なんけん|📩:メッセージ:messages;📋:予[よ]約[やく]:réservations;🚨:事[じ]件[けん]:affaires|Se prononce comme 軒[けん] mais 3 = さんけん (pas de son adouci).
+haku|泊|はく|les nuits passées quelque part (hôtel, voyage)|X|いっぱく,にはく,さんぱく,よんはく/よんぱく,ごはく,ろっぱく,ななはく,はっぱく,きゅうはく,じゅっぱく/じっぱく,なんぱく|🏨:ホテル:nuits;⛺:キャンプ:nuits de camping|Attention : 3 = さんぱく (avec p !). On dit souvent 二[に]泊[はく]三[みっ]日[か] : 2 nuits, 3 jours.
+ho|歩|ほ|les pas|X|いっぽ,にほ,さんぽ,よんほ,ごほ,ろっぽ,ななほ,はっぽ,きゅうほ,じゅっぽ/じっぽ,なんぽ|👣:歩[ある]く:pas|散[さん]歩[ぽ] (さんぽ, la promenade) contient le même son !
 kyoku|曲|きょく|chansons, morceaux de musique|X|いっきょく,にきょく,さんきょく,よんきょく,ごきょく,ろっきょく,ななきょく,はっきょく/はちきょく,きゅうきょく,じゅっきょく/じっきょく,なんきょく|🎵:歌[うた]:chansons;🎹:ピアノ:morceaux;🎤:カラオケ:chansons au karaoké|Compteur en k : いっきょく, ろっきょく, はっきょく.
 ki|機|き|avions, hélicoptères|X|いっき,にき,さんき,よんき,ごき,ろっき,ななき,はっき/はちき,きゅうき,じゅっき/じっき,なんき|✈️:飛[ひ]行[こう]機[き]:avions;🚁:ヘリコプター:hélicoptères|Compteur en k.
-ryou|両|りょう|wagons de train|X|いちりょう,にりょう,さんりょう,よんりょう,ごりょう,ろくりょう,ななりょう,はちりょう,きゅうりょう,じゅうりょう,なんりょう|🚃:電[でん]車[しゃ]:wagons|Aucun changement de son. 5両目 (ごりょうめ) = le 5e wagon.
-rin|輪|りん|fleurs (une fleur seule), roues|X|いちりん,にりん,さんりん,よんりん,ごりん,ろくりん,ななりん,はちりん,きゅうりん,じゅうりん,なんりん|🌹:ばら:roses;🌼:花[はな]:fleurs;🛞:車[しゃ]輪[りん]:roues|Un tricycle se dit 三輪車 (さんりんしゃ).
+ryou|両|りょう|wagons de train|X|いちりょう,にりょう,さんりょう,よんりょう,ごりょう,ろくりょう,ななりょう,はちりょう,きゅうりょう,じゅうりょう,なんりょう|🚃:電[でん]車[しゃ]:wagons|Aucun changement de son. 5両[りょう]目[め] (ごりょうめ) = le 5e wagon.
+rin|輪|りん|fleurs (une fleur seule), roues|X|いちりん,にりん,さんりん,よんりん,ごりん,ろくりん,ななりん,はちりん,きゅうりん,じゅうりん,なんりん|🌹:ばら:roses;🌼:花[はな]:fleurs;🛞:車[しゃ]輪[りん]:roues|Un tricycle se dit 三[さん]輪[りん]車[しゃ] (さんりんしゃ).
 zen|膳|ぜん|paires de baguettes, bols de riz servis|X|いちぜん,にぜん,さんぜん,よんぜん,ごぜん,ろくぜん,ななぜん,はちぜん,きゅうぜん,じゅうぜん,なんぜん|🥢:はし:paires de baguettes;🍚:ご飯[はん]:bols de riz|Aucun changement de son.
-kyaku|脚|きゃく|chaises, tables (meubles à pieds)|X|いっきゃく,にきゃく,さんきゃく,よんきゃく,ごきゃく,ろっきゃく,ななきゃく,はっきゃく/はちきゃく,きゅうきゃく,じゅっきゃく/じっきゃく,なんきゃく|🪑:いす:chaises;🛋️:ソファー:canapés|Compteur en k. À l’oral, on dit souvent aussi 台 pour les meubles.
+kyaku|脚|きゃく|chaises, tables (meubles à pieds)|X|いっきゃく,にきゃく,さんきゃく,よんきゃく,ごきゃく,ろっきゃく,ななきゃく,はっきゃく/はちきゃく,きゅうきゃく,じゅっきゃく/じっきゃく,なんきゃく|🪑:いす:chaises;🛋️:ソファー:canapés|Compteur en k. À l’oral, on dit souvent aussi 台[だい] pour les meubles.
 tai|体|たい|poupées, statues, robots, figurines|X|いったい,にたい,さんたい,よんたい,ごたい,ろくたい,ななたい,はったい,きゅうたい,じゅったい/じったい,なんたい|🧸:ぬいぐるみ:peluches;🗿:像[ぞう]:statues;🤖:ロボット:robots|Compteur en t : いったい, はったい.
 bu|部|ぶ|exemplaires (journaux, documents imprimés)|X|いちぶ,にぶ,さんぶ,よんぶ,ごぶ,ろくぶ,ななぶ,はちぶ,きゅうぶ,じゅうぶ,なんぶ|📰:新[しん]聞[ぶん]:exemplaires;🖨️:コピー:copies|Aucun changement de son.
-wah|話|わ|épisodes (séries, mangas, contes)|X|いちわ,にわ,さんわ,よんわ,ごわ,ろくわ,ななわ,はちわ,きゅうわ,じゅうわ,なんわ|📺:ドラマ:épisodes;📚:まんが:chapitres|Aucun changement de son. 第1話 (だいいちわ) = épisode 1.
+wah|話|わ|épisodes (séries, mangas, contes)|X|いちわ,にわ,さんわ,よんわ,ごわ,ろくわ,ななわ,はちわ,きゅうわ,じゅうわ,なんわ|📺:ドラマ:épisodes;📚:まんが:chapitres|Aucun changement de son. 第[だい]1話[わ] (だいいちわ) = épisode 1.
 kou|校|こう|écoles|X|いっこう,にこう,さんこう,よんこう,ごこう,ろっこう,ななこう,はっこう/はちこう,きゅうこう,じゅっこう/じっこう,なんこう|🏫:学[がっ]校[こう]:écoles|Compteur en k.
 sha|社|しゃ|entreprises|X|いっしゃ,にしゃ,さんしゃ,よんしゃ,ごしゃ,ろくしゃ,ななしゃ,はっしゃ,きゅうしゃ,じゅっしゃ/じっしゃ,なんしゃ|🏢:会[かい]社[しゃ]:entreprises|Compteur en sh : いっしゃ, はっしゃ.
-mei|名|めい|personnes, en langage poli ou écrit (restaurants, annonces)|X|いちめい,にめい,さんめい,よんめい,ごめい,ろくめい,ななめい,はちめい,きゅうめい,じゅうめい,なんめい|🍽️:予[よ]約[やく]:couverts réservés;👥:お客[きゃく]様[さま]:clients|Au restaurant : 「何名様ですか」(なんめいさま) = « Combien êtes-vous ? »
-hin|品|ひん|plats d’un repas, articles|X|いっぴん,にひん,さんぴん,よんひん,ごひん,ろっぴん,ななひん,はっぴん,きゅうひん,じゅっぴん/じっぴん,なんぴん|🍱:料[りょう]理[り]:plats;🛍️:商[しょう]品[ひん]:articles|Comme 本 mais 3 = さんぴん (avec p).
+mei|名|めい|personnes, en langage poli ou écrit (restaurants, annonces)|X|いちめい,にめい,さんめい,よんめい,ごめい,ろくめい,ななめい,はちめい,きゅうめい,じゅうめい,なんめい|🍽️:予[よ]約[やく]:couverts réservés;👥:お客[きゃく]様[さま]:clients|Au restaurant : 「何[なん]名[めい]様[さま]ですか」(なんめいさま) = « Combien êtes-vous ? »
+hin|品|ひん|plats d’un repas, articles|X|いっぴん,にひん,さんぴん,よんひん,ごひん,ろっぴん,ななひん,はっぴん,きゅうひん,じゅっぴん/じっぴん,なんぴん|🍱:料[りょう]理[り]:plats;🛍️:商[しょう]品[ひん]:articles|Comme 本[ほん] mais 3 = さんぴん (avec p).
 jouz|錠|じょう|comprimés, cachets|X|いちじょう,にじょう,さんじょう,よんじょう,ごじょう,ろくじょう,ななじょう,はちじょう,きゅうじょう,じゅうじょう,なんじょう|💊:薬[くすり]:comprimés|Aucun changement de son.
 patsu|発|はつ|coups de feu, feux d’artifice, coups de poing|X|いっぱつ,にはつ,さんぱつ,よんはつ,ごはつ,ろっぱつ,ななはつ,はっぱつ,きゅうはつ,じゅっぱつ/じっぱつ,なんぱつ|🎆:花[はな]火[び]:fusées de feu d’artifice;🥊:パンチ:coups|3 = さんぱつ (avec p).
-ten|点|てん|points, notes ; articles d’une liste|X|いってん,にてん,さんてん,よんてん,ごてん,ろくてん,ななてん,はってん/はちてん,きゅうてん,じゅってん/じってん,なんてん|💯:テスト:points;⚽:サッカー:buts marqués|Compteur en t. 100点 (ひゃくてん) = la note parfaite au Japon.
+ten|点|てん|points, notes ; articles d’une liste|X|いってん,にてん,さんてん,よんてん,ごてん,ろくてん,ななてん,はってん/はちてん,きゅうてん,じゅってん/じってん,なんてん|💯:テスト:points;⚽:サッカー:buts marqués|Compteur en t. 100点[てん] (ひゃくてん) = la note parfaite au Japon.
 i|位|い|le classement (1re place, 2e place…)|X|いちい,にい,さんい,よんい,ごい,ろくい,なない,はちい,きゅうい,じゅうい,なんい|🏆:優[ゆう]勝[しょう]:place;📊:ランキング:rang|Aucun changement de son.
-toub|棟|とう|grands bâtiments, immeubles|X|いっとう,にとう,さんとう,よんとう,ごとう,ろくとう,ななとう,はっとう,きゅうとう,じゅっとう/じっとう,なんとう|🏬:ビル:immeubles;🏥:病[びょう]院[いん]:bâtiments d’hôpital|Se lit comme 頭.
+toub|棟|とう|grands bâtiments, immeubles|X|いっとう,にとう,さんとう,よんとう,ごとう,ろくとう,ななとう,はっとう,きゅうとう,じゅっとう/じっとう,なんとう|🏬:ビル:immeubles;🏥:病[びょう]院[いん]:bâtiments d’hôpital|Se lit comme 頭[とう].
 peji|ページ|ぺーじ|les pages|X|いちぺーじ/いっぺーじ,にぺーじ,さんぺーじ,よんぺーじ,ごぺーじ,ろくぺーじ/ろっぺーじ,ななぺーじ,はちぺーじ/はっぺーじ,きゅうぺーじ,じゅうぺーじ/じゅっぺーじ/じっぺーじ,なんぺーじ|📖:本[ほん]:pages|Les deux formes (いちページ / いっページ) s’entendent.
 bin|便|びん|vols, départs (avion, bateau, bus)|X|いちびん,にびん,さんびん,よんびん,ごびん,ろくびん,ななびん,はちびん,きゅうびん,じゅうびん,なんびん|🛫:フライト:vols|Aucun changement de son.
 byou|秒|びょう|les secondes|X|いちびょう,にびょう,さんびょう,よんびょう,ごびょう,ろくびょう,ななびょう,はちびょう,きゅうびょう,じゅうびょう,なんびょう|⏱️:秒[びょう]:secondes|Aucun changement de son.
-choume|丁目|ちょうめ|les quartiers dans une adresse japonaise|X|いっちょうめ,にちょうめ,さんちょうめ,よんちょうめ,ごちょうめ,ろくちょうめ,ななちょうめ,はっちょうめ,きゅうちょうめ,じゅっちょうめ/じっちょうめ,なんちょうめ|🗾:住[じゅう]所[しょ]:quartier (adresse)|Une adresse japonaise : 〜区 〜町 3丁目 5番 2号.
-kan|缶|かん|canettes, boîtes de conserve|X|いっかん,にかん,さんかん,よんかん,ごかん,ろっかん,ななかん,はっかん,きゅうかん,じゅっかん/じっかん,なんかん|🥫:缶[かん]詰[づめ]:boîtes de conserve;🥤:ジュース:canettes|Compteur en k. (Les sushis se comptent aussi en 貫, lu かん !)
-gou|合|ごう|mesure de riz (environ 150 g), de saké|X|いちごう,にごう,さんごう,よんごう,ごごう,ろくごう,ななごう,はちごう,きゅうごう,じゅうごう,なんごう|🍚:お米[こめ]:mesures de riz;🍶:お酒[さけ]:mesures de saké|Les cuiseurs à riz japonais sont gradués en 合.
+choume|丁目|ちょうめ|les quartiers dans une adresse japonaise|X|いっちょうめ,にちょうめ,さんちょうめ,よんちょうめ,ごちょうめ,ろくちょうめ,ななちょうめ,はっちょうめ,きゅうちょうめ,じゅっちょうめ/じっちょうめ,なんちょうめ|🗾:住[じゅう]所[しょ]:quartier (adresse)|Une adresse japonaise : 〜区[く] 〜町[ちょう] 3丁[ちょう]目[め] 5番[ばん] 2号[ごう].
+kan|缶|かん|canettes, boîtes de conserve|X|いっかん,にかん,さんかん,よんかん,ごかん,ろっかん,ななかん,はっかん,きゅうかん,じゅっかん/じっかん,なんかん|🥫:缶[かん]詰[づめ]:boîtes de conserve;🥤:ジュース:canettes|Compteur en k. (Les sushis se comptent aussi en 貫[かん], lu かん !)
+gou|合|ごう|mesure de riz (environ 150 g), de saké|X|いちごう,にごう,さんごう,よんごう,ごごう,ろくごう,ななごう,はちごう,きゅうごう,じゅうごう,なんごう|🍚:お米[こめ]:mesures de riz;🍶:お酒[さけ]:mesures de saké|Les cuiseurs à riz japonais sont gradués en 合[ごう].
 kin|斤|きん|pains de mie entiers|X|いっきん,にきん,さんきん,よんきん,ごきん,ろっきん,ななきん,はっきん,きゅうきん,じゅっきん/じっきん,なんきん|🍞:食[しょく]パン:pains de mie|Compteur en k.
 `;
 /* ---------- COMPTEURS (réservé à la version admin tant que l'accueil n'est pas ouvert) ---------- */
 const CTR=CTR_RAW.trim().split('\n').map(l=>{const [id,k,b,fr,lv,r,ex,note]=l.split('|');
   return {id,k,b,fr,lv,r:r.split(',').map(x=>x.split('/')),ex:ex.split(';').map(e=>{const [m,w,f]=e.split(':');return {e:m,w,fr:f}}),note}});
+const CTR_INFO=`
+tsu|11|Le compteur « passe-partout » pour les objets, quand on ne sait pas lequel choisir ou pour des choses sans forme précise. Il ne va que jusqu’à 10 : au-delà, on dit juste le nombre (十[じゅう]一[いち], 十[じゅう]二[に]…). Jamais pour les personnes ni les animaux.|りんご (pommes), みかん (mandarines), 卵[たまご] (œufs), おにぎり (onigiri), 箱[はこ] (boîtes), 部[へ]屋[や] (pièces), 問[もん]題[だい] (questions, problèmes), アイスクリーム (glaces), いす (chaises, à l’oral)
+nin|11|Pour compter les êtres humains, et seulement eux. Les animaux ont leurs propres compteurs (匹[ひき], 頭[とう], 羽[わ]). Pour demander : 何[なん]人[にん].|学[がく]生[せい] (étudiants), 家[か]族[ぞく] (membres de la famille), 兄[きょう]弟[だい] (frères et sœurs), 友[とも]達[だち] (amis), 子[こ]ども (enfants), 先[せん]生[せい] (professeurs), お客[きゃく]さん (clients)
+dai|11|Pour les machines et les véhicules : tout ce qui a un moteur ou un mécanisme, et aussi certains gros meubles ou appareils.|車[くるま] (voitures), 自[じ]転[てん]車[しゃ] (vélos), バイク (motos), パソコン (ordinateurs), テレビ (télés), 冷[れい]蔵[ぞう]庫[こ] (frigos), カメラ (appareils photo), エアコン (climatiseurs), ベッド (lits), ピアノ (pianos)
+mai|11|Pour les objets plats et fins, qu’on peut empiler : papier, tissu, vêtements du haut, assiettes, billets.|紙[かみ] (feuilles), 切[きっ]手[て] (timbres), はがき (cartes postales), 写[しゃ]真[しん] (photos), 切[きっ]符[ぷ] (billets, tickets), シャツ (chemises), Tシャツ (tee-shirts), お皿[さら] (assiettes), CD (CD), ピザ (pizzas, tranches)
+kai|11|Pour dire combien de fois on fait une chose (la fréquence ou la répétition). On l’utilise souvent avec une période : 一[いっ]週[しゅう]間[かん]に二[に]回[かい] = deux fois par semaine.|行[い]く (aller : nombre de fois), 旅[りょ]行[こう] (voyages), 練[れん]習[しゅう] (entraînements), 試[し]験[けん] (examens passés), 電[でん]話[わ] (appels), 食[しょく]事[じ] (repas par jour)
+sai|1|Pour dire l’âge d’une personne ou d’un animal. Pour demander : 何[なん]歳[さい]ですか, ou plus poliment おいくつですか.|わたし (mon âge), 子[こ]ども (âge d’un enfant), 犬[いぬ] (âge du chien), 先[せん]生[せい] (âge du professeur, avec おいくつ)
+gai|3|Pour les étages d’un bâtiment. Attention, au Japon 1階[かい] est le rez-de-chaussée. Pour les sous-sols : 地[ち]下[か]1階[かい] (ちかいっかい).|ビル (immeubles), デパート (grands magasins), マンション (appartements), 売[う]り場[ば] (rayons d’un magasin), 会[かい]議[ぎ]室[しつ] (salles), 地[ち]下[か] (sous-sols)
+en|3|Pour les prix et les sommes en yens. Pour demander le prix, on ne dit pas 何[なん]円[えん] mais いくらですか.|値[ね]段[だん] (prix), お金[かね] (argent), 切[きっ]符[ぷ] (prix d’un billet), ランチ (prix d’un menu)
+ji|4|Pour dire l’heure qu’il est (l’heure sur l’horloge), pas une durée. Avec に pour un moment précis : 7時[じ]に起[お]きます.|今[いま] (l’heure actuelle), 起[お]きる (heure du lever), 会[かい]議[ぎ] (heure de la réunion), 電[でん]車[しゃ] (heure du train), 授[じゅ]業[ぎょう] (heure du cours)
+fun|4|Pour les minutes, à la fois l’heure précise (7時[じ]15分[ふん]) et la durée (15分[ふん]かかります). 半[はん] (はん) remplace 30分[ぷん].|時[じ]間[かん] (heure précise), 歩[ある]いて (temps de marche), 電[でん]車[しゃ]で (temps de trajet), 休[やす]み (pause), 料[りょう]理[り] (temps de cuisson)
+jikan|11|Pour une durée en heures (« pendant N heures »). Ne pas confondre : 3時[じ] = 3 heures (de l’après-midi), 3時[じ]間[かん] = pendant trois heures.|勉[べん]強[きょう] (heures d’étude), 仕[し]事[ごと] (heures de travail), 寝[ね]る (heures de sommeil), 飛[ひ]行[こう]機[き] (heures de vol), 映[えい]画[が] (durée d’un film)
+hi|5|Deux emplois : la date dans le mois (le 1er, le 2…, leçon 5) et la durée en jours (« pendant N jours », leçon 11). Les lectures de 1 à 10 sont japonaises anciennes, il faut les apprendre.|誕[たん]生[じょう]日[び] (date d’anniversaire), 休[やす]み (jours de congé), 旅[りょ]行[こう] (jours de voyage), 試[し]験[けん] (date de l’examen), 入[にゅう]院[いん] (jours à l’hôpital)
+shukan|11|Pour une durée en semaines. Seul, 週[しゅう] (しゅう) désigne la semaine sans compter : 来[らい]週[しゅう] = la semaine prochaine.|休[やす]み (semaines de vacances), 旅[りょ]行[こう] (semaines de voyage), 留[りゅう]学[がく] (semaines d’études), 練[れん]習[しゅう] (semaines d’entraînement)
+kagetsu|11|Pour une durée en mois. Ne pas confondre avec 月[がつ] (がつ) qui donne le nom du mois : 4月[がつ] = avril, 4か月[がつ] = quatre mois.|留[りゅう]学[がく] (mois d’études), 日[に]本[ほん]にいる (mois passés au Japon), アルバイト (mois de petit boulot), 赤[あか]ちゃん (âge d’un bébé en mois)
+nen|5|Pour l’année (2026年[ねん]) et pour une durée en années (3年[ねん] ou 3年[ねん]間[かん] = pendant trois ans).|年[ねん] (année du calendrier), 日[に]本[ほん]語[ご] (années d’étude), 仕[し]事[ごと] (années de travail), 住[す]む (années passées quelque part)
+gatsu|5|Pour nommer les mois de l’année : 1月[がつ] = janvier, 12月[がつ] = décembre. Ce n’est pas une durée (pour ça : か月[がつ]).|誕[たん]生[じょう]日[び] (mois de l’anniversaire), 夏[なつ]休[やす]み (mois des vacances), 試[し]験[けん] (mois de l’examen), お正[しょう]月[がつ] (janvier, le Nouvel An)
+ban|4|Pour un numéro dans une série ou un classement : numéro de téléphone, de quai, de chambre. 何[なん]番[ばん]ですか = quel numéro ?|電[でん]話[わ]番[ばん]号[ごう] (numéros de téléphone), のりば (quais), 部[へ]屋[や] (numéros de chambre), 順[じゅん]番[ばん] (ordre de passage), バス (numéros de bus)
+hon|X|Pour tout ce qui est long et fin : objets en bâton, bouteilles, arbres, routes. Par extension : films, appels, buts, coups (au tennis, au base-ball).|鉛[えん]筆[ぴつ] (crayons), ペン (stylos), 傘[かさ] (parapluies), 瓶[びん] (bouteilles), 木[き] (arbres), バナナ (bananes), ネクタイ (cravates), 映[えい]画[が] (films), 電[でん]話[わ] (appels), 道[みち] (routes), 歯[は] (dents)
+satsu|X|Pour les choses reliées : livres et tout ce qui a des pages attachées.|本[ほん] (livres), ノート (cahiers), 雑[ざっ]誌[し] (magazines), 辞[じ]書[しょ] (dictionnaires), まんが (mangas), 手[て]帳[ちょう] (agendas), アルバム (albums photo)
+hai|X|Pour le contenu d’un récipient : un verre de, une tasse de, un bol de. On compte la boisson ou la nourriture, pas le verre vide (pour ça : 個[こ] ou つ).|水[みず] (verres d’eau), コーヒー (tasses de café), お茶[ちゃ] (tasses de thé), ビール (verres de bière), ご飯[はん] (bols de riz), ラーメン (bols de ramen), スプーン (cuillerées)
+hiki|X|Pour les animaux plus petits qu’un humain : animaux de compagnie, poissons, insectes, petits reptiles.|猫[ねこ] (chats), 犬[いぬ] (chiens, de petite ou moyenne taille), 魚[さかな] (poissons), 虫[むし] (insectes), かえる (grenouilles), ねずみ (souris), 金[きん]魚[ぎょ] (poissons rouges), へび (serpents)
+tou|X|Pour les grands animaux, plus gros qu’un humain (et, dans les zoos ou les fermes, le bétail). Les papillons se comptent aussi en 頭[とう] dans les textes scientifiques.|象[ぞう] (éléphants), 牛[うし] (vaches), 馬[うま] (chevaux), くじら (baleines), ライオン (lions), くま (ours), きりん (girafes)
+wa|X|Pour les oiseaux, sauvages ou domestiques. Les lapins se comptent traditionnellement aussi en 羽[わ] (aujourd’hui souvent en 匹[ひき]).|鳥[とり] (oiseaux), にわとり (poules), はと (pigeons), すずめ (moineaux), かも (canards), つる (grues), ペンギン (pingouins), うさぎ (lapins)
+ko|X|Pour les petits objets compacts, souvent ronds ou cubiques, qu’on tient dans la main. À l’oral, il remplace souvent つ, surtout au-delà de 10.|卵[たまご] (œufs), りんご (pommes), ケーキ (gâteaux), 石[いし] (pierres), 氷[こおり] (glaçons), あめ (bonbons), ボール (balles), 消[け]しゴム (gommes), コップ (verres vides)
+chaku|X|Pour les vêtements entiers (un costume, une robe, un manteau). Aussi pour la place d’arrivée dans une course : 1着[ちゃく] = premier arrivé.|スーツ (costumes), ドレス (robes), コート (manteaux), 着[き]物[もの] (kimonos), 水[みず]着[ぎ] (maillots de bain), 制[せい]服[ふく] (uniformes)
+soku|X|Pour les paires de choses qu’on porte aux pieds (et aux jambes).|靴[くつ] (paires de chaussures), 靴[くつ]下[した] (paires de chaussettes), サンダル (sandales), ブーツ (bottes), スリッパ (chaussons)
+ken|X|Pour les maisons et les bâtiments où l’on vit ou fait du commerce : maisons, boutiques, restaurants, cafés.|家[いえ] (maisons), 店[みせ] (boutiques), レストラン (restaurants), 喫[きっ]茶[さ]店[てん] (cafés), コンビニ (supérettes), 本[ほん]屋[や] (librairies)
+jou|X|Pour les tatamis et, par extension, pour mesurer la taille d’une pièce (en nombre de tatamis, environ 1,6 m² chacun). On le voit dans toutes les annonces de location.|たたみ (tatamis), 部[へ]屋[や] (taille d’une chambre), 和[わ]室[しつ] (pièce japonaise), 茶[ちゃ]室[しつ] (salle de thé, souvent 4畳[じょう]半[はん]), リビング (salon)
+do|X|Pour le nombre de fois (un peu plus soutenu que 回[かい]), et pour les degrés (température, angle). もう一[いち]度[ど] = encore une fois.|気[き]温[おん] (degrés de température), 熱[ねつ] (degrés de fièvre), 角[かく]度[ど] (degrés d’angle), 行[い]く (nombre de fois), 会[あ]う (fois où l’on se voit)
+banme|X|Pour le rang dans un ordre : le premier, le deuxième… 番[ばん] = le numéro, 番[ばん]目[め] = la position. On peut aussi ajouter 目[め] à d’autres compteurs : 二[ふた]人[り]目[め], 三[さん]回[かい]目[め], 二[ふた]つ目[め].|順[じゅん]番[ばん] (ordre de passage), 駅[えき] (la Ne gare), 信[しん]号[ごう] (le Ne feu), 子[こ]ども (le Ne enfant), 席[せき] (la Ne place)
+tsuu|X|Pour les lettres et les messages écrits qu’on envoie ou reçoit.|手[て]紙[がみ] (lettres), メール (e-mails), はがき (cartes), 書[しょ]類[るい] (documents envoyés), 招[しょう]待[たい]状[じょう] (invitations)
+kenn|X|Pour des affaires, des cas, des éléments d’une liste abstraite : messages, réservations, incidents, résultats de recherche.|メッセージ (messages), 予[よ]約[やく] (réservations), 事[じ]件[けん] (affaires, incidents), 事[じ]故[こ] (accidents), 用[よう]事[じ] (choses à faire), 検[けん]索[さく]結[けっ]果[か] (résultats de recherche)
+haku|X|Pour les nuits passées hors de chez soi (hôtel, auberge, voyage). On l’associe aux jours : 二[に]泊[はく]三[みっ]日[か] = 2 nuits, 3 jours.|ホテル (nuits d’hôtel), 旅[りょ]館[かん] (nuits en auberge), 旅[りょ]行[こう] (nuits de voyage), キャンプ (nuits de camping)
+ho|X|Pour les pas, au sens propre ou figuré (un pas en avant).|歩[ある]く (pas), 前[まえ]へ (pas en avant), 後[うし]ろへ (pas en arrière)
+kyoku|X|Pour les morceaux de musique : chansons, pièces au piano, titres d’un album.|歌[うた] (chansons), ピアノ (morceaux de piano), カラオケ (chansons au karaoké), アルバム (titres d’un album)
+ki|X|Pour les engins volants.|飛[ひ]行[こう]機[き] (avions), ヘリコプター (hélicoptères), ドローン (drones), ロケット (fusées)
+ryou|X|Pour les voitures (wagons) d’un train ou d’un métro.|電[でん]車[しゃ] (wagons), 新[しん]幹[かん]線[せん] (voitures du shinkansen), 地[ち]下[か]鉄[てつ] (rames de métro)
+rin|X|Pour les fleurs prises une par une (la fleur elle-même) et pour les roues.|ばら (roses), 花[はな] (fleurs), 桜[さくら] (fleurs de cerisier), 車[しゃ]輪[りん] (roues), 一[いち]輪[りん]車[しゃ] (monocycle)
+zen|X|Pour les paires de baguettes et les bols de riz servis à table.|はし (paires de baguettes), ご飯[はん] (bols de riz), お膳[ぜん] (plateaux-repas)
+kyaku|X|Pour les meubles qui ont des pieds, surtout les chaises.|いす (chaises), 机[つくえ] (bureaux), テーブル (tables), ソファー (canapés)
+tai|X|Pour les figures en forme de corps : poupées, statues, robots, figurines.|人[にん]形[ぎょう] (poupées), ぬいぐるみ (peluches), 像[ぞう] (statues), 仏[ぶつ]像[ぞう] (statues de Bouddha), ロボット (robots)
+bu|X|Pour les exemplaires d’un document imprimé.|新[しん]聞[ぶん] (exemplaires de journal), コピー (copies), 資[し]料[りょう] (documents distribués), パンフレット (brochures)
+wah|X|Pour les épisodes ou chapitres d’une histoire.|ドラマ (épisodes de série), アニメ (épisodes d’anime), まんが (chapitres), 昔[むかし]話[ばなし] (contes)
+kou|X|Pour les écoles (établissements).|学[がっ]校[こう] (écoles), 小[しょう]学[がっ]校[こう] (écoles primaires), 高[こう]校[こう] (lycées), 大[だい]学[がく] (universités)
+sha|X|Pour les entreprises.|会[かい]社[しゃ] (entreprises), 銀[ぎん]行[こう] (banques), 新[しん]聞[ぶん]社[しゃ] (journaux)
+mei|X|Pour les personnes, comme 人[にん], mais en langage poli ou écrit : au restaurant, dans les annonces, les inscriptions.|お客[きゃく]様[さま] (clients), 予[よ]約[やく] (personnes d’une réservation), 参[さん]加[か]者[しゃ] (participants), 定[てい]員[いん] (places disponibles)
+hin|X|Pour les plats d’un repas ou les articles d’une commande.|料[りょう]理[り] (plats), おかず (accompagnements), 商[しょう]品[ひん] (articles), 注[ちゅう]文[もん] (articles commandés)
+jouz|X|Pour les comprimés et cachets de médicaments.|薬[くすり] (comprimés), ビタミン (vitamines)
+patsu|X|Pour les coups : coups de feu, fusées de feu d’artifice, coups de poing.|花[はな]火[び] (fusées), パンチ (coups de poing), 銃[じゅう] (coups de feu)
+ten|X|Pour les points (notes, scores) et, dans les magasins, pour les articles.|テスト (points à un examen), サッカー (buts marqués), 作[さく]品[ひん] (œuvres exposées), 商[しょう]品[ひん] (articles)
+i|X|Pour le classement : la 1re place, la 2e place…|試[し]合[あい] (place dans une compétition), ランキング (rang), 人[にん]気[き] (rang de popularité)
+toub|X|Pour les grands bâtiments et immeubles (surtout dans un ensemble).|ビル (immeubles), 病[びょう]院[いん] (bâtiments d’hôpital), 校[こう]舎[しゃ] (bâtiments d’école), 寮[りょう] (bâtiments de résidence)
+peji|X|Pour les pages.|本[ほん] (pages d’un livre), 教[きょう]科[か]書[しょ] (pages du manuel), 宿[しゅく]題[だい] (pages de devoirs)
+bin|X|Pour les vols et les départs programmés (avion, bateau, bus).|飛[ひ]行[こう]機[き] (vols), 船[ふね] (traversées), 夜[や]行[こう]バス (bus de nuit)
+byou|X|Pour les secondes.|時[じ]間[かん] (secondes), 記[き]録[ろく] (record en secondes)
+choume|X|Pour les quartiers numérotés dans une adresse japonaise.|住[じゅう]所[しょ] (adresses), 町[まち] (quartiers)
+kan|X|Pour les canettes et les boîtes de conserve.|ジュース (canettes de jus), ビール (canettes de bière), 缶[かん]詰[づめ] (boîtes de conserve)
+gou|X|Une mesure de volume traditionnelle (180 ml) pour le riz cru et le saké.|お米[こめ] (mesures de riz), お酒[さけ] (mesures de saké)
+kin|X|Pour les pains de mie entiers vendus au Japon.|食[しょく]パン (pains de mie)
+`;
+CTR_INFO.trim().split('\n').forEach(l=>{const [id,les,use,list]=l.split('|');const c=CTR.find(x=>x.id===id);if(c){c.les=les==='X'?0:+les;c.use=use;c.list=list.split(/,\s*(?![^()]*\))/).map(x=>x.trim())}});
+const CT_LES={1:'Leçon 1',3:'Leçon 3',4:'Leçon 4',5:'Leçon 5',11:'Leçon 11'};
 const CT={tab:'learn',lv:'all',mode:'read',q:null};
-const NUMK=['','いち','に','さん','よん','ご','ろく','なな','はち','きゅう'];
+const NUMK=['','いち','に','さん','よん','ご','ろく','なな','はち','きゅう','じゅう'];
 function numKana(n){if(!n)return 'ぜろ';const p=[];
   const u=x=>{const o=[],t=Math.floor(x/1000),h=Math.floor(x/100)%10,d=Math.floor(x/10)%10,e=x%10;
     if(t)o.push(t===1?'せん':t===3?'さんぜん':t===8?'はっせん':NUMK[t]+'せん');
@@ -5862,7 +5942,7 @@ function ctExplain(q){
 /* ---- rendu ---- */
 function renderCompteurs(){const b=$('#ct-body');if(!b)return;
   $$('#ct-tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===CT.tab));
-  if(CT.tab==='learn')b.innerHTML=ctLearnHTML();
+  if(CT.tab==='learn'){b.innerHTML=ctLearnHTML();ctItemsBind()}
   else if(CT.tab==='list'){b.innerHTML=ctListHTML();ctListBind()}
   else{if(CT.q)ctAsk();else{b.innerHTML=ctSetupHTML();ctSetupBind()}}
   b.querySelectorAll('[data-say]').forEach(x=>x.onclick=e=>{e.preventDefault();say(x.dataset.say)})}
@@ -5870,8 +5950,9 @@ function ctTable(c){const irr=(i)=>c.r[i][0]!==ctNaive(c,i+1);
   return `<table class="ct-tab"><tbody>${c.r.slice(0,10).map((v,i)=>`<tr class="${irr(i)?'irr':''}"><th>${i+1}</th><td class="jp">${v.map(esc).join('<small> ou </small>')}</td><td><button class="ct-say" data-say="${esc(v[0])}" aria-label="Écouter">🔊</button></td></tr>`).join('')}
    <tr class="ask"><th>?</th><td class="jp">${c.r[10].map(esc).join('<small> ou </small>')}</td><td><button class="ct-say" data-say="${esc(c.r[10][0])}" aria-label="Écouter">🔊</button></td></tr></tbody></table>`}
 function ctLearnHTML(){const H=n=>CTR.find(c=>c.id===n);
+  const lessons=`<div class="ct-card ct-hl"><div class="ct-h"><span class="jp">課</span><b>Les compteurs de tes leçons</b></div><p>Voici, leçon par leçon, les compteurs du Minna no Nihongo. Touche-en un pour savoir <b>quand l’utiliser</b>, <b>ce qu’on compte avec</b> et comment le lire. Les règles générales sont expliquées plus bas.</p>${ctLessonsHTML()}</div>`;
   const row=(id,ns)=>{const c=H(id);return `<tr><th class="jp">${ctR(c.k)}</th>${ns.map(n=>`<td class="jp ${c.r[n-1][0]!==ctNaive(c,n)?'irr':''}">${esc(c.r[n-1][0])}</td>`).join('')}</tr>`};
-  return `
+  return lessons+`
   <div class="ct-card"><div class="ct-h"><span class="jp">一</span><b>Deux façons de compter</b></div>
    <p>Le japonais a <b>deux séries de nombres</b>. Les nombres <b>sino-japonais</b> (いち, に, さん…) servent presque partout, avec un <b>compteur</b> collé derrière. Les nombres <b>japonais anciens</b> (ひとつ, ふたつ…) ne servent que jusqu’à 10, pour les objets en général, et survivent dans quelques mots (ひとり, ふたり, ふつか…).</p>
    <div class="ct-nums">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<div><b>${n}</b><span class="jp">${['いち','に','さん','よん / し','ご','ろく','なな / しち','はち','きゅう / く','じゅう'][n-1]}</span><span class="jp nat">${CTR[0].r[n-1][0]}</span></div>`).join('')}</div>
@@ -5905,15 +5986,23 @@ function ctLearnHTML(){const H=n=>CTR.find(c=>c.id===n);
     <li>L’heure : 4時 よじ, 7時 しちじ, 9時 くじ. Les mois : 4月 しがつ, 7月 しちがつ, 9月 くがつ.</li>
     <li>Le prix : 4円 よえん.</li></ul></div>
   <div class="ct-card ct-tip"><p><b>Comment choisir le compteur ?</b> Regarde la <b>forme</b> de l’objet : long → ${ctR('本')}, plat → ${ctR('枚')}, relié → ${ctR('冊')}, machine → ${ctR('台')}, petit animal → ${ctR('匹')}, gros animal → ${ctR('頭')}, oiseau → ${ctR('羽')}, petit objet → ${ctR('個')}. Dans le doute, つ (ou ${ctR('個')}) marche pour presque tous les objets.</p></div>`}
-function ctListHTML(){
-  const grp=(lv,t)=>{const L=CTR.filter(c=>c.lv===lv);return `<h2 class="ct-gh">${t} <small>(${L.length})</small></h2><div class="ct-list">${L.map(c=>`<details class="ct-item" data-q="${esc((c.k+' '+c.b+' '+c.fr+' '+c.ex.map(x=>plain(x.w)+' '+kanaOf(x.w)+' '+x.fr).join(' ')).toLowerCase())}">
-    <summary><span class="ct-kk jp">${esc(ctShow(c))}</span><span class="ct-sm"><b class="jp">${esc(c.b)}</b><small>${esc(c.fr)}</small></span><span class="ct-emos">${c.ex.slice(0,3).map(x=>x.e).join('')}</span></summary>
-    <div class="ct-in">${ctTable(c)}<div><div class="ct-exs">${c.ex.map(x=>`<span>${x.e} <span class="jp">${ruby(x.w)}</span> <small>${esc(x.fr)}</small></span>`).join('')}</div><p class="ct-note">${ruby(esc(c.note))}</p></div></div></details>`).join('')}</div>`};
+function ctChip(x){const m=x.match(/^(.*?)\s*\((.*)\)$/);return m?`<span><b class="jp">${ruby(m[1])}</b> <small>${ruby(esc(m[2]))}</small></span>`:`<span class="jp">${ruby(x)}</span>`}
+function ctItemHTML(c,open){return `<details class="ct-item${c.les?' les':''}"${open?' open':''} data-q="${esc((c.k+' '+c.b+' '+c.fr+' '+(c.list||[]).map(x=>plain(x)+' '+kanaOf(x)).join(' ')+' '+c.ex.map(x=>plain(x.w)+' '+kanaOf(x.w)+' '+x.fr).join(' ')).toLowerCase())}">
+    <summary><span class="ct-kk jp"><ruby>${esc(ctShow(c))}<rt>${c.k==='ページ'||c.k==='つ'?'':esc(c.b)}</rt></ruby></span><span class="ct-sm"><b>${esc(c.fr.charAt(0).toUpperCase()+c.fr.slice(1))}</b>${c.les?`<small class="ct-les">${CT_LES[c.les]}</small>`:''}</span><span class="ct-emos">${c.ex.slice(0,3).map(x=>x.e).join('')}</span></summary>
+    <div class="ct-in">
+     <div class="ct-use"><div class="ct-lab">Quand l’utiliser ?</div><p>${ruby(esc(c.use||c.fr))}</p></div>
+     <div class="ct-use"><div class="ct-lab">On compte avec ${esc(ctShow(c))} :</div><div class="ct-chips">${(c.list||[]).map(ctChip).join('')}</div></div>
+     <div class="ct-lab">Les lectures</div>${ctTable(c)}
+     <p class="ct-note">💡 ${ruby(esc(c.note))}</p></div></details>`}
+function ctLessonsHTML(){return Object.keys(CT_LES).map(l=>`<div class="ct-lgrp"><h3 class="ct-lh"><span>${CT_LES[l]}</span></h3><div class="ct-list">${CTR.filter(c=>c.les==+l).map(c=>ctItemHTML(c)).join('')}</div></div>`).join('')}
+function ctListHTML(){const X=CTR.filter(c=>!c.les);
   return `<div class="row"><input class="search" id="ct-q" placeholder="Chercher : chat, livre, 本, tatami…" autocomplete="off"></div>
-   <p class="hint" style="margin:0">Touche un compteur pour voir les lectures de 1 à 10. Les lignes en couleur sont celles où le son change.</p>
-   ${grp('L','Dans les leçons')}${grp('X','Pour aller plus loin')}`}
-function ctListBind(){const i=$('#ct-q');i.oninput=()=>{const q=i.value.trim().toLowerCase();$$('.ct-item').forEach(d=>{d.hidden=q&&!d.dataset.q.includes(q)});$$('.ct-gh').forEach(h=>{const l=h.nextElementSibling;h.hidden=!l.querySelector('.ct-item:not([hidden])')})};
-  $$('.ct-item').forEach(d=>d.addEventListener('toggle',()=>d.querySelectorAll('[data-say]').forEach(x=>x.onclick=e=>{e.preventDefault();say(x.dataset.say)})))}
+   <p class="hint" style="margin:0">Touche un compteur : quand l’utiliser, ce qu’on compte avec, et ses lectures de 1 à 10 (en couleur : là où le son change).</p>
+   <section class="ct-sec"><h2 class="ct-gh">Les compteurs de tes leçons <small>(${CTR.length-X.length})</small></h2>${ctLessonsHTML()}</section>
+   <section class="ct-sec"><h2 class="ct-gh">Pour aller plus loin <small>(${X.length})</small></h2><div class="ct-lgrp"><div class="ct-list">${X.map(c=>ctItemHTML(c)).join('')}</div></div></section>`}
+function ctItemsBind(){$$('.ct-item').forEach(d=>d.addEventListener('toggle',()=>d.querySelectorAll('[data-say]').forEach(x=>x.onclick=e=>{e.preventDefault();say(x.dataset.say)})))}
+function ctListBind(){const i=$('#ct-q');i.oninput=()=>{const q=i.value.trim().toLowerCase();$$('.ct-item').forEach(d=>{d.hidden=!!q&&!d.dataset.q.includes(q);if(q&&!d.hidden&&q.length>1)d.open=true});
+    $$('.ct-lgrp').forEach(g=>g.hidden=!g.querySelector('.ct-item:not([hidden])'));$$('.ct-sec').forEach(g=>g.hidden=!g.querySelector('.ct-item:not([hidden])'))};ctItemsBind()}
 function ctSetupHTML(){const B=store.get('ctrbest',{});const M=[['read','数','Combien ?','Des objets s’affichent : choisis la bonne lecture.'],['which','類','Quel compteur ?','Un objet : trouve le compteur qui va avec.'],['write','書','Écris-le','Même chose, mais tu écris la lecture (kana ou rōmaji).'],['num','万','Grands nombres','Lis des nombres jusqu’à 99 999.']];
   return `<div class="ct-card"><div class="eyebrow">Quels compteurs ?</div>
     <div class="seg" id="ct-lv">${[['L','Leçons'],['X','Plus loin'],['all','Tout']].map(([v,t])=>`<button data-v="${v}" aria-pressed="${CT.lv===v}">${t}</button>`).join('')}</div>
