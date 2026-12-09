@@ -639,6 +639,16 @@ body.nm #upd{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
 .ct-big{font-family:var(--f-kanji);font-weight:800;font-size:44px;text-align:center;color:var(--ai);letter-spacing:.02em}
 .ct-big small{font-size:20px;color:var(--muted)}
 .ct-end{align-items:center;text-align:center}
+.ct-pickd summary{cursor:pointer;font-weight:700;color:var(--ai);font-size:14px}
+.ct-pickd[open]{display:flex;flex-direction:column;gap:8px}
+.ct-quick{gap:6px;flex-wrap:wrap;margin:6px 0 2px}
+.ct-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.ct-pick button{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;color:inherit}
+.ct-pick button b{font-family:var(--f-kanji);font-size:18px}
+.ct-pick button small{font-size:10.5px;color:var(--muted)}
+.ct-pick button[aria-pressed="true"]{background:var(--shu);border-color:var(--shu);color:#fff}
+.ct-pick button[aria-pressed="true"] small{color:#fff}
+.ct-mode:disabled{opacity:.45}
 .ct-hl{border:1.5px solid var(--shu);background:linear-gradient(180deg,var(--shu-soft),var(--card) 140px)}
 .ct-lgrp{display:flex;flex-direction:column;gap:8px}
 .ct-lh{margin:6px 0 0;font-size:14px;display:flex;align-items:center;gap:8px}
@@ -669,7 +679,7 @@ body.nm #upd{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
     <a href="#lecture" data-tab="lecture">Lecture</a>
     <a href="#jeux" data-tab="jeux">Jeux</a>
     <a href="#cahier" data-tab="cahier">Cahier</a>
-    <a href="#compteurs" data-tab="compteurs" hidden>Compteurs</a>
+    <a href="#compteurs" data-tab="compteurs">Compteurs</a>
     <a href="#controle" data-tab="controle">Contrôle</a>
     <a href="#classement" data-tab="classement">Classement</a>
     <a href="#bientot" data-tab="bientot">Bientôt</a>
@@ -2356,7 +2366,7 @@ applyToggles();
 /* ---------- navigation ---------- */
 const VIEWS=['accueil','compteurs','quiz','vocab','kanji','lecture','jeux','cahier','controle','classement','bientot'];
 function route(){
-  let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):(HOME.ok?'accueil':'quiz');if((v==='accueil'||v==='compteurs')&&!HOME.ok)v='quiz';
+  let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):(HOME.ok?'accueil':'quiz');if(v==='accueil'&&!HOME.ok)v='quiz';
   VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
   $$('.tabs a').forEach(a=>{if(a.dataset.tab===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(v==='vocab')renderVocab();
@@ -5900,7 +5910,7 @@ function numKana(n){if(!n)return 'ぜろ';const p=[];
     if(d)o.push(d===1?'じゅう':NUMK[d]+'じゅう');if(e)o.push(NUMK[e]);return o.join('')};
   const m=Math.floor(n/10000),r=n%10000;if(m)p.push(u(m)+'まん');if(r)p.push(u(r));return p.join('')}
 const ctNum=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
-const ctSet=()=>CTR.filter(c=>CT.lv==='all'||c.lv===CT.lv);
+const ctSet=()=>{if(CT.lv==='sel'){const S=store.get('ctrsel',[]);return CTR.filter(c=>S.includes(c.id))}return CTR.filter(c=>CT.lv==='all'||c.lv===CT.lv)};
 const ctShow=c=>c.k==='ページ'?'ページ':c.k;
 const ctR=k=>{const c=CTR.find(x=>x.k===k);return c&&c.k!=='ページ'&&c.k!=='つ'?`<ruby>${esc(c.k)}<rt>${esc(c.b)}</rt></ruby>`:esc(k)};
 const ctRd=(c,i)=>c.r[i][0];
@@ -5921,9 +5931,9 @@ function ctNumWrong(n){const c=numKana(n),W=new Set();
 function ctMake(mode){const S=ctSet();
   if(mode==='num'){const big=Math.random()<.5;const n=big?(1+Math.floor(Math.random()*99))*100+(Math.random()<.5?0:Math.floor(Math.random()*100)):Math.floor(Math.random()*99999)+1;
     return {mode,n,ans:[numKana(n)],opts:shuffle([numKana(n),...ctNumWrong(n).slice(0,3)]),key:'ctr:num'}}
-  if(mode==='which'){const P=[];S.forEach(c=>c.ex.forEach(ex=>{if(!plain(ex.w).includes(c.k)&&!(c.k==='ページ'))P.push([c,ex])}));const [c,ex]=pick(P);const sim={回:'度',度:'回',人:'名',名:'人',頭:'棟',棟:'頭',軒:'件',件:'軒'};
+  if(mode==='which'){const P=[];S.forEach(c=>c.ex.forEach(ex=>{if(!plain(ex.w).includes(c.k)&&!(c.k==='ページ'))P.push([c,ex])}));if(!P.length)return ctMake('read');const [c,ex]=pick(P);const sim={回:'度',度:'回',人:'名',名:'人',頭:'棟',棟:'頭',軒:'件',件:'軒'};
     const no=new Set(['つ','個',c.k,sim[c.k]]);CTR.forEach(o=>{if(o.ex.some(x=>x.w===ex.w))no.add(o.k)});
-    const ds=shuffle(CTR.filter(o=>!no.has(o.k)&&(o.lv===c.lv||CT.lv==='all'))).slice(0,3);
+    const ds=shuffle(CTR.filter(o=>!no.has(o.k)&&(o.lv===c.lv||CT.lv==='all'||CT.lv==='sel'))).slice(0,3);
     return {mode,c,ex,ans:[c.k],opts:shuffle([c.k,...ds.map(o=>o.k)]),key:'ctr:'+c.id+':w'}}
   const c=pick(S),ex=pick(c.ex);
   const ask=Math.random()<.12,n=ask?0:1+Math.floor(Math.random()*10),ans=ask?c.r[10]:c.r[n-1];
@@ -6005,10 +6015,18 @@ function ctListBind(){const i=$('#ct-q');i.oninput=()=>{const q=i.value.trim().t
     $$('.ct-lgrp').forEach(g=>g.hidden=!g.querySelector('.ct-item:not([hidden])'));$$('.ct-sec').forEach(g=>g.hidden=!g.querySelector('.ct-item:not([hidden])'))};ctItemsBind()}
 function ctSetupHTML(){const B=store.get('ctrbest',{});const M=[['read','数','Combien ?','Des objets s’affichent : choisis la bonne lecture.'],['which','類','Quel compteur ?','Un objet : trouve le compteur qui va avec.'],['write','書','Écris-le','Même chose, mais tu écris la lecture (kana ou rōmaji).'],['num','万','Grands nombres','Lis des nombres jusqu’à 99 999.']];
   return `<div class="ct-card"><div class="eyebrow">Quels compteurs ?</div>
-    <div class="seg" id="ct-lv">${[['L','Leçons'],['X','Plus loin'],['all','Tout']].map(([v,t])=>`<button data-v="${v}" aria-pressed="${CT.lv===v}">${t}</button>`).join('')}</div>
-    <p class="hint" style="margin:0">${ctSet().length} compteurs. « Grands nombres » ne dépend pas de ce choix.</p></div>
+    <div class="seg" id="ct-lv">${[['L','Leçons'],['X','Plus loin'],['all','Tout'],['sel','Mon choix']].map(([v,t])=>`<button data-v="${v}" aria-pressed="${CT.lv===v}">${t}</button>`).join('')}</div>
+    <details class="ct-pickd"${CT.lv==='sel'?' open':''}><summary>Choisir mes compteurs${CT.lv==='sel'?'':' (touche pour en sélectionner)'}</summary>
+     <div class="row ct-quick">${Object.keys(CT_LES).map(l=>`<button class="tg" data-ql="${l}">${CT_LES[l]}</button>`).join('')}<button class="tg" data-ql="all">Tout cocher</button><button class="tg" data-ql="none">Tout décocher</button></div>
+     ${[['Dans les leçons',CTR.filter(c=>c.les)],['Pour aller plus loin',CTR.filter(c=>!c.les)]].map(([t,L])=>`<div class="ct-lab">${t}</div><div class="ct-pick">${L.map(c=>`<button data-id="${c.id}" aria-pressed="${store.get('ctrsel',[]).includes(c.id)&&CT.lv==='sel'}"><b class="jp">${esc(ctShow(c))}</b><small class="jp">${esc(c.b)}</small></button>`).join('')}</div>`).join('')}
+    </details>
+    <p class="hint" style="margin:0">${ctSet().length} compteur${ctSet().length>1?'s':''} ${CT.lv==='sel'?'sélectionné'+(ctSet().length>1?'s':''):''}. « Grands nombres » ne dépend pas de ce choix.</p></div>
    <div class="ct-modes">${M.map(([m,k,t,d])=>`<button class="ct-mode" data-m="${m}"><span class="jp">${k}</span><b>${t}</b><small>${d}</small>${B[m+':'+(m==='num'?'all':CT.lv)]!=null?`<em>Record : ${B[m+':'+(m==='num'?'all':CT.lv)]}/10</em>`:''}</button>`).join('')}</div>`}
 function ctSetupBind(){$$('#ct-lv button').forEach(x=>x.onclick=()=>{CT.lv=x.dataset.v;renderCompteurs()});
+  const keep=()=>{const d=$('.ct-pickd');const o=d&&d.open;const y=scrollY;renderCompteurs();const d2=$('.ct-pickd');if(d2&&o)d2.open=true;scrollTo(0,y)};
+  $$('.ct-pick button').forEach(x=>x.onclick=()=>{let S=CT.lv==='sel'?store.get('ctrsel',[]):[];S=S.includes(x.dataset.id)?S.filter(i=>i!==x.dataset.id):S.concat(x.dataset.id);store.set('ctrsel',S);CT.lv='sel';keep()});
+  $$('.ct-quick button').forEach(x=>x.onclick=()=>{const q=x.dataset.ql;let S=q==='all'?CTR.map(c=>c.id):q==='none'?[]:CTR.filter(c=>c.les==+q).map(c=>c.id);store.set('ctrsel',S);CT.lv='sel';keep()});
+  $$('.ct-mode').forEach(x=>{if(x.dataset.m!=='num'&&!ctSet().length)x.disabled=true});
   $$('.ct-mode').forEach(x=>x.onclick=()=>{CT.mode=x.dataset.m;CT.q={list:Array.from({length:10},()=>ctMake(CT.mode==='write'?'read':CT.mode)),i:0,ok:0};ctAsk()})}
 function ctAsk(){const S=CT.q,b=$('#ct-body'),q=S.list[S.i];
   if(S.i>=S.list.length){const k=CT.mode+':'+(CT.mode==='num'?'all':CT.lv),B=store.get('ctrbest',{});if(!(B[k]>=S.ok)){B[k]=S.ok;store.set('ctrbest',B)}
@@ -6038,7 +6056,7 @@ async function appSetting(key){if(!Supa)return false;
 /* ---------- MENU stylé (réservé aux admins tant que app_settings.menu_ouvert = false) ---------- */
 const MENU={ok:store.get('menuok',false),open:null};
 const NAVT=[['accueil','家','Accueil','Ta page du jour'],['quiz','問','Quiz','Questions sur les leçons choisies'],['vocab','語','Vocabulaire','Mots, fiches de grammaire'],['kanji','漢','Kanji','Répétition espacée, tracé'],['lecture','読','Lecture','Petits textes traduits'],['jeux','遊','Jeux','Paires, mémoire, vitesse'],['cahier','練','Cahier','Exercices comme le cahier'],['compteurs','数','Compteurs','Compter les objets, exercices'],['controle','試','Contrôle','Contrôles blancs sur 100'],['classement','順','Classement','Les scores en direct'],['bientot','新','Bientôt','Situations 3D, modes bêta']];
-function navList(){return NAVT.filter(([v])=>(!['accueil','compteurs'].includes(v)||HOME.ok)&&(v!=='classement'||Supa))}
+function navList(){return NAVT.filter(([v])=>(v!=='accueil'||HOME.ok)&&(v!=='classement'||Supa))}
 function menuBuild(){
   document.body.classList.toggle('nm',MENU.ok);
   let d=$('#dock');if(!MENU.ok){if(d)d.remove();const sh=$('#dock-sheet');if(sh)sh.remove();return}
@@ -6063,8 +6081,8 @@ function menuSync(){const d=$('#dock');if(!d)return;const v=location.hash.slice(
 async function homeCheck(){const [ad,op,mo]=await Promise.all([btIsAdmin(),appSetting('accueil_ouvert'),appSetting('menu_ouvert')]);HOME.admin=ad;HOME.open=op;MENU.open=mo;
   const mk=ad||mo===true;if(mk!==MENU.ok){MENU.ok=mk;store.set('menuok',mk)}
   const ok=ad||op===true,chg=ok!==HOME.ok;if(chg){HOME.ok=ok;store.set('homeok',ok)}JPTZ=ok;homeNav();menuBuild();
-  const h=location.hash,gated=['#accueil','#compteurs'].includes(h);if(!ok&&gated)location.hash='#quiz';else if(gated||chg||!VIEWS.includes(h.slice(1)))route()}
-function homeNav(){['accueil','compteurs'].forEach(t=>{const a=$('.tabs a[data-tab="'+t+'"]');if(a)a.hidden=!HOME.ok})}
+  const h=location.hash,gated=h==='#accueil';if(!ok&&gated)location.hash='#quiz';else if(gated||chg||!VIEWS.includes(h.slice(1)))route()}
+function homeNav(){['accueil'].forEach(t=>{const a=$('.tabs a[data-tab="'+t+'"]');if(a)a.hidden=!HOME.ok})}
 /* jours d'activité (pour la série) */
 function devId(){let d=store.get('dev','');if(!d){d=Math.random().toString(36).slice(2,10);store.set('dev',d)}return d}
 function markDay(ok){const d=jDay(),A=store.get('actdays',[]);if(!A.includes(d)){A.push(d);A.sort();store.set('actdays',A.slice(-400))}
