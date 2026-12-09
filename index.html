@@ -724,6 +724,11 @@ body.nm #upd{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
 .fo-endbox{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:14px;border-radius:14px;background:var(--matcha-soft);border:1.5px solid var(--matcha);margin-bottom:12px}
 .fo-endbox span{font-size:14px;color:var(--muted)}
 @media (max-width:420px){.fo-days b{font-size:10.5px}.fo-hero{padding:16px}.fo-ring{width:80px;height:80px}}
+.why-box{margin-top:12px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--gold,#c9a227) 12%,transparent);border-left:4px solid var(--gold,#c9a227)}
+.why-h{font-weight:700;margin-bottom:6px}
+.why-t{margin:4px 0;line-height:1.7}
+.why-no{opacity:.85;font-size:.95em}
+.why-d{margin-top:10px}.why-d summary{cursor:pointer;font-weight:600;opacity:.85}
 </style>
 </head>
 <body>
@@ -2297,6 +2302,185 @@ const VOCAB=[];
 Object.keys(VOCAB_RAW).forEach(l=>VOCAB_RAW[l].trim().split('\n').forEach((ln,i)=>{const [kana,kanji,fr]=ln.split('|');VOCAB.push({id:'v'+l+'-'+i,l:+l,kana,kanji:kanji||'',fr})}));
 const parseItems=(raw,p)=>raw.trim().split('\n').map((ln,i)=>{const [l,s,a,d,fr,alt]=ln.split('|');return{id:p+i,l:+l,s,a,d:d.split(','),fr,alt:alt?alt.split(','):[]}});
 const PART=parseItems(PARTICLES_RAW,'p'), GRAM=parseItems(GRAMMAR_RAW,'g');
+/* phrases supplémentaires (leçons 1-14), avec explication « pourquoi » — version admin */
+const PARTICLES2_RAW=`1|わたし＿フランス人[じん]です。|は|が,を,に|Je suis français(e).||は présente le thème : « moi, je suis… ». Pour se présenter, on dit toujours « わたしは … です » : は annonce de qui on parle, です termine la phrase.
+1|カリナさんは学生[がくせい]です。わたし＿学生[がくせい]です。|も|を,で,へ|Karina est étudiante. Moi aussi, je suis étudiant(e).||も veut dire « aussi » : on redit la même chose (être étudiant) pour une deuxième personne. も prend la place de は (on ne dit jamais はも).
+1|山田[やまだ]さんはIMC＿社員[しゃいん]です。|の|を,で,が|M. Yamada est employé chez IMC.||の relie deux noms : « employé DE IMC ». Le nom qui précise (IMC) vient avant の, le nom principal (社員[しゃいん]) après.
+1|あの人[ひと]はだれです＿。|か|の,を,が|Qui est cette personne ?||か à la fin transforme la phrase en question. Il se place après です. En japonais, か remplace le point d’interrogation.
+1|わたしはさくら大学[だいがく]＿学生[がくせい]です。|の|が,を,に|Je suis étudiant(e) à l’université Sakura.||の : « étudiant DE l’université Sakura ». L’appartenance (école, entreprise) s’exprime avec の : d’abord l’université, puis 学生[がくせい].
+1|マリアさんはブラジル人[じん]です＿。…はい、そうです。|か|の,ね,を|Maria est-elle brésilienne ? — Oui.||La réponse « はい、そうです » montre que c’est une question : か tout à la fin, après です. ね demanderait juste une confirmation.
+1|ワンさん＿医者[いしゃ]です。|は|を,に,で|M. Wang est médecin.||は marque le thème : on parle de M. Wang, puis on dit ce qu’il est. を a besoin d’un verbe d’action, に et で indiquent un lieu ou un moment.
+1|わたしは二十歳[はたち]です。カールさん＿二十歳[はたち]です。|も|を,に,で|J’ai 20 ans. Karl aussi a 20 ans.||も = « aussi » : même information (20 ans) pour une deuxième personne. も remplace は.
+1|この方[かた]はパワー電気[でんき]＿シュミットさんです。|の|を,が,に|Voici M. Schmidt, de Power Electric.||の relie l’entreprise et la personne : « M. Schmidt DE Power Electric ». C’est la façon normale de présenter quelqu’un avec sa société.
+2|これは日本語[にほんご]＿本[ほん]です。|の|を,が,で|C’est un livre de japonais.||の relie le contenu (le japonais) et l’objet (le livre) : 日本語[にほんご]の本[ほん] = un livre de/sur le japonais.
+2|それはだれ＿かさですか。…わたしのです。|の|が,を,は|À qui est ce parapluie ? — C’est le mien.||だれの = « de qui » : on demande le propriétaire. の relie だれ et かさ, comme pour n’importe quel nom.
+2|このかぎはあなたのです＿。…いいえ、わたしのじゃありません。|か|の,ね,よ|Cette clé est à toi ? — Non, ce n’est pas la mienne.||か marque la question (la réponse commence par いいえ). ね demanderait une confirmation, よ apprendrait quelque chose à l’autre.
+2|これはボールペンですか、シャープペンシルです＿。|か|の,ね,を|C’est un stylo à bille ou un porte-mine ?||Question à choix : « A ですか、B ですか ». On met か après CHAQUE possibilité : il n’y a pas de mot pour « ou », les deux か suffisent.
+2|あれ＿わたしの車[くるま]です。|は|を,に,の|Là-bas, c’est ma voiture.||は marque le thème : on parle de あれ (la chose là-bas). あれの demanderait un nom juste après (あれの車[くるま] n’a pas de sens ici).
+2|それはコンピューター＿雑誌[ざっし]です。|の|を,が,に|C’est un magazine d’informatique.||の indique le sujet du magazine : « magazine D’informatique ». Ce qui précise vient avant の.
+2|この手帳[てちょう]＿わたしのです。|は|を,に,で|Cet agenda est à moi.||は marque le thème : « cet agenda, il est à moi ». わたしの tout seul veut dire « le mien » (le nom 手帳[てちょう] est sous-entendu).
+2|それはわたしのかさです。これ＿わたしのです。|も|を,で,に|Ça, c’est mon parapluie. Celui-ci aussi est à moi.||も = « aussi » : une deuxième chose qui m’appartient. も prend la place de は.
+3|それはどこ＿コーヒーですか。…ブラジルのコーヒーです。|の|を,に,で|D’où vient ce café ? — C’est du café du Brésil.||どこの = « de quel endroit, de quel pays ». La réponse reprend le même schéma : ブラジルの (origine) + コーヒー.
+3|トイレ＿あそこです。|は|を,で,に|Les toilettes sont là-bas.||は : on parle des toilettes (le thème) et on dit où elles sont. Avec « lieu です », pas besoin de に ni de で.
+3|ここ＿食堂[しょくどう]です。|は|を,に,が|Ici, c’est la cafétéria.||は marque le thème « ici ». « ここは N です » sert à présenter l’endroit où l’on est.
+3|このワインはどこ＿ワインですか。…イタリアのです。|の|を,に,で|D’où vient ce vin ? — D’Italie.||どこの + nom = « de quel pays, de quelle marque ». の relie どこ et ワイン.
+3|この時計[とけい]はいくらです＿。|か|の,ね,を|Combien coûte cette montre ?||か marque la question, après です. いくら (combien) seul serait trop familier : on termine par ですか.
+3|ミラーさんの会社[かいしゃ]＿どちらですか。|は|を,が,で|Quelle est (où est) la société de M. Miller ?||は marque le thème : « la société de M. Miller, c’est laquelle ? ». を et で ont besoin d’un verbe d’action.
+3|エレベーターはあちらです。階段[かいだん]＿あちらです。|も|を,に,で|L’ascenseur est par là. L’escalier aussi est par là.||も = « aussi » : l’escalier est au même endroit que l’ascenseur. も remplace は.
+3|これはイタリア＿くつです。|の|を,が,で|Ce sont des chaussures italiennes.||の indique l’origine (le pays de fabrication) : « chaussures D’Italie ».
+3|会議室[かいぎしつ]はどこです＿。…五階[ごかい]です。|か|の,よ,を|Où est la salle de réunion ? — Au 5e (notre 4e étage).||か marque la question. よ sert à donner une information à l’autre, pas à demander.
+3|ネクタイ売[う]り場[ば]＿二階[にかい]です。|は|を,で,が|Le rayon cravates est au 2e (notre 1er étage).||は : le thème est le rayon cravates, et « lieu です » dit où il se trouve.
+4|わたしは毎朝[まいあさ]六時[ろくじ]＿起[お]きます。|に|で,を,へ|Je me lève à 6 h tous les matins.||に après une heure précise : le moment où l’action a lieu. 毎朝[まいあさ] (tous les matins) est un mot de temps relatif : lui ne prend jamais に.
+4|銀行[ぎんこう]は九時[くじ]＿三時[さんじ]までです。|から|に,で,と|La banque est ouverte de 9 h à 15 h.||から = « à partir de ». Il va avec まで (« jusqu’à ») : 九時[くじ]から三時[さんじ]まで = de 9 h à 15 h.
+4|昼休[ひるやす]みは十二時[じゅうにじ]から一時[いちじ]＿です。|まで|に,から,で|La pause de midi va de 12 h à 13 h.||まで marque la fin d’une période : « jusqu’à 13 h ». Avec から avant, on obtient « de… à… ».
+4|わたしは日曜日[にちようび]＿働[はたら]きません。|に|で,を,へ|Je ne travaille pas le dimanche.||Un jour de la semaine est un moment précis : on met に. (きょう, あした, 毎日[まいにち]… sont relatifs : pas de に.)
+4|図書館[としょかん]の休[やす]みは月曜日[げつようび]＿水曜日[すいようび]です。|と|を,に,で|La bibliothèque est fermée le lundi et le mercredi.||と relie deux noms : « lundi ET mercredi ». と donne une liste complète.
+4|毎晩[まいばん]十一時[じゅういちじ]に寝[ね]ます。きのう＿十二時[じゅうにじ]に寝[ね]ました。|は|に,を,で|Je me couche à 23 h tous les soirs. Hier, je me suis couché(e) à minuit.||きのう est un mot de temps relatif : jamais de に. は le met en thème pour l’opposer à « tous les soirs ».
+4|毎日[まいにち]十時[じゅうじ]まで勉強[べんきょう]します。…大変[たいへん]です＿。|ね|か,よ,を|J’étudie jusqu’à 22 h tous les jours. — C’est dur, hein !||ね : on partage un sentiment avec l’autre (« hein, n’est-ce pas »). か poserait une question, よ apprendrait quelque chose à l’autre.
+4|試験[しけん]は何時[なんじ]＿ですか。…九時[くじ]からです。|から|に,で,を|À partir de quelle heure est l’examen ? — À partir de 9 h.||La réponse « 九時[くじ]からです » montre qu’on demande le début : から. から et まで peuvent se placer juste devant です.
+4|けさ七時[しちじ]＿起[お]きました。|に|で,を,と|Ce matin, je me suis levé(e) à 7 h.||に : heure précise de l’action. けさ (ce matin) est relatif et n’en prend pas, mais 七時[しちじ] oui.
+5|来週[らいしゅう]京都[きょうと]＿行[い]きます。|へ|を,で,が|La semaine prochaine, je vais à Kyoto.|に|へ (lu « e ») marque la direction avec 行[い]く, 来[く]る, 帰[かえ]る. に est aussi correct. を marquerait un objet, で un moyen ou un lieu d’action.
+5|わたしは電車[でんしゃ]＿会社[かいしゃ]へ行[い]きます。|で|を,に,と|Je vais au bureau en train.||で indique le moyen : « en train ». Attention : « à pied » se dit 歩[ある]いて, sans で.
+5|友達[ともだち]＿デパートへ行[い]きました。|と|で,を,が|Je suis allé(e) au grand magasin avec un ami.||と = « avec » une personne (on fait l’action ensemble). で ne s’emploie jamais pour une personne.
+5|三月[さんがつ]十五日[じゅうごにち]＿日本[にほん]へ来[き]ました。|に|で,を,へ|Je suis venu(e) au Japon le 15 mars.||Une date précise est un moment : に. へ marque l’endroit où l’on va, pas le moment.
+5|うち＿帰[かえ]ります。|へ|を,で,が|Je rentre à la maison.|に|へ (ou に) : la direction du retour. 帰[かえ]る n’a pas d’objet, donc pas de を.
+5|だれ＿日本[にほん]へ来[き]ましたか。…家族[かぞく]と来[き]ました。|と|で,が,を|Avec qui es-tu venu(e) au Japon ? — Avec ma famille.||だれと = « avec qui ». La réponse 家族[かぞく]と confirme : と pour la personne qui accompagne. (だれが demanderait « qui est venu ? ».)
+5|バス＿駅[えき]まで行[い]きます。|で|を,に,と|Je vais jusqu’à la gare en bus.||で : moyen de transport. まで indique jusqu’où on va.
+5|去年[きょねん]の八月[はちがつ]＿北海道[ほっかいどう]へ行[い]きました。|に|で,を,へ|Je suis allé(e) à Hokkaidō en août l’an dernier.||八月[はちがつ] (un mois précis) prend に. 去年[きょねん] seul n’en prendrait pas, mais ici の relie 去年[きょねん] à 八月[はちがつ], et c’est 八月[はちがつ] qui porte に.
+5|タクシー＿うちへ帰[かえ]りました。|で|を,に,と|Je suis rentré(e) chez moi en taxi.||で : le moyen (le taxi). うちへ : la direction.
+6|毎朝[まいあさ]パン＿食[た]べます。|を|が,で,に|Je mange du pain tous les matins.||を marque l’objet direct du verbe : ce que je mange. Avec 食[た]べる, 飲[の]む, 見[み]る, 読[よ]む… l’objet prend を.
+6|駅[えき]＿友達[ともだち]に会[あ]いました。|で|に,を,へ|J’ai retrouvé un ami à la gare.||で : lieu où se passe une action (se rencontrer). Le に après 友達[ともだち] marque la personne qu’on rencontre, pas le lieu.
+6|図書館[としょかん]＿本[ほん]を読[よ]みます。|で|に,を,へ|Je lis des livres à la bibliothèque.||で marque le lieu d’une action (lire). に serait pour un lieu d’existence (あります, います) ou une destination.
+6|きのう何[なに]＿しましたか。…テニスをしました。|を|が,で,に|Qu’as-tu fait hier ? — J’ai joué au tennis.||何[なに]をしますか = « que fais-tu ? ». を marque l’objet de する : ce que l’on fait.
+6|いっしょに昼[ひる]ご飯[はん]＿食[た]べませんか。|を|が,で,に|Tu veux déjeuner avec moi ?||を : 昼[ひる]ご飯[はん] est l’objet de 食[た]べる. 〜ませんか = invitation polie.
+6|レストラン＿晩[ばん]ご飯[はん]を食[た]べました。|で|に,を,へ|J’ai dîné au restaurant.||で : lieu de l’action « manger ». Le lieu où l’on FAIT quelque chose prend で.
+6|日曜日[にちようび]、京都[きょうと]で写真[しゃしん]＿撮[と]りました。|を|が,に,で|Dimanche, j’ai pris des photos à Kyoto.||を : 写真[しゃしん] est l’objet de 撮[と]る (prendre une photo). で est déjà pris par le lieu (京都[きょうと]で).
+6|わたしはお酒[さけ]＿飲[の]みません。|を|が,で,に|Je ne bois pas d’alcool.|は|を : objet de 飲[の]む. À la forme négative, l’objet garde を (ou は pour insister : お酒[さけ]は飲[の]みません).
+6|あした友達[ともだち]＿映画[えいが]を見[み]ます。|と|で,を,が|Demain, je vais voir un film avec un ami.||と = « avec » (une personne). を est déjà pris par 映画[えいが] (ce qu’on regarde).
+7|はし＿ご飯[はん]を食[た]べます。|で|を,に,と|On mange le riz avec des baguettes.||で indique l’instrument, l’outil : « avec des baguettes ». と = « avec » une personne seulement.
+7|日本語[にほんご]＿レポートを書[か]きました。|で|を,に,と|J’ai écrit le rapport en japonais.||で : la langue utilisée est un moyen. 日本語[にほんご]で = en japonais.
+7|わたしは母[はは]＿花[はな]をあげました。|に|を,で,から|J’ai offert des fleurs à ma mère.||に marque la personne qui reçoit : « donner À ma mère ». を est déjà pris par 花[はな] (la chose donnée).
+7|わたしは友達[ともだち]＿本[ほん]を借[か]りました。|に|を,で,と|J’ai emprunté un livre à un ami.|から|Avec 借[か]りる (emprunter) et もらう (recevoir), la personne qui donne prend に (ou から) : « emprunter À un ami ».
+7|木村[きむら]さんは山田[やまだ]さん＿ネクタイをもらいました。|に|を,で,と|Mme Kimura a reçu une cravate de M. Yamada.|から|もらう : celui qui donne prend に ou から, « recevoir DE M. Yamada ». を est pour la chose reçue (ネクタイ).
+7|わたしはリーさん＿英語[えいご]を教[おし]えます。|に|を,で,から|J’enseigne l’anglais à Mme Lee.||教[おし]える : la personne à qui l’on enseigne prend に, la matière prend を.
+7|「ありがとう」は英語[えいご]＿何[なん]ですか。|で|に,を,の|Comment dit-on « arigatō » en anglais ?||« langue で 何[なん]ですか » = « comment dit-on en … ? ». で indique la langue utilisée.
+7|パソコン＿メールを送[おく]ります。|で|を,に,と|J’envoie un e-mail avec l’ordinateur.||で : l’outil utilisé. を marque ce qu’on envoie (la mail).
+7|もう晩[ばん]ご飯[はん]＿食[た]べましたか。…いいえ、まだです。|を|が,で,に|Tu as déjà dîné ? — Non, pas encore.||を : objet de 食[た]べる. もう = déjà ; la réponse négative est « いいえ、まだです ».
+7|はさみ＿紙[かみ]を切[き]ります。|で|を,に,と|Je coupe le papier avec des ciseaux.||で : l’outil. Le papier (ce qu’on coupe) prend を.
+8|富士山[ふじさん]＿高[たか]いです。|は|を,で,に|Le mont Fuji est haut.||は : on décrit le thème (le mont Fuji) avec un adjectif. を, で, に ne vont pas devant un adjectif seul.
+8|日本[にほん]の食[た]べ物[もの]はおいしいです＿、高[たか]いです。|が|と,も,を|La nourriture japonaise est bonne, mais chère.||が entre deux phrases = « mais ». と relie seulement des noms, jamais deux phrases.
+8|わたしの町[まち]＿にぎやかです。|は|を,に,で|Ma ville est animée.||は marque le thème décrit par l’adjectif にぎやか.
+8|東京[とうきょう]はどんな町[まち]です＿。|か|ね,の,を|Quel genre de ville est Tokyo ?||か : question. どんな + nom = « quel genre de ».
+8|仕事[しごと]はどうですか。…忙[いそが]しいです＿、おもしろいです。|が|と,を,も|Comment va le travail ? — C’est chargé, mais intéressant.||が relie deux phrases qui s’opposent : « chargé, MAIS intéressant ».
+8|日本[にほん]の生活[せいかつ]＿どうですか。|は|を,が,で|Comment est la vie au Japon ?||は : le thème de la question, « la vie au Japon, comment est-elle ? ». どう est un mot interrogatif, mais c’est 生活[せいかつ] qui porte は.
+9|わたしは日本料理[にほんりょうり]＿好[す]きです。|が|を,に,で|J’aime la cuisine japonaise.||Avec 好[す]き (aimer), la chose aimée prend が, pas を : 好[す]き est un adjectif, pas un verbe d’action.
+9|マリアさんはダンス＿上手[じょうず]です。|が|を,に,で|Maria danse bien.||上手[じょうず] (doué) est un adjectif : ce en quoi on est doué prend が.
+9|わたしは漢字[かんじ]＿少[すこ]しわかります。|が|を,に,で|Je comprends un peu les kanji.||わかる prend が pour ce qu’on comprend : 漢字[かんじ]がわかります. C’est le piège classique : jamais を avec わかる.
+9|きょうは用事[ようじ]＿ありますから、早[はや]く帰[かえ]ります。|が|を,に,で|J’ai un empêchement aujourd’hui, alors je rentre tôt.||あります au sens de « avoir » : la chose qu’on a prend が. から = parce que.
+9|時間[じかん]がありません＿、タクシーで行[い]きます。|から|が,で,と|Comme je n’ai pas le temps, j’y vais en taxi.||から après une phrase = « parce que » : la cause vient AVANT から, la conséquence après.
+9|わたしは犬[いぬ]＿嫌[きら]いです。|が|を,に,で|Je n’aime pas les chiens.||嫌[きら]い (détester) fonctionne comme 好[す]き : la chose prend が.
+9|カリナさんは絵[え]＿上手[じょうず]ですね。|が|を,に,で|Karina dessine bien, hein.||上手[じょうず] → が. ね : on partage une impression avec l’autre.
+9|わたしは車[くるま]＿ありません。|が|を,に,で|Je n’ai pas de voiture.|は|あります/ありません (posséder) : l’objet possédé prend が (ou は pour insister sur le contraste).
+9|どんなスポーツ＿好[す]きですか。|が|を,に,で|Quels sports aimes-tu ?||好[す]き → が, même dans une question.
+9|お金[かね]がありません＿、買[か]いません。|から|が,と,で|Je n’ai pas d’argent, donc je n’achète pas.||から = « parce que » : la raison (pas d’argent) vient avant から.
+10|机[つくえ]の上[うえ]＿本[ほん]があります。|に|で,を,へ|Il y a un livre sur le bureau.||に : l’endroit où se trouve quelque chose avec あります / います. で est pour le lieu d’une ACTION, pas d’une existence.
+10|公園[こうえん]に子[こ]ども＿います。|が|を,に,で|Il y a des enfants dans le parc.||が marque ce qui existe : « des enfants (il y en a) ». います pour les êtres vivants.
+10|ミラーさんは会議室[かいぎしつ]＿います。|に|で,を,へ|M. Miller est dans la salle de réunion.||« X は lieu に います » = X se trouve à tel endroit. に pour l’existence.
+10|箱[はこ]の中[なか]に何[なに]＿ありますか。|が|を,に,で|Qu’y a-t-il dans la boîte ?||Un mot interrogatif sujet d’あります prend が : 何[なに]がありますか. (は n’est jamais possible après un mot interrogatif.)
+10|冷蔵庫[れいぞうこ]に卵[たまご]＿牛乳[ぎゅうにゅう]があります。|と|を,で,へ|Il y a des œufs et du lait dans le frigo.|や|と relie deux noms : « œufs ET lait » (liste complète). や est aussi possible : « entre autres ».
+10|郵便局[ゆうびんきょく]は銀行[ぎんこう]＿隣[となり]です。|の|に,を,で|La poste est à côté de la banque.||の relie le repère et la position : « à côté DE la banque ». 隣[となり] est un nom : il faut の devant.
+10|木[き]の下[した]＿猫[ねこ]がいます。|に|で,を,へ|Il y a un chat sous l’arbre.||に : lieu d’existence avec います.
+10|あそこ＿男[おとこ]の人[ひと]がいますね。だれですか。|に|で,を,へ|Il y a un homme là-bas, hein. Qui est-ce ?||に : où se trouve la personne (います).
+10|駅[えき]の近[ちか]く＿コンビニがあります。|に|で,を,へ|Il y a une supérette près de la gare.||に : lieu d’existence. Ordre : le lieu d’abord, puis la chose + が + あります.
+11|りんご＿三[みっ]つ買[か]いました。|を|が,に,で|J’ai acheté trois pommes.||を : りんご est l’objet de 買[か]う. Le nombre (三[みっ]つ) se place après, juste devant le verbe, sans particule.
+11|わたしは一週間[いっしゅうかん]＿二回[にかい]テニスをします。|に|で,を,と|Je joue au tennis deux fois par semaine.||に après une période = « par » : 一週間[いっしゅうかん]に二回[にかい] = deux fois PAR semaine.
+11|教室[きょうしつ]に学生[がくせい]＿五人[ごにん]います。|が|を,に,で|Il y a cinq étudiants dans la classe.||が : ce qui existe (les étudiants). Le nombre de personnes suit directement, sans particule.
+11|切手[きって]を五枚[ごまい]とはがきを二枚[にまい]ください。全部[ぜんぶ]＿いくらですか。|で|に,を,と|Cinq timbres et deux cartes postales, s’il vous plaît. Ça fait combien en tout ?||で après un total : 全部[ぜんぶ]で = « en tout ».
+11|東京[とうきょう]から大阪[おおさか]まで新幹線[しんかんせん]＿三時間[さんじかん]かかります。|で|を,に,と|De Tokyo à Osaka, il faut 3 heures en shinkansen.||で : moyen de transport. かかります n’a pas d’objet : la durée se place juste avant, sans particule.
+11|兄弟[きょうだい]＿何人[なんにん]いますか。|は|を,に,で|Combien as-tu de frères et sœurs ?|が|は présente le sujet de la question (tes frères et sœurs) ; le nombre suit sans particule. が est aussi possible.
+11|ハンバーガーを二[ふた]つ＿ジュースを一[ひと]つください。|と|を,が,で|Deux hamburgers et un jus, s’il vous plaît.||と relie les deux commandes : « deux hamburgers ET un jus ».
+11|一年[いちねん]＿一回[いっかい]国[くに]へ帰[かえ]ります。|に|で,を,と|Je rentre dans mon pays une fois par an.||に après une période : « une fois PAR an ».
+12|東京[とうきょう]は大阪[おおさか]＿大[おお]きいです。|より|から,まで,と|Tokyo est plus grand qu’Osaka.||より = « que » dans une comparaison : « A は B より adjectif » = A est plus … que B.
+12|サッカーと野球[やきゅう]と、どちら＿好[す]きですか。|が|を,は,で|Tu préfères le foot ou le base-ball ?||Le mot interrogatif どちら prend が, jamais は. Et 好[す]き → が.
+12|飛行機[ひこうき]のほう＿速[はや]いです。|が|を,で,に|L’avion est plus rapide.||« N のほうが adjectif » = c’est N qui est plus… ほう est toujours suivi de が.
+12|季節[きせつ]＿中[なか]で、いつがいちばん好[す]きですか。|の|に,で,を|Parmi les saisons, laquelle préfères-tu ?||の relie 季節[きせつ] et 中[なか] : « dans l’ensemble DES saisons ». Puis で : 〜の中[なか]で = « parmi ».
+12|家族[かぞく]の中[なか]＿だれがいちばん料理[りょうり]が上手[じょうず]ですか。|で|に,を,は|Dans ta famille, qui cuisine le mieux ?||〜の中[なか]で = « parmi » : で délimite le groupe dans lequel on compare. に serait un lieu d’existence.
+12|旅行[りょこう]はどうでしたか。…とても楽[たの]しかったです＿、天気[てんき]はよくなかったです。|が|と,も,を|Comment était le voyage ? — Très agréable, mais il n’a pas fait beau.||が entre deux phrases : « mais ». (Le は de 天気[てんき]は souligne le contraste.)
+12|ニューヨークは東京[とうきょう]＿寒[さむ]いですか。|より|から,と,まで|New York est-il plus froid que Tokyo ?||より : le terme de comparaison, « plus froid QUE Tokyo ».
+12|コーヒーと紅茶[こうちゃ]＿、どちらがいいですか。|と|を,に,で|Café ou thé, lequel tu veux ?||« A と B と、どちらが… » : on met と après chacun des deux noms comparés.
+13|わたしは新[あたら]しいパソコン＿ほしいです。|が|を,に,で|Je veux un nouvel ordinateur.||ほしい (avoir envie d’avoir) est un adjectif : l’objet désiré prend が, pas を.
+13|デパートへ靴[くつ]を買[か]い＿行[い]きます。|に|で,を,へ|Je vais au grand magasin acheter des chaussures.||Radical du verbe (買[か]い) + に + 行[い]く = « aller (pour) faire ». Ce に marque le BUT du déplacement.
+13|公園[こうえん]＿散歩[さんぽ]します。|を|に,へ,が|Je me promène dans le parc.|で|を avec 散歩[さんぽ]する marque l’espace que l’on parcourt. で se dit aussi.
+13|日曜日[にちようび]、京都[きょうと]へ桜[さくら]を見[み]＿行[い]きました。|に|で,を,と|Dimanche, je suis allé(e) à Kyoto voir les cerisiers.||見[み] (radical de 見[み]る) + に + 行[い]く : le but du voyage.
+13|のどが渇[かわ]きました。何[なに]＿飲[の]みたいです。|か|を,が,も|J’ai soif. Je veux boire quelque chose.||何[なに]か = « quelque chose » : か transforme le mot interrogatif en « un… quelconque ». 何[なに]も + négatif voudrait dire « rien ».
+13|わたしは日本[にほん]へ日本語[にほんご]の勉強[べんきょう]＿来[き]ました。|に|で,を,と|Je suis venu(e) au Japon pour étudier le japonais.||Nom d’action (勉強[べんきょう]) + に + 来[く]る/行[い]く : le but du déplacement.
+13|週末[しゅうまつ]、どこ＿行[い]きましたか。…いいえ、どこも行[い]きませんでした。|か|を,で,が|Es-tu allé(e) quelque part ce week-end ? — Non, nulle part.||どこか = « quelque part ». La réponse いいえ montre que la question est « oui ou non » : どこか (et pas どこ, « où »).
+13|夏[なつ]は海[うみ]＿泳[およ]ぎます。|で|を,に,へ|En été, je nage dans la mer.||で : lieu de l’action « nager ».
+13|今[いま]は何[なに]＿ほしくないです。|も|を,に,で|Pour l’instant, je ne veux rien.||何[なに]も + négatif = « rien ». も remplace が ou を.
+13|友達[ともだち]を迎[むか]え＿空港[くうこう]へ行[い]きます。|に|で,を,と|Je vais à l’aéroport chercher un ami.||迎[むか]え (radical de 迎[むか]える) + に + 行[い]く : le but du déplacement. 空港[くうこう]へ : la destination.
+14|すみませんが、この漢字[かんじ]の読[よ]み方[かた]＿教[おし]えてください。|を|が,に,で|Excusez-moi, pouvez-vous m’apprendre la lecture de ce kanji ?||を : ce qu’on enseigne (la lecture) est l’objet de 教[おし]える. La personne à qui l’on enseigne prendrait に.
+14|ちょっと待[ま]ってください。…はい、ここ＿待[ま]っています。|で|に,を,へ|Attendez un instant. — D’accord, j’attends ici.||で : lieu où se déroule l’action (attendre). に servirait pour l’existence (ここにいます).
+14|雨[あめ]＿降[ふ]っています。|が|を,に,で|Il pleut.||Phénomène naturel que l’on constate : が. 雨[あめ]が降[ふ]る = la pluie tombe.
+14|名前[なまえ]と住所[じゅうしょ]＿書[か]いてください。|を|が,に,で|Écrivez votre nom et votre adresse, s’il vous plaît.||を : objet de 書[か]く. と relie les deux noms.
+14|どうぞ、このいす＿座[すわ]ってください。|に|で,を,へ|Je vous en prie, asseyez-vous sur cette chaise.||座[すわ]る : l’endroit où l’on s’assoit prend に (le point d’arrivée du mouvement). で serait pour une action qui se déroule dans un lieu.
+14|部屋[へや]＿入[はい]ってください。|に|を,で,が|Entrez dans la pièce, je vous prie.||入[はい]る : l’endroit où l’on entre prend に (on arrive dedans).
+14|ミラーさんは今[いま]、電話[でんわ]＿話[はな]しています。|で|を,に,と|M. Miller est en train de parler au téléphone.||で : le moyen (le téléphone). 〜ています = action en cours.
+14|塩[しお]＿取[と]ってください。|を|が,に,で|Passe-moi le sel, s’il te plaît.||を : objet de 取[と]る (prendre, passer).
+14|すみません、エアコン＿つけてください。|を|が,に,で|Excusez-moi, allumez la climatisation, s’il vous plaît.||を : objet de つける (allumer).
+14|荷物[にもつ]が重[おも]いですね。わたし＿持[も]ちましょうか。|が|を,に,で|Tes bagages ont l’air lourds. Je les porte ?||Pour proposer son aide, « わたしが〜ましょうか » : が insiste sur « c’est MOI qui le fais ».
+14|毎朝[まいあさ]八時[はちじ]にうち＿出[で]ます。|を|に,が,で|Je quitte la maison à 8 h tous les matins.||出[で]る : le lieu que l’on QUITTE prend を (point de départ). に serait le lieu où l’on arrive.
+14|次[つぎ]の信号[しんごう]＿右[みぎ]へ曲[ま]がってください。|を|に,で,が|Tournez à droite au prochain feu.||を : l’endroit que l’on traverse en tournant (le carrefour du feu). 右[みぎ]へ : la direction.`;
+const GRAMMAR2_RAW=`1|わたしは医者[いしゃ]＿。銀行員[ぎんこういん]です。|じゃありません|です,ません,くないです|Je ne suis pas médecin. Je suis employé(e) de banque.|ではありません|Négatif de です : じゃありません (ou ではありません, plus soigné). ません est pour les verbes, くないです pour les adjectifs en い.
+1|あの人[ひと]は＿ですか。…カリナさんです。|だれ|どこ,なん,いくつ|Qui est cette personne ? — C’est Karina.|どなた|だれ = « qui » (どなた est plus poli). どこ = où, なん = quoi, いくつ = combien.
+1|ワンさんは＿歳[さい]ですか。…四十二歳[よんじゅうにさい]です。|なん|だれ,どこ,いくら|Quel âge a M. Wang ? — 42 ans.||何歳[なんさい] (なんさい) = quel âge (plus poli : おいくつ). いくら sert pour les prix.
+2|＿は辞書[じしょ]です。|これ|この,ここ,どの|Ceci est un dictionnaire.|それ,あれ|これ = « ceci », il s’emploie seul. この doit toujours être suivi d’un nom (この辞書[じしょ]), ここ = « ici » (un lieu).
+2|＿本[ほん]はわたしのです。|この|これ,ここ,どれ|Ce livre est à moi.|その,あの|この + nom. これ ne peut pas être suivi directement d’un nom.
+2|あれは＿の車[くるま]ですか。…ミラーさんのです。|だれ|どこ,なん,どれ|À qui est cette voiture là-bas ? — À M. Miller.|どなた|だれの = « de qui ». La réponse (ミラーさんの) donne un propriétaire.
+3|すみません、トイレは＿ですか。…あそこです。|どこ|だれ,なん,いくら|Excusez-moi, où sont les toilettes ? — Là-bas.|どちら|どこ = où. どちら est la version polie.
+3|この時計[とけい]は＿ですか。…一万五千円[いちまんごせんえん]です。|いくら|いくつ,なん,どこ|Combien coûte cette montre ? — 15 000 yens.||いくら = combien (le prix). いくつ = combien (le nombre d’objets ou l’âge).
+3|＿は会議室[かいぎしつ]です。|ここ|これ,この,どこ|Ici, c’est la salle de réunion.|こちら,そこ,あそこ|ここ = ici (un lieu). これ = ceci (un objet).
+4|わたしは毎朝[まいあさ]六時[ろくじ]に起[お]き＿。|ます|です,ました,ませんでした|Je me lève tous les matins à 6 h.||Une habitude se dit au présent poli : 〜ます. です ne se met pas après un verbe.
+4|きのうは勉強[べんきょう]し＿。|ませんでした|ません,じゃありませんでした,ないです|Hier, je n’ai pas étudié.||Passé négatif poli d’un verbe : 〜ませんでした. じゃありませんでした est pour les noms et les adjectifs en な.
+4|今[いま]＿時[じ]ですか。…三時[さんじ]十五分[じゅうごふん]です。|なん|いくつ,いつ,どこ|Quelle heure est-il ? — 15 h 15.||何時[なんじ] (なんじ) = quelle heure. いつ = quand (sans heure précise).
+4|あしたは日曜日[にちようび]です。会社[かいしゃ]は休[やす]み＿。|です|ます,ません,ましょう|Demain, c’est dimanche. L’entreprise est fermée.||休[やす]み est un NOM (le congé) : on le termine par です. 休[やす]みます serait le verbe « se reposer, s’absenter ».
+5|きのう、どこ＿行[い]きませんでした。|も|か,へ,を|Hier, je ne suis allé(e) nulle part.||Mot interrogatif + も + verbe négatif = « nulle part, rien, personne ». どこも行[い]きません = je ne vais nulle part.
+5|＿日本[にほん]へ来[き]ましたか。…去年[きょねん]の三月[さんがつ]に来[き]ました。|いつ|どこ,なん,だれ|Quand es-tu venu(e) au Japon ? — En mars l’an dernier.||いつ = quand. La réponse donne un moment.
+5|駅[えき]から会社[かいしゃ]まで＿行[い]きます。|歩[ある]いて|歩[ある]きで,足[あし]で,歩[ある]きます|Je vais de la gare au bureau à pied.||« À pied » se dit 歩[ある]いて, sans で (contrairement aux véhicules : 電車[でんしゃ]で, バスで).
+6|いっしょに映画[えいが]を見[み]＿。…ええ、いいですね。|ませんか|ません,ました,ませんでした|Tu veux regarder un film avec moi ? — Oui, bonne idée.||〜ませんか = invitation polie (« ça te dirait de… ? »). La réponse « いいですね » montre qu’on a été invité.
+6|じゃ、駅[えき]で会[あ]い＿。|ましょう|ました,ません,ませんでした|Alors, retrouvons-nous à la gare.||〜ましょう = « faisons… », quand on propose ou décide ensemble.
+6|わたしはときどきお酒[さけ]を飲[の]み＿。|ます|です,ましょう,でした|Je bois de l’alcool de temps en temps.||ときどき (parfois) décrit une habitude : présent en 〜ます.
+7|もう荷物[にもつ]を送[おく]りましたか。…いいえ、＿です。|まだ|もう,すぐ,いつ|As-tu déjà envoyé le colis ? — Non, pas encore.||Réponse négative à « もう〜ましたか » : « いいえ、まだです » (pas encore).
+8|この本[ほん]はおもしろいですか。…いいえ、あまりおもしろ＿。|くないです|じゃありません,いじゃありません,いです|Ce livre est intéressant ? — Non, pas très.|くありません|Négatif d’un adjectif en い : on remplace い par くないです. あまり appelle toujours une forme négative.
+8|富士山[ふじさん]はどんな山[やま]ですか。…＿山[やま]です。|高[たか]い|高[たか]いな,高[たか]いの,高[たか]|Quel genre de montagne est le Fuji ? — Une haute montagne.||Un adjectif en い se met directement devant le nom : 高[たか]い山[やま]. Jamais な ni の entre les deux.
+8|奈良[なら]は＿町[まち]です。|静[しず]かな|静[しず]か,静[しず]かの,静[しず]かい|Nara est une ville calme.||静[しず]か est un adjectif en な : devant un nom, il faut な. Seul en fin de phrase : 静[しず]かです.
+8|ここはあまり静[しず]か＿。|じゃありません|くないです,ないです,ません|Ici, ce n’est pas très calme.|ではありません|Négatif d’un adjectif en な : じゃありません (comme pour un nom). くないです est réservé aux adjectifs en い.
+8|この料理[りょうり]は＿おいしいです。|とても|あまり,ぜんぜん,どんな|Ce plat est très bon.||とても = très, avec une phrase affirmative. あまり et ぜんぜん vont avec le négatif.
+9|わたしはテニスがあまり＿。|上手[じょうず]じゃありません|上手[じょうず]です,上手[じょうず]くないです,上手[じょうず]ません|Je ne suis pas très doué(e) au tennis.|上手[じょうず]ではありません|あまり appelle une forme négative. 上手[じょうず] est un adjectif en な : négatif en じゃありません.
+9|＿日本語[にほんご]を勉強[べんきょう]しますか。…日本[にほん]のアニメが好[す]きですから。|どうして|なに,どこ,いつ|Pourquoi étudies-tu le japonais ? — Parce que j’aime les animes japonais.||どうして = pourquoi. La réponse en 〜から (parce que) le confirme.
+9|わたしは漢字[かんじ]がぜんぜん＿。|わかりません|わかります,わかりました,わかって|Je ne comprends pas du tout les kanji.||ぜんぜん (pas du tout) exige une forme négative : わかりません.
+10|庭[にわ]に猫[ねこ]が＿。|います|あります,です,ください|Il y a un chat dans le jardin.||Pour les êtres vivants qui bougent (personnes, animaux) : います. あります sert pour les objets et les plantes.
+10|机[つくえ]の上[うえ]に写真[しゃしん]が＿。|あります|います,です,ください|Il y a une photo sur le bureau.||Un objet → あります.
+10|かばんの中[なか]に何[なに]もあり＿。|ません|ます,です,ましょう|Il n’y a rien dans le sac.||何[なに]も (rien) va toujours avec une forme négative : 何[なに]もありません.
+11|りんごを＿ください。（4 pommes）|四[よっ]つ|四[よん]つ,四[し]つ,四人[よにん]|Donnez-moi quatre pommes.||Les objets en général se comptent avec つ jusqu’à 10 : ひとつ, ふたつ, みっつ, よっつ…
+11|会社[かいしゃ]に車[くるま]が＿あります。（3 voitures）|三台[さんだい]|三枚[さんまい],三人[さんにん],三本[さんぼん]|Il y a trois voitures à l’entreprise.||Les machines et les véhicules se comptent avec 台[だい].
+11|家族[かぞく]は＿ですか。…四人[よにん]です。|何人[なんにん]|いくつ,何台[なんだい],何枚[なんまい]|Combien êtes-vous dans ta famille ? — Quatre.||Pour les personnes : 何人[なんにん] (なんにん).
+11|日本[にほん]に＿いますか。…二年[にねん]います。|どのくらい|いくつ,いつ,いくら|Depuis combien de temps es-tu au Japon ? — Deux ans.|どれくらい|どのくらい = combien de temps (une durée). いつ demanderait « quand ».
+12|きのうは寒[さむ]＿。|かったです|いでした,かったでした,くでした|Hier, il faisait froid.||Passé d’un adjectif en い : on remplace い par かった + です. 寒[さむ]い → 寒[さむ]かったです (jamais 寒[さむ]いでした).
+12|パーティーはにぎやか＿。|でした|かったです,だったです,いでした|La fête était animée.||Passé d’un adjectif en な : でした, comme pour un nom.
+12|きのうの試験[しけん]はあまり難[むずか]しく＿。|なかったです|じゃありませんでした,ないでした,くなかったです|L’examen d’hier n’était pas très difficile.|ありませんでした|Passé négatif d’un adjectif en い : 〜くなかったです (ou 〜くありませんでした).
+12|東京[とうきょう]と大阪[おおさか]と、＿が大[おお]きいですか。|どちら|どれ,なに,どこ|Tokyo ou Osaka, laquelle est la plus grande ?|どっち|Pour comparer DEUX choses : どちら. どれ s’emploie pour trois choses ou plus.
+12|一年[いちねん]で＿がいちばん寒[さむ]いですか。…二月[にがつ]です。|いつ|どこ,どちら,なに|Quand fait-il le plus froid dans l’année ? — En février.||La réponse est un moment (二月[にがつ]) : on demande いつ.
+13|わたしは今[いま]、車[くるま]が＿です。|ほしい|たい,ほしいたい,ほしく|Je veux une voiture maintenant.||Vouloir une CHOSE : N が ほしいです. 〜たい s’attache à un verbe (vouloir FAIRE).
+13|疲[つか]れましたから、休[やす]み＿です。|たい|ほしい,ます,ましょう|Je suis fatigué(e), je veux me reposer.||Vouloir FAIRE quelque chose : radical du verbe + たい. 休[やす]み + たい = 休[やす]みたい.
+13|何[なに]も食[た]べ＿ないです。|たく|たい,ほしく,ます|Je ne veux rien manger.||Négatif de 〜たい : たい → たくない (comme un adjectif en い). 何[なに]も + négatif = rien.
+13|あした、プールへ泳[およ]＿行[い]きます。|ぎに|いで,ぎで,ぐに|Demain, je vais à la piscine nager.||Radical en ます (泳[およ]ぎ) + に + 行[い]く = aller faire. 泳[およ]ぎます → 泳[およ]ぎ + に.
+14|すみませんが、窓[まど]を＿ください。|開[あ]けて|開[あ]け,開[あ]けます,開[あ]けた|Excusez-moi, pouvez-vous ouvrir la fenêtre ?||Demande polie : forme て + ください. 開[あ]けます → 開[あ]けて.
+14|ちょっと＿ください。|待[ま]って|待[ま]ちて,待[ま]て,待[ま]ちます|Attendez un peu, s’il vous plaît.||待[ま]つ (groupe 1, finit en つ) → forme て en って : 待[ま]って.
+14|ミラーさんは今[いま]電話[でんわ]をかけて＿。|います|あります,です,ください|M. Miller est en train de téléphoner.||Action en cours : forme て + います. 〜ています = « être en train de ».
+14|雨[あめ]が降[ふ]っていますね。タクシーを呼[よ]び＿か。|ましょう|ました,ませ,たい|Il pleut. Voulez-vous que j’appelle un taxi ?||〜ましょうか = proposer son aide (« voulez-vous que je… ? »).
+14|急[いそ]＿ください。|いで|いて,ぎて,って|Dépêchez-vous, s’il vous plaît.||急[いそ]ぐ (finit en ぐ) → forme て en いで : 急[いそ]いで. Les verbes en く donnent いて, ceux en ぐ donnent いで.`;
+const parseItems7=(raw,p)=>raw.trim().split('\n').map((ln,i)=>{const [l,s,a,d,fr,alt,why]=ln.split('|');return{id:p+i,l:+l,s,a,d:d.split(','),fr,alt:alt?alt.split(','):[],why:why||'',x:1}});
+if(JPTZ){PART.push(...parseItems7(PARTICLES2_RAW,'px'));GRAM.push(...parseItems7(GRAMMAR2_RAW,'gx'))}
 TEXTS.forEach((t,i)=>t.id='t'+i);
 const HAS_KANJI=/[㐀-鿿々]/;
 const KANJI=[],KW=[],UNITS=[];
@@ -2406,7 +2590,8 @@ function matchFR(input,fr){
 /* ---------- progression ---------- */
 let stats=store.get('stats',{});
 function record(key,ok){const s=stats[key]||{ok:0,ko:0};ok?s.ok++:s.ko++;s.r=ok?(s.r||0)+1:0;s.t=Date.now();stats[key]=s;store.set('stats',stats);markDay(!!ok)}
-function weight(key){const s=stats[key];if(!s)return 1.3;return Math.min(8,Math.max(.25,1+2.5*s.ko-.6*s.ok))}
+function weight(key){const s=stats[key];if(!s)return JPTZ&&/^[pg]x\d/.test(key)?2.6:1.3;let w=Math.min(8,Math.max(.25,1+2.5*s.ko-.6*s.ok));
+  if(JPTZ&&s.t&&!(s.r===0&&s.ko)){const h=(Date.now()-s.t)/36e5;if(h<20)w*=.25;else if(h<48)w*=.6}return w}
 
 /* ---------- réglages globaux ---------- */
 let prefs=Object.assign({furi:true,romaji:false,tr:true,from:1,to:5,n:20,dir:'mix',prio:true,topics:['part','vocab','gram'],types:['trou','libre'],vl:1,mask:'none',rmode:'texts',rfrom:1,rto:25,kfrom:1,kto:24,ku:1,knew:5},store.get('prefs',{}));
@@ -2807,7 +2992,9 @@ function finish(q,ok,typed,chosen){
   paintStreak(true);
   if(q.kind==='part'||q.kind==='gram')$('#q-sent').innerHTML=sentenceHTML(q.it.s,q.it.a,ok?'ok':'ko');
   const over=!ok&&typed!=null?`<button class="btn ghost small" id="q-over">J'avais juste</button>`:'';
-  const pex=!ok&&q.kind==='part'?(()=>{const [bf,af]=q.it.s.split('＿');return pExplainHTML(bf,q.it.a,af||'',typed!=null?typed:chosen)})():'';
+  const pex0=!ok&&q.kind==='part'?(()=>{const [bf,af]=q.it.s.split('＿');return pExplainHTML(bf,q.it.a,af||'',typed!=null?typed:chosen)})():'';
+  const why=(q.kind==='part'||q.kind==='gram')&&q.it.why?q.it.why:'';
+  const pex=why?(ok?`<details class="why-d"><summary>Pourquoi ?</summary><p class="why-t">${ruby(why)}</p></details>`:`<div class="why-box"><div class="why-h">👩‍🏫 Pourquoi « ${ruby(q.it.a)} » ici ?</div><p class="why-t">${ruby(why)}</p>${pex0||''}</div>`):pex0;
   $('#q-fb').innerHTML=`<div class="fb ${ok?'ok':'ko'}"><div class="verdict">${ok?'Correct':'Pas tout à fait'}${typed!=null&&!ok?` <span class="hint">— tu as écrit « ${esc(typed)} »</span>`:''}</div>${solutionHTML(q)}${pex}</div>
    <div class="actions" style="margin-top:12px"><button class="btn" id="q-next">${Q.i+1<Q.qs.length?'Suivant':'Voir le résultat'}</button>${over}<span class="kbd">Entrée pour continuer</span></div>`;
   $('#q-next').onclick=next;$('#q-next').focus({preventScroll:true});
