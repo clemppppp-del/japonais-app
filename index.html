@@ -5822,6 +5822,7 @@ function numKana(n){if(!n)return 'ぜろ';const p=[];
 const ctNum=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 const ctSet=()=>CTR.filter(c=>CT.lv==='all'||c.lv===CT.lv);
 const ctShow=c=>c.k==='ページ'?'ページ':c.k;
+const ctR=k=>{const c=CTR.find(x=>x.k===k);return c&&c.k!=='ページ'&&c.k!=='つ'?`<ruby>${esc(c.k)}<rt>${esc(c.b)}</rt></ruby>`:esc(k)};
 const ctRd=(c,i)=>c.r[i][0];
 const ctNaive=(c,n)=>NUMK[n]+c.b;
 /* lectures fausses mais plausibles */
@@ -5869,7 +5870,7 @@ function ctTable(c){const irr=(i)=>c.r[i][0]!==ctNaive(c,i+1);
   return `<table class="ct-tab"><tbody>${c.r.slice(0,10).map((v,i)=>`<tr class="${irr(i)?'irr':''}"><th>${i+1}</th><td class="jp">${v.map(esc).join('<small> ou </small>')}</td><td><button class="ct-say" data-say="${esc(v[0])}" aria-label="Écouter">🔊</button></td></tr>`).join('')}
    <tr class="ask"><th>?</th><td class="jp">${c.r[10].map(esc).join('<small> ou </small>')}</td><td><button class="ct-say" data-say="${esc(c.r[10][0])}" aria-label="Écouter">🔊</button></td></tr></tbody></table>`}
 function ctLearnHTML(){const H=n=>CTR.find(c=>c.id===n);
-  const row=(id,ns)=>{const c=H(id);return `<tr><th class="jp">${esc(ctShow(c))}</th>${ns.map(n=>`<td class="jp ${c.r[n-1][0]!==ctNaive(c,n)?'irr':''}">${esc(c.r[n-1][0])}</td>`).join('')}</tr>`};
+  const row=(id,ns)=>{const c=H(id);return `<tr><th class="jp">${ctR(c.k)}</th>${ns.map(n=>`<td class="jp ${c.r[n-1][0]!==ctNaive(c,n)?'irr':''}">${esc(c.r[n-1][0])}</td>`).join('')}</tr>`};
   return `
   <div class="ct-card"><div class="ct-h"><span class="jp">一</span><b>Deux façons de compter</b></div>
    <p>Le japonais a <b>deux séries de nombres</b>. Les nombres <b>sino-japonais</b> (いち, に, さん…) servent presque partout, avec un <b>compteur</b> collé derrière. Les nombres <b>japonais anciens</b> (ひとつ, ふたつ…) ne servent que jusqu’à 10, pour les objets en général, et survivent dans quelques mots (ひとり, ふたり, ふつか…).</p>
@@ -5888,9 +5889,9 @@ function ctLearnHTML(){const H=n=>CTR.find(c=>c.id===n);
     ${row('hon',[1,3,4,6,8,10])}${row('hai',[1,3,4,6,8,10])}${row('hiki',[1,3,4,6,8,10])}${row('fun',[1,3,4,6,8,10])}${row('kai',[1,3,4,6,8,10])}${row('satsu',[1,3,4,6,8,10])}${row('tou',[1,3,4,6,8,10])}${row('mai',[1,3,4,6,8,10])}</tbody></table></div>
    <ul class="ct-rules">
     <li><b>Compteur qui commence par k, s, t (ou ch, sh)</b> : 1 → いっ, 8 → はっ, 10 → じゅっ ; avec k, aussi 6 → ろっ. <span class="jp">いっかい, はっさい, じゅっとう</span></li>
-    <li><b>Compteur qui commence par h ou f</b> : 1, 6, 8, 10 → <b>p</b> (いっぽん, ろっぴき, はっぱい) ; 3 et 何 → <b>b</b> (さんぼん, なんびき). Pour 分 : 3 et 4 → ぷん (さんぷん, よんぷん).</li>
-    <li><b>Les autres</b> (m, n, r, d, b, g, z, voyelles…) ne changent pas : 枚, 台, 度, 両, 輪.</li>
-    <li>Quelques compteurs adoucissent seulement le 3 et le 何 : 階 (さんがい), 軒 (さんげん), 足 (さんぞく).</li></ul></div>
+    <li><b>Compteur qui commence par h ou f</b> : 1, 6, 8, 10 → <b>p</b> (いっぽん, ろっぴき, はっぱい) ; 3 et 何 → <b>b</b> (さんぼん, なんびき). Pour ${ctR('分')} : 3 et 4 → ぷん (さんぷん, よんぷん).</li>
+    <li><b>Les autres</b> (m, n, r, d, b, g, z, voyelles…) ne changent pas : ${['枚','台','度','両','輪'].map(ctR).join(', ')}.</li>
+    <li>Quelques compteurs adoucissent seulement le 3 et le 何 : ${ctR('階')} (さんがい), ${ctR('軒')} (さんげん), ${ctR('足')} (さんぞく).</li></ul></div>
   <div class="ct-card"><div class="ct-h"><span class="jp">四</span><b>Les grands nombres</b></div>
    <p>On compte par paquets de <b>10 000</b> (まん), pas de 1 000 : 100 000 = 十万 (じゅうまん), 1 000 000 = 百万 (ひゃくまん).</p>
    <div class="ct-scroll"><table class="ct-grid big"><thead><tr><th></th><th>× 100 (ひゃく)</th><th>× 1000 (せん)</th></tr></thead><tbody>
@@ -5903,7 +5904,7 @@ function ctLearnHTML(){const H=n=>CTR.find(c=>c.id===n);
     <li>20 ans : ${ruby('二十[はた]歳[ち]')}.</li>
     <li>L’heure : 4時 よじ, 7時 しちじ, 9時 くじ. Les mois : 4月 しがつ, 7月 しちがつ, 9月 くがつ.</li>
     <li>Le prix : 4円 よえん.</li></ul></div>
-  <div class="ct-card ct-tip"><p><b>Comment choisir le compteur ?</b> Regarde la <b>forme</b> de l’objet : long → 本, plat → 枚, relié → 冊, machine → 台, petit animal → 匹, gros animal → 頭, oiseau → 羽, petit objet → 個. Dans le doute, つ (ou 個) marche pour presque tous les objets.</p></div>`}
+  <div class="ct-card ct-tip"><p><b>Comment choisir le compteur ?</b> Regarde la <b>forme</b> de l’objet : long → ${ctR('本')}, plat → ${ctR('枚')}, relié → ${ctR('冊')}, machine → ${ctR('台')}, petit animal → ${ctR('匹')}, gros animal → ${ctR('頭')}, oiseau → ${ctR('羽')}, petit objet → ${ctR('個')}. Dans le doute, つ (ou ${ctR('個')}) marche pour presque tous les objets.</p></div>`}
 function ctListHTML(){
   const grp=(lv,t)=>{const L=CTR.filter(c=>c.lv===lv);return `<h2 class="ct-gh">${t} <small>(${L.length})</small></h2><div class="ct-list">${L.map(c=>`<details class="ct-item" data-q="${esc((c.k+' '+c.b+' '+c.fr+' '+c.ex.map(x=>plain(x.w)+' '+kanaOf(x.w)+' '+x.fr).join(' ')).toLowerCase())}">
     <summary><span class="ct-kk jp">${esc(ctShow(c))}</span><span class="ct-sm"><b class="jp">${esc(c.b)}</b><small>${esc(c.fr)}</small></span><span class="ct-emos">${c.ex.slice(0,3).map(x=>x.e).join('')}</span></summary>
