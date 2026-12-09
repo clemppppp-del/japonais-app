@@ -729,6 +729,12 @@ body.nm #upd{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
 .why-t{margin:4px 0;line-height:1.7}
 .why-no{opacity:.85;font-size:.95em}
 .why-d{margin-top:10px}.why-d summary{cursor:pointer;font-weight:600;opacity:.85}
+.vb-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.vb-row>b{min-width:110px}
+.vb-seg{display:flex;flex-wrap:wrap;gap:6px}.vb-seg button{font:inherit;font-size:14px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.vb-seg button.on{background:var(--ai);border-color:var(--ai);color:var(--paper);font-weight:600}.vb-row select{padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.vb-q{text-align:center;padding:6px 0}.vb-big{font-size:30px;font-weight:700;line-height:1.6}.vb-ask{margin-top:6px;color:var(--muted)}
+.vb-ans{margin-top:8px;font-size:18px;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}.vb-m{font-size:24px;font-weight:700}
+.vb-ex{margin-top:10px;padding:10px 12px;border-left:3px solid var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent);border-radius:8px}.vb-ex .jp{font-size:19px;line-height:1.9}
+.vb-miss{display:flex;flex-direction:column;gap:6px}.vb-mrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 10px;border:1px solid var(--line);border-radius:8px}.vb-mrow .jp{font-size:18px}
 </style>
 </head>
 <body>
@@ -4417,7 +4423,7 @@ function btShow(){
   if(BT.sub==='dico'){b.innerHTML=bar+btBack()+dicoHTML();dicoBind()}
   else if(BT.sub==='room'){b.innerHTML=bar+btBack()+roomHTML();roomBind()}
   else if(BT.sub==='sit'&&typeof sitHTML==='function'){b.innerHTML=bar+btBack()+sitHTML();sitBind()}
-  else if(['shadow','duel','conv','journal','pdj','dictee','pblanche','gen','img'].includes(BT.sub)){const M={pblanche:[pblancheHTML,pblancheBind],gen:[genHTML,genBind],img:[imgHTML,imgBind],pdj:[pdjHTML,()=>pdjBind()],dictee:[dicteeHTML,dicteeBind],shadow:[shadowHTML,shadowBind],duel:[duelHTML,duelBind],conv:[convHTML,convBind],journal:[journalHTML,journalBind]}[BT.sub];b.innerHTML=bar+btBack()+M[0]();M[1]()}
+  else if(['shadow','duel','conv','journal','pdj','dictee','pblanche','gen','img','verbs'].includes(BT.sub)){const M={verbs:[verbsHTML,verbsBind],pblanche:[pblancheHTML,pblancheBind],gen:[genHTML,genBind],img:[imgHTML,imgBind],pdj:[pdjHTML,()=>pdjBind()],dictee:[dicteeHTML,dicteeBind],shadow:[shadowHTML,shadowBind],duel:[duelHTML,duelBind],conv:[convHTML,convBind],journal:[journalHTML,journalBind]}[BT.sub];b.innerHTML=bar+btBack()+M[0]();M[1]()}
   else if(BT.sub==='users'&&BT.admin){b.innerHTML=bar+btBack()+'<div id="us-body" class="stack"><p class="hint">Un instant…</p></div>';usersRender()}
   else{BT.sub='home';
     b.innerHTML=bar+`<div class="games btgames">
@@ -4425,6 +4431,7 @@ function btShow(){
       <button class="gcard" data-bt="room" data-k="部"><span class="gk">わたしの部屋</span><b>Ma chambre</b><span class="hint">Une chambre vide. Chaque vraie phrase japonaise y fait apparaître un objet, en 3D.</span></button>
       <button class="gcard" data-bt="dico" data-k="辞"><span class="gk">辞書</span><b>Dictionnaire</b><span class="hint">Tape un mot en français (ou en japonais) et trouve comment le dire.</span></button>
     </div><div class="btsec">Modes bêta</div><div class="games btgames">
+      <button class="gcard" data-bt="verbs" data-k="動"><span class="gk">動詞</span><b>Verbes</b><span class="hint">Un verbe, sa traduction, et une phrase pour bien le comprendre. Verbes des leçons ou mode découverte.</span></button>
       <button class="gcard" data-bt="pdj" data-k="文"><span class="gk">今日の一文</span><b>Phrase du jour</b><span class="hint">Une longue phrase par jour : devine le sens, puis vois chaque mot et chaque particule expliqués.</span></button>
       <button class="gcard" data-bt="pblanche" data-k="白"><span class="gk">白紙</span><b>Page blanche</b><span class="hint">Écris de mémoire tout le vocabulaire d’une leçon, puis compare.</span></button>
       <button class="gcard" data-bt="gen" data-k="作"><span class="gk">作文</span><b>Ta phrase</b><span class="hint">3 mots imposés : invente ta propre phrase avec.</span></button>
@@ -6026,6 +6033,337 @@ function icShow(){const b=$('#ic-body');if(!b||!IC)return;
   $$('#ic-body .choice').forEach(c=>c.onclick=()=>done(c.dataset.id===x.id,c));
   const f=$('#ic-form');if(f){f.onsubmit=e=>{e.preventDefault();const v=$('#ic-in').value.trim();if(!v)return;$('#ic-in').disabled=true;done(matchJP(v,[x.j]))};$('#ic-in').focus({preventScroll:true})}}
 
+
+/* ---------- Verbes (Bientôt) : traduction dans les deux sens + phrase d'exemple ---------- */
+const VB_RAW=`2|違[ちが]います|違[ちが]う|ne pas être ça, être différent|それはわたしの傘[かさ]じゃありません。違[ちが]います。|Ce n’est pas mon parapluie. Ce n’est pas ça.
+4|起[お]きます|起[お]きる|se lever, se réveiller|毎朝[まいあさ]六時[ろくじ]に起[お]きます。|Je me lève à six heures tous les matins.
+4|寝[ね]ます|寝[ね]る|se coucher, dormir|きのうは十一時[じゅういちじ]に寝[ね]ました。|Hier, je me suis couché(e) à onze heures.
+4|働[はたら]きます|働[はたら]く|travailler|姉[あね]は銀行[ぎんこう]で働[はたら]いています。|Ma grande sœur travaille dans une banque.
+4|休[やす]みます|休[やす]む|se reposer, prendre congé|日曜日[にちようび]は休[やす]みます。|Le dimanche, je me repose.
+4|勉強[べんきょう]します|勉強[べんきょう]する|étudier|毎晩[まいばん]日本語[にほんご]を勉強[べんきょう]します。|J’étudie le japonais tous les soirs.
+4|終[お]わります|終[お]わる|finir, se terminer|授業[じゅぎょう]は四時[よじ]に終[お]わります。|Le cours finit à quatre heures.
+5|行[い]きます|行[い]く|aller|あした京都[きょうと]へ行[い]きます。|Demain, je vais à Kyoto.
+5|来[き]ます|来[く]る|venir|友達[ともだち]がうちへ来[き]ました。|Un ami est venu chez moi.
+5|帰[かえ]ります|帰[かえ]る|rentrer|七時[しちじ]にうちへ帰[かえ]ります。|Je rentre à la maison à sept heures.
+6|食[た]べます|食[た]べる|manger|朝[あさ]ご飯[はん]にパンを食[た]べます。|Je mange du pain au petit-déjeuner.
+6|飲[の]みます|飲[の]む|boire|毎朝[まいあさ]コーヒーを飲[の]みます。|Je bois du café tous les matins.
+6|吸[す]います|吸[す]う|fumer (une cigarette)|ここでたばこを吸[す]わないでください。|Ne fumez pas ici, s’il vous plaît.
+6|見[み]ます|見[み]る|regarder, voir|週末[しゅうまつ]に映画[えいが]を見[み]ました。|J’ai vu un film ce week-end.
+6|聞[き]きます|聞[き]く|écouter|電車[でんしゃ]で音楽[おんがく]を聞[き]きます。|J’écoute de la musique dans le train.
+6|読[よ]みます|読[よ]む|lire|寝[ね]る前[まえ]に本[ほん]を読[よ]みます。|Je lis un livre avant de dormir.
+6|書[か]きます|書[か]く|écrire, dessiner|母[はは]に手紙[てがみ]を書[か]きました。|J’ai écrit une lettre à ma mère.
+6|買[か]います|買[か]う|acheter|コンビニでお茶[ちゃ]を買[か]いました。|J’ai acheté du thé à la supérette.
+6|撮[と]ります|撮[と]る|prendre (une photo)|富士山[ふじさん]の写真[しゃしん]を撮[と]りました。|J’ai pris le mont Fuji en photo.
+6|します|する|faire|土曜日[どようび]にテニスをします。|Samedi, je joue au tennis.
+6|会[あ]います|会[あ]う|rencontrer, voir (qqn)|駅[えき]で友達[ともだち]に会[あ]いました。|J’ai retrouvé un ami à la gare.
+7|切[き]ります|切[き]る|couper|はさみで紙[かみ]を切[き]ります。|Je coupe le papier avec des ciseaux.
+7|送[おく]ります|送[おく]る|envoyer|フランスの家族[かぞく]にはがきを送[おく]りました。|J’ai envoyé une carte postale à ma famille en France.
+7|あげます|あげる|donner, offrir|友達[ともだち]に花[はな]をあげました。|J’ai offert des fleurs à une amie.
+7|もらいます|もらう|recevoir|先生[せんせい]に辞書[じしょ]をもらいました。|J’ai reçu un dictionnaire de mon professeur.
+7|貸[か]します|貸[か]す|prêter|田中[たなか]さんにかさを貸[か]しました。|J’ai prêté mon parapluie à M. Tanaka.
+7|借[か]ります|借[か]りる|emprunter|図書館[としょかん]で本[ほん]を借[か]ります。|J’emprunte des livres à la bibliothèque.
+7|教[おし]えます|教[おし]える|enseigner, apprendre (à qqn)|わたしは子[こ]どもにフランス語[ご]を教[おし]えます。|J’apprends le français à des enfants.
+7|習[なら]います|習[なら]う|apprendre (auprès de qqn)|日本人[にほんじん]の先生[せんせい]に日本語[にほんご]を習[なら]います。|J’apprends le japonais avec un professeur japonais.
+7|かけます|かける|passer (un appel)|夜[よる]、母[はは]に電話[でんわ]をかけます。|Le soir, j’appelle ma mère.
+9|分[わ]かります|分[わ]かる|comprendre|漢字[かんじ]が少[すこ]し分[わ]かります。|Je comprends un peu les kanji.
+9|あります|ある|avoir, posséder|きょうは時間[じかん]がありません。|Aujourd’hui, je n’ai pas le temps.
+10|います|いる|il y a, être (êtres vivants)|公園[こうえん]に子[こ]どもがいます。|Il y a des enfants dans le parc.
+10|あります|ある|il y a, être (choses)|机[つくえ]の上[うえ]にかぎがあります。|Il y a une clé sur le bureau.
+11|かかります|かかる|prendre (du temps), coûter|うちから駅[えき]まで十分[じゅっぷん]かかります。|Il faut dix minutes de chez moi à la gare.
+13|遊[あそ]びます|遊[あそ]ぶ|s’amuser, jouer|子[こ]どもたちは公園[こうえん]で遊[あそ]んでいます。|Les enfants jouent au parc.
+13|泳[およ]ぎます|泳[およ]ぐ|nager|夏[なつ]は海[うみ]で泳[およ]ぎたいです。|L’été, je veux nager dans la mer.
+13|迎[むか]えます|迎[むか]える|aller chercher, accueillir|空港[くうこう]へ友達[ともだち]を迎[むか]えに行[い]きます。|Je vais chercher un ami à l’aéroport.
+13|疲[つか]れます|疲[つか]れる|se fatiguer|たくさん歩[ある]きましたから、疲[つか]れました。|J’ai beaucoup marché, alors je suis fatigué(e).
+13|結婚[けっこん]します|結婚[けっこん]する|se marier|姉[あね]は来年[らいねん]結婚[けっこん]します。|Ma grande sœur se marie l’année prochaine.
+13|買[か]い物[もの]します|買[か]い物[もの]する|faire des courses|デパートへ買[か]い物[もの]に行[い]きます。|Je vais faire des courses au grand magasin.
+13|食事[しょくじ]します|食事[しょくじ]する|prendre un repas|今晩[こんばん]、友達[ともだち]と食事[しょくじ]します。|Ce soir, je dîne avec des amis.
+13|散歩[さんぽ]します|散歩[さんぽ]する|se promener|朝[あさ]、川[かわ]のそばを散歩[さんぽ]します。|Le matin, je me promène au bord de la rivière.
+13|のどが渇[かわ]きます|のどが渇[かわ]く|avoir soif|暑[あつ]いですね。のどが渇[かわ]きました。|Il fait chaud. J’ai soif.
+13|おなかがすきます|おなかがすく|avoir faim|おなかがすきましたから、何[なに]か食[た]べましょう。|J’ai faim, mangeons quelque chose.
+14|つけます|つける|allumer|暗[くら]いですね。電気[でんき]をつけましょうか。|Il fait sombre. J’allume la lumière ?
+14|消[け]します|消[け]す|éteindre|出[で]るとき、電気[でんき]を消[け]してください。|Éteignez la lumière en sortant.
+14|開[あ]けます|開[あ]ける|ouvrir|暑[あつ]いですから、窓[まど]を開[あ]けてください。|Il fait chaud, ouvrez la fenêtre, s’il vous plaît.
+14|閉[し]めます|閉[し]める|fermer|寒[さむ]いですから、ドアを閉[し]めてください。|Il fait froid, fermez la porte, s’il vous plaît.
+14|急[いそ]ぎます|急[いそ]ぐ|se dépêcher|時間[じかん]がありません。急[いそ]いでください。|On n’a pas le temps. Dépêchez-vous.
+14|待[ま]ちます|待[ま]つ|attendre|ちょっと待[ま]ってください。|Attendez un instant, s’il vous plaît.
+14|持[も]ちます|持[も]つ|tenir, porter|荷物[にもつ]を持[も]ちましょうか。|Je porte vos bagages ?
+14|取[と]ります|取[と]る|prendre, passer (le sel)|すみません、塩[しお]を取[と]ってください。|Pardon, passez-moi le sel, s’il vous plaît.
+14|手伝[てつだ]います|手伝[てつだ]う|aider|引[ひ]っ越[こ]しを手伝[てつだ]いましょうか。|Je t’aide pour le déménagement ?
+14|呼[よ]びます|呼[よ]ぶ|appeler|タクシーを呼[よ]んでください。|Appelez un taxi, s’il vous plaît.
+14|話[はな]します|話[はな]す|parler|もう少[すこ]しゆっくり話[はな]してください。|Parlez un peu plus lentement, s’il vous plaît.
+14|使[つか]います|使[つか]う|utiliser|このパソコンを使[つか]ってもいいですか。|Je peux utiliser cet ordinateur ?
+14|止[と]めます|止[と]める|arrêter, garer|ここに車[くるま]を止[と]めないでください。|Ne garez pas votre voiture ici.
+14|見[み]せます|見[み]せる|montrer|パスポートを見[み]せてください。|Montrez-moi votre passeport, s’il vous plaît.
+14|座[すわ]ります|座[すわ]る|s’asseoir|どうぞ、ここに座[すわ]ってください。|Je vous en prie, asseyez-vous ici.
+14|立[た]ちます|立[た]つ|se lever (debout)|みなさん、立[た]ってください。|Tout le monde, levez-vous.
+14|入[はい]ります|入[はい]る|entrer|どうぞ、入[はい]ってください。|Entrez, je vous en prie.
+14|出[で]ます|出[で]る|sortir|毎朝[まいあさ]八時[はちじ]にうちを出[で]ます。|Je sors de chez moi à huit heures tous les matins.
+14|降[ふ]ります|降[ふ]る|tomber (pluie, neige)|雨[あめ]が降[ふ]っています。|Il pleut.
+14|コピーします|コピーする|photocopier|この書類[しょるい]をコピーしてください。|Photocopiez ce document, s’il vous plaît.
+15|置[お]きます|置[お]く|poser, mettre|かばんはここに置[お]いてください。|Posez votre sac ici, s’il vous plaît.
+15|作[つく]ります|作[つく]る|fabriquer, préparer|日曜日[にちようび]にカレーを作[つく]りました。|Dimanche, j’ai préparé un curry.
+15|売[う]ります|売[う]る|vendre|あの店[みせ]で古[ふる]い本[ほん]を売[う]っています。|Ce magasin vend de vieux livres.
+15|知[し]ります|知[し]る|apprendre, savoir|山田[やまだ]さんの電話番号[でんわばんごう]を知[し]っていますか。|Tu connais le numéro de M. Yamada ?
+15|住[す]みます|住[す]む|habiter|わたしは大阪[おおさか]に住[す]んでいます。|J’habite à Osaka.
+15|研究[けんきゅう]します|研究[けんきゅう]する|faire des recherches|兄[あに]は大学[だいがく]で経済[けいざい]を研究[けんきゅう]しています。|Mon grand frère fait de la recherche en économie à l’université.
+15|思[おも]い出[だ]します|思[おも]い出[だ]す|se souvenir|この歌[うた]を聞[き]くと、子[こ]どものころを思[おも]い出[だ]します。|Quand j’écoute cette chanson, je me souviens de mon enfance.
+15|いらっしゃいます|いらっしゃる|être (poli pour います)|先生[せんせい]は研究室[けんきゅうしつ]にいらっしゃいます。|Le professeur est dans son bureau.
+16|乗[の]ります|乗[の]る|monter (dans un véhicule)|駅[えき]でバスに乗[の]ります。|Je prends le bus à la gare.
+16|降[お]ります|降[お]りる|descendre (d’un véhicule)|次[つぎ]の駅[えき]で電車[でんしゃ]を降[お]ります。|Je descends du train à la prochaine gare.
+16|乗[の]り換[か]えます|乗[の]り換[か]える|changer (de train)|新宿[しんじゅく]で電車[でんしゃ]を乗[の]り換[か]えます。|Je change de train à Shinjuku.
+16|浴[あ]びます|浴[あ]びる|prendre (une douche)|朝[あさ]、シャワーを浴[あ]びてから、出[で]かけます。|Le matin, je prends une douche puis je sors.
+16|入[い]れます|入[い]れる|mettre dedans, insérer|コーヒーに砂糖[さとう]を入[い]れますか。|Tu mets du sucre dans ton café ?
+16|出[だ]します|出[だ]す|sortir, rendre (un devoir)|あしたまでにレポートを出[だ]してください。|Rendez le rapport d’ici demain.
+16|下[お]ろします|下[お]ろす|retirer (de l’argent)|銀行[ぎんこう]でお金[かね]を下[お]ろしました。|J’ai retiré de l’argent à la banque.
+16|入[はい]ります|入[はい]る|entrer (à l’université)|弟[おとうと]は来年[らいねん]大学[だいがく]に入[はい]ります。|Mon petit frère entre à l’université l’an prochain.
+16|出[で]ます|出[で]る|sortir (de l’université), être diplômé|兄[あに]は去年[きょねん]大学[だいがく]を出[で]ました。|Mon grand frère a fini l’université l’an dernier.
+16|押[お]します|押[お]す|appuyer, pousser|このボタンを押[お]してください。|Appuyez sur ce bouton.
+16|始[はじ]めます|始[はじ]める|commencer|では、会議[かいぎ]を始[はじ]めましょう。|Bon, commençons la réunion.
+16|見学[けんがく]します|見学[けんがく]する|visiter (pour apprendre)|工場[こうじょう]を見学[けんがく]しました。|Nous avons visité une usine.
+17|覚[おぼ]えます|覚[おぼ]える|mémoriser|毎日[まいにち]漢字[かんじ]を五[いつ]つ覚[おぼ]えます。|Je mémorise cinq kanji par jour.
+17|忘[わす]れます|忘[わす]れる|oublier|かさを電車[でんしゃ]に忘[わす]れました。|J’ai oublié mon parapluie dans le train.
+17|なくします|なくす|perdre (un objet)|かぎをなくしました。|J’ai perdu ma clé.
+17|払[はら]います|払[はら]う|payer|カードで払[はら]ってもいいですか。|Je peux payer par carte ?
+17|返[かえ]します|返[かえ]す|rendre|借[か]りた本[ほん]を返[かえ]します。|Je rends le livre que j’ai emprunté.
+17|出[で]かけます|出[で]かける|sortir (de chez soi)|雨[あめ]ですから、きょうは出[で]かけません。|Il pleut, alors je ne sors pas aujourd’hui.
+17|脱[ぬ]ぎます|脱[ぬ]ぐ|enlever (vêtements, chaussures)|ここで靴[くつ]を脱[ぬ]いでください。|Enlevez vos chaussures ici.
+17|持[も]って行[い]きます|持[も]って行[い]く|emporter|山[やま]へ水[みず]を持[も]って行[い]きます。|J’emporte de l’eau à la montagne.
+17|持[も]って来[き]ます|持[も]って来[く]る|apporter|あした辞書[じしょ]を持[も]って来[き]てください。|Apportez un dictionnaire demain.
+17|心配[しんぱい]します|心配[しんぱい]する|s’inquiéter|大丈夫[だいじょうぶ]です。心配[しんぱい]しないでください。|Ça va. Ne t’inquiète pas.
+17|残業[ざんぎょう]します|残業[ざんぎょう]する|faire des heures sup|きょうは残業[ざんぎょう]しなければなりません。|Aujourd’hui, je dois faire des heures sup.
+17|出張[しゅっちょう]します|出張[しゅっちょう]する|partir en déplacement pro|来週[らいしゅう]、福岡[ふくおか]へ出張[しゅっちょう]します。|La semaine prochaine, je pars en déplacement à Fukuoka.
+17|飲[の]みます|飲[の]む|prendre (un médicament)|この薬[くすり]は食事[しょくじ]のあとで飲[の]んでください。|Prenez ce médicament après le repas.
+18|できます|できる|pouvoir, savoir faire|わたしはピアノを弾[ひ]くことができます。|Je sais jouer du piano.
+18|洗[あら]います|洗[あら]う|laver|食[た]べる前[まえ]に、手[て]を洗[あら]います。|Je me lave les mains avant de manger.
+18|弾[ひ]きます|弾[ひ]く|jouer (d’un instrument)|姉[あね]はギターを弾[ひ]きます。|Ma grande sœur joue de la guitare.
+18|歌[うた]います|歌[うた]う|chanter|カラオケで日本[にほん]の歌[うた]を歌[うた]いました。|J’ai chanté des chansons japonaises au karaoké.
+18|集[あつ]めます|集[あつ]める|collectionner, rassembler|父[ちち]は古[ふる]い切手[きって]を集[あつ]めています。|Mon père collectionne les vieux timbres.
+18|捨[す]てます|捨[す]てる|jeter|ごみはここに捨[す]ててください。|Jetez les déchets ici.
+18|換[か]えます|換[か]える|échanger, changer (de l’argent)|空港[くうこう]でユーロを円[えん]に換[か]えました。|J’ai changé des euros en yens à l’aéroport.
+18|運転[うんてん]します|運転[うんてん]する|conduire|わたしは車[くるま]を運転[うんてん]することができません。|Je ne sais pas conduire.
+18|予約[よやく]します|予約[よやく]する|réserver|レストランを七時[しちじ]に予約[よやく]しました。|J’ai réservé le restaurant pour sept heures.
+19|登[のぼ]ります|登[のぼ]る|grimper, gravir|富士山[ふじさん]に登[のぼ]ったことがありますか。|Tu as déjà gravi le mont Fuji ?
+19|泊[と]まります|泊[と]まる|séjourner, loger|京都[きょうと]では旅館[りょかん]に泊[と]まりました。|À Kyoto, j’ai logé dans une auberge japonaise.
+19|掃除[そうじ]します|掃除[そうじ]する|faire le ménage|週末[しゅうまつ]に部屋[へや]を掃除[そうじ]します。|Le week-end, je fais le ménage dans ma chambre.
+19|洗濯[せんたく]します|洗濯[せんたく]する|faire la lessive|天気[てんき]がいいですから、洗濯[せんたく]します。|Il fait beau, alors je fais la lessive.
+19|なります|なる|devenir|もう十二月[じゅうにがつ]になりました。寒[さむ]くなりましたね。|On est déjà en décembre. Il fait plus froid, hein.
+20|要[い]ります|要[い]る|avoir besoin|ビザが要[い]りますか。|Il faut un visa ?
+20|調[しら]べます|調[しら]べる|chercher, se renseigner|分[わ]からない言葉[ことば]を辞書[じしょ]で調[しら]べます。|Je cherche les mots que je ne comprends pas dans le dictionnaire.
+20|直[なお]します|直[なお]す|réparer, corriger|先生[せんせい]が作文[さくぶん]を直[なお]してくれました。|Le professeur a corrigé ma rédaction.
+20|修理[しゅうり]します|修理[しゅうり]する|réparer|自転車[じてんしゃ]を修理[しゅうり]しました。|J’ai réparé mon vélo.
+21|思[おも]います|思[おも]う|penser|あしたは雨[あめ]が降[ふ]ると思[おも]います。|Je pense qu’il pleuvra demain.
+21|言[い]います|言[い]う|dire|寝[ね]る前[まえ]に「おやすみなさい」と言[い]います。|Avant de dormir, on dit « oyasuminasai ».
+21|勝[か]ちます|勝[か]つ|gagner|日本[にほん]のチームが勝[か]ちました。|L’équipe du Japon a gagné.
+21|負[ま]けます|負[ま]ける|perdre (un match)|きのうの試合[しあい]は負[ま]けました。|Nous avons perdu le match d’hier.
+21|役[やく]に立[た]ちます|役[やく]に立[た]つ|être utile|この辞書[じしょ]はとても役[やく]に立[た]ちます。|Ce dictionnaire est très utile.
+21|動[うご]きます|動[うご]く|bouger, fonctionner|この時計[とけい]は動[うご]きません。|Cette montre ne marche pas.
+21|やめます|やめる|arrêter, quitter|父[ちち]はたばこをやめました。|Mon père a arrêté de fumer.
+21|気[き]をつけます|気[き]をつける|faire attention|車[くるま]に気[き]をつけてください。|Fais attention aux voitures.
+22|着[き]ます|着[き]る|porter (haut du corps)|きょうは白[しろ]いシャツを着[き]ています。|Aujourd’hui, je porte une chemise blanche.
+22|はきます|はく|porter (chaussures, pantalon)|雨[あめ]の日[ひ]は長靴[ながぐつ]をはきます。|Les jours de pluie, je mets des bottes.
+22|かぶります|かぶる|porter (chapeau)|夏[なつ]は帽子[ぼうし]をかぶります。|L’été, je porte un chapeau.
+22|かけます|かける|porter (lunettes)|あの眼鏡[めがね]をかけている人[ひと]はだれですか。|Qui est la personne qui porte des lunettes ?
+22|生[う]まれます|生[う]まれる|naître|わたしはリヨンで生[う]まれました。|Je suis né(e) à Lyon.
+23|聞[き]きます|聞[き]く|demander (à qqn)|道[みち]が分[わ]からないとき、駅員[えきいん]に聞[き]きます。|Quand je ne connais pas le chemin, je demande à un employé de la gare.
+23|回[まわ]します|回[まわ]す|tourner (un bouton)|このつまみを右[みぎ]に回[まわ]すと、音[おと]が大[おお]きくなります。|Si tu tournes ce bouton à droite, le son devient plus fort.
+23|引[ひ]きます|引[ひ]く|tirer|このドアは引[ひ]いて開[あ]けてください。|Tirez cette porte pour l’ouvrir.
+23|変[か]えます|変[か]える|changer|髪[かみ]の色[いろ]を変[か]えました。|J’ai changé la couleur de mes cheveux.
+23|触[さわ]ります|触[さわ]る|toucher|作品[さくひん]に触[さわ]らないでください。|Ne touchez pas aux œuvres.
+23|出[で]ます|出[で]る|sortir (la monnaie)|このボタンを押[お]すと、おつりが出[で]ます。|Si tu appuies sur ce bouton, la monnaie sort.
+23|歩[ある]きます|歩[ある]く|marcher|駅[えき]まで歩[ある]いて五分[ごふん]です。|La gare est à cinq minutes à pied.
+23|渡[わた]ります|渡[わた]る|traverser|この橋[はし]を渡[わた]ると、左[ひだり]に郵便局[ゆうびんきょく]があります。|Après avoir traversé ce pont, la poste est à gauche.
+23|曲[ま]がります|曲[ま]がる|tourner (à un coin)|二[ふた]つ目[め]の角[かど]を右[みぎ]に曲[ま]がってください。|Tournez à droite au deuxième coin de rue.
+24|くれます|くれる|donner (à moi)|友達[ともだち]がわたしにケーキをくれました。|Une amie m’a donné un gâteau.
+24|連[つ]れて行[い]きます|連[つ]れて行[い]く|emmener (qqn)|週末[しゅうまつ]、子[こ]どもを動物園[どうぶつえん]へ連[つ]れて行[い]きます。|Ce week-end, j’emmène les enfants au zoo.
+24|連[つ]れて来[き]ます|連[つ]れて来[く]る|amener (qqn)|パーティーに友達[ともだち]を連[つ]れて来[き]てもいいですか。|Je peux amener un ami à la fête ?
+24|送[おく]ります|送[おく]る|raccompagner (qqn)|駅[えき]まで送[おく]りましょうか。|Je vous raccompagne jusqu’à la gare ?
+24|紹介[しょうかい]します|紹介[しょうかい]する|présenter|わたしの家族[かぞく]を紹介[しょうかい]します。|Je vous présente ma famille.
+24|案内[あんない]します|案内[あんない]する|guider, faire visiter|友達[ともだち]が浅草[あさくさ]を案内[あんない]してくれました。|Une amie m’a fait visiter Asakusa.
+24|説明[せつめい]します|説明[せつめい]する|expliquer|使[つか]い方[かた]を説明[せつめい]しましょうか。|Je vous explique comment ça s’utilise ?
+25|考[かんが]えます|考[かんが]える|réfléchir, penser|もう少[すこ]し考[かんが]えてもいいですか。|Je peux réfléchir encore un peu ?
+25|着[つ]きます|着[つ]く|arriver|東京[とうきょう]に着[つ]いたら、電話[でんわ]してください。|Appelle-moi quand tu arrives à Tokyo.
+25|取[と]ります|取[と]る|prendre (de l’âge)|年[とし]を取[と]っても、旅行[りょこう]を続[つづ]けたいです。|Même en vieillissant, je veux continuer à voyager.
+25|足[た]ります|足[た]りる|suffire|お金[かね]が足[た]りません。|Je n’ai pas assez d’argent.
+25|頑張[がんば]ります|頑張[がんば]る|faire de son mieux|試験[しけん]、頑張[がんば]ってください。|Bon courage pour l’examen !
+X|笑[わら]います|笑[わら]う|rire, sourire|その話[はなし]を聞[き]いて、みんな笑[わら]いました。|En entendant cette histoire, tout le monde a ri.
+X|泣[な]きます|泣[な]く|pleurer|映画[えいが]の最後[さいご]で泣[な]きました。|J’ai pleuré à la fin du film.
+X|怒[おこ]ります|怒[おこ]る|se fâcher|遅[おく]れて、先生[せんせい]が怒[おこ]りました。|Le professeur s’est fâché parce que j’étais en retard.
+X|喜[よろこ]びます|喜[よろこ]ぶ|se réjouir, être content|プレゼントをあげたら、母[はは]はとても喜[よろこ]びました。|Ma mère était ravie quand je lui ai offert un cadeau.
+X|驚[おどろ]きます|驚[おどろ]く|être surpris|大[おお]きい音[おと]に驚[おどろ]きました。|J’ai été surpris(e) par un grand bruit.
+X|困[こま]ります|困[こま]る|être embêté, avoir un problème|財布[さいふ]がなくて、困[こま]っています。|Je n’ai plus mon portefeuille, je suis bien embêté(e).
+X|楽[たの]しみます|楽[たの]しむ|profiter, prendre plaisir|日本[にほん]の生活[せいかつ]を楽[たの]しんでいます。|Je profite de la vie au Japon.
+X|悩[なや]みます|悩[なや]む|hésiter, se tracasser|どちらの大学[だいがく]にするか悩[なや]んでいます。|J’hésite entre les deux universités.
+X|感[かん]じます|感[かん]じる|ressentir|日本[にほん]の冬[ふゆ]はとても寒[さむ]く感[かん]じます。|Je trouve l’hiver japonais très froid.
+X|信[しん]じます|信[しん]じる|croire (en qqn)|わたしはあなたを信[しん]じています。|J’ai confiance en toi.
+X|選[えら]びます|選[えら]ぶ|choisir|好[す]きな色[いろ]を選[えら]んでください。|Choisis la couleur que tu préfères.
+X|決[き]めます|決[き]める|décider|旅行[りょこう]の日[ひ]をまだ決[き]めていません。|Je n’ai pas encore décidé la date du voyage.
+X|頼[たの]みます|頼[たの]む|demander (un service), commander|友達[ともだち]に写真[しゃしん]を撮[と]ってくれと頼[たの]みました。|J’ai demandé à un ami de me prendre en photo.
+X|探[さが]します|探[さが]す|chercher|駅[えき]の近[ちか]くでアパートを探[さが]しています。|Je cherche un appartement près de la gare.
+X|見[み]つけます|見[み]つける|trouver|いいレストランを見[み]つけました。|J’ai trouvé un bon restaurant.
+X|見[み]つかります|見[み]つかる|être trouvé, se retrouver|なくしたかぎが見[み]つかりました。|La clé que j’avais perdue a été retrouvée.
+X|謝[あやま]ります|謝[あやま]る|s’excuser|遅[おく]れて、友達[ともだち]に謝[あやま]りました。|Je me suis excusé(e) auprès de mon ami pour le retard.
+X|褒[ほ]めます|褒[ほ]める|féliciter, complimenter|先生[せんせい]が日本語[にほんご]を褒[ほ]めてくれました。|Le professeur m’a complimenté(e) sur mon japonais.
+X|答[こた]えます|答[こた]える|répondre|質問[しつもん]に日本語[にほんご]で答[こた]えてください。|Répondez à la question en japonais.
+X|伝[つた]えます|伝[つた]える|transmettre (un message)|田中[たなか]さんによろしく伝[つた]えてください。|Transmettez mes amitiés à M. Tanaka.
+X|誘[さそ]います|誘[さそ]う|inviter (à faire qqch)|友達[ともだち]を花見[はなみ]に誘[さそ]いました。|J’ai invité une amie à aller voir les cerisiers.
+X|断[ことわ]ります|断[ことわ]る|refuser|忙[いそが]しかったので、誘[さそ]いを断[ことわ]りました。|J’étais occupé(e), alors j’ai refusé l’invitation.
+X|許[ゆる]します|許[ゆる]す|pardonner, permettre|一度[いちど]だけ許[ゆる]してください。|Pardonne-moi, juste une fois.
+X|約束[やくそく]します|約束[やくそく]する|promettre|もう遅[おく]れないと約束[やくそく]します。|Je promets de ne plus être en retard.
+X|相談[そうだん]します|相談[そうだん]する|demander conseil|進路[しんろ]について先生[せんせい]に相談[そうだん]しました。|J’ai demandé conseil au professeur pour mon orientation.
+X|連絡[れんらく]します|連絡[れんらく]する|contacter, prévenir|着[つ]いたら連絡[れんらく]します。|Je te préviens quand j’arrive.
+X|注文[ちゅうもん]します|注文[ちゅうもん]する|commander|ラーメンを二[ふた]つ注文[ちゅうもん]しました。|J’ai commandé deux ramens.
+X|招待[しょうたい]します|招待[しょうたい]する|inviter (officiellement)|結婚式[けっこんしき]に招待[しょうたい]されました。|J’ai été invité(e) à un mariage.
+X|続[つづ]けます|続[つづ]ける|continuer (qqch)|毎日[まいにち]日本語[にほんご]の勉強[べんきょう]を続[つづ]けています。|Je continue à étudier le japonais tous les jours.
+X|続[つづ]きます|続[つづ]く|continuer, durer|雨[あめ]が三日[みっか]続[つづ]いています。|La pluie dure depuis trois jours.
+X|始[はじ]まります|始[はじ]まる|commencer (tout seul)|映画[えいが]は七時[しちじ]に始[はじ]まります。|Le film commence à sept heures.
+X|止[と]まります|止[と]まる|s’arrêter|この電車[でんしゃ]は各駅[かくえき]に止[と]まります。|Ce train s’arrête à toutes les gares.
+X|変[か]わります|変[か]わる|changer (tout seul)|町[まち]はずいぶん変[か]わりました。|La ville a beaucoup changé.
+X|増[ふ]えます|増[ふ]える|augmenter|日本[にほん]に来[く]る観光客[かんこうきゃく]が増[ふ]えています。|Les touristes qui viennent au Japon sont de plus en plus nombreux.
+X|減[へ]ります|減[へ]る|diminuer|最近[さいきん]、子[こ]どもの数[かず]が減[へ]っています。|Ces derniers temps, le nombre d’enfants diminue.
+X|壊[こわ]れます|壊[こわ]れる|se casser, tomber en panne|エアコンが壊[こわ]れました。|Le climatiseur est tombé en panne.
+X|壊[こわ]します|壊[こわ]す|casser|弟[おとうと]がわたしのカメラを壊[こわ]しました。|Mon petit frère a cassé mon appareil photo.
+X|落[お]ちます|落[お]ちる|tomber|木[き]から葉[は]が落[お]ちています。|Les feuilles tombent des arbres.
+X|落[お]とします|落[お]とす|faire tomber, perdre|どこかで財布[さいふ]を落[お]としました。|J’ai perdu mon portefeuille quelque part.
+X|拾[ひろ]います|拾[ひろ]う|ramasser|道[みち]で百円[ひゃくえん]を拾[ひろ]いました。|J’ai ramassé cent yens dans la rue.
+X|隠[かく]します|隠[かく]す|cacher|プレゼントをベッドの下[した]に隠[かく]しました。|J’ai caché le cadeau sous le lit.
+X|戻[もど]ります|戻[もど]る|revenir, retourner|すぐ戻[もど]ります。|Je reviens tout de suite.
+X|過[す]ごします|過[す]ごす|passer (du temps)|週末[しゅうまつ]は家族[かぞく]と過[す]ごしました。|J’ai passé le week-end en famille.
+X|通[かよ]います|通[かよ]う|aller régulièrement, fréquenter|週[しゅう]に二回[にかい]ジムに通[かよ]っています。|Je vais à la salle de sport deux fois par semaine.
+X|引[ひ]っ越[こ]します|引[ひ]っ越[こ]す|déménager|来月[らいげつ]、京都[きょうと]に引[ひ]っ越[こ]します。|Le mois prochain, je déménage à Kyoto.
+X|遅[おく]れます|遅[おく]れる|être en retard|電車[でんしゃ]が十分[じゅっぷん]遅[おく]れました。|Le train a eu dix minutes de retard.
+X|間[ま]に合[あ]います|間[ま]に合[あ]う|être à l’heure, avoir le temps|走[はし]ったので、電車[でんしゃ]に間[ま]に合[あ]いました。|J’ai couru, alors j’ai eu mon train.
+X|迷[まよ]います|迷[まよ]う|se perdre, hésiter|新宿[しんじゅく]駅[えき]で道[みち]に迷[まよ]いました。|Je me suis perdu(e) dans la gare de Shinjuku.
+X|慣[な]れます|慣[な]れる|s’habituer|日本[にほん]の生活[せいかつ]にもう慣[な]れました。|Je me suis déjà habitué(e) à la vie au Japon.
+X|似[に]ています|似[に]る|ressembler|わたしは母[はは]に似[に]ています。|Je ressemble à ma mère.
+X|似合[にあ]います|似合[にあ]う|aller bien (vêtement)|その帽子[ぼうし]、よく似合[にあ]いますね。|Ce chapeau te va très bien.
+X|着替[きが]えます|着替[きが]える|se changer|帰[かえ]ったら、すぐ着替[きが]えます。|Quand je rentre, je me change tout de suite.
+X|走[はし]ります|走[はし]る|courir|毎朝[まいあさ]公園[こうえん]を走[はし]ります。|Je cours dans le parc tous les matins.
+X|飛[と]びます|飛[と]ぶ|voler (dans les airs)|鳥[とり]が空[そら]を飛[と]んでいます。|Un oiseau vole dans le ciel.
+X|踊[おど]ります|踊[おど]る|danser|お祭[まつ]りでみんなと踊[おど]りました。|J’ai dansé avec tout le monde à la fête.
+X|投[な]げます|投[な]げる|lancer|犬[いぬ]にボールを投[な]げました。|J’ai lancé une balle au chien.
+X|転[ころ]びます|転[ころ]ぶ|tomber (par terre)|雪[ゆき]の道[みち]で転[ころ]びました。|Je suis tombé(e) sur la route enneigée.
+X|眠[ねむ]ります|眠[ねむ]る|dormir (s’endormir)|赤[あか]ちゃんがよく眠[ねむ]っています。|Le bébé dort profondément.
+X|起[お]こします|起[お]こす|réveiller (qqn)|あした六時[ろくじ]に起[お]こしてください。|Réveille-moi à six heures demain.
+X|片付[かたづ]けます|片付[かたづ]ける|ranger|遊[あそ]んだあとで、おもちゃを片付[かたづ]けます。|Après avoir joué, on range les jouets.
+X|磨[みが]きます|磨[みが]く|brosser, polir|寝[ね]る前[まえ]に歯[は]を磨[みが]きます。|Je me brosse les dents avant de dormir.
+X|拭[ふ]きます|拭[ふ]く|essuyer|タオルで手[て]を拭[ふ]いてください。|Essuie-toi les mains avec la serviette.
+X|焼[や]きます|焼[や]く|griller, cuire au four|魚[さかな]を焼[や]きました。|J’ai grillé du poisson.
+X|煮[に]ます|煮[に]る|faire mijoter|野菜[やさい]を三十分[さんじゅっぷん]煮[に]ます。|On fait mijoter les légumes trente minutes.
+X|混[ま]ぜます|混[ま]ぜる|mélanger|卵[たまご]と砂糖[さとう]を混[ま]ぜてください。|Mélange les œufs et le sucre.
+X|温[あたた]めます|温[あたた]める|réchauffer|お弁当[べんとう]を温[あたた]めますか。|Je vous réchauffe le bento ? (à la supérette)
+X|冷[ひ]やします|冷[ひ]やす|rafraîchir, mettre au frais|ビールを冷蔵庫[れいぞうこ]で冷[ひ]やしています。|La bière est au frais dans le frigo.
+X|包[つつ]みます|包[つつ]む|emballer|プレゼントなので、包[つつ]んでください。|C’est pour offrir, pouvez-vous l’emballer ?
+X|並[なら]びます|並[なら]ぶ|faire la queue, être aligné|人気[にんき]の店[みせ]の前[まえ]にたくさんの人[ひと]が並[なら]んでいます。|Beaucoup de gens font la queue devant ce restaurant populaire.
+X|並[なら]べます|並[なら]べる|aligner, disposer|テーブルにお皿[さら]を並[なら]べてください。|Dispose les assiettes sur la table.
+X|配[くば]ります|配[くば]る|distribuer|駅[えき]の前[まえ]でチラシを配[くば]っています。|On distribue des prospectus devant la gare.
+X|数[かぞ]えます|数[かぞ]える|compter|一[いち]から十[じゅう]まで数[かぞ]えてください。|Compte de un à dix.
+X|貯[た]めます|貯[た]める|économiser|旅行[りょこう]のためにお金[かね]を貯[た]めています。|J’économise pour voyager.
+X|預[あず]けます|預[あず]ける|déposer, confier|ホテルに荷物[にもつ]を預[あず]けました。|J’ai laissé mes bagages à l’hôtel.
+X|届[とど]きます|届[とど]く|arriver (colis, lettre)|フランスから荷物[にもつ]が届[とど]きました。|Un colis est arrivé de France.
+X|届[とど]けます|届[とど]ける|livrer, apporter|財布[さいふ]を交番[こうばん]に届[とど]けました。|J’ai apporté le portefeuille au poste de police.
+X|守[まも]ります|守[まも]る|protéger, respecter (une règle)|約束[やくそく]を守[まも]ってください。|Tiens ta promesse.
+X|比[くら]べます|比[くら]べる|comparer|東京[とうきょう]とパリを比[くら]べると、どちらが大[おお]きいですか。|Si on compare Tokyo et Paris, laquelle est la plus grande ?
+X|育[そだ]てます|育[そだ]てる|élever, faire pousser|ベランダでトマトを育[そだ]てています。|Je fais pousser des tomates sur le balcon.
+X|生[い]きます|生[い]きる|vivre|祖母[そぼ]は百歳[ひゃくさい]まで生[い]きました。|Ma grand-mère a vécu jusqu’à cent ans.
+X|死[し]にます|死[し]ぬ|mourir|うちの猫[ねこ]が死[し]んで、とても悲[かな]しいです。|Notre chat est mort, je suis très triste.
+X|咲[さ]きます|咲[さ]く|fleurir|四月[しがつ]に桜[さくら]が咲[さ]きます。|Les cerisiers fleurissent en avril.
+X|晴[は]れます|晴[は]れる|se dégager (temps)|あしたは晴[は]れるでしょう。|Demain, il fera beau.
+X|曇[くも]ります|曇[くも]る|se couvrir (nuages)|午後[ごご]から曇[くも]ってきました。|Le ciel s’est couvert à partir de l’après-midi.
+X|濡[ぬ]れます|濡[ぬ]れる|se mouiller|かさがなくて、濡[ぬ]れてしまいました。|Je n’avais pas de parapluie, je me suis fait tremper.
+X|乾[かわ]きます|乾[かわ]く|sécher|洗濯物[せんたくもの]がもう乾[かわ]きました。|Le linge est déjà sec.
+X|汚[よご]れます|汚[よご]れる|se salir|白[しろ]いシャツが汚[よご]れました。|Ma chemise blanche s’est salie.
+X|治[なお]ります|治[なお]る|guérir|風邪[かぜ]はもう治[なお]りました。|Mon rhume est déjà guéri.
+X|太[ふと]ります|太[ふと]る|grossir|日本[にほん]に来[き]てから、少[すこ]し太[ふと]りました。|J’ai un peu grossi depuis que je suis au Japon.
+X|痩[や]せます|痩[や]せる|maigrir|毎日[まいにち]歩[ある]いて、三キロ痩[や]せました。|En marchant tous les jours, j’ai perdu trois kilos.
+X|気[き]づきます|気[き]づく|remarquer, s’apercevoir|まちがいに気[き]づきませんでした。|Je n’ai pas remarqué l’erreur.
+X|思[おも]いつきます|思[おも]いつく|avoir une idée|いいアイデアを思[おも]いつきました。|J’ai eu une bonne idée.
+X|我慢[がまん]します|我慢[がまん]する|supporter, se retenir|痛[いた]いですが、我慢[がまん]します。|Ça fait mal, mais je supporte.
+X|遠慮[えんりょ]します|遠慮[えんりょ]する|se retenir (par politesse), décliner|遠慮[えんりょ]しないで、たくさん食[た]べてください。|Ne te gêne pas, mange autant que tu veux.
+X|失敗[しっぱい]します|失敗[しっぱい]する|échouer, rater|ケーキ作[づく]りに失敗[しっぱい]しました。|J’ai raté mon gâteau.
+X|成功[せいこう]します|成功[せいこう]する|réussir|新[あたら]しい計画[けいかく]は成功[せいこう]しました。|Le nouveau projet a réussi.
+X|練習[れんしゅう]します|練習[れんしゅう]する|s’entraîner|毎日[まいにち]ピアノを練習[れんしゅう]します。|Je m’entraîne au piano tous les jours.
+X|準備[じゅんび]します|準備[じゅんび]する|préparer|パーティーの準備[じゅんび]をしています。|Je prépare la fête.
+X|応援[おうえん]します|応援[おうえん]する|encourager, soutenir|みんなで日本[にほん]のチームを応援[おうえん]しました。|Nous avons tous encouragé l’équipe du Japon.
+X|後悔[こうかい]します|後悔[こうかい]する|regretter|あのとき言[い]わなかったことを後悔[こうかい]しています。|Je regrette de ne pas l’avoir dit à ce moment-là.
+X|期待[きたい]します|期待[きたい]する|attendre (avec espoir), compter sur|新[あたら]しい映画[えいが]にとても期待[きたい]しています。|J’attends beaucoup du nouveau film.
+X|感謝[かんしゃ]します|感謝[かんしゃ]する|être reconnaissant|ホストファミリーにとても感謝[かんしゃ]しています。|Je suis très reconnaissant(e) envers ma famille d’accueil.
+X|怪我[けが]をします|怪我[けが]をする|se blesser|サッカーで足[あし]に怪我[けが]をしました。|Je me suis blessé(e) à la jambe au football.
+X|申[もう]し込[こ]みます|申[もう]し込[こ]む|s’inscrire, faire une demande|日本語[にほんご]の試験[しけん]に申[もう]し込[こ]みました。|Je me suis inscrit(e) à l’examen de japonais.
+X|手[て]に入[い]れます|手[て]に入[い]れる|se procurer|やっとコンサートのチケットを手[て]に入[い]れました。|J’ai enfin réussi à avoir un billet pour le concert.
+X|払[はら]い戻[もど]します|払[はら]い戻[もど]す|rembourser|チケット代[だい]を払[はら]い戻[もど]してもらいました。|On m’a remboursé le prix du billet.
+X|待[ま]ち合[あ]わせます|待[ま]ち合[あ]わせる|se donner rendez-vous|ハチ公[こう]の前[まえ]で待[ま]ち合[あ]わせましょう。|Retrouvons-nous devant Hachikō.
+X|込[こ]みます|込[こ]む|être bondé|朝[あさ]の電車[でんしゃ]はとても込[こ]んでいます。|Les trains du matin sont bondés.
+X|空[す]きます|空[す]く|se vider, être peu fréquenté|昼[ひる]の電車[でんしゃ]は空[す]いています。|Les trains de midi sont presque vides.
+X|売[う]り切[き]れます|売[う]り切[き]れる|être épuisé (en rupture)|人気[にんき]のパンはもう売[う]り切[き]れました。|Le pain le plus populaire est déjà épuisé.
+X|割[わ]り勘[かん]にします|割[わ]り勘[かん]にする|partager l’addition|きょうは割[わ]り勘[かん]にしましょう。|Aujourd’hui, partageons l’addition.
+X|乾杯[かんぱい]します|乾杯[かんぱい]する|trinquer|みんなで乾杯[かんぱい]しましょう。|Trinquons tous ensemble !
+X|祈[いの]ります|祈[いの]る|prier, souhaiter|神社[じんじゃ]で合格[ごうかく]を祈[いの]りました。|J’ai prié au sanctuaire pour réussir l’examen.`;
+const VERBS=VB_RAW.trim().split('\n').map((ln,i)=>{const [l,m,d,fr,ex,exfr]=ln.split('|');return{id:(l==='X'?'vd':'vl')+i,l:l==='X'?0:+l,m,d,fr,ex,exfr}});
+let VB=null;
+const vbP=()=>Object.assign({src:'les',from:1,to:14,dir:'mix',ans:'qcm',n:15},store.get('vbprefs',{}));
+function verbsHTML(){return `<div class="qcard"><div class="tag"><span class="k">動詞</span>Verbes · bêta</div><div id="vb-body" class="stack" style="gap:14px"></div></div>`}
+function verbsBind(){VB=null;vbSetup()}
+function vbPool(P){return VERBS.filter(v=>P.src==='dec'?!v.l:v.l&&v.l>=P.from&&v.l<=P.to)}
+function vbSetup(){const b=$('#vb-body');if(!b)return;const P=vbP();
+  const ls=[...new Set(VERBS.filter(v=>v.l).map(v=>v.l))];
+  const opt=(v,cur)=>ls.map(l=>`<option value="${l}" ${l===cur?'selected':''}>Leçon ${l}</option>`).join('');
+  const seg=(id,cur,arr)=>`<div class="vb-seg" id="${id}">${arr.map(([v,t])=>`<button class="${v===cur?'on':''}" data-v="${v}">${t}</button>`).join('')}</div>`;
+  const n=vbPool(P).length;
+  b.innerHTML=`<p class="lede" style="margin:0">Un verbe apparaît : donne sa traduction, ou l’inverse. Chaque réponse vient avec une phrase d’exemple pour bien sentir le sens.</p>
+   <div class="vb-row"><b>Quels verbes ?</b>${seg('vb-src',P.src,[['les','Verbes des leçons'],['dec','Découverte']])}</div>
+   ${P.src==='les'?`<div class="vb-row"><span>De</span><select id="vb-from">${opt(0,P.from)}</select><span>à</span><select id="vb-to">${opt(0,P.to)}</select></div>`:`<p class="hint" style="margin:0">${VERBS.filter(v=>!v.l).length} verbes hors des leçons, choisis parce qu’ils servent tout le temps pour parler : émotions, cuisine, météo, transports, vie quotidienne…</p>`}
+   <div class="vb-row"><b>Sens</b>${seg('vb-dir',P.dir,[['jf','日本語 → français'],['fj','français → 日本語'],['mix','Les deux']])}</div>
+   <div class="vb-row"><b>Réponse</b>${seg('vb-ans',P.ans,[['qcm','4 choix'],['ecrit','Je l’écris']])}</div>
+   <div class="vb-row"><b>Nombre</b>${seg('vb-n',String(P.n),[['10','10'],['15','15'],['25','25']])}</div>
+   <div class="actions"><button class="btn" id="vb-go" ${n<4?'disabled':''}>Commencer (${n} verbes possibles)</button></div>`;
+  const save=o=>{store.set('vbprefs',Object.assign(vbP(),o));vbSetup()};
+  $$('#vb-src [data-v]').forEach(x=>x.onclick=()=>save({src:x.dataset.v}));
+  $$('#vb-dir [data-v]').forEach(x=>x.onclick=()=>save({dir:x.dataset.v}));
+  $$('#vb-ans [data-v]').forEach(x=>x.onclick=()=>save({ans:x.dataset.v}));
+  $$('#vb-n [data-v]').forEach(x=>x.onclick=()=>save({n:+x.dataset.v}));
+  if($('#vb-from')){$('#vb-from').onchange=()=>{let f=+$('#vb-from').value,t=+$('#vb-to').value;if(t<f)t=f;save({from:f,to:t})};$('#vb-to').onchange=()=>{let f=+$('#vb-from').value,t=+$('#vb-to').value;if(f>t)f=t;save({from:f,to:t})}}
+  $('#vb-go').onclick=()=>vbStart(vbPool(P),P)}
+function vbStart(pool,P,list){
+  const qs=(list||weightedSample(pool.map(v=>({v,key:'vb:'+v.id})),P.n,true).map(x=>x.v)).map((v,i)=>({v,dir:P.dir==='mix'?(i%2?'fj':'jf'):P.dir}));
+  VB={qs,i:0,ok:0,miss:[],P,pool};vbShow()}
+function vbShow(){const b=$('#vb-body');if(!b||!VB)return;
+  if(VB.i>=VB.qs.length)return vbEnd();
+  const q=VB.qs[VB.i],v=q.v,P=VB.P,all=VB.pool.length>=8?VB.pool:VERBS;
+  let h=`<div class="qhead"><div class="bar"><i style="width:${100*VB.i/VB.qs.length}%"></i></div><span class="count">${VB.i+1} / ${VB.qs.length}</span></div>`;
+  if(q.dir==='jf')h+=`<div class="vb-q"><div class="vb-big jp">${ruby(v.m)} <button class="tg" id="vb-say">🔊</button></div><div class="hint">forme du dictionnaire : <span class="jp">${ruby(v.d)}</span></div><div class="vb-ask">Que veut dire ce verbe ?</div></div>`;
+  else h+=`<div class="vb-q"><div class="vb-big">${esc(v.fr)}</div><div class="vb-ask">Comment dit-on ce verbe en japonais ?</div></div>`;
+  if(P.ans==='qcm'){
+    const others=shuffle(all.filter(o=>o.id!==v.id&&o.fr!==v.fr&&kanaOf(o.m)!==kanaOf(v.m)&&normF(o.fr).split(' ')[0]!==normF(v.fr).split(' ')[0])).slice(0,3);
+    q.opts=shuffle([v,...others]);
+    h+=`<div class="choices">${q.opts.map((o,i)=>`<button class="choice" data-i="${i}"><span class="n">${i+1}</span><span class="${q.dir==='fj'?'jp':''}">${q.dir==='fj'?ruby(o.m):esc(o.fr)}</span></button>`).join('')}</div>`}
+  else h+=`<form class="rm-form" id="vb-form"><input id="vb-in" class="btin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${q.dir==='fj'?'En japonais (kana, kanji ou rōmaji)':'En français'}"><button class="btn">OK</button></form>`;
+  h+=`<div id="vb-fb"></div>`;b.innerHTML=h;
+  if(q.dir==='jf'){$('#vb-say').onclick=()=>say(kanaOf(v.m))}
+  const done=(ok,btn,typed)=>{VB.ans=true;record('vb:'+v.id,ok);if(ok)VB.ok++;else VB.miss.push(v);
+    $$('#vb-body .choice').forEach(c=>{c.disabled=true;if(q.opts&&q.opts[+c.dataset.i].id===v.id)c.classList.add('ok')});if(btn&&!ok)btn.classList.add('ko');
+    const wrong=!ok&&btn&&q.opts?q.opts[+btn.dataset.i]:null;
+    $('#vb-fb').innerHTML=`<div class="fb ${ok?'ok':'ko'}"><div class="verdict">${ok?'Correct':'Pas tout à fait'}${typed!=null&&!ok?` <span class="hint">— tu as écrit « ${esc(typed)} »</span>`:''}</div>
+      <div class="vb-ans"><span class="jp vb-m">${ruby(v.m)}</span><span class="hint jp">(${ruby(v.d)})</span> = <b>${esc(v.fr)}</b></div>
+      ${wrong?`<div class="hint">Ce que tu as choisi : <span class="jp">${ruby(wrong.m)}</span> = ${esc(wrong.fr)}</div>`:''}
+      <div class="vb-ex"><div class="jp">${ruby(v.ex)} <button class="tg" id="vb-exsay">🔊</button></div><div class="hint">${esc(v.exfr)}</div></div></div>
+      <div class="actions" style="margin-top:12px"><button class="btn" id="vb-next">${VB.i+1<VB.qs.length?'Suivant':'Voir le résultat'}</button>${typed!=null&&!ok?`<button class="btn ghost small" id="vb-over">J’avais juste</button>`:''}</div>`;
+    say(kanaOf(v.m));$('#vb-exsay').onclick=()=>say(kanaOf(v.ex));
+    $('#vb-next').onclick=()=>{VB.i++;VB.ans=false;vbShow()};$('#vb-next').focus({preventScroll:true});
+    if($('#vb-over'))$('#vb-over').onclick=()=>{const s=stats['vb:'+v.id];if(s){s.ko=Math.max(0,s.ko-1);s.ok++;s.r=1;store.set('stats',stats)}VB.ok++;VB.miss.pop();VB.i++;VB.ans=false;vbShow()}};
+  $$('#vb-body .choice').forEach(c=>c.onclick=()=>done(q.opts[+c.dataset.i].id===v.id,c));
+  const f=$('#vb-form');if(f){f.onsubmit=e=>{e.preventDefault();const val=$('#vb-in').value.trim();if(!val)return;$('#vb-in').disabled=true;
+    const same=VERBS.filter(o=>o.fr===v.fr||o.id===v.id);
+    const ok=q.dir==='fj'?matchJP(val,same.flatMap(o=>[o.m,o.d])):VERBS.filter(o=>o.m===v.m).some(o=>matchFR(val,o.fr));
+    done(ok,null,val)};$('#vb-in').focus({preventScroll:true})}}
+document.addEventListener('keydown',e=>{if(!VB||!$('#vb-body'))return;
+  if(VB.ans&&e.key==='Enter'&&$('#vb-next')&&!['INPUT','BUTTON'].includes(document.activeElement?.tagName)){e.preventDefault();$('#vb-next').click();return}
+  if(!VB.ans&&/^[1-4]$/.test(e.key)&&document.activeElement?.tagName!=='INPUT'){const c=$$('#vb-body .choice')[+e.key-1];if(c&&!c.disabled)c.click()}});
+function vbEnd(){const b=$('#vb-body'),n=VB.qs.length,P=VB.P,miss=VB.miss;
+  b.innerHTML=`<div class="fb ${VB.ok/n>=.7?'ok':'ko'}"><span class="verdict">${VB.ok} / ${n}</span><span class="hint">${VB.ok===n?'Parfait, aucun verbe ne t’a échappé.':'Les verbes ratés reviendront plus souvent dans les prochaines séries.'}</span></div>
+   ${miss.length?`<div class="vb-miss"><b>À revoir</b>${miss.map(v=>`<div class="vb-mrow"><span class="jp">${ruby(v.m)}</span><span>${esc(v.fr)}</span></div>`).join('')}</div>`:''}
+   <div class="actions">${miss.length?`<button class="btn" id="vb-redo">Refaire mes erreurs</button>`:''}<button class="btn ${miss.length?'ghost':''}" id="vb-again">Nouvelle série</button><button class="btn ghost" id="vb-set">Réglages</button></div>`;
+  if($('#vb-redo'))$('#vb-redo').onclick=()=>vbStart(VB.pool,P,shuffle(miss));
+  $('#vb-again').onclick=()=>vbStart(VB.pool,P);$('#vb-set').onclick=()=>{VB=null;vbSetup()}}
 /* ---------- démarrage ---------- */
 const CTR_RAW=`
 tsu|つ|つ|objets en général, quand on ne connaît pas le compteur (natif, jusqu’à 10)|L|ひとつ,ふたつ,みっつ,よっつ,いつつ,むっつ,ななつ,やっつ,ここのつ,とお,いくつ|🍎:りんご:pommes;🍊:みかん:mandarines;🍙:おにぎり:onigiri;🥚:卵[たまご]:œufs|Au-delà de 10, on passe aux chiffres sino-japonais sans compteur : 十一[じゅういち], 十二[じゅうに]… Pour demander : いくつ.
