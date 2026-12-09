@@ -577,6 +577,68 @@ body.nm #upd{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
 .ds-grid a.on .jp{color:#fff}
 .ds-grid a:hover{background:rgba(255,255,255,.16)}
 @media (prefers-reduced-motion: reduce){.dk-k,#dock-sheet .ds-panel,.ds-grid a,#dock-sheet .ds-bg{transition:none}}
+/* ---------- COMPTEURS ---------- */
+.ct-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px}
+.ct-card p{margin:0;line-height:1.55}
+.ct-h{display:flex;align-items:center;gap:10px}
+.ct-h .jp{width:34px;height:34px;flex:none;border-radius:9px;background:var(--shu);color:#fff;display:grid;place-items:center;font-family:var(--f-kanji);font-weight:800;font-size:18px;transform:rotate(-4deg)}
+.ct-h b{font-size:17px}
+.ct-nums{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.ct-nums div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 2px;text-align:center;display:flex;flex-direction:column;gap:1px}
+.ct-nums b{font-family:var(--f-kanji);font-size:20px;color:var(--ai)}
+.ct-nums span{font-size:12px}
+.ct-nums .nat{color:var(--shu);font-size:11.5px}
+.ct-ex{background:var(--paper);border-left:3px solid var(--sakura);border-radius:0 8px 8px 0;padding:8px 12px!important;font-size:18px}
+.ct-ex small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.ct-scroll{overflow-x:auto;margin:0 -4px}
+.ct-grid{border-collapse:separate;border-spacing:3px;width:100%;font-size:13px}
+.ct-grid th{font-weight:700;color:var(--muted);font-size:12px;padding:2px 4px}
+.ct-grid tbody th{font-family:var(--f-kanji);font-size:17px;color:var(--ink)}
+.ct-grid td{background:var(--paper);border-radius:7px;padding:6px 4px;text-align:center;white-space:nowrap}
+.ct-grid td.irr,.ct-tab tr.irr td:first-of-type{background:var(--shu-soft);color:var(--shu);font-weight:700}
+.ct-grid.big td{font-size:14px}
+.ct-rules{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:7px;line-height:1.5}
+.ct-rules .jp{color:var(--ai)}
+.ct-tip{background:linear-gradient(135deg,var(--card),var(--ai-soft));line-height:1.55}
+.ct-gh{font-size:16px;margin:8px 0 0;display:flex;gap:6px;align-items:baseline}
+.ct-gh small{color:var(--muted);font-weight:500}
+.ct-list{display:grid;gap:8px}
+@media (min-width:720px){.ct-list{grid-template-columns:1fr 1fr;align-items:start}}
+.ct-item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ct-item summary{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:pointer}
+.ct-item summary::-webkit-details-marker{display:none}
+.ct-kk{flex:none;min-width:46px;height:46px;padding:0 4px;border-radius:10px;display:grid;place-items:center;background:var(--ai);color:#fff;font-family:var(--f-kanji);font-weight:800;font-size:22px}
+.ct-item[open] .ct-kk{background:var(--shu)}
+.ct-sm{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ct-sm small{color:var(--muted);font-size:12.5px;line-height:1.3}
+.ct-emos{flex:none;font-size:18px;letter-spacing:-2px}
+.ct-in{padding:0 12px 12px;display:flex;flex-direction:column;gap:10px}
+.ct-tab{width:100%;border-collapse:collapse;font-size:15px}
+.ct-tab th{width:30px;color:var(--muted);font-weight:700;text-align:center}
+.ct-tab td{padding:4px 6px;border-bottom:1px dashed var(--line)}
+.ct-tab td small{color:var(--muted);font-family:var(--f-ui);font-size:11px}
+.ct-tab tr.irr td:first-of-type{border-radius:6px}
+.ct-tab tr.ask td{color:var(--ai);font-weight:700}
+.ct-say{background:none;border:0;font-size:14px;padding:2px 4px}
+.ct-exs{display:flex;flex-wrap:wrap;gap:6px}
+.ct-exs>span{background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:14px}
+.ct-exs small{color:var(--muted)}
+.ct-note{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5}
+.ct-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ct-mode{position:relative;overflow:hidden;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:3px;min-height:120px;color:inherit}
+.ct-mode .jp{position:absolute;right:-2px;bottom:-12px;font-family:var(--f-kanji);font-weight:800;font-size:64px;color:var(--shu);opacity:.13}
+.ct-mode b{font-size:16px}
+.ct-mode small{color:var(--muted);font-size:12.5px;line-height:1.35;max-width:88%}
+.ct-mode em{font-style:normal;font-size:12px;font-weight:700;color:var(--matcha);margin-top:auto}
+.ct-mode:hover{border-color:var(--ai)}
+.ct-emo{font-size:34px;line-height:1.25;text-align:center;letter-spacing:2px;word-break:break-all}
+.ct-emo.many{font-size:28px}
+.ct-word{text-align:center;font-size:22px}
+.ct-k{display:inline-block;margin-left:6px;padding:1px 10px;border-radius:8px;background:var(--ai-soft);color:var(--ai);font-family:var(--f-kanji);font-weight:800}
+.ct-q .hint{text-align:center;margin:0}
+.ct-big{font-family:var(--f-kanji);font-weight:800;font-size:44px;text-align:center;color:var(--ai);letter-spacing:.02em}
+.ct-big small{font-size:20px;color:var(--muted)}
+.ct-end{align-items:center;text-align:center}
 </style>
 </head>
 <body>
@@ -590,6 +652,7 @@ body.nm #upd{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
     <a href="#lecture" data-tab="lecture">Lecture</a>
     <a href="#jeux" data-tab="jeux">Jeux</a>
     <a href="#cahier" data-tab="cahier">Cahier</a>
+    <a href="#compteurs" data-tab="compteurs" hidden>Compteurs</a>
     <a href="#controle" data-tab="controle">Contrôle</a>
     <a href="#classement" data-tab="classement">Classement</a>
     <a href="#bientot" data-tab="bientot">Bientôt</a>
@@ -719,6 +782,12 @@ body.nm #upd{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
   </section>
 
   <!-- BIENTÔT (réservé au propriétaire) -->
+  <!-- COMPTEURS -->
+  <section id="v-compteurs" class="stack" hidden>
+    <figure class="hero"><img src="img/fuji.webp" alt="" loading="lazy"><figcaption>Hokusai, <i>Fuji rouge par temps clair</i>, v. 1831</figcaption><div class="txt"><span class="kj">数える</span><h1>Compteurs</h1><p class="lede">Compter les objets en japonais : règles, tableaux et exercices.</p></div></figure>
+    <div class="seg" id="ct-tabs" role="group" aria-label="Partie"><button data-t="learn" aria-pressed="true">Apprendre</button><button data-t="practice" aria-pressed="false">S’entraîner</button><button data-t="list" aria-pressed="false">Tous les compteurs</button></div>
+    <div id="ct-body" class="stack"></div>
+  </section>
   <section id="v-bientot" class="stack" hidden>
     <div class="xhero"><span class="kj">準備中</span><div><h1>Bientôt</h1><p class="lede" id="bt-lede">Un nouvel espace est en préparation.</p></div></div>
     <div id="bt-body" class="stack"></div>
@@ -2268,9 +2337,9 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 applyToggles();
 
 /* ---------- navigation ---------- */
-const VIEWS=['accueil','quiz','vocab','kanji','lecture','jeux','cahier','controle','classement','bientot'];
+const VIEWS=['accueil','compteurs','quiz','vocab','kanji','lecture','jeux','cahier','controle','classement','bientot'];
 function route(){
-  let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):(HOME.ok?'accueil':'quiz');if(v==='accueil'&&!HOME.ok)v='quiz';
+  let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):(HOME.ok?'accueil':'quiz');if((v==='accueil'||v==='compteurs')&&!HOME.ok)v='quiz';
   VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
   $$('.tabs a').forEach(a=>{if(a.dataset.tab===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(v==='vocab')renderVocab();
@@ -2283,6 +2352,7 @@ function route(){
   if(v==='kanji')renderKanji();
   if(v==='bientot')renderBientot();else btStop();
   if(v==='accueil')renderHome();else homeStop();
+  if(v==='compteurs')renderCompteurs();
   if(typeof menuSync==='function'&&document.body.classList.contains('nm'))menuSync();
 }
 window.addEventListener('hashchange',route);
@@ -5677,6 +5747,197 @@ function icShow(){const b=$('#ic-body');if(!b||!IC)return;
   const f=$('#ic-form');if(f){f.onsubmit=e=>{e.preventDefault();const v=$('#ic-in').value.trim();if(!v)return;$('#ic-in').disabled=true;done(matchJP(v,[x.j]))};$('#ic-in').focus({preventScroll:true})}}
 
 /* ---------- démarrage ---------- */
+const CTR_RAW=`
+tsu|つ|つ|objets en général, quand on ne connaît pas le compteur (natif, jusqu’à 10)|L|ひとつ,ふたつ,みっつ,よっつ,いつつ,むっつ,ななつ,やっつ,ここのつ,とお,いくつ|🍎:りんご:pommes;🍊:みかん:mandarines;🍙:おにぎり:onigiri;🥚:卵[たまご]:œufs|Au-delà de 10, on passe aux chiffres sino-japonais sans compteur : 十一[じゅういち], 十二[じゅうに]… Pour demander : いくつ.
+nin|人|にん|les personnes|L|ひとり,ふたり,さんにん,よにん,ごにん,ろくにん,ななにん/しちにん,はちにん,きゅうにん/くにん,じゅうにん,なんにん|👩:女[おんな]の人[ひと]:femmes;👦:男[おとこ]の子[こ]:garçons;🧑‍🎓:学[がく]生[せい]:étudiants;👨‍🍳:料[りょう]理[り]人[にん]:cuisiniers|1 et 2 sont natifs : ひとり, ふたり. 4 = よにん (jamais よんにん).
+dai|台|だい|machines et véhicules : voitures, vélos, ordinateurs, télés|L|いちだい,にだい,さんだい,よんだい,ごだい,ろくだい,ななだい,はちだい,きゅうだい,じゅうだい,なんだい|🚗:車[くるま]:voitures;🚲:自[じ]転[てん]車[しゃ]:vélos;💻:パソコン:ordinateurs;📺:テレビ:télés|Aucun changement de son : facile !
+mai|枚|まい|objets plats et fins : papier, timbres, chemises, assiettes, photos|L|いちまい,にまい,さんまい,よんまい,ごまい,ろくまい,ななまい,はちまい,きゅうまい,じゅうまい,なんまい|📄:紙[かみ]:feuilles;🎫:切[きっ]手[て]:timbres;👕:シャツ:chemises;🍽️:お皿[さら]:assiettes|Aucun changement de son.
+kai|回|かい|le nombre de fois|L|いっかい,にかい,さんかい,よんかい,ごかい,ろっかい,ななかい,はっかい/はちかい,きゅうかい,じゅっかい/じっかい,なんかい|🔁:回[かい]:fois;🏊:泳[およ]ぐ:fois où l’on nage;✈️:旅[りょ]行[こう]:voyages (nombre de fois)|Comme tous les compteurs en k : 1, 6, 8 et 10 prennent un petit っ.
+sai|歳|さい|l’âge|L|いっさい,にさい,さんさい,よんさい,ごさい,ろくさい,ななさい,はっさい,きゅうさい,じゅっさい/じっさい,なんさい|🎂:誕[たん]生[じょう]日[び]:ans;👶:赤[あか]ちゃん:bébé;🐶:犬[いぬ]:âge du chien|20 ans se dit はたち (二十歳). Pour demander : なんさい ou, plus poli, おいくつ.
+gai|階|かい|les étages|L|いっかい,にかい,さんがい,よんかい,ごかい,ろっかい,ななかい,はっかい/はちかい,きゅうかい,じゅっかい/じっかい,なんがい|🏢:ビル:étages;🛗:エレベーター:étages;🏬:デパート:étages|Attention : 3階 = さんがい et 何階 = なんがい. Au Japon, 1階 est le rez-de-chaussée : 2階 = notre 1er étage.
+en|円|えん|les yens|L|いちえん,にえん,さんえん,よえん,ごえん,ろくえん,ななえん,はちえん,きゅうえん,じゅうえん,なんえん/いくら|💴:お金[かね]:yens|4円 = よえん. Pour demander le prix : いくらですか.
+ji|時|じ|l’heure (quelle heure il est)|L|いちじ,にじ,さんじ,よじ,ごじ,ろくじ,しちじ,はちじ,くじ,じゅうじ,なんじ|🕐:時[と]計[けい]:heures;⏰:目[め]覚[ざ]まし:réveil|4 h = よじ, 7 h = しちじ, 9 h = くじ : trois pièges !
+fun|分|ふん|les minutes|L|いっぷん,にふん,さんぷん,よんぷん,ごふん,ろっぷん,ななふん,はっぷん/はちふん,きゅうふん,じゅっぷん/じっぷん,なんぷん|⏱️:分[ふん]:minutes;🍜:ラーメン:minutes de cuisson|ふん devient ぷん après 1, 3, 4, 6, 8, 10 et 何.
+jikan|時間|じかん|la durée en heures|L|いちじかん,にじかん,さんじかん,よじかん,ごじかん,ろくじかん,ななじかん/しちじかん,はちじかん,くじかん,じゅうじかん,なんじかん|⏳:時[じ]間[かん]:heures;🚄:新[しん]幹[かん]線[せん]:heures de trajet|Mêmes pièges que pour l’heure : よじかん, くじかん.
+hi|日|か|les jours du mois (dates) et les durées en jours|L|ついたち/いちにち,ふつか,みっか,よっか,いつか,むいか,なのか,ようか,ここのか,とおか,なんにち|📅:カレンダー:jours;🏖️:休[やす]み:jours de vacances|Le 1er du mois = ついたち ; « un jour » (durée) = いちにち. Aussi : 14日 じゅうよっか, 20日 はつか, 24日 にじゅうよっか.
+shukan|週間|しゅうかん|les semaines (durée)|L|いっしゅうかん,にしゅうかん,さんしゅうかん,よんしゅうかん,ごしゅうかん,ろくしゅうかん,ななしゅうかん,はっしゅうかん,きゅうしゅうかん,じゅっしゅうかん/じっしゅうかん,なんしゅうかん|🗓️:週[しゅう]:semaines;✈️:旅[りょ]行[こう]:semaines de voyage|Compteur en s : 1, 8 et 10 prennent っ.
+kagetsu|か月|かげつ|les mois (durée)|L|いっかげつ,にかげつ,さんかげつ,よんかげつ,ごかげつ,ろっかげつ,ななかげつ,はっかげつ/はちかげつ,きゅうかげつ,じゅっかげつ/じっかげつ,なんかげつ|🗓️:月[つき]:mois;🌱:留[りゅう]学[がく]:mois d’études|Ne pas confondre avec 月 (がつ) qui nomme le mois : 3月 = mars, 3か月 = trois mois.
+nen|年|ねん|les années|L|いちねん,にねん,さんねん,よねん,ごねん,ろくねん,ななねん/しちねん,はちねん,きゅうねん,じゅうねん,なんねん|🎍:年[ねん]:ans;🏫:学[がっ]校[こう]:années d’école|4年 = よねん. Pour une durée on dit aussi 〜年間 (ねんかん).
+gatsu|月|がつ|les mois de l’année (janvier, février…)|L|いちがつ,にがつ,さんがつ,しがつ,ごがつ,ろくがつ,しちがつ,はちがつ,くがつ,じゅうがつ,なんがつ|🌸:春[はる]:avril;🎄:冬[ふゆ]:décembre|Avril = しがつ, juillet = しちがつ, septembre = くがつ.
+ban|番|ばん|les numéros, l’ordre (numéro 1, numéro 2…)|L|いちばん,にばん,さんばん,よんばん,ごばん,ろくばん,ななばん,はちばん,きゅうばん,じゅうばん,なんばん|🔢:番[ばん]号[ごう]:numéros;🚌:のりば:quais|いちばん veut aussi dire « le plus ».
+hon|本|ほん|objets longs et fins : crayons, bouteilles, parapluies, arbres, films|X|いっぽん,にほん,さんぼん,よんほん,ごほん,ろっぽん,ななほん,はっぽん,きゅうほん,じゅっぽん/じっぽん,なんぼん|✏️:鉛[えん]筆[ぴつ]:crayons;🍾:瓶[びん]:bouteilles;🌂:傘[かさ]:parapluies;🌳:木[き]:arbres;🎬:映[えい]画[が]:films;🍌:バナナ:bananes|Le compteur modèle des changements : ぽん (1, 6, 8, 10), ぼん (3, 何), ほん ailleurs.
+satsu|冊|さつ|livres, cahiers, magazines|X|いっさつ,にさつ,さんさつ,よんさつ,ごさつ,ろくさつ,ななさつ,はっさつ,きゅうさつ,じゅっさつ/じっさつ,なんさつ|📕:本[ほん]:livres;📓:ノート:cahiers;📰:雑[ざっ]誌[し]:magazines|Compteur en s : いっさつ, はっさつ, じゅっさつ.
+hai|杯|はい|verres, tasses, bols (le contenu)|X|いっぱい,にはい,さんばい,よんはい,ごはい,ろっぱい,ななはい,はっぱい,きゅうはい,じゅっぱい/じっぱい,なんばい|☕:コーヒー:tasses;🍺:ビール:verres;🍚:ご飯[はん]:bols de riz;🍵:お茶[ちゃ]:tasses de thé|いっぱい veut aussi dire « plein, beaucoup » !
+hiki|匹|ひき|petits animaux : chats, chiens, poissons, insectes|X|いっぴき,にひき,さんびき,よんひき,ごひき,ろっぴき,ななひき,はっぴき,きゅうひき,じゅっぴき/じっぴき,なんびき|🐱:猫[ねこ]:chats;🐕:犬[いぬ]:chiens;🐟:魚[さかな]:poissons;🐞:虫[むし]:insectes;🐸:かえる:grenouilles|Même schéma que 本 : ぴき / びき / ひき.
+tou|頭|とう|grands animaux : vaches, chevaux, éléphants|X|いっとう,にとう,さんとう,よんとう,ごとう,ろくとう,ななとう,はっとう,きゅうとう,じゅっとう/じっとう,なんとう|🐘:象[ぞう]:éléphants;🐄:牛[うし]:vaches;🐎:馬[うま]:chevaux;🐋:くじら:baleines|Un animal plus grand qu’un humain → 頭. Plus petit → 匹.
+wa|羽|わ|oiseaux (et traditionnellement les lapins)|X|いちわ,にわ,さんわ/さんば,よんわ,ごわ,ろくわ/ろっぱ,ななわ,はちわ/はっぱ,きゅうわ,じゅうわ/じゅっぱ/じっぱ,なんわ/なんば|🐦:鳥[とり]:oiseaux;🐔:にわとり:poules;🦆:かも:canards;🐇:うさぎ:lapins|Les formes ば / ぱ existent aussi (さんば, ろっぱ) ; わ est le plus courant aujourd’hui.
+ko|個|こ|petits objets compacts : œufs, pommes, gâteaux, pièces, glaçons|X|いっこ,にこ,さんこ,よんこ,ごこ,ろっこ,ななこ,はっこ/はちこ,きゅうこ,じゅっこ/じっこ,なんこ|🥚:卵[たまご]:œufs;🍰:ケーキ:gâteaux;🧊:氷[こおり]:glaçons;🍬:あめ:bonbons|Très utilisé à l’oral à la place de つ, surtout au-delà de 10.
+chaku|着|ちゃく|vêtements (costumes, robes, manteaux) ; aussi la place d’arrivée dans une course|X|いっちゃく,にちゃく,さんちゃく,よんちゃく,ごちゃく,ろくちゃく,ななちゃく,はっちゃく/はちちゃく,きゅうちゃく,じゅっちゃく/じっちゃく,なんちゃく|👗:ドレス:robes;🧥:コート:manteaux;🥋:着[き]物[もの]:kimonos;🏃:レース:place à l’arrivée|Compteur en ch : いっちゃく, はっちゃく, じゅっちゃく.
+soku|足|そく|paires de chaussures, de chaussettes|X|いっそく,にそく,さんぞく,よんそく,ごそく,ろくそく,ななそく,はっそく,きゅうそく,じゅっそく/じっそく,なんぞく|👟:靴[くつ]:paires de chaussures;🧦:靴[くつ]下[した]:paires de chaussettes;👡:サンダル:paires de sandales|3 = さんぞく et 何 = なんぞく (son adouci).
+ken|軒|けん|maisons, boutiques, restaurants (bâtiments où l’on vit ou commerce)|X|いっけん,にけん,さんげん,よんけん,ごけん,ろっけん,ななけん,はっけん/はちけん,きゅうけん,じゅっけん/じっけん,なんげん|🏠:家[いえ]:maisons;🏪:店[みせ]:boutiques;🍣:すし屋[や]:restaurants de sushis|3 = さんげん et 何 = なんげん, comme 階.
+jou|畳|じょう|les tatamis, et la taille d’une pièce japonaise|X|いちじょう,にじょう,さんじょう,よじょう/よんじょう,ごじょう,ろくじょう,ななじょう/しちじょう,はちじょう,きゅうじょう,じゅうじょう,なんじょう|🟩:たたみ:tatamis;🛏️:部[へ]屋[や]:pièce de N tatamis;🍵:茶[ちゃ]室[しつ]:salle de thé|Un tatami ≈ 1,6 m². Une chambre de 6畳 (ろくじょう) ≈ 10 m². La pièce de thé classique fait 4畳半 : よじょうはん.
+do|度|ど|les fois (plus soutenu que 回) et les degrés|X|いちど,にど,さんど,よんど,ごど,ろくど,ななど,はちど,きゅうど,じゅうど,なんど|🌡️:気[き]温[おん]:degrés;🔁:もう一[いち]度[ど]:encore une fois;🤒:熱[ねつ]:degrés de fièvre|Aucun changement de son. もう一度 = encore une fois.
+banme|番目|ばんめ|le rang : le 1er, le 2e, le 3e…|X|いちばんめ,にばんめ,さんばんめ,よんばんめ,ごばんめ,ろくばんめ,ななばんめ,はちばんめ,きゅうばんめ,じゅうばんめ,なんばんめ|🥇:順[じゅん]番[ばん]:rang;🚪:ドア:la Ne porte|〜目 ajouté à un compteur donne l’ordre : 二つ目 (le 2e), 三人目 (la 3e personne), 二回目 (la 2e fois).
+tsuu|通|つう|lettres, e-mails, documents envoyés|X|いっつう,につう,さんつう,よんつう,ごつう,ろくつう,ななつう,はっつう,きゅうつう,じゅっつう/じっつう,なんつう|✉️:手[て]紙[がみ]:lettres;📧:メール:e-mails|Compteur en t : いっつう, はっつう, じゅっつう.
+kenn|件|けん|affaires, cas, messages, réservations|X|いっけん,にけん,さんけん,よんけん,ごけん,ろっけん,ななけん,はっけん,きゅうけん,じゅっけん/じっけん,なんけん|📩:メッセージ:messages;📋:予[よ]約[やく]:réservations;🚨:事[じ]件[けん]:affaires|Se prononce comme 軒 mais 3 = さんけん (pas de son adouci).
+haku|泊|はく|les nuits passées quelque part (hôtel, voyage)|X|いっぱく,にはく,さんぱく,よんはく/よんぱく,ごはく,ろっぱく,ななはく,はっぱく,きゅうはく,じゅっぱく/じっぱく,なんぱく|🏨:ホテル:nuits;⛺:キャンプ:nuits de camping|Attention : 3 = さんぱく (avec p !). On dit souvent 二泊三日 : 2 nuits, 3 jours.
+ho|歩|ほ|les pas|X|いっぽ,にほ,さんぽ,よんほ,ごほ,ろっぽ,ななほ,はっぽ,きゅうほ,じゅっぽ/じっぽ,なんぽ|👣:歩[ある]く:pas|散歩 (さんぽ, la promenade) contient le même son !
+kyoku|曲|きょく|chansons, morceaux de musique|X|いっきょく,にきょく,さんきょく,よんきょく,ごきょく,ろっきょく,ななきょく,はっきょく/はちきょく,きゅうきょく,じゅっきょく/じっきょく,なんきょく|🎵:歌[うた]:chansons;🎹:ピアノ:morceaux;🎤:カラオケ:chansons au karaoké|Compteur en k : いっきょく, ろっきょく, はっきょく.
+ki|機|き|avions, hélicoptères|X|いっき,にき,さんき,よんき,ごき,ろっき,ななき,はっき/はちき,きゅうき,じゅっき/じっき,なんき|✈️:飛[ひ]行[こう]機[き]:avions;🚁:ヘリコプター:hélicoptères|Compteur en k.
+ryou|両|りょう|wagons de train|X|いちりょう,にりょう,さんりょう,よんりょう,ごりょう,ろくりょう,ななりょう,はちりょう,きゅうりょう,じゅうりょう,なんりょう|🚃:電[でん]車[しゃ]:wagons|Aucun changement de son. 5両目 (ごりょうめ) = le 5e wagon.
+rin|輪|りん|fleurs (une fleur seule), roues|X|いちりん,にりん,さんりん,よんりん,ごりん,ろくりん,ななりん,はちりん,きゅうりん,じゅうりん,なんりん|🌹:ばら:roses;🌼:花[はな]:fleurs;🛞:車[しゃ]輪[りん]:roues|Un tricycle se dit 三輪車 (さんりんしゃ).
+zen|膳|ぜん|paires de baguettes, bols de riz servis|X|いちぜん,にぜん,さんぜん,よんぜん,ごぜん,ろくぜん,ななぜん,はちぜん,きゅうぜん,じゅうぜん,なんぜん|🥢:はし:paires de baguettes;🍚:ご飯[はん]:bols de riz|Aucun changement de son.
+kyaku|脚|きゃく|chaises, tables (meubles à pieds)|X|いっきゃく,にきゃく,さんきゃく,よんきゃく,ごきゃく,ろっきゃく,ななきゃく,はっきゃく/はちきゃく,きゅうきゃく,じゅっきゃく/じっきゃく,なんきゃく|🪑:いす:chaises;🛋️:ソファー:canapés|Compteur en k. À l’oral, on dit souvent aussi 台 pour les meubles.
+tai|体|たい|poupées, statues, robots, figurines|X|いったい,にたい,さんたい,よんたい,ごたい,ろくたい,ななたい,はったい,きゅうたい,じゅったい/じったい,なんたい|🧸:ぬいぐるみ:peluches;🗿:像[ぞう]:statues;🤖:ロボット:robots|Compteur en t : いったい, はったい.
+bu|部|ぶ|exemplaires (journaux, documents imprimés)|X|いちぶ,にぶ,さんぶ,よんぶ,ごぶ,ろくぶ,ななぶ,はちぶ,きゅうぶ,じゅうぶ,なんぶ|📰:新[しん]聞[ぶん]:exemplaires;🖨️:コピー:copies|Aucun changement de son.
+wah|話|わ|épisodes (séries, mangas, contes)|X|いちわ,にわ,さんわ,よんわ,ごわ,ろくわ,ななわ,はちわ,きゅうわ,じゅうわ,なんわ|📺:ドラマ:épisodes;📚:まんが:chapitres|Aucun changement de son. 第1話 (だいいちわ) = épisode 1.
+kou|校|こう|écoles|X|いっこう,にこう,さんこう,よんこう,ごこう,ろっこう,ななこう,はっこう/はちこう,きゅうこう,じゅっこう/じっこう,なんこう|🏫:学[がっ]校[こう]:écoles|Compteur en k.
+sha|社|しゃ|entreprises|X|いっしゃ,にしゃ,さんしゃ,よんしゃ,ごしゃ,ろくしゃ,ななしゃ,はっしゃ,きゅうしゃ,じゅっしゃ/じっしゃ,なんしゃ|🏢:会[かい]社[しゃ]:entreprises|Compteur en sh : いっしゃ, はっしゃ.
+mei|名|めい|personnes, en langage poli ou écrit (restaurants, annonces)|X|いちめい,にめい,さんめい,よんめい,ごめい,ろくめい,ななめい,はちめい,きゅうめい,じゅうめい,なんめい|🍽️:予[よ]約[やく]:couverts réservés;👥:お客[きゃく]様[さま]:clients|Au restaurant : 「何名様ですか」(なんめいさま) = « Combien êtes-vous ? »
+hin|品|ひん|plats d’un repas, articles|X|いっぴん,にひん,さんぴん,よんひん,ごひん,ろっぴん,ななひん,はっぴん,きゅうひん,じゅっぴん/じっぴん,なんぴん|🍱:料[りょう]理[り]:plats;🛍️:商[しょう]品[ひん]:articles|Comme 本 mais 3 = さんぴん (avec p).
+jouz|錠|じょう|comprimés, cachets|X|いちじょう,にじょう,さんじょう,よんじょう,ごじょう,ろくじょう,ななじょう,はちじょう,きゅうじょう,じゅうじょう,なんじょう|💊:薬[くすり]:comprimés|Aucun changement de son.
+patsu|発|はつ|coups de feu, feux d’artifice, coups de poing|X|いっぱつ,にはつ,さんぱつ,よんはつ,ごはつ,ろっぱつ,ななはつ,はっぱつ,きゅうはつ,じゅっぱつ/じっぱつ,なんぱつ|🎆:花[はな]火[び]:fusées de feu d’artifice;🥊:パンチ:coups|3 = さんぱつ (avec p).
+ten|点|てん|points, notes ; articles d’une liste|X|いってん,にてん,さんてん,よんてん,ごてん,ろくてん,ななてん,はってん/はちてん,きゅうてん,じゅってん/じってん,なんてん|💯:テスト:points;⚽:サッカー:buts marqués|Compteur en t. 100点 (ひゃくてん) = la note parfaite au Japon.
+i|位|い|le classement (1re place, 2e place…)|X|いちい,にい,さんい,よんい,ごい,ろくい,なない,はちい,きゅうい,じゅうい,なんい|🏆:優[ゆう]勝[しょう]:place;📊:ランキング:rang|Aucun changement de son.
+toub|棟|とう|grands bâtiments, immeubles|X|いっとう,にとう,さんとう,よんとう,ごとう,ろくとう,ななとう,はっとう,きゅうとう,じゅっとう/じっとう,なんとう|🏬:ビル:immeubles;🏥:病[びょう]院[いん]:bâtiments d’hôpital|Se lit comme 頭.
+peji|ページ|ぺーじ|les pages|X|いちぺーじ/いっぺーじ,にぺーじ,さんぺーじ,よんぺーじ,ごぺーじ,ろくぺーじ/ろっぺーじ,ななぺーじ,はちぺーじ/はっぺーじ,きゅうぺーじ,じゅうぺーじ/じゅっぺーじ/じっぺーじ,なんぺーじ|📖:本[ほん]:pages|Les deux formes (いちページ / いっページ) s’entendent.
+bin|便|びん|vols, départs (avion, bateau, bus)|X|いちびん,にびん,さんびん,よんびん,ごびん,ろくびん,ななびん,はちびん,きゅうびん,じゅうびん,なんびん|🛫:フライト:vols|Aucun changement de son.
+byou|秒|びょう|les secondes|X|いちびょう,にびょう,さんびょう,よんびょう,ごびょう,ろくびょう,ななびょう,はちびょう,きゅうびょう,じゅうびょう,なんびょう|⏱️:秒[びょう]:secondes|Aucun changement de son.
+choume|丁目|ちょうめ|les quartiers dans une adresse japonaise|X|いっちょうめ,にちょうめ,さんちょうめ,よんちょうめ,ごちょうめ,ろくちょうめ,ななちょうめ,はっちょうめ,きゅうちょうめ,じゅっちょうめ/じっちょうめ,なんちょうめ|🗾:住[じゅう]所[しょ]:quartier (adresse)|Une adresse japonaise : 〜区 〜町 3丁目 5番 2号.
+kan|缶|かん|canettes, boîtes de conserve|X|いっかん,にかん,さんかん,よんかん,ごかん,ろっかん,ななかん,はっかん,きゅうかん,じゅっかん/じっかん,なんかん|🥫:缶[かん]詰[づめ]:boîtes de conserve;🥤:ジュース:canettes|Compteur en k. (Les sushis se comptent aussi en 貫, lu かん !)
+gou|合|ごう|mesure de riz (environ 150 g), de saké|X|いちごう,にごう,さんごう,よんごう,ごごう,ろくごう,ななごう,はちごう,きゅうごう,じゅうごう,なんごう|🍚:お米[こめ]:mesures de riz;🍶:お酒[さけ]:mesures de saké|Les cuiseurs à riz japonais sont gradués en 合.
+kin|斤|きん|pains de mie entiers|X|いっきん,にきん,さんきん,よんきん,ごきん,ろっきん,ななきん,はっきん,きゅうきん,じゅっきん/じっきん,なんきん|🍞:食[しょく]パン:pains de mie|Compteur en k.
+`;
+/* ---------- COMPTEURS (réservé à la version admin tant que l'accueil n'est pas ouvert) ---------- */
+const CTR=CTR_RAW.trim().split('\n').map(l=>{const [id,k,b,fr,lv,r,ex,note]=l.split('|');
+  return {id,k,b,fr,lv,r:r.split(',').map(x=>x.split('/')),ex:ex.split(';').map(e=>{const [m,w,f]=e.split(':');return {e:m,w,fr:f}}),note}});
+const CT={tab:'learn',lv:'all',mode:'read',q:null};
+const NUMK=['','いち','に','さん','よん','ご','ろく','なな','はち','きゅう'];
+function numKana(n){if(!n)return 'ぜろ';const p=[];
+  const u=x=>{const o=[],t=Math.floor(x/1000),h=Math.floor(x/100)%10,d=Math.floor(x/10)%10,e=x%10;
+    if(t)o.push(t===1?'せん':t===3?'さんぜん':t===8?'はっせん':NUMK[t]+'せん');
+    if(h)o.push(h===1?'ひゃく':h===3?'さんびゃく':h===6?'ろっぴゃく':h===8?'はっぴゃく':NUMK[h]+'ひゃく');
+    if(d)o.push(d===1?'じゅう':NUMK[d]+'じゅう');if(e)o.push(NUMK[e]);return o.join('')};
+  const m=Math.floor(n/10000),r=n%10000;if(m)p.push(u(m)+'まん');if(r)p.push(u(r));return p.join('')}
+const ctNum=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const ctSet=()=>CTR.filter(c=>CT.lv==='all'||c.lv===CT.lv);
+const ctShow=c=>c.k==='ページ'?'ページ':c.k;
+const ctRd=(c,i)=>c.r[i][0];
+const ctNaive=(c,n)=>NUMK[n]+c.b;
+/* lectures fausses mais plausibles */
+const VOI={'は':['ば','ぱ'],'ひ':['び','ぴ'],'ふ':['ぶ','ぷ'],'へ':['べ','ぺ'],'ほ':['ぼ','ぽ'],'か':['が'],'き':['ぎ'],'く':['ぐ'],'け':['げ'],'こ':['ご'],'さ':['ざ'],'し':['じ'],'す':['ず'],'せ':['ぜ'],'そ':['ぞ'],'た':['だ'],'つ':['づ'],'て':['で'],'と':['ど'],'ぺ':['べ']};
+function ctWrong(c,n){const ok=new Set(c.r[n-1]),bs=[c.b,...(VOI[c.b[0]]||[]).map(v=>v+c.b.slice(1))],pre=[NUMK[n]];
+  if([1,6,8,10].includes(n))pre.push(['','いっ','','','','ろっ','','はっ','','じゅっ'][n-1]);if(n===10)pre.push('じゅう');if(n===4)pre.push('よ','し');if(n===7)pre.push('しち');if(n===9)pre.push('く');if(n===1)pre.push('いち');
+  const W=new Set();pre.forEach(p=>bs.forEach(b=>{const w=p+b;if(!ok.has(w))W.add(w)}));
+  [n-1,n+1].filter(x=>x>=1&&x<=10).forEach(x=>W.add(ctRd(c,x-1)));
+  if(c.id==='tsu'||c.id==='nin'||c.id==='hi')W.add(ctNaive(c,n));
+  return shuffle([...W].filter(w=>!ok.has(w)))}
+function ctNumWrong(n){const c=numKana(n),W=new Set();
+  [['さんびゃく','さんひゃく'],['ろっぴゃく','ろくひゃく'],['はっぴゃく','はちひゃく'],['さんぜん','さんせん'],['はっせん','はちせん'],['よん','し'],['なな','しち'],['きゅう','く']].forEach(([a,b])=>{if(c.includes(a))W.add(c.replace(a,b))});
+  if(c.startsWith('せん'))W.add('いっ'+c);if(c.startsWith('ひゃく'))W.add('いち'+c);if(c.startsWith('いちまん'))W.add(c.slice(2));
+  [n+100,n-100,n+10,n-10,n+1000].filter(x=>x>0).forEach(x=>W.add(numKana(x)));W.delete(c);return shuffle([...W])}
+/* une question */
+function ctMake(mode){const S=ctSet();
+  if(mode==='num'){const big=Math.random()<.5;const n=big?(1+Math.floor(Math.random()*99))*100+(Math.random()<.5?0:Math.floor(Math.random()*100)):Math.floor(Math.random()*99999)+1;
+    return {mode,n,ans:[numKana(n)],opts:shuffle([numKana(n),...ctNumWrong(n).slice(0,3)]),key:'ctr:num'}}
+  if(mode==='which'){const P=[];S.forEach(c=>c.ex.forEach(ex=>{if(!plain(ex.w).includes(c.k)&&!(c.k==='ページ'))P.push([c,ex])}));const [c,ex]=pick(P);const sim={回:'度',度:'回',人:'名',名:'人',頭:'棟',棟:'頭',軒:'件',件:'軒'};
+    const no=new Set(['つ','個',c.k,sim[c.k]]);CTR.forEach(o=>{if(o.ex.some(x=>x.w===ex.w))no.add(o.k)});
+    const ds=shuffle(CTR.filter(o=>!no.has(o.k)&&(o.lv===c.lv||CT.lv==='all'))).slice(0,3);
+    return {mode,c,ex,ans:[c.k],opts:shuffle([c.k,...ds.map(o=>o.k)]),key:'ctr:'+c.id+':w'}}
+  const c=pick(S),ex=pick(c.ex);
+  const ask=Math.random()<.12,n=ask?0:1+Math.floor(Math.random()*10),ans=ask?c.r[10]:c.r[n-1];
+  const wrong=ask?shuffle(['なに'+c.b,'いくつ'+c.b,'なん'+c.b,...(VOI[c.b[0]]||[]).map(v=>'なん'+v+c.b.slice(1))].filter(w=>!ans.includes(w))):ctWrong(c,n);
+  return {mode,c,ex,n,ans,opts:shuffle([ans[0],...wrong.slice(0,3)]),key:'ctr:'+c.id+':'+(n||'q')}}
+function ctPrompt(q){
+  if(q.mode==='num')return `<div class="ct-big">${ctNum(q.n)}</div><p class="hint">Comment se lit ce nombre ?</p>`;
+  if(q.mode==='which')return `<div class="ct-emo">${q.ex.e}</div><div class="ct-word jp">${ruby(q.ex.w)}</div><p class="hint">${esc(q.ex.fr)} : avec quel compteur les compte-t-on ?</p>`;
+  const em=q.n?Array(q.n).fill(q.ex.e).join(''):q.ex.e+'❓';
+  return `<div class="ct-emo ${q.n>5?'many':''}">${em}</div><div class="ct-word jp">${ruby(q.ex.w)} <span class="ct-k">${q.n?q.n:'何'}${esc(ctShow(q.c))}</span></div><p class="hint">${q.n?`${esc(q.ex.fr)} : comment dit-on « ${q.n} » avec ${esc(ctShow(q.c))} ?`:`Comment demande-t-on « combien ? » avec ${esc(ctShow(q.c))} ?`}</p>`}
+function ctExplain(q){
+  if(q.mode==='num')return `${ctNum(q.n)} = <b class="jp">${q.ans[0]}</b>. ${/さんびゃく|ろっぴゃく|はっぴゃく|さんぜん|はっせん/.test(q.ans[0])?'Pense aux sons qui changent : 300 さんびゃく, 600 ろっぴゃく, 800 はっぴゃく, 3000 さんぜん, 8000 はっせん.':'100 = ひゃく et 1000 = せん, sans いち devant. Mais 10 000 = いちまん.'}`;
+  if(q.mode==='which')return `${esc(q.ex.fr)} → <b class="jp">${esc(q.c.k)}</b> (${esc(q.c.b)}) : ${esc(q.c.fr)}.`;
+  return `<b class="jp">${q.ans.join(' ou ')}</b>. ${esc(q.c.note)}`}
+/* ---- rendu ---- */
+function renderCompteurs(){const b=$('#ct-body');if(!b)return;
+  $$('#ct-tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===CT.tab));
+  if(CT.tab==='learn')b.innerHTML=ctLearnHTML();
+  else if(CT.tab==='list'){b.innerHTML=ctListHTML();ctListBind()}
+  else{if(CT.q)ctAsk();else{b.innerHTML=ctSetupHTML();ctSetupBind()}}
+  b.querySelectorAll('[data-say]').forEach(x=>x.onclick=e=>{e.preventDefault();say(x.dataset.say)})}
+function ctTable(c){const irr=(i)=>c.r[i][0]!==ctNaive(c,i+1);
+  return `<table class="ct-tab"><tbody>${c.r.slice(0,10).map((v,i)=>`<tr class="${irr(i)?'irr':''}"><th>${i+1}</th><td class="jp">${v.map(esc).join('<small> ou </small>')}</td><td><button class="ct-say" data-say="${esc(v[0])}" aria-label="Écouter">🔊</button></td></tr>`).join('')}
+   <tr class="ask"><th>?</th><td class="jp">${c.r[10].map(esc).join('<small> ou </small>')}</td><td><button class="ct-say" data-say="${esc(c.r[10][0])}" aria-label="Écouter">🔊</button></td></tr></tbody></table>`}
+function ctLearnHTML(){const H=n=>CTR.find(c=>c.id===n);
+  const row=(id,ns)=>{const c=H(id);return `<tr><th class="jp">${esc(ctShow(c))}</th>${ns.map(n=>`<td class="jp ${c.r[n-1][0]!==ctNaive(c,n)?'irr':''}">${esc(c.r[n-1][0])}</td>`).join('')}</tr>`};
+  return `
+  <div class="ct-card"><div class="ct-h"><span class="jp">一</span><b>Deux façons de compter</b></div>
+   <p>Le japonais a <b>deux séries de nombres</b>. Les nombres <b>sino-japonais</b> (いち, に, さん…) servent presque partout, avec un <b>compteur</b> collé derrière. Les nombres <b>japonais anciens</b> (ひとつ, ふたつ…) ne servent que jusqu’à 10, pour les objets en général, et survivent dans quelques mots (ひとり, ふたり, ふつか…).</p>
+   <div class="ct-nums">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<div><b>${n}</b><span class="jp">${['いち','に','さん','よん / し','ご','ろく','なな / しち','はち','きゅう / く','じゅう'][n-1]}</span><span class="jp nat">${CTR[0].r[n-1][0]}</span></div>`).join('')}</div>
+   <p class="hint">En haut : sino-japonais. En bas : japonais ancien (avec つ). 4, 7 et 9 ont deux lectures ; avec un compteur, on prend presque toujours よん, なな, きゅう, sauf exceptions (4時 よじ, 9時 くじ, 4月 しがつ…).</p></div>
+  <div class="ct-card"><div class="ct-h"><span class="jp">二</span><b>Où mettre le nombre dans la phrase</b></div>
+   <p>Le nombre + compteur se place <b>juste avant le verbe</b>, sans particule :</p>
+   <p class="ct-ex"><span class="jp">${ruby('りんごを 三[みっ]つ 買[か]いました。')}</span><small>J’ai acheté trois pommes.</small></p>
+   <p class="ct-ex"><span class="jp">${ruby('猫[ねこ]が 二[に]匹[ひき] います。')}</span><small>Il y a deux chats.</small></p>
+   <p>Pour demander « combien ? », on met <b>${ruby('何[なん]')}</b> devant le compteur : ${ruby('何[なん]人[にん]')}, ${ruby('何[なん]本[ぼん]')}, ${ruby('何[なん]枚[まい]')}… Avec つ, on dit <b>いくつ</b>, et pour un prix <b>いくら</b>.</p>
+   <p class="ct-ex"><span class="jp">${ruby('鉛[えん]筆[ぴつ]が 何[なん]本[ぼん] ありますか。')}</span><small>Combien y a-t-il de crayons ?</small></p>
+   <p>On peut aussi mettre le nombre devant le nom avec の : ${ruby('三[さん]冊[さつ]の 本[ほん]')} (trois livres), mais c’est moins courant à l’oral.</p></div>
+  <div class="ct-card"><div class="ct-h"><span class="jp">三</span><b>Les sons qui changent</b></div>
+   <p>Le piège des compteurs : <b>1, 3, 6, 8, 10 et 何</b> modifient souvent le son. Les cases en couleur sont celles qui changent.</p>
+   <div class="ct-scroll"><table class="ct-grid"><thead><tr><th></th>${[1,3,4,6,8,10].map(n=>`<th>${n}</th>`).join('')}</tr></thead><tbody>
+    ${row('hon',[1,3,4,6,8,10])}${row('hai',[1,3,4,6,8,10])}${row('hiki',[1,3,4,6,8,10])}${row('fun',[1,3,4,6,8,10])}${row('kai',[1,3,4,6,8,10])}${row('satsu',[1,3,4,6,8,10])}${row('tou',[1,3,4,6,8,10])}${row('mai',[1,3,4,6,8,10])}</tbody></table></div>
+   <ul class="ct-rules">
+    <li><b>Compteur qui commence par k, s, t (ou ch, sh)</b> : 1 → いっ, 8 → はっ, 10 → じゅっ ; avec k, aussi 6 → ろっ. <span class="jp">いっかい, はっさい, じゅっとう</span></li>
+    <li><b>Compteur qui commence par h ou f</b> : 1, 6, 8, 10 → <b>p</b> (いっぽん, ろっぴき, はっぱい) ; 3 et 何 → <b>b</b> (さんぼん, なんびき). Pour 分 : 3 et 4 → ぷん (さんぷん, よんぷん).</li>
+    <li><b>Les autres</b> (m, n, r, d, b, g, z, voyelles…) ne changent pas : 枚, 台, 度, 両, 輪.</li>
+    <li>Quelques compteurs adoucissent seulement le 3 et le 何 : 階 (さんがい), 軒 (さんげん), 足 (さんぞく).</li></ul></div>
+  <div class="ct-card"><div class="ct-h"><span class="jp">四</span><b>Les grands nombres</b></div>
+   <p>On compte par paquets de <b>10 000</b> (まん), pas de 1 000 : 100 000 = 十万 (じゅうまん), 1 000 000 = 百万 (ひゃくまん).</p>
+   <div class="ct-scroll"><table class="ct-grid big"><thead><tr><th></th><th>× 100 (ひゃく)</th><th>× 1000 (せん)</th></tr></thead><tbody>
+    ${[1,2,3,4,5,6,7,8,9].map(n=>`<tr><th>${n}</th><td class="jp ${[3,6,8].includes(n)?'irr':''}">${numKana(n*100)}</td><td class="jp ${[3,8].includes(n)?'irr':''}">${numKana(n*1000)}</td></tr>`).join('')}</tbody></table></div>
+   <p class="hint">100 = ひゃく et 1000 = せん tout court, mais 10 000 = いちまん. Exemple : 3 800 = さんぜんはっぴゃく ; 16 000 = いちまんろくせん.</p></div>
+  <div class="ct-card"><div class="ct-h"><span class="jp">五</span><b>Les exceptions à connaître par cœur</b></div>
+   <ul class="ct-rules">
+    <li>${ruby('一[ひと]人[り]')}, ${ruby('二[ふた]人[り]')}, puis ${ruby('三[さん]人[にん]')}… et ${ruby('四[よ]人[にん]')} (pas よんにん).</li>
+    <li>Les jours : ${ruby('一[つい]日[たち]')} (le 1er), ${ruby('二[ふつ]日[か]')}, ${ruby('三[みっ]日[か]')}, ${ruby('四[よっ]日[か]')}, ${ruby('五[いつ]日[か]')}, ${ruby('六[むい]日[か]')}, ${ruby('七[なの]日[か]')}, ${ruby('八[よう]日[か]')}, ${ruby('九[ここの]日[か]')}, ${ruby('十[とお]日[か]')}, ${ruby('二十[はつ]日[か]')} (le 20).</li>
+    <li>20 ans : ${ruby('二十[はた]歳[ち]')}.</li>
+    <li>L’heure : 4時 よじ, 7時 しちじ, 9時 くじ. Les mois : 4月 しがつ, 7月 しちがつ, 9月 くがつ.</li>
+    <li>Le prix : 4円 よえん.</li></ul></div>
+  <div class="ct-card ct-tip"><p><b>Comment choisir le compteur ?</b> Regarde la <b>forme</b> de l’objet : long → 本, plat → 枚, relié → 冊, machine → 台, petit animal → 匹, gros animal → 頭, oiseau → 羽, petit objet → 個. Dans le doute, つ (ou 個) marche pour presque tous les objets.</p></div>`}
+function ctListHTML(){
+  const grp=(lv,t)=>{const L=CTR.filter(c=>c.lv===lv);return `<h2 class="ct-gh">${t} <small>(${L.length})</small></h2><div class="ct-list">${L.map(c=>`<details class="ct-item" data-q="${esc((c.k+' '+c.b+' '+c.fr+' '+c.ex.map(x=>plain(x.w)+' '+kanaOf(x.w)+' '+x.fr).join(' ')).toLowerCase())}">
+    <summary><span class="ct-kk jp">${esc(ctShow(c))}</span><span class="ct-sm"><b class="jp">${esc(c.b)}</b><small>${esc(c.fr)}</small></span><span class="ct-emos">${c.ex.slice(0,3).map(x=>x.e).join('')}</span></summary>
+    <div class="ct-in">${ctTable(c)}<div><div class="ct-exs">${c.ex.map(x=>`<span>${x.e} <span class="jp">${ruby(x.w)}</span> <small>${esc(x.fr)}</small></span>`).join('')}</div><p class="ct-note">${ruby(esc(c.note))}</p></div></div></details>`).join('')}</div>`};
+  return `<div class="row"><input class="search" id="ct-q" placeholder="Chercher : chat, livre, 本, tatami…" autocomplete="off"></div>
+   <p class="hint" style="margin:0">Touche un compteur pour voir les lectures de 1 à 10. Les lignes en couleur sont celles où le son change.</p>
+   ${grp('L','Dans les leçons')}${grp('X','Pour aller plus loin')}`}
+function ctListBind(){const i=$('#ct-q');i.oninput=()=>{const q=i.value.trim().toLowerCase();$$('.ct-item').forEach(d=>{d.hidden=q&&!d.dataset.q.includes(q)});$$('.ct-gh').forEach(h=>{const l=h.nextElementSibling;h.hidden=!l.querySelector('.ct-item:not([hidden])')})};
+  $$('.ct-item').forEach(d=>d.addEventListener('toggle',()=>d.querySelectorAll('[data-say]').forEach(x=>x.onclick=e=>{e.preventDefault();say(x.dataset.say)})))}
+function ctSetupHTML(){const B=store.get('ctrbest',{});const M=[['read','数','Combien ?','Des objets s’affichent : choisis la bonne lecture.'],['which','類','Quel compteur ?','Un objet : trouve le compteur qui va avec.'],['write','書','Écris-le','Même chose, mais tu écris la lecture (kana ou rōmaji).'],['num','万','Grands nombres','Lis des nombres jusqu’à 99 999.']];
+  return `<div class="ct-card"><div class="eyebrow">Quels compteurs ?</div>
+    <div class="seg" id="ct-lv">${[['L','Leçons'],['X','Plus loin'],['all','Tout']].map(([v,t])=>`<button data-v="${v}" aria-pressed="${CT.lv===v}">${t}</button>`).join('')}</div>
+    <p class="hint" style="margin:0">${ctSet().length} compteurs. « Grands nombres » ne dépend pas de ce choix.</p></div>
+   <div class="ct-modes">${M.map(([m,k,t,d])=>`<button class="ct-mode" data-m="${m}"><span class="jp">${k}</span><b>${t}</b><small>${d}</small>${B[m+':'+(m==='num'?'all':CT.lv)]!=null?`<em>Record : ${B[m+':'+(m==='num'?'all':CT.lv)]}/10</em>`:''}</button>`).join('')}</div>`}
+function ctSetupBind(){$$('#ct-lv button').forEach(x=>x.onclick=()=>{CT.lv=x.dataset.v;renderCompteurs()});
+  $$('.ct-mode').forEach(x=>x.onclick=()=>{CT.mode=x.dataset.m;CT.q={list:Array.from({length:10},()=>ctMake(CT.mode==='write'?'read':CT.mode)),i:0,ok:0};ctAsk()})}
+function ctAsk(){const S=CT.q,b=$('#ct-body'),q=S.list[S.i];
+  if(S.i>=S.list.length){const k=CT.mode+':'+(CT.mode==='num'?'all':CT.lv),B=store.get('ctrbest',{});if(!(B[k]>=S.ok)){B[k]=S.ok;store.set('ctrbest',B)}
+    b.innerHTML=`<div class="qcard ct-end">${S.ok>=8?FX.stamp(S.ok===10?'満点':'優',S.ok===10?'parfait':'bravo'):''}<div class="ct-big">${S.ok}<small>/10</small></div><p>${S.ok>=9?'すごい！ Tu maîtrises.':S.ok>=7?'よくできました！ Encore un petit effort.':'がんばって！ Revois « Apprendre » puis réessaie.'}</p><div class="row"><button class="btn" id="ct-again">Recommencer</button><button class="btn ghost" id="ct-back">Changer d’exercice</button></div></div>`;
+    $('#ct-again').onclick=()=>{CT.q={list:Array.from({length:10},()=>ctMake(CT.mode==='write'?'read':CT.mode)),i:0,ok:0};ctAsk()};$('#ct-back').onclick=()=>{CT.q=null;renderCompteurs()};return}
+  const write=CT.mode==='write';
+  b.innerHTML=`<div class="qhead"><div class="bar"><i style="width:${S.i*10}%"></i></div><span class="count">${S.i+1} / 10</span><button class="btn ghost small" id="ct-quit">Arrêter</button></div>
+   <div class="qcard ct-q"><div class="tag"><span class="k">${{read:'数える',which:'助数詞',write:'書く',num:'数字'}[CT.mode]}</span>${{read:'Combien ?',which:'Quel compteur ?',write:'Écris la lecture',num:'Grands nombres'}[CT.mode]}</div>
+    ${ctPrompt(q)}
+    ${write?`<form class="answer" id="ct-f"><input class="jpin" id="ct-in" autocomplete="off" autocapitalize="off" placeholder="en kana ou en rōmaji"><button class="btn">Valider</button></form>`:`<div class="choices">${q.opts.map((o,i)=>`<button class="choice" data-o="${esc(o)}"><span class="n">${i+1}</span><span class="jp">${esc(o)}</span></button>`).join('')}</div>`}
+    <div id="ct-fb"></div></div>`;
+  $('#ct-quit').onclick=()=>{CT.q=null;renderCompteurs()};
+  const done=(ok,el)=>{record(q.key,ok);if(ok)S.ok++;
+    $('#ct-fb').innerHTML=`<div class="fb ${ok?'ok':'ko'}"><div class="verdict">${ok?'Bravo !':'Pas tout à fait.'}</div><div>${ctExplain(q)}</div><div class="row"><button class="tg" id="ct-say">🔊 Écouter</button><button class="btn small" id="ct-next">${S.i<9?'Suivant':'Voir mon score'}</button></div></div>`;
+    if(ok)FX.burst&&FX.burst(el);else FX.shake&&FX.shake(el);
+    $('#ct-say').onclick=()=>say(q.ans[0]);const nx=$('#ct-next');nx.focus();nx.onclick=()=>{S.i++;ctAsk()}};
+  if(write){const i=$('#ct-in');i.focus();$('#ct-f').onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v)return;const k=normJ(/[a-z]/i.test(v)?romaToKana(v):v).replace(/ー/g,'');i.disabled=true;e.target.querySelector('button').disabled=true;
+      done(q.ans.some(a=>normJ(a).replace(/ー/g,'')===k),i)}}
+  else $$('.ct-q .choice').forEach(x=>x.onclick=()=>{const ok=q.ans.includes(x.dataset.o);$$('.ct-q .choice').forEach(y=>{y.disabled=true;if(q.ans.includes(y.dataset.o))y.classList.add('ok')});if(!ok)x.classList.add('ko');done(ok,x)})}
+
 /* ---------- ACCUEIL : page d'accueil (réservée aux admins tant que app_settings.accueil_ouvert = false) ---------- */
 const HOME={ok:store.get('homeok',false),admin:null,open:null};
 async function appSetting(key){if(!Supa)return false;
@@ -5685,8 +5946,8 @@ async function appSetting(key){if(!Supa)return false;
     const j=await r.json();return j.length?j[0].value===true:null}catch(e){return false}}
 /* ---------- MENU stylé (réservé aux admins tant que app_settings.menu_ouvert = false) ---------- */
 const MENU={ok:store.get('menuok',false),open:null};
-const NAVT=[['accueil','家','Accueil','Ta page du jour'],['quiz','問','Quiz','Questions sur les leçons choisies'],['vocab','語','Vocabulaire','Mots, fiches de grammaire'],['kanji','漢','Kanji','Répétition espacée, tracé'],['lecture','読','Lecture','Petits textes traduits'],['jeux','遊','Jeux','Paires, mémoire, vitesse'],['cahier','練','Cahier','Exercices comme le cahier'],['controle','試','Contrôle','Contrôles blancs sur 100'],['classement','順','Classement','Les scores en direct'],['bientot','新','Bientôt','Situations 3D, modes bêta']];
-function navList(){return NAVT.filter(([v])=>(v!=='accueil'||HOME.ok)&&(v!=='classement'||Supa))}
+const NAVT=[['accueil','家','Accueil','Ta page du jour'],['quiz','問','Quiz','Questions sur les leçons choisies'],['vocab','語','Vocabulaire','Mots, fiches de grammaire'],['kanji','漢','Kanji','Répétition espacée, tracé'],['lecture','読','Lecture','Petits textes traduits'],['jeux','遊','Jeux','Paires, mémoire, vitesse'],['cahier','練','Cahier','Exercices comme le cahier'],['compteurs','数','Compteurs','Compter les objets, exercices'],['controle','試','Contrôle','Contrôles blancs sur 100'],['classement','順','Classement','Les scores en direct'],['bientot','新','Bientôt','Situations 3D, modes bêta']];
+function navList(){return NAVT.filter(([v])=>(!['accueil','compteurs'].includes(v)||HOME.ok)&&(v!=='classement'||Supa))}
 function menuBuild(){
   document.body.classList.toggle('nm',MENU.ok);
   let d=$('#dock');if(!MENU.ok){if(d)d.remove();const sh=$('#dock-sheet');if(sh)sh.remove();return}
@@ -5710,9 +5971,9 @@ function menuSync(){const d=$('#dock');if(!d)return;const v=location.hash.slice(
   document.querySelectorAll('#dock-sheet a').forEach(a=>a.classList.toggle('on',a.dataset.v===v))}
 async function homeCheck(){const [ad,op,mo]=await Promise.all([btIsAdmin(),appSetting('accueil_ouvert'),appSetting('menu_ouvert')]);HOME.admin=ad;HOME.open=op;MENU.open=mo;
   const mk=ad||mo===true;if(mk!==MENU.ok){MENU.ok=mk;store.set('menuok',mk)}
-  const ok=ad||op===true;if(ok!==HOME.ok){HOME.ok=ok;store.set('homeok',ok)}JPTZ=ok;homeNav();menuBuild();
-  const h=location.hash;if(!ok&&h==='#accueil')location.hash='#quiz';else if(h==='#accueil'||!VIEWS.includes(h.slice(1)))route()}
-function homeNav(){const a=$('.tabs a[data-tab="accueil"]');if(a)a.hidden=!HOME.ok}
+  const ok=ad||op===true,chg=ok!==HOME.ok;if(chg){HOME.ok=ok;store.set('homeok',ok)}JPTZ=ok;homeNav();menuBuild();
+  const h=location.hash,gated=['#accueil','#compteurs'].includes(h);if(!ok&&gated)location.hash='#quiz';else if(gated||chg||!VIEWS.includes(h.slice(1)))route()}
+function homeNav(){['accueil','compteurs'].forEach(t=>{const a=$('.tabs a[data-tab="'+t+'"]');if(a)a.hidden=!HOME.ok})}
 /* jours d'activité (pour la série) */
 function devId(){let d=store.get('dev','');if(!d){d=Math.random().toString(36).slice(2,10);store.set('dev',d)}return d}
 function markDay(ok){const d=jDay(),A=store.get('actdays',[]);if(!A.includes(d)){A.push(d);A.sort();store.set('actdays',A.slice(-400))}
@@ -5842,6 +6103,7 @@ function homeFx(){const cv=$('#hm-fx');if(!cv||matchMedia('(prefers-reduced-moti
       else{g.save();g.translate(x,y);g.rotate(p.a);g.fillStyle=kind==='sakura'?'rgba(247,190,205,.95)':'rgba(214,96,40,.9)';g.beginPath();g.ellipse(0,0,4.5*k*p.s,2.6*k*p.s,0,0,7);g.fill();g.restore()}});
     HFX=requestAnimationFrame(step)};HFX=requestAnimationFrame(step)}
 
+$$('#ct-tabs button').forEach(x=>x.onclick=()=>{CT.tab=x.dataset.t;renderCompteurs()});
 readSetup();homeNav();route();menuBuild();homeCheck();
 window.__jp={matchJP,matchFR,romajiSentence,romaji};
 })();
