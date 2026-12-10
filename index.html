@@ -735,6 +735,52 @@ body.nm #upd{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
 .vb-ans{margin-top:8px;font-size:18px;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}.vb-m{font-size:24px;font-weight:700}
 .vb-ex{margin-top:10px;padding:10px 12px;border-left:3px solid var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent);border-radius:8px}.vb-ex .jp{font-size:19px;line-height:1.9}
 .vb-miss{display:flex;flex-direction:column;gap:6px}.vb-mrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 10px;border:1px solid var(--line);border-radius:8px}.vb-mrow .jp{font-size:18px}
+/* ---------- examen blanc ---------- */
+.ex-cta{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;background:var(--card);border:2px solid var(--shu);border-radius:16px;padding:12px 16px;box-shadow:0 10px 24px -18px rgba(184,64,44,.8)}
+.ex-cta .jp{font-size:24px;font-weight:800;color:var(--shu);font-family:var(--f-kanji)}.ex-cta div{flex:1;display:flex;flex-direction:column;gap:2px}.ex-cta small{color:var(--muted)}.ex-cta i{font-style:normal;font-size:20px;color:var(--shu)}
+.ex-hero{position:relative;overflow:hidden;border-radius:22px;padding:20px;display:flex;gap:16px;align-items:center;color:#fff;background:radial-gradient(circle at 85% 20%,rgba(184,64,44,.6),transparent 55%),linear-gradient(135deg,#3B1410,#8E2F22 60%,#B8402C)}
+.ex-hero h1{margin:0 0 4px;font-size:26px}.ex-hero p{margin:0;opacity:.92;line-height:1.5}.ex-kj{font-size:40px;font-weight:800;writing-mode:horizontal-tb;font-family:var(--f-kanji);border:2px solid rgba(255,255,255,.6);border-radius:12px;padding:4px 8px}
+.ex-start,.ex-resume,.ex-weak{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.ex-resume{border-color:var(--gold);flex-direction:row;flex-wrap:wrap;align-items:center}.ex-resume .btn{margin-left:auto}
+.ex-start select{padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.ex-h2{margin:10px 0 0;font-size:19px}
+.ex-drills{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.ex-drills button{display:flex;align-items:center;gap:8px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:10px}
+.ex-drills b{flex:1;font-size:14px;font-weight:600}.ex-drills small{color:var(--muted)}
+.ex-num{display:inline-grid;place-items:center;min-width:26px;height:26px;border:1.5px solid var(--ink);border-radius:4px;font-weight:700;font-size:13px}
+.ex-hist{display:flex;flex-direction:column;gap:6px}.ex-hist div{display:flex;gap:10px;align-items:baseline;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.ex-hist span{flex:1}.ex-hist small{color:var(--muted)}
+.ex-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;background:var(--paper);border-bottom:1px solid var(--line);margin:0 -4px}
+.ex-bar b{flex:1;min-width:140px}.ex-timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:20px;padding:2px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line)}.ex-timer.warn{color:#fff;background:var(--shu);border-color:var(--shu)}
+.ex-sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;scroll-margin-top:70px}
+.ex-sh{display:flex;gap:10px;align-items:flex-start}.ex-sh div{flex:1;display:flex;flex-direction:column;gap:2px}.ex-sh small{color:var(--muted);line-height:1.4}.ex-pts{white-space:nowrap;color:var(--muted);font-size:14px}.ex-pts b{color:var(--ink);font-size:18px}
+.ex-box{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 4px;padding:10px 12px;border:1.5px solid var(--ink);border-radius:4px;font-size:16px}
+.ex-boxe{flex-direction:column;gap:4px}.ex-boxe b{display:inline-block;width:1.4em;color:var(--muted)}
+.ex-items{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.ex-it{display:flex;gap:8px;align-items:flex-start}.ex-it>div{flex:1;min-width:0}.ex-n{min-width:24px;color:var(--muted);padding-top:4px}
+.ex-it.ko .ex-n{color:var(--shu);font-weight:700}.ex-it.ok .ex-n{color:var(--matcha);font-weight:700}
+.ex-s{font-size:18px;line-height:2.1}.ex-s u{text-decoration-thickness:1.5px;text-underline-offset:4px}.ex-emo{font-size:30px;vertical-align:middle}
+.ex-in{font:inherit;font-size:17px;height:1.75em;min-height:0;line-height:1.3;box-sizing:border-box;width:auto;border:none;border-bottom:2px solid var(--ai);background:color-mix(in srgb,var(--ai) 6%,transparent);color:var(--ink);padding:2px 6px;border-radius:4px 4px 0 0;margin:0 2px;outline:none}
+.ex-in:focus{background:color-mix(in srgb,var(--ai) 14%,transparent)}
+.ex-p{width:3.2em;text-align:center}.ex-m{width:7.5em}.ex-l{width:10.5em;max-width:60vw}
+.ex-w{height:auto;line-height:1.5;width:100%;border:1px solid var(--line);border-radius:10px;margin-top:6px;padding:8px;resize:vertical}
+.ex-ch{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px;vertical-align:middle}.ex-ch i{font-style:normal;color:var(--muted)}
+.ex-ch button{font:inherit;font-size:16px;color:var(--ink);background:none;border:1.5px solid transparent;border-radius:999px;padding:0 8px;cursor:pointer;line-height:1.9}
+.ex-ch button.on{border-color:var(--ai);background:color-mix(in srgb,var(--ai) 12%,transparent)}
+.ex-ch button.good{border-color:var(--matcha);background:color-mix(in srgb,var(--matcha) 16%,transparent)}.ex-ch button.bad{border-color:var(--shu);text-decoration:line-through}
+.ex-lets{margin-top:6px;gap:6px}.ex-lets button{border-color:var(--line);min-width:36px}
+.ex-let{display:inline-block;min-width:1.2em;text-align:center}.ex-let.good{color:var(--matcha)}.ex-let.bad{color:var(--shu)}
+.ex-a{display:inline-block;padding:0 6px;border-radius:4px;border-bottom:2px solid}.ex-a.good{border-color:var(--matcha);background:color-mix(in srgb,var(--matcha) 14%,transparent)}.ex-a.bad{border-color:var(--shu);background:color-mix(in srgb,var(--shu) 10%,transparent);text-decoration:line-through;text-decoration-color:var(--shu)}
+.ex-sol{display:inline-block;margin-left:6px;color:var(--matcha);font-weight:700;font-size:.95em}
+div.ex-sol{display:block;margin:6px 0 0;font-weight:500;color:var(--ink)}
+.ex-why{margin-top:6px;padding:8px 10px;border-left:3px solid var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent);border-radius:8px;font-size:14px;line-height:1.6}
+.ex-why .fb,.ex-why>div{margin:0}
+.ex-w-r{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.ex-notes{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--shu)}
+.ex-res{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.ex-score{display:flex;flex-direction:column;align-items:center;min-width:96px}.ex-score b{font-size:40px;line-height:1}.ex-score small{color:var(--muted)}.ex-score span{font-weight:700;color:var(--shu)}
+.ex-bars{display:flex;flex-direction:column;gap:6px}
+.ex-brow{display:grid;grid-template-columns:minmax(120px,170px) 1fr auto;gap:10px;align-items:center;font:inherit;font-size:14px;color:var(--ink);background:none;border:none;text-align:left;cursor:pointer;padding:2px 0}
+.ex-brow i{height:10px;border-radius:6px;background:linear-gradient(90deg,var(--c) var(--p),var(--line) var(--p))}
+.ex-wbtn{display:flex;flex-wrap:wrap;gap:6px}
 </style>
 </head>
 <body>
@@ -743,6 +789,7 @@ body.nm #upd{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
   <nav class="tabs" aria-label="Modes">
     <a href="#accueil" data-tab="accueil" hidden>Accueil</a>
     <a href="#focus" data-tab="focus" hidden>Focus</a>
+    <a href="#examen" data-tab="examen" hidden>Examen</a>
     <a href="#quiz" data-tab="quiz">Quiz</a>
     <a href="#vocab" data-tab="vocab">Vocabulaire</a>
     <a href="#kanji" data-tab="kanji">Kanji</a>
@@ -887,6 +934,7 @@ body.nm #upd{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
   </section>
   <!-- FOCUS -->
   <section id="v-focus" class="stack" hidden><div id="fo-body" class="stack"></div></section>
+  <section id="v-examen" class="stack" hidden><div id="ex-body" class="stack"></div></section>
   <section id="v-bientot" class="stack" hidden>
     <div class="xhero"><span class="kj">準備中</span><div><h1>Bientôt</h1><p class="lede" id="bt-lede">Un nouvel espace est en préparation.</p></div></div>
     <div id="bt-body" class="stack"></div>
@@ -2616,9 +2664,9 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 applyToggles();
 
 /* ---------- navigation ---------- */
-const VIEWS=['accueil','focus','compteurs','quiz','vocab','kanji','lecture','jeux','cahier','controle','classement','bientot'];
+const VIEWS=['accueil','focus','examen','compteurs','quiz','vocab','kanji','lecture','jeux','cahier','controle','classement','bientot'];
 function route(){
-  let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):(HOME.ok?'accueil':'quiz');if((v==='accueil'||v==='focus')&&!HOME.ok)v='quiz';
+  let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):(HOME.ok?'accueil':'quiz');if((v==='accueil'||v==='focus'||v==='examen')&&!HOME.ok)v='quiz';
   VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
   $$('.tabs a').forEach(a=>{if(a.dataset.tab===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(v==='vocab')renderVocab();
@@ -2633,6 +2681,7 @@ function route(){
   if(v==='accueil')renderHome();else homeStop();
   if(v==='compteurs')renderCompteurs();
   if(v==='focus')renderFocus();else if(typeof fStop==='function')fStop();
+  if(v==='examen')renderExamen();else if(typeof exStop==='function')exStop();
   if(typeof menuSync==='function'&&document.body.classList.contains('nm'))menuSync();
 }
 window.addEventListener('hashchange',route);
@@ -6681,7 +6730,7 @@ function fBlocks(D){const [a,b]=D.L,[ka,kb]=D.K,lab=a===b?'leçon '+a:`leçons $
     quiz('gram','文','Grammaire des leçons 1 à 14',25,()=>fWeighted(fPool({from:1,to:FL,topics:['gram'],types:['trou','libre']}),30)),
     quiz('voc','語','Vocabulaire 1 à 14 : les 40 mots les plus fragiles',25,()=>fWeighted(fPool({from:1,to:FL,topics:['vocab'],types:['trou','libre']}),40)),
     game('game2'),
-    link('ctrl','試','Contrôle blanc complet (leçons 1 à 14)',30,()=>{const f=$('#x-from'),t=$('#x-to');if(f){f.value=1;t.value=FL}prefs.xfrom=1;prefs.xto=FL;savePrefs();location.hash='#controle'},'Dans Contrôle, choisis « Grammaire et vocabulaire », puis fais aussi le contrôle de kanji si tu as le temps.'),
+    link('exam','試','Examen blanc au format réel : 13 exercices, 45 min, sur 162',45,()=>{store.set('exprefs',{from:1,to:FL});location.hash='#examen'},'Fais-le d’un coup, sans aide. La correction t’explique chaque faute et te propose un entraînement sur tes parties faibles.'),
     quiz('kall','漢','Tous les kanji du cahier : 30 lectures',15,()=>fWeighted(fPool({from:1,to:1,kfrom:1,kto:NU,topics:['kanji']}),30)),
     quiz('bilan','試','Bilan final : 30 questions sans aide, objectif 90 %',15,()=>fWeighted(fPool({from:1,to:FL,kto:NU,topics:['part','gram','vocab','kanji'],types:['trou','libre']}),30),{exam:1})];
   return [
@@ -6695,8 +6744,7 @@ function fBlocks(D){const [a,b]=D.L,[ka,kb]=D.K,lab=a===b?'leçon '+a:`leçons $
     link('kcards','漢',`Kanji du jour : cartes et tracé (${ul})`,25,()=>{setK(ka,kb);prefs.knew=Math.max(prefs.knew||5,30);savePrefs();location.hash='#kanji'},'Apprends les nouveaux kanji avec les histoires et le tracé, puis fais tes révisions du jour. (Nouveaux kanji par jour : 30 pendant la semaine.)'),
     quiz('kread','読',`Kanji du jour : lectures et sens (${ul})`,20,()=>shuffle(fPool({from:1,to:1,kfrom:ka,kto:kb,topics:['kanji']})).slice(0,40)),
     game('game2'),
-    link('cahier','練','Cahier : textes à trous de particules',15,()=>{location.hash='#cahier'},'Fais les textes à trous : chaque faute t’explique pourquoi c’est telle particule.'),
-    quiz('mix','混',`Mélange : leçons 1 à ${b} et kanji déjà vus`,25,()=>fWeighted(fPool({from:1,to:b,kto:kb,topics:['part','gram','vocab','kanji'],types:['trou','libre']}),30)),
+    link('exam','試',`Examen blanc au format réel (leçons 1 à ${b}), 45 min`,45,()=>{store.set('exprefs',{from:1,to:b});location.hash='#examen'},'Comme ton contrôle : verbes de l’encadré, katakana, famille, contraires, particules, compteurs, conjugaison, interrogatifs… La correction explique chaque faute.'),
     quiz('bilan','試','Bilan du jour : 20 questions sans aide, objectif 90 %',15,()=>fWeighted(fPool({from:a,to:b,kfrom:ka,kto:kb,topics:['part','gram','vocab','kanji'],types:['trou','libre']}),20),{exam:1})]}
 /* lancer un bloc */
 function fStart(D,B){if(B.type==='link'){if(B.go)B.go();return}
@@ -6727,6 +6775,7 @@ function renderFocus(){const b=$('#fo-body');if(!b)return;fStop();
   b.innerHTML=`
   <section class="fo-hero"><div><span class="jp fo-kj">集中</span><h1>Focus examens</h1><p>${left>0?`Plus que <b>${left} jour${left>1?'s':''}</b> avant le premier examen (15 décembre). Leçons 1 à 14 et les ${KANJI.length} kanji du cahier.`:left===0?'<b>C’est aujourd’hui !</b> Juste un échauffement léger, tu es prêt(e).':'Examens passés : tu peux continuer à réviser ici.'}</p></div>
    <div class="fo-ring" style="--p:${pc(tot)}"><b>${pc(tot)}%</b><small>leçons<br>maîtrisées</small></div></section>
+  <button class="ex-cta" onclick="location.hash='#examen'"><span class="jp">試験</span><div><b>Examen blanc au format de ton contrôle</b><small>13 exercices · 45 min · note sur 162 · entraînement ciblé sur tes points faibles</small></div><i>→</i></button>
   <div class="fo-how"><b>Comment ça marche.</b> Chaque jour a son programme d’environ 4 h, en blocs de 20 à 25 min. Dans les blocs d’exercices, <b>une question ratée revient jusqu’à ce que tu la réussisses 2 fois</b> : tu ne quittes pas le bloc sans l’avoir comprise. Le lendemain, l’échauffement te repose tes erreurs (répétition espacée). Entre deux blocs : pause jeu.</div>
   <div class="fo-days">${FDAYS.map((x,i)=>{const bb=fBlocks(x),dn=bb.filter(y=>F.b[fKey(x.d,y.id)]).length;return `<button data-i="${i}" class="${i===di?'on':''} ${i===ti?'today':''} ${dn===bb.length?'full':''}"><small>${x.d.slice(8)}/12</small><b>${x.exam?'試験':x.big?'総復習':'第'+(i+1)+'日'}</b><i style="width:${Math.round(100*dn/bb.length)}%"></i></button>`}).join('')}</div>
   <section class="fo-day">
@@ -6756,6 +6805,557 @@ function fEnd(FQ,score,done,el){if(!FQ)return;const id=FQ.id;
   box.innerHTML=`<b>${FQ.exam?'Bilan terminé':'Bloc terminé : tout est maîtrisé ✓'}</b><span>${esc(FQ.t)} · du premier coup : ${FQ.first}/${FQ.n0}${FQ.exam&&FQ.first/FQ.n0<.9?' · objectif 90 % pas encore atteint : tes erreurs reviendront dans l’échauffement.':''}</span><button class="btn" id="fo-back">Retour au programme Focus</button>`;
   el.prepend(box);$('#fo-back').onclick=()=>{location.hash='#focus'}}
 
+/* ---------- EXAMEN BLANC : banques (leçons 1-14, phrases originales au format du contrôle) ---------- */
+const EXB={
+/* 1 : verbe de l'encadré à conjuguer — l|phrase|verbe (forme ます)|réponses */
+v:`4|まいあさ 6じに（＿）。|おきます|おきます
+4|きのうは 11じに（＿）。|ねます|ねました
+4|あには ぎんこうで（＿）。|はたらきます|はたらきます
+4|きのうは びょうきでしたから、かいしゃを（＿）。|やすみます|やすみました
+4|まいばん 2じかん にほんごを（＿）。|べんきょうします|べんきょうします
+4|しごとは まいにち 5じに（＿）。|おわります|おわります
+5|らいしゅう きょうとへ（＿）。|いきます|いきます
+5|きのう ともだちが うちへ（＿）。|きます|きました
+5|ゆうべ 10じに うちへ（＿）。|かえります|かえりました
+6|きのうの ひる、ラーメンを（＿）。|たべます|たべました
+6|まいあさ コーヒーを（＿）。|のみます|のみます
+6|せんしゅうの どようび、えいがを（＿）。|みます|みました
+6|でんしゃで いつも おんがくを（＿）。|ききます|ききます
+6|きのう デパートで くつを（＿）。|かいます|かいました
+6|けさ えきで せんせいに（＿）。|あいます|あいました
+6|まいばん ねる まえに ほんを（＿）。|よみます|よみます
+6|きのう ははに てがみを（＿）。|かきます|かきました
+6|きょねん ふじさんの しゃしんを（＿）。|とります|とりました
+7|はさみで かみを（＿）。|きります|きります
+7|きのう ははに はなを（＿）。|あげます|あげました
+7|せんしゅう ともだちに CDを（＿）。|もらいます|もらいました
+7|としょかんで よく ほんを（＿）。|かります|かります
+7|にほんじんの せんせいに にほんごを（＿）。|ならいます|ならいます
+7|きのう くにの かぞくに でんわを（＿）。|かけます|かけました
+7|フランスの ともだちに はがきを（＿）。|おくります|おくりました,おくります
+9|わたしは かんじが すこし（＿）。|わかります|わかります
+10|こうえんに こどもが おおぜい（＿）。|います|います
+10|つくえの うえに ほんが 3さつ（＿）。|あります|あります
+11|うちから えきまで あるいて 10ぷん（＿）。|かかります|かかります
+13|きのう ともだちと こうえんで（＿）。たのしかったです。|あそびます|あそびました
+13|ときどき プールで（＿）。|およぎます|およぎます
+13|3じかん かいぎを しましたから、とても（＿）。|つかれます|つかれました
+13|きょねん あねは かれと（＿）。いま こどもが ひとり います。|けっこんします|けっこんしました
+13|きのう ともだちと デパートで（＿）。|かいものします|かいものしました
+13|こんばん かぞくと レストランで（＿）。|しょくじします|しょくじします
+13|まいあさ いぬと こうえんを（＿）。|さんぽします|さんぽします
+13|あしたの 7じごろ くうこうで ともだちを（＿）。|むかえます|むかえます
+14|あついですから、まどを（＿）ください。|あけます|あけて
+14|すみません、ちょっと（＿）ください。|まちます|まって
+14|すみませんが、しおを（＿）ください。|とります|とって
+14|もう すこし ゆっくり（＿）ください。|はなします|はなして
+14|いま そとは あめが（＿）います。|ふります|ふって
+14|でる とき、でんきを（＿）ください。|けします|けして`,
+/* 2 : nom de l'encadré — l|phrase|réponse */
+n:`2|にほんごの ことばの いみが わかりません。（＿）を みます。|じしょ
+4|ぎんこうは 9じから 3じまでです。（＿）は どようびと にちようびです。|やすみ
+4|まいあさ 7じはんに（＿）を たべます。|あさごはん
+5|わたしの（＿）は 7がつ 15にちです。|たんじょうび
+5|がっこうまで（＿）で いきます。バスは つかいません。|じてんしゃ
+5|とうきょうから おおさかまで（＿）で いきます。とても はやいです。|しんかんせん
+6|まいばん 7じに（＿）を たべます。|ばんごはん
+6|わたしは（＿）を のみません。ビールも ワインも のみません。|おさけ
+6|あした いっしょに（＿）を みませんか。|えいが
+7|ははの たんじょうびに あかい（＿）を あげました。|はな
+7|はさみで（＿）を きります。|かみ
+7|まいしゅう くにの かぞくに（＿）を かけます。|でんわ
+8|ふじさんは にほんで いちばん たかい（＿）です。|やま
+8|きのうの（＿）は くもりでした。|てんき
+9|わたしは（＿）が すきです。ピアノも ギターも ききます。|おんがく
+9|きょうは いそがしいです。（＿）が ありません。|じかん
+10|れいぞうこの（＿）に ビールが あります。|なか
+11|わたしの（＿）は 4にんです。ちちと ははと あにと わたしです。|かぞく
+11|（＿）は さんにんです。あにと おとうとが います。|きょうだい
+11|ゆうびんきょくで（＿）を かいます。てがみを いれます。|ふうとう
+11|ゆうびんきょくで 80えんの（＿）を 2まい かいました。|きって
+12|（＿）で あきが いちばん すきです。|きせつ
+12|1がつ 1にちから 3かまで（＿）ですから、かいしゃは やすみです。|おしょうがつ
+12|きのうの（＿）は にぎやかでした。はなびも ありました。|おまつり
+13|あついですね。（＿）が かわきました。|のど
+13|（＿）が すきましたね。なにか たべましょう。|おなか
+13|らいねんから あには だいがくで（＿）を べんきょうします。えの べんきょうです。|びじゅつ
+13|みんなで うみで（＿）を したいです。さかなを とりたいです。|つり
+13|（＿）まで タクシーで いきます。ひこうきに のります。|くうこう
+13|この がっこうの ちかくに（＿）が あります。さかなが およいでいます。|かわ
+14|すみません、ここに なまえと（＿）を かいてください。|じゅうしょ
+14|すみません、（＿）を とってください。…はい、どうぞ。|しお`,
+/* 3 : katakana — emoji|phrase|réponses */
+k:`🏨|この（＿）は ちょっと たかいです。|ホテル
+🥪|きょうの ひるごはんは（＿）です。|サンドイッチ
+🍛|ばんごはんは（＿）です。|カレー,カレーライス
+🍦|あの みせの（＿）は とても おいしいです。|アイスクリーム
+🍋|スーパーへ（＿）を かいに いきます。|レモン
+⛷️|ことしの ふゆ（＿）を したいです。|スキー
+☕|まいあさ（＿）を のみます。|コーヒー
+🍺|しごとの あとで（＿）を のみます。|ビール
+🍷|フランスの（＿）は おいしいです。|ワイン
+🍞|あさ（＿）を たべます。|パン
+💻|あたらしい（＿）を かいました。|パソコン
+📺|まいばん（＿）を みます。|テレビ
+📷|この（＿）は にほんの です。|カメラ
+🚕|えきまで（＿）で いきます。|タクシー
+🚌|がっこうまで（＿）で いきます。|バス
+⚽|にちようびに（＿）を します。|サッカー
+🎾|ともだちと（＿）を しました。|テニス
+🍕|ばんごはんに（＿）を たべました。|ピザ
+🍫|ともだちに（＿）を もらいました。|チョコレート
+🎂|たんじょうびに（＿）を たべます。|ケーキ
+🍝|イタリアの（＿）が すきです。|スパゲッティ,スパゲティ
+🏊|（＿）で およぎます。|プール
+🎸|あには（＿）が じょうずです。|ギター
+🎹|わたしは（＿）を ならいます。|ピアノ
+🍅|（＿）を みっつ かいました。|トマト
+🍌|あさごはんに（＿）を たべます。|バナナ
+🧀|フランスの（＿）は おいしいです。|チーズ
+👔|あたらしい（＿）を かいました。|ネクタイ
+⛪|あの たてものは（＿）です。|きょうかい
+🍰|この みせの（＿）は おいしいです。|ケーキ`,
+/* 4 : famille — humble|respectueux (variantes séparées par /) */
+f:`ちち|おとうさん
+はは|おかあさん
+あに|おにいさん
+あね|おねえさん
+おとうと|おとうとさん
+いもうと|いもうとさん
+かない/つま|おくさん
+しゅじん/おっと|ごしゅじん
+こども|おこさん
+かぞく|ごかぞく
+きょうだい|ごきょうだい`,
+ft:`（H）は どこに いますか。|（P）は かんこくに います。
+（H）は どんな スポーツが すきですか。|（P）は サッカーが すきです。
+（H）は どのくらい にほんに いますか。|（P）は 5ねん にほんに います。
+（H）は げんきですか。|はい、（P）は げんきです。
+（H）は にほんごが じょうずですか。|はい、（P）は にほんごが じょうずです。
+（H）は なにを して いますか。|（P）は ぎんこうで はたらいて います。
+（H）は いま どちらですか。|（P）は いま とうきょうです。
+（H）は りょうりが すきですか。|ええ、（P）は りょうりが だいすきです。`,
+/* 5 : contraires — l|adjectif + nom|réponses */
+a:`8|ちかい みせ|とおい
+8|はやい じかん|おそい
+12|ひとが すくない|おおい
+12|あたたかい きせつ|すずしい
+12|あまい たべもの|からい
+12|おもい にもつ|かるい
+8|せまい へや|ひろい
+8|おおきい かばん|ちいさい
+8|たかい やま|ひくい
+8|たかい かばん|やすい
+8|あたらしい くるま|ふるい
+8|あつい ひ|さむい
+8|あつい おちゃ|つめたい
+8|いい てんき|わるい
+8|おもしろい ほん|つまらない
+8|むずかしい しけん|やさしい,かんたんな,かんたん
+8|しずかな まち|にぎやかな,にぎやか
+8|あかるい へや|くらい
+8|きれいな へや|きたない
+9|すきな たべもの|きらいな,きらい
+9|じょうずな ひと|へたな,へた
+12|ひとが おおい|すくない
+8|いそがしい ひと|ひまな,ひま
+8|ひろい こうえん|せまい
+8|ちいさい いえ|おおきい
+8|やさしい もんだい|むずかしい
+8|わるい てんき|いい,よい
+8|ふるい とけい|あたらしい
+12|さむい きせつ|あつい
+12|ながい なつやすみ|みじかい`,
+/* 6 : particules (× = rien) — l|phrase avec ＿|réponses (/ = au choix) */
+p:`12|かぞく＿ だれ＿ いちばん りょうりが じょうずですか。|で,が
+13|わたしの ケータイは ふるいです＿、あたらしい ケータイ＿ ほしいです。|から,が
+12|なにを のみますか。…つめたい みず＿ いいです。|が
+11|みかん＿ 5つ＿ かいました。|を,×
+11|てんぷらていしょくを ひとつ＿ ぎゅうどん＿ ふたつ＿ ください。|と,を,×
+11|1しゅうかん＿ 3かい＿ アルバイトを します。|に,×
+11|クラスに おんなの ひとが さんにん＿ おとこの ひと＿ ふたり います。|と,が
+12|スーパー＿ コンビニ＿ やすいです。|は,より
+12|コーヒー＿ こうちゃ＿ どちら＿ いいですか。|と,と,が
+12|コーヒー＿ ほう＿ いいです。|の,が
+12|1ねん＿ いつ＿ いちばん さむいですか。|で,が
+12|とうきょう＿ おおさか＿ おおきいです。|は,より
+12|サッカー＿ やきゅう＿ どちらが すきですか。|と,と
+13|わたしは あたらしい くるま＿ ほしいです。|が
+13|あさ こうえん＿ さんぽします。|を
+13|デパート＿ かいもの＿ いきます。|へ/に,に
+13|きょうとへ おてら＿ み＿ いきます。|を,に
+13|ばんごはん＿ なに＿ たべたいですか。|は,を/が
+14|あめ＿ ふっています。|が
+14|どうぞ、この いす＿ すわってください。|に
+10|つくえの うえ＿ ほん＿ あります。|に,が
+10|ミラーさん＿ どこ＿ いますか。|は,に
+10|こうえんに おとこの ひと＿ おんなの ひと＿ います。|や/と,が
+9|わたしは にほんの りょうり＿ すきです。|が
+9|じかん＿ ありませんから、タクシー＿ いきます。|が,で
+7|はし＿ ごはん＿ たべます。|で,を
+7|ともだち＿ はな＿ あげました。|に,を
+7|せんせい＿ じしょ＿ もらいました。|に/から,を
+6|えき＿ ともだち＿ あいました。|で,に
+6|まいばん うち＿ テレビ＿ みます。|で,を
+5|とうきょう＿ ひこうき＿ いきます。|へ/に,で
+5|ともだち＿ びじゅつかんへ いきました。|と
+5|7じ＿ うち＿ かえりました。|に,へ/に
+4|ぎんこうは 9じ＿ 3じ＿ です。|から,まで
+4|まいあさ＿ 6じ＿ おきます。|×,に
+3|この かばん＿ いくらですか。|は
+2|これは わたし＿ ほんです。|の
+1|わたし＿ がくせいです。ミラーさん＿ がくせいです。|は,も
+11|りんご＿ ふたつ＿ ください。|を,×
+11|うち＿ えき＿ 10ぷん かかります。|から,まで
+11|1にち＿ 8じかん はたらきます。|に
+12|くだもの＿ なか＿ なに＿ いちばん すきですか。|の,で,が
+13|ゆうべ どこ＿ いきましたか。…いいえ、どこ＿ いきませんでした。|か,も
+13|この コーヒー、なに＿ はいって いますか。|が
+14|ちょっと しお＿ とってください。|を`,
+/* 8 : transformer le mot — l|phrase avec（base … ＿）|réponses */
+c:`8|きのうは とても（さむいです … ＿）。|さむかったです
+8|きのうの パーティーは あまり（たのしいです … ＿）。|たのしくなかったです,たのしくありませんでした
+8|ちちの りょうりを たべました。あまり（おいしいです … ＿）。|おいしくなかったです,おいしくありませんでした
+8|せんしゅうの テストは あまり（いいです … ＿）。|よくなかったです,よくありませんでした
+8|きのうの テストは とても（いいです … ＿）。|よかったです
+12|きょねんは とても さむい（ふゆです … ＿）。|ふゆでした
+12|せんせいの うたを ききました。とても（じょうずです … ＿）。|じょうずでした
+12|きのうの まちは あまり（にぎやかです … ＿）。|にぎやかじゃありませんでした,にぎやかではありませんでした
+12|きのうは（ひまです … ＿）。|ひまでした
+12|ゆうべの えいがは（おもしろいです … ＿）。|おもしろかったです
+8|この かばんは あまり（たかいです … ＿）。|たかくないです,たかくありません
+8|きょうは あまり（あついです … ＿）。|あつくないです,あつくありません
+8|この へやは あまり（しずかです … ＿）。|しずかじゃありません,しずかではありません
+12|きのうは いちにちじゅう（あめです … ＿）。|あめでした
+12|せんしゅうは あまり（いそがしいです … ＿）。|いそがしくなかったです,いそがしくありませんでした
+12|りょこうは どうでしたか。…とても（たのしいです … ＿）。|たのしかったです
+13|おかねが ありませんから、なにも（ほしいです … ＿）。|ほしくないです,ほしくありません
+13|おさけが きらいですから、（のみたいです … ＿）。|のみたくないです,のみたくありません
+13|つかれましたから、どこも（いきたいです … ＿）。|いきたくないです,いきたくありません
+13|おなかが いっぱいですから、なにも（たべたいです … ＿）。|たべたくないです,たべたくありません
+13|あたらしい くつが ほしいです。くつを（かいます … ＿）です。|かいたい
+13|イタリアへ うたを（ならいます … ＿）に いきます。|ならい
+13|にほんへ にほんごの（べんきょうします … ＿）に きました。|べんきょう
+13|こうえんへ しゃしんを（とります … ＿）に いきます。|とり
+13|ともだちと ばんごはんを（たべます … ＿）に いきました。|たべ
+13|きょうとへ おてらを（みます … ＿）に いきたいです。|み
+13|くうこうへ ともだちを（むかえます … ＿）に いきます。|むかえ
+13|デパートへ（かいものします … ＿）に いきます。|かいもの
+5|きのうは どこへも（いきます … ＿）。|いきませんでした
+4|きのうは（べんきょうします … ＿）。ずっと あそびました。|べんきょうしませんでした
+6|いっしょに ひるごはんを（たべます … ＿）か。…ええ、たべましょう。|たべません
+6|じゃ、いっしょに（いきます … ＿）。|いきましょう
+14|すみませんが、まどを（あけます … ＿）ください。|あけて
+14|ちょっと（まちます … ＿）ください。|まって
+14|いま あめが（ふります … ＿）います。|ふって
+14|ミラーさんは いま でんわを（かけます … ＿）います。|かけて
+14|もう すこし ゆっくり（はなします … ＿）ください。|はなして
+14|タクシーを（よびます … ＿）ましょうか。|よび
+14|にもつを（もちます … ＿）ましょうか。|もち`,
+/* 9 : mot interrogatif — l|phrase avec ＿|réponses */
+q:`11|いすが（＿）ありますか。…2つ あります。|いくつ
+11|1ねんに（＿）えいがを みますか。…5かいぐらい みます。|なんかい
+11|まいにち（＿）ねますか。…8じかんぐらい ねます。|なんじかん
+11|きってを（＿）かいますか。…5まい かいます。|なんまい
+12|パーティーは（＿）でしたか。…あまり たのしくなかったです。|どう
+12|りょこうで（＿）が いちばん よかったですか。…ならが いちばん よかったです。|どこ
+12|この がっこうで おとこの ひとと おんなの ひとと（＿）が おおいですか。|どちら,どっち
+8|（＿）スポーツが すきですか。…サッカーが すきです。|どんな
+4|いま（＿）ですか。…10じはんです。|なんじ
+3|この かばんは（＿）ですか。…3,000えんです。|いくら
+3|トイレは（＿）ですか。…あそこです。|どこ,どちら
+1|あの かたは（＿）ですか。…ミラーさんです。|どなた,だれ
+1|ミラーさんは（＿）ですか。…28さいです。|なんさい,おいくつ
+2|これは（＿）ですか。…ほんです。|なん
+2|これは（＿）の かさですか。…わたしのです。|だれ
+5|（＿）にほんへ きましたか。…きょねんの 3がつに きました。|いつ
+5|きょうとへ（＿）で いきますか。…しんかんせんで いきます。|なん,なに
+5|（＿）と いきますか。…ともだちと いきます。|だれ
+6|きのう（＿）を しましたか。…テニスを しました。|なに
+9|（＿）はやく かえりますか。…こどもの たんじょうびですから。|どうして
+10|れいぞうこに（＿）が ありますか。…ビールが あります。|なに
+10|こうえんに（＿）が いますか。…こどもが います。|だれ
+11|にほんに（＿）いますか。…2ねん います。|どのくらい,どれくらい
+11|クラスに がくせいが（＿）いますか。…12にん います。|なんにん
+11|うちから えきまで（＿）かかりますか。…15ふん かかります。|どのくらい,どれくらい,なんぷん
+12|1ねんで（＿）が いちばん すきですか。…なつが いちばん すきです。|いつ
+12|スポーツで（＿）が いちばん すきですか。…サッカーが いちばん すきです。|なに
+13|いま（＿）が ほしいですか。…くるまが ほしいです。|なに
+3|これは（＿）の ワインですか。…フランスの ワインです。|どこ
+8|ふじさんは（＿）やまですか。…たかい やまです。|どんな
+8|にほんの せいかつは（＿）ですか。…たのしいです。|どう
+7|（＿）で ごはんを たべますか。…はしで たべます。|なん,なに
+4|ぎんこうは（＿）から なんじまでですか。…9じから 3じまでです。|なんじ`,
+/* 10 : choisir entre deux — l|phrase avec 〔A／B〕, la bonne marquée * */
+d:`11|かぞくは〔*ぜんぶで／みんな〕5にんです。
+11|ちちは ドイツに〔3がつ／*3かげつ〕います。
+11|にほんまで ひこうきで〔2じはん／*2じかんはん〕かかります。
+12|きのうの べんきょうは〔おもしろいでした／*おもしろかったです〕。
+12|にほんごも えいごも〔どちらが／*どちらも〕むずかしいです。
+12|1ねん〔*で／に〕いつ〔を／*が〕いちばん いそがしいですか。
+13|A：〔*なにか／なにが〕たべたいですね。B：ええ、〔なにか／*なにが〕たべたいですか。
+13|A：しゅうまつ〔*どこか／どこへ〕いきましたか。B：いいえ、〔どこか／*どこも〕いきませんでした。
+13|としょかん〔で／*へ〕ほんを かり〔へ／*に〕いきます。
+12|きょうは きのう〔*より／ほう〕さむいです。
+12|サッカーと やきゅうと〔*どちら／どれ〕が すきですか。
+12|くだものの なか〔*で／に〕なにが いちばん すきですか。
+12|きのうは〔あめかったです／*あめでした〕。
+8|この まちは〔しずかい／*しずかな〕まちです。
+8|この りょうりは〔*とても／あまり〕おいしいです。
+8|この ほんは〔とても／*あまり〕おもしろくないです。
+9|わたしは かんじが〔たくさん／*ぜんぜん〕わかりません。
+9|じかんが〔*ありません／いません〕から、いそいでください。
+10|こうえんに こどもが〔あります／*います〕。
+10|つくえの うえに ほんが〔*あります／います〕。
+13|なにも〔*たべたくないです／たべたいじゃありません〕。
+14|すみません、ちょっと〔*まって／まちて〕ください。
+14|いま あめが〔ふりて／*ふって〕います。
+11|りんごを〔*ふたつ／ふたり〕ください。
+11|がくせいが〔さんまい／*さんにん〕います。
+7|はし〔*で／を〕ごはんを たべます。
+13|ともだちに あい〔*に／へ〕いきます。
+12|とうきょうは おおさか〔*より／ほうが〕おおきいです。
+12|コーヒーの〔*ほう／より〕が いいです。
+13|きのうは〔*たのしかったです／たのしいでした〕。
+8|ここは〔きれい／*きれいな〕こうえんです。
+13|あたらしい ケータイ〔を／*が〕ほしいです。`,
+/* 11 : adverbes (3 choix) */
+r:`12|しんかんせんは バスより〔たくさん／*ずっと／とても〕はやいです。
+12|せんしゅうの りょこうは〔よく／*とても／たくさん〕たのしかったです。
+12|たべものの なかで ぎゅうにくが〔*いちばん／ずっと／たくさん〕すきです。
+13|せんしゅうの にちようび、〔いちばん／*はじめて／ずっと〕すしを たべました。
+13|いつも いっしょに かえりますが、きょうは〔*べつべつ／そろそろ／ぜんぜん〕に かえります。
+9|わたしは フランスごが〔たくさん／とても／*だいたい〕わかります。
+9|かんじは〔*ぜんぜん／すこし／たくさん〕わかりません。
+9|おかねが〔*たくさん／とても／よく〕あります。
+9|わたしは〔*よく／とても／だいたい〕えいがを みます。
+8|この りょうりは〔*あまり／とても／よく〕おいしくないです。
+8|ふじさんは〔*とても／あまり／ぜんぜん〕きれいです。
+12|1ねんで なつが〔*いちばん／ずっと／とても〕すきです。
+12|きょうは きのうより〔*ずっと／いちばん／たくさん〕さむいです。
+13|もう 12じですね。〔*そろそろ／べつべつ／ずっと〕ひるごはんに しましょう。
+7|〔*もう／まだ〕ひるごはんを たべましたか。…いいえ、まだです。`,
+/* 12 : expressions — phrase avec ＿|réponse */
+e:`（＿）…いってらっしゃい。|いってきます
+（＿）…おかえりなさい。|ただいま
+きのうの ばん 1じまで はたらきました。…そうですか。（＿）。|たいへんですね
+ごちゅうもんは？…ビールを（＿）。|おねがいします
+あそこで なにか のみませんか。…（＿）。|ええ、そうしましょう
+どうも ありがとうございました。…いいえ、（＿）。|どういたしまして
+ごはんを たべる まえに：（＿）。|いただきます
+ごはんを たべた あとで：（＿）。|ごちそうさまでした
+はじめまして。ミラーです。どうぞ（＿）。|よろしく おねがいします
+あした いっしょに えいがを みませんか。…あしたは ちょっと…。…そうですか。（＿）。|ざんねんですね
+いっしょに きょうとへ いきませんか。…（＿）。いきましょう。|いいですね
+おげんきですか。…はい、（＿）。|おかげさまで
+みせの ひと：（＿）。…すみません、くつを みせてください。|いらっしゃいませ
+ねる まえに：（＿）。|おやすみなさい
+すみません、しおを とってください。…はい、（＿）。|どうぞ
+ともだちの うちに いきました。…（＿）。…いらっしゃい。どうぞ。|ごめんください`,
+/* 13 : réponse libre — question|modèle|contrôles (regex sur les kana : message) */
+w:`いままで どのくらい にほんごを べんきょうしましたか。|3かげつ べんきょうしました。|(かげつ|ねん|しゅうかん|にち)~Donne une durée : 3かげつ, 1ねん…;ました~Réponds au passé : ～ました.
+にほんで なにを したいですか。|ふじさんに のぼりたいです。|たいです~Pour une envie : verbe en ます sans ます + たいです.;(を|に|へ|で)~Il manque une particule (を, に, へ…).
+この しけんは どうでしたか。|すこし むずかしかったです。|(かったです|でした|くなかったです)~Au passé : ～かったです (adjectif en い) ou ～でした (な).
+しゅうまつ なにを しましたか。|ともだちと えいがを みました。|ました~Réponds au passé : ～ました.;を~Il manque を devant le verbe.
+にほんの たべもので なにが いちばん すきですか。|すしが いちばん すきです。|いちばん~Reprends いちばん.;が.*すき~On dit ～が すきです.
+なつと ふゆと どちらが すきですか。|ふゆの ほうが すきです。|ほう~Pour choisir : ～の ほうが すきです.;が.*すき~On dit ～が すきです.
+いま なにが いちばん ほしいですか。|あたらしい パソコンが ほしいです。|がほしい~On dit ～が ほしいです.
+きのうの てんきは どうでしたか。|いい てんきでした。|(でした|かったです)~Au passé : ～でした ou ～かったです.
+あなたの かぞくは なんにんですか。|4にんです。ちちと ははと あにと わたしです。|にん~Donne un nombre de personnes : ～にん (ひとり, ふたり…).
+まいにち なんじかん ねますか。|7じかんぐらい ねます。|じかん~Donne une durée : ～じかん.;ねます~Termine par le verbe : ねます.
+どこへ いちばん いきたいですか。|きょうとへ いちばん いきたいです。|たいです~Envie : いきたいです.;(へ|に)~La destination prend へ ou に.
+きのう だれと ばんごはんを たべましたか。|かぞくと たべました。|と~La personne avec qui : ～と.;ました~Au passé : ～ました.
+ひまな とき、なにを しますか。|うちで ほんを よみます。|ます~Termine par un verbe en ～ます.;を~Il manque を.
+どうして にほんごを べんきょうしますか。|にほんの アニメが すきですから、べんきょうします。|から~Pour une raison : ～から.`
+};
+
+const EXS=[
+ {id:'v',t:'Verbes de l’encadré',h:'Choisis un verbe dans l’encadré et mets-le à la bonne forme (présent, passé, forme て…).',p:2,n:10},
+ {id:'n',t:'Noms de l’encadré',h:'Choisis le mot qui convient dans l’encadré.',p:1,n:10},
+ {id:'k',t:'Katakana',h:'Écris le mot en katakana.',p:2,n:6},
+ {id:'f',t:'La famille',h:'Pour la famille des autres : mot respectueux (おかあさん). Pour ta famille : mot humble (はは).',p:2,n:7},
+ {id:'a',t:'Contraires',h:'Écris l’adjectif contraire.',p:2,n:7},
+ {id:'p',t:'Particules',h:'Écris la particule. S’il n’en faut pas, écris × (ou x).',p:1,n:21},
+ {id:'ct',t:'Compteurs',h:'Écris le nombre avec son compteur, en hiragana.',p:2,n:5},
+ {id:'c',t:'Transformer le mot',h:'Mets le mot à la forme qui convient dans la phrase.',p:2,n:8},
+ {id:'q',t:'Mots interrogatifs',h:'Écris le mot interrogatif qui va avec la réponse.',p:2,n:8},
+ {id:'d',t:'Choisis la bonne forme',h:'Touche la bonne réponse dans chaque paire.',p:1,n:13},
+ {id:'r',t:'Adverbes',h:'Touche le mot qui convient.',p:1,n:5},
+ {id:'e',t:'Expressions',h:'Choisis l’expression qui convient (une lettre par phrase).',p:1,n:5},
+ {id:'w',t:'Réponds par une phrase',h:'Réponds en japonais par une phrase complète.',p:2,n:3}];
+const EXT=EXS.reduce((a,s)=>a+s.p*s.n,0);
+const EXL=k=>EXB[k].trim().split('\n').map((ln,i)=>{const f=ln.split('|');return{i,f}});
+const EXCT={tsu:['テーブルに りんごが（N … ＿）あります。','パンを（N … ＿）たべました。','たまごを（N … ＿）かいました。'],nin:['この クラスに フランスじんが（N … ＿）います。','こうえんに こどもが（N … ＿）います。'],dai:['がっこうに パソコンが（N … ＿）あります。','ちゅうしゃじょうに くるまが（N … ＿）あります。'],mai:['かばんの なかに シャツが（N … ＿）あります。','80えんの きってを（N … ＿）かいました。'],kai:['この えいがを（N … ＿）みました。','1しゅうかんに（N … ＿）プールへ いきます。'],jikan:['まいにち（N … ＿）べんきょうします。'],kagetsu:['ちちは ドイツに（N … ＿）います。'],shukan:['なつやすみは（N … ＿）です。'],sai:['いもうとは（N … ＿）です。']};
+let EXM=null,EXTI=null;
+const exPick=(arr,n,sec)=>weightedSample(arr.map(x=>Object.assign({key:'ex:'+sec+':'+x.i},x)),n,true);
+function exRange(arr,from,to,n){let a=arr.filter(x=>{const l=+x.f[0];return isNaN(l)||(l>=from&&l<=to)});if(a.length<n)a=arr.filter(x=>{const l=+x.f[0];return isNaN(l)||l<=to});if(a.length<n)a=arr;return a}
+const exBraces=s=>{const slots=[];const t=s.replace(/〔([^〕]+)〕/g,(m,g)=>{const o=g.split('／');const c=o.findIndex(x=>x.startsWith('*'));slots.push({o:o.map(x=>x.replace(/^\*/,'')),c});return '⦿'});return{s:t,slots}};
+function exGen(id,from,to,nOver){const S=EXS.find(x=>x.id===id),n=nOver||S.n;let items=[];
+  if(id==='f'){const F=EXL('f'),T=EXL('ft');for(let i=0;i<n;i++){const m=pick(F).f,t=pick(T).f,hum=Math.random()<.5;const H=m[1],P=m[0].split('/');
+      const q=t[0].replace('（H）',hum?`【${H}】`:'（＿）'),a=t[1].replace('（P）',hum?'（＿）':`【${P[0]}】`);
+      items.push({s:q+' … '+a,slots:[{a:hum?P:[H]}],key:'ex:f:'+m[1],hum})}return items}
+  if(id==='ct'){const ids=Object.keys(EXCT);const ns=[1,3,4,6,7,8,9,10,2,5,1,3,4,6,8,10];
+    for(let i=0;i<n;i++){const cid=ids[i<ids.length&&n>=ids.length?i:Math.random()*ids.length|0],C=CTR.find(x=>x.id===cid);if(!C)continue;let k=pick(ns);if(cid==='tsu')k=Math.min(k,10);
+      items.push({s:pick(EXCT[cid]).replace('N',k),slots:[{a:C.r[k-1]}],key:'ex:ct:'+cid+k,ct:cid,num:k})}return shuffle(items).slice(0,n)}
+  if(id==='p'){const L=exRange(EXL('p'),from,to,8);let tot=0;const pool=shuffle(exPick(L,L.length,'p'));
+    for(const x of pool){const a=x.f[2].split(',');if(tot+a.length>n)continue;items.push({s:x.f[1],slots:a.map(z=>({a:z.split('/')})),key:x.key});tot+=a.length;if(tot===n)break}
+    return items}
+  if(id==='d'){const L=exRange(EXL('d'),from,to,8);let tot=0;for(const x of shuffle(exPick(L,L.length,'d'))){const b=exBraces(x.f[1]);if(tot+b.slots.length>n)continue;items.push(Object.assign(b,{key:x.key}));tot+=b.slots.length;if(tot===n)break}return items}
+  if(id==='r'){return exPick(exRange(EXL('r'),from,to,n),n,'r').map(x=>Object.assign(exBraces(x.f[1]),{key:x.key}))}
+  if(id==='e'){const L=EXL('e'),ch=exPick(L,n,'e');const box=shuffle([...ch.map(x=>x.f[1]),pick(L.filter(x=>!ch.includes(x))).f[1]]);
+    return ch.map(x=>({s:x.f[0],slots:[{o:box,c:box.indexOf(x.f[1]),letters:1}],key:x.key,box}))}
+  if(id==='w'){return exPick(EXL('w'),n,'w').map(x=>({s:x.f[0],model:x.f[1],checks:x.f.slice(2).join('|'),slots:[{w:1}],key:x.key}))}
+  if(id==='k'){return exPick(EXL('k'),n,'k').map(x=>({pre:x.f[0],s:x.f[1],slots:[{a:x.f[2].split(','),kata:1}],key:x.key}))}
+  if(id==='a'){return exPick(exRange(EXL('a'),from,to,n),n,'a').map(x=>({s:x.f[1]+' ⇔ （＿）',slots:[{a:x.f[2].split(','),noun:x.f[1].split(' ').slice(1).join('')}],key:x.key}))}
+  const L=exRange(EXL(id),from,to,n),ch=exPick(L,n,id);
+  if(id==='v')return ch.map(x=>({s:x.f[1],slots:[{a:x.f[3].split(',')}],key:x.key,verb:x.f[2]}));
+  if(id==='n')return ch.map(x=>({s:x.f[1],slots:[{a:[x.f[2]]}],key:x.key}));
+  return ch.map(x=>({s:x.f[1],slots:[{a:x.f[2].split(',')}],key:x.key}))}
+function exBox(id,items){
+  if(id==='v'){const used=items.map(x=>x.verb),extra=shuffle([...new Set(EXL('v').map(x=>x.f[2]))].filter(v=>!used.includes(v))).slice(0,2);return shuffle([...new Set(used)].concat(extra))}
+  if(id==='n'){const used=items.map(x=>x.slots[0].a[0]),extra=shuffle([...new Set(EXL('n').map(x=>x.f[2]))].filter(v=>!used.includes(v))).slice(0,3);return shuffle(used.concat(extra))}
+  if(id==='e')return items[0]?items[0].box:[];return null}
+function exNew(o){const secs=(o.only?[o.only]:EXS.map(s=>s.id)).map(id=>{const items=exGen(id,o.from,o.to,o.only&&!['p','d','w'].includes(id)?Math.max(10,EXS.find(s=>s.id===id).n):0);return{id,items,box:exBox(id,items)}});
+  EXM={from:o.from,to:o.to,drill:o.only||null,secs,ans:{},start:Date.now(),lim:o.only?0:45*60e3,done:null};exSave()}
+const exSave=()=>{if(EXM&&!EXM.done)store.set('excur',EXM);else store.set('excur',null)};
+/* --- correction --- */
+const exKata=s=>s.normalize('NFKC').replace(/[\s・]/g,'').replace(/[ｰ－―—-]/g,'ー');
+function exPart(v){v=(v||'').trim();if(!v)return '';if(/^(x|×|✕|✖|ｘ|なし|-|ー|0|\/)$/i.test(v))return '×';v=v.normalize('NFKC').toLowerCase();
+  if(/^[a-z]+$/.test(v))v=({wa:'は',ha:'は',e:'へ',he:'へ',o:'を',wo:'を'})[v]||toHira(romaToKana(v));return toHira(v).replace(/[\s。、]/g,'')}
+function exOkSlot(sec,sl,v){if(sl.o)return v!=null&&+v===sl.c;v=(v||'').trim();if(!v)return false;
+  if(sl.kata){const x=exKata(v);return sl.a.some(a=>exKata(a)===x)}
+  if(sec==='p'){const x=exPart(v);return sl.a.includes(x)}
+  if(sl.noun!=null){const nv=normJ(v),nn=normJ(sl.noun);if(nn&&nv.endsWith(nn)&&nv.length>nn.length)v=nv.slice(0,-nn.length)}
+  return matchJP(v,sl.a.map(a=>a.replace(/\s/g,'')))}
+function exAutoW(it,v){v=(v||'').trim();if(!v)return{pts:0,notes:['Pas de réponse.']};const kv=normJ(/[a-z]/i.test(v)&&!/[ぁ-んァ-ン㐀-鿿]/.test(v)?romaToKana(v.toLowerCase()):v);const notes=[];
+  it.checks.split(';').forEach(c=>{const [re,msg]=c.split('~');try{if(!new RegExp(re).test(kv))notes.push(msg)}catch(e){}});
+  if(typeof jCheck==='function'){try{(jCheck(v)||[]).forEach(n=>notes.push(n.m.replace(/<[^>]+>/g,'')))}catch(e){}}
+  if(!notes.some(n=>/polie/.test(n))&&!/(です|ます|でした|ました|ません)(から)?$/.test(kv.replace(/[。！!?？]/g,'')))notes.push('Termine la phrase par la forme polie : ～です ou ～ます.');
+  return{pts:notes.length===0?2:notes.length<=1&&kv.length>=6?1:0,notes}}
+function exGrade(){const M=EXM,R={secs:{},got:0,tot:0};
+  M.secs.forEach(S=>{const D=EXS.find(x=>x.id===S.id);let g=0,t=0;
+    S.items.forEach((it,i)=>{const multi=['p','d'].includes(S.id);
+      if(S.id==='w'){const k=S.id+'.'+i+'.0',v=M.ans[k],a=exAutoW(it,v),ov=M.wover&&M.wover[k];it.r={pts:ov!=null?ov:a.pts,notes:a.notes};g+=it.r.pts;t+=D.p;return}
+      const ok=it.slots.map((sl,j)=>exOkSlot(S.id,sl,M.ans[S.id+'.'+i+'.'+j]));it.ok=ok;
+      if(multi){g+=ok.filter(Boolean).length*D.p;t+=ok.length*D.p}else{const all=ok.every(Boolean);g+=all?D.p:0;t+=D.p}
+      if(!M.recorded)record(it.key,ok.every(Boolean))});
+    R.secs[S.id]=[g,t];R.got+=g;R.tot+=t});
+  M.recorded=1;M.R=R;return R}
+/* --- explications --- */
+const EXQW={いくつ:'combien (objets, avec つ)',なんかい:'combien de fois',なんじかん:'combien d’heures (une durée)',なんじ:'quelle heure (un moment)',なんまい:'combien (objets plats)',どう:'comment (c’était) ? : on demande une impression',どこ:'où / quel endroit',どちら:'lequel des deux (ou « où » poli)',どんな:'quel genre de… (+ nom)',いくら:'combien (prix)',どなた:'qui (poli)',だれ:'qui',なんさい:'quel âge',おいくつ:'quel âge (poli)',なん:'quoi (devant で, の, です…)',なに:'quoi',いつ:'quand',どうして:'pourquoi',どのくらい:'combien de temps / quelle quantité',なんにん:'combien de personnes',なんぷん:'combien de minutes'};
+const EXKJ=[[/([0-9０-９])じはん/g,'$1時半'],[/([0-9０-９])じ/g,'$1時'],[/([0-9０-９])(ぷん|ふん)/g,'$1分'],[/([0-9０-９])にち/g,'$1日'],[/([0-9０-９])ねん/g,'$1年'],[/([0-9０-９])がつ/g,'$1月'],[/([0-9０-９])かい/g,'$1回'],[/([0-9０-９])しゅうかん/g,'$1週間'],[/([0-9０-９])かげつ/g,'$1か月'],
+ [/しんかんせん/g,'新幹線'],[/じてんしゃ/g,'自転車'],[/でんしゃ/g,'電車'],[/ちかてつ/g,'地下鉄'],[/ひこうき/g,'飛行機'],[/くるま/g,'車'],[/がっこう/g,'学校'],[/ぎんこう/g,'銀行'],[/こうえん/g,'公園'],[/かいしゃ/g,'会社'],[/へや/g,'部屋'],[/えき/g,'駅'],
+ [/^いき/,'行き'],[/^き(ま|て)/,'来$1'],[/^かえ(り|っ)/,'帰$1'],[/^すみ/,'住み'],[/^もらい/,'もらい'],[/^かり/,'借り'],[/^ならい/,'習い'],[/をみ$/,'を見'],[/かいもの$/,'買い物'],[/さんぽ$/,'散歩'],[/しょくじ$/,'食事'],[/べんきょう$/,'勉強'],[/およぎ$/,'泳ぎ'],[/^すわ/,'座'],[/かい$/,'買い'],[/あい$/,'会い'],[/あそび$/,'遊び'],[/たべ$/,'食べ'],[/のみ$/,'飲み'],[/むかえ$/,'迎え'],[/まいあさ/g,'毎朝'],[/まいばん/g,'毎晩'],[/まいにち/g,'毎日'],[/すき/g,'好き'],[/じょうず/g,'上手'],[/わかり/g,'分かり']];
+const exKanjify=s=>{s=s.replace(/[\s　]/g,'');EXKJ.forEach(([re,r])=>{s=s.replace(re,r)});return s};
+function exWhy(sec,it,j){const a=(it.slots[j].a||[])[0]||'';
+  if(sec==='v'||sec==='c'){
+    if(/くなかったです$/.test(a))return 'Adjectif en い au <b>passé négatif</b> : on enlève い et on met くなかったです (おいしい → おいしくなかったです). Attention : いい → <b>よ</b>くなかったです.';
+    if(/かったです$/.test(a))return 'Adjectif en い au <b>passé</b> : い → かったです (たのしい → たのしかったです ; いい → <b>よ</b>かったです). Jamais « いでした ».';
+    if(/たくない/.test(a))return 'たい se conjugue comme un adjectif en い : のみたい → のみた<b>くない</b>です. On ne touche pas au verbe, seulement à たい.';
+    if(/くない/.test(a))return 'Adjectif en い au <b>négatif</b> : い → くないです (たかい → たかくないです).';
+    if(/たい$/.test(a))return 'Envie : radical en ます (sans ます) + たい : かいます → かいたいです.';
+    if(/じゃありませんでした$/.test(a))return 'Nom ou adjectif en な au <b>passé négatif</b> : ～じゃありませんでした.';
+    if(/じゃありません$/.test(a))return 'Nom ou adjectif en な au <b>négatif</b> : ～じゃありません (pas くない : c’est un adjectif en な).';
+    if(/でした$/.test(a))return 'Nom ou adjectif en な au <b>passé</b> : です → でした (じょうずです → じょうずでした).';
+    if(/^つかれました$/.test(a))return 'つかれます décrit un état qui vient d’arriver : « je suis fatigué » se dit <b>つかれました</b> (passé du verbe), jamais つかれたです.';
+    if(/ませんでした$/.test(a))return 'Passé négatif d’un verbe : ～ませんでした.';
+    if(/ました$/.test(a))return 'Action passée (きのう, せんしゅう, きょねん…) : ～ました.';
+    if(/ましょう$/.test(a))return 'Proposer de faire ensemble : ～ましょう.';
+    if(/ません$/.test(a))return 'Inviter : ～ませんか (« tu ne veux pas… ? »).';
+    if(/(て|って|んで|いで|して)$/.test(a))return 'Forme て (leçon 14) devant ください (demande) ou います (en train de). Ex. まちます → まって, はなします → はなして.';
+    if(sec==='c'&&/に いき|に き/.test(it.s))return 'But d’un déplacement : radical en ます (sans ます) + に いきます / きます (ならいます → ならいに). Avec un verbe en します, on garde le nom : べんきょうに きました.';
+    if(sec==='c'&&/ましょうか/.test(it.s))return 'Proposer son aide : radical en ます + ましょうか (もちます → もちましょうか).';
+    return 'Regarde le temps (passé/présent) et si la phrase est affirmative ou négative (あまり, なにも, どこも → négatif).'}
+  if(sec==='p'){if(a==='×')return 'Pas de particule ici : après une quantité (5つ, ふたつ, 3かい) ou un mot de temps relatif (まいあさ, きのう, あした), on ne met rien.';
+    const parts=it.s.split('＿'),fill=k=>{const x=(it.slots[k].a||[''])[0];return x==='×'?'':x};
+    let bf='',af='';parts.forEach((p,k)=>{if(k<=j)bf+=p+(k<j?fill(k):'');else af+=p+(k<parts.length-1?fill(k):'')});bf=exKanjify(bf);af=exKanjify(af);const v=exPart(EXM.ans['p.'+it._i+'.'+j]);
+    if(a==='に'&&/^(会|あい|あっ)/.test(af))return 'に avec あいます (rencontrer) : に marque <b>la personne qu’on rencontre</b>. On dit ともだち<b>に</b> あいます, jamais を.';
+    const h=typeof pExplainHTML==='function'?pExplainHTML(bf.split('。').pop(),a,af,v):'';return h||''}
+  if(sec==='f')return it.hum?'Dans la réponse, on parle de <b>sa propre famille</b> : mot humble (ちち, はは, あに, かない…).':'Dans la question, on parle de <b>la famille de l’autre</b> : mot respectueux (おとうさん, おかあさん, おにいさん, おくさん…).';
+  if(sec==='ct'){const C=CTR.find(x=>x.id===it.ct);return C?`${it.num} + ${esc(C.k)} (${esc(C.fr)}) se lit <b>${esc(C.r[it.num-1].join(' ou '))}</b>. ${C.note?ruby(C.note):''}`:''}
+  if(sec==='q'){const w=it.slots[0].a.map(x=>EXQW[x]?`${x} = ${EXQW[x]}`:'').filter(Boolean).join(' ; ');return w?'Regarde la réponse : '+w+'.':''}
+  if(sec==='k')return 'Les sons longs s’écrivent avec ー (コーヒー, スキー), le petit ッ double la consonne (サンドイッチ).';
+  if(sec==='a')return 'Apprends les adjectifs par paires : ちかい/とおい, おおい/すくない, あたたかい/すずしい, あまい/からい, おもい/かるい, ひろい/せまい.';
+  return ''}
+/* --- affichage --- */
+const exTxt=s=>ruby(s).replace(/【([^】]+)】/g,'<u>$1</u>');
+function exSentHTML(sec,it,i,graded){const segs=it.s.split(/＿|⦿/);let h='',si=0;
+  segs.forEach((seg,j)=>{h+=exTxt(seg).replace(/（$/,'（');if(j===segs.length-1)return;const sl=it.slots[si],k=sec+'.'+i+'.'+si,v=EXM.ans[k];
+    if(sl.o){h+=`<span class="ex-ch">〔${sl.o.map((o,oi)=>`<button type="button" data-k="${k}" data-v="${oi}" class="${v!=null&&+v===oi?'on':''} ${graded?(oi===sl.c?'good':(v!=null&&+v===oi?'bad':'')):''}">${exTxt(o)}</button>`).join('<i>／</i>')}〕</span>`}
+    else{const w=sec==='p'?'ex-p':sec==='c'||sec==='v'||sec==='ct'?'ex-l':'ex-m';
+      h+=graded?`<span class="ex-a ${it.ok&&it.ok[si]?'good':'bad'}">${v?esc(v):'—'}</span>${it.ok&&it.ok[si]?'':`<span class="ex-sol">${esc(sl.a.join(' / '))}</span>`}`
+        :`<input class="ex-in ${w}" data-k="${k}" value="${esc(v||'')}" autocomplete="off" autocapitalize="off" spellcheck="false" lang="ja">`}
+    si++});return h}
+function exItemHTML(S,it,i,graded){const n=i+1;
+  if(S.id==='e'){const sl=it.slots[0],k='e.'+i+'.0',v=EXM.ans[k];return `<li class="ex-it"><span class="ex-n">${n})</span><div><div class="jp">${exTxt(it.s).replace('（＿）',`（<b class="ex-let ${graded?(v!=null&&+v===sl.c?'good':'bad'):''}">${v!=null?'abcdef'[+v]:'&nbsp;&nbsp;'}</b>）`)}</div>
+    <div class="ex-ch ex-lets">${sl.o.map((o,oi)=>`<button type="button" data-k="${k}" data-v="${oi}" class="${v!=null&&+v===oi?'on':''} ${graded?(oi===sl.c?'good':''):''}">${'abcdef'[oi]}</button>`).join('')}</div>${graded&&!(v!=null&&+v===sl.c)?`<div class="ex-sol">${'abcdef'[sl.c]} : ${esc(sl.o[sl.c])}</div>`:''}</div></li>`}
+  if(S.id==='w'){const k='w.'+i+'.0',v=EXM.ans[k]||'';return `<li class="ex-it"><span class="ex-n">${n})</span><div class="ex-wq"><div class="jp">${exTxt(it.s)}</div>${graded?`<div class="ex-a ${it.r.pts===2?'good':it.r.pts?'':'bad'}">${v?esc(v):'—'}</div>
+    <div class="ex-w-r"><b>${it.r.pts}/2</b> <span class="hint">Note automatique, corrige-la si besoin :</span> ${[0,1,2].map(p=>`<button type="button" class="btn small ${it.r.pts===p?'':'ghost'}" data-wo="${k}" data-p="${p}">${p}</button>`).join('')}</div>
+    ${it.r.notes.length?`<ul class="ex-notes">${it.r.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<div class="ex-sol">Exemple de réponse : <span class="jp">${exTxt(it.model)}</span></div>`
+    :`<textarea class="ex-in ex-w" data-k="${k}" rows="2" lang="ja" placeholder="Ta réponse en japonais">${esc(v)}</textarea>`}</div></li>`}
+  let why='';if(graded){const bad=(it.ok||[]).map((o,j)=>o?null:j).filter(x=>x!=null);if(bad.length){it._i=i;why=[...new Set(bad.map(j=>exWhy(S.id,it,j)).filter(Boolean))].map(w=>`<div class="ex-why">👩‍🏫 ${w}</div>`).join('')}}
+  return `<li class="ex-it ${graded?(it.ok.every(Boolean)?'ok':'ko'):''}"><span class="ex-n">${n})</span><div><div class="jp ex-s">${it.pre?`<span class="ex-emo">${it.pre}</span> `:''}${exSentHTML(S.id,it,i,graded)}</div>${why}</div></li>`}
+function exSecHTML(S,si,graded){const D=EXS.find(x=>x.id===S.id),R=EXM.R&&EXM.R.secs[S.id];
+  const box=S.box&&S.id!=='e'?`<div class="ex-box jp">${S.box.map(b=>`<span>${esc(b)}</span>`).join('')}</div>`:S.id==='e'?`<div class="ex-box jp ex-boxe">${S.box.map((b,i)=>`<span><b>${'abcdef'[i]}</b> ${esc(b)}</span>`).join('')}</div>`:'';
+  return `<section class="ex-sec" id="ex-s-${S.id}"><div class="ex-sh"><span class="ex-num">${EXM.drill?'練':si+1}</span><div><b>${D.t}</b><small>${D.h}</small></div><span class="ex-pts">${R?`<b>${R[0]}</b>/${R[1]}`:`${D.p}×${S.id==='p'||S.id==='d'?S.items.reduce((a,x)=>a+x.slots.length,0):S.items.length}`}</span></div>${box}<ol class="ex-items">${S.items.map((it,i)=>exItemHTML(S,it,i,graded)).join('')}</ol></section>`}
+function exTimer(){const e=$('#ex-timer');if(!e||!EXM||EXM.done||!EXM.lim)return;const left=EXM.start+EXM.lim-Date.now();
+  if(left<=0){clearInterval(EXTI);EXTI=null;exFinish(true);return}const m=Math.floor(left/60e3),s=Math.floor(left%60e3/1e3);e.textContent=`${m}:${String(s).padStart(2,'0')}`;e.classList.toggle('warn',left<5*60e3)}
+function exStop(){if(EXTI){clearInterval(EXTI);EXTI=null}}
+function exPlay(){const b=$('#ex-body');exStop();const M=EXM;
+  b.innerHTML=`<div class="ex-bar"><button class="btn small ghost" id="ex-quit">← Quitter</button><b>${M.drill?'Entraînement : '+EXS.find(x=>x.id===M.drill).t:`Examen blanc · leçons ${M.from} à ${M.to}`}</b>${M.lim?`<span class="ex-timer" id="ex-timer"></span>`:''}<span class="hint" id="ex-cnt"></span></div>
+   ${M.secs.map((S,i)=>exSecHTML(S,i,false)).join('')}
+   <div class="actions" style="justify-content:center;margin:18px 0 90px"><button class="btn" id="ex-done">Rendre ma copie</button></div>`;
+  const cnt=()=>{const all=M.secs.reduce((a,S)=>a+S.items.reduce((b,it)=>b+it.slots.length,0),0),f=Object.values(M.ans).filter(v=>v!==''&&v!=null).length;$('#ex-cnt').textContent=`${f}/${all} réponses`};cnt();
+  $$('#ex-body .ex-in').forEach(x=>x.oninput=()=>{M.ans[x.dataset.k]=x.value;exSave();cnt()});
+  $$('#ex-body .ex-ch button').forEach(x=>x.onclick=()=>{M.ans[x.dataset.k]=+x.dataset.v;exSave();$$(`#ex-body .ex-ch button[data-k="${x.dataset.k}"]`).forEach(y=>y.classList.toggle('on',y===x));
+    const L=x.closest('.ex-it')&&x.closest('.ex-it').querySelector('.ex-let');if(L)L.textContent='abcdef'[+x.dataset.v];cnt()});
+  $('#ex-quit').onclick=()=>{exStop();renderExamen(true)};
+  $('#ex-done').onclick=()=>{const all=M.secs.reduce((a,S)=>a+S.items.reduce((b,it)=>b+it.slots.length,0),0),f=Object.values(M.ans).filter(v=>v!==''&&v!=null).length;
+    if(f<all&&!confirm(`Il reste ${all-f} réponse(s) vide(s). Rendre quand même ?`))return;exFinish(false)};
+  if(M.lim){exTimer();EXTI=setInterval(()=>{if(location.hash!=='#examen')return exStop();exTimer()},1000)}window.scrollTo({top:0})}
+function exFinish(auto){const M=EXM;exStop();exGrade();M.done=Date.now();M.auto=auto;
+  if(!M.drill){const H=store.get('exhist',[]);H.push({at:M.done,from:M.from,to:M.to,got:M.R.got,tot:M.R.tot,min:Math.round((M.done-M.start)/60e3),secs:M.R.secs});store.set('exhist',H.slice(-30))}
+  store.set('excur',null);store.set('exlast',M);exResult()}
+function exResult(){const b=$('#ex-body'),M=EXM,R=M.R,pc=Math.round(100*R.got/Math.max(1,R.tot));
+  const rows=M.secs.map(S=>{const [g,t]=R.secs[S.id],p=t?Math.round(100*g/t):0;return{S,g,t,p,D:EXS.find(x=>x.id===S.id)}});const weak=rows.filter(r=>r.p<75).sort((a,b)=>a.p-b.p);
+  b.innerHTML=`<div class="ex-bar"><button class="btn small ghost" id="ex-quit">← Retour</button><b>${M.drill?'Entraînement corrigé':'Copie corrigée'}</b></div>
+   <section class="ex-res"><div class="ex-score"><b>${R.got}</b><small>/ ${R.tot}</small><span>${pc} %</span></div>
+    <div><p class="lede" style="margin:0">${M.auto?'Temps écoulé : copie rendue automatiquement. ':''}${pc>=85?'Très bien, tu es prêt(e).':pc>=70?'Bien. Travaille les parties en rouge ci-dessous.':pc>=50?'C’est en progrès. Entraîne-toi sur les parties en rouge, une par une.':'Courage : reprends les parties en rouge, une par une, avec l’entraînement ciblé.'}</p>
+    ${M.drill?'':`<p class="hint">Durée : ${Math.round((M.done-M.start)/60e3)} min sur 45.</p>`}</div></section>
+   <div class="ex-bars">${rows.map(r=>`<button type="button" data-to="ex-s-${r.S.id}" class="ex-brow"><span>${r.D.t}</span><i style="--p:${r.p}%;--c:${r.p>=85?'var(--matcha)':r.p>=60?'#E0B45C':'var(--shu)'}"></i><b>${r.g}/${r.t}</b></button>`).join('')}</div>
+   ${weak.length?`<div class="ex-weak"><b>À travailler en priorité</b><div class="ex-wbtn">${weak.map(r=>`<button class="btn small" data-drill="${r.S.id}">${r.D.t} (${r.p} %)</button>`).join('')}</div><span class="hint">Chaque bouton lance un entraînement de cette partie seulement, avec la correction expliquée.</span></div>`:''}
+   ${M.secs.map((S,i)=>exSecHTML(S,i,true)).join('')}
+   <div class="actions" style="justify-content:center;margin:18px 0 90px"><button class="btn" id="ex-again">${M.drill?'Encore un entraînement':'Nouvel examen blanc'}</button><button class="btn ghost" id="ex-home">Accueil de l’examen</button></div>`;
+  $('#ex-quit').onclick=$('#ex-home').onclick=()=>renderExamen(true);
+  $$('[data-to]').forEach(x=>x.onclick=()=>{const e=document.getElementById(x.dataset.to);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})});
+  $('#ex-again').onclick=()=>{exNew({from:M.from,to:M.to,only:M.drill});exPlay()};
+  $$('[data-drill]').forEach(x=>x.onclick=()=>{exNew({from:M.from,to:M.to,only:x.dataset.drill});exPlay()});
+  $$('[data-wo]').forEach(x=>x.onclick=()=>{M.wover=M.wover||{};M.wover[x.dataset.wo]=+x.dataset.p;M.recorded=1;exGrade();
+    if(!M.drill){const H=store.get('exhist',[]);const h=H.find(y=>y.at===M.done);if(h){h.got=M.R.got;h.secs=M.R.secs;store.set('exhist',H)}}store.set('exlast',M);const y=window.scrollY;exResult();window.scrollTo({top:y})});
+  window.scrollTo({top:0})}
+function renderExamen(force){const b=$('#ex-body');if(!b)return;exStop();
+  if(!force&&EXM&&!EXM.done){exPlay();return}
+  const cur=store.get('excur',null),H=store.get('exhist',[]),P=Object.assign({from:1,to:14},store.get('exprefs',{}));
+  const left=cur&&cur.lim?cur.start+cur.lim-Date.now():1;
+  const tot={};H.forEach(h=>Object.entries(h.secs).forEach(([k,[g,t]])=>{tot[k]=tot[k]||[0,0];tot[k][0]+=g;tot[k][1]+=t}));
+  const opt=c=>Array.from({length:25},(_,i)=>i+1).map(l=>`<option ${l===c?'selected':''}>${l}</option>`).join('');
+  b.innerHTML=`<section class="ex-hero"><span class="jp ex-kj">試験</span><div><h1>Examen blanc</h1><p>Exactement le format de ton contrôle : <b>13 exercices</b>, <b>45 minutes</b>, note sur <b>${EXT}</b>. Les phrases changent à chaque fois.</p></div></section>
+   ${cur&&!cur.done&&left>0?`<div class="ex-resume"><b>${cur.drill?'Entraînement':'Examen'} en cours</b><span class="hint">${cur.lim?`Il reste ${Math.ceil(left/60e3)} min.`:''} Tes réponses sont gardées.</span><button class="btn small" id="ex-resume">Reprendre</button></div>`:''}
+   <div class="ex-start"><div class="vb-row"><b>Leçons</b><span>de</span><select id="ex-from">${opt(P.from)}</select><span>à</span><select id="ex-to">${opt(P.to)}</select></div>
+    <button class="btn" id="ex-go">Commencer l’examen blanc (45 min)</button>
+    <p class="hint">Conseil : fais-le d’un coup, sans aide, comme le vrai. La correction explique chaque faute et te propose ensuite un entraînement sur tes parties faibles.</p></div>
+   <h2 class="ex-h2">S’entraîner sur une seule partie</h2><p class="hint" style="margin-top:-6px">Sans minuteur, 10 questions ou plus, corrigées et expliquées.${H.length?' Le pourcentage est ta moyenne sur tes examens blancs.':''}</p>
+   <div class="ex-drills">${EXS.map((s,i)=>{const t=tot[s.id],p=t&&t[1]?Math.round(100*t[0]/t[1]):null;return `<button data-drill="${s.id}" style="--c:${p==null?'var(--line)':p>=85?'var(--matcha)':p>=60?'#E0B45C':'var(--shu)'}"><span class="ex-num">${i+1}</span><b>${s.t}</b>${p!=null?`<small>${p} %</small>`:''}</button>`}).join('')}</div>
+   ${H.length?`<h2 class="ex-h2">Tes examens blancs</h2><div class="ex-hist">${H.slice().reverse().slice(0,10).map(h=>`<div><span>${new Date(h.at).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})} · leçons ${h.from}-${h.to}</span><b>${h.got}/${h.tot}</b><small>${Math.round(100*h.got/h.tot)} % · ${h.min} min</small></div>`).join('')}</div>`:''}
+   ${store.get('exlast',null)?`<div class="actions"><button class="btn ghost small" id="ex-last">Revoir la dernière copie corrigée</button></div>`:''}`;
+  const sv=()=>{let f=+$('#ex-from').value,t=+$('#ex-to').value;if(f>t)[f,t]=[t,f];store.set('exprefs',{from:f,to:t});return{from:f,to:t}};
+  $('#ex-from').onchange=$('#ex-to').onchange=sv;
+  $('#ex-go').onclick=()=>{exNew(sv());exPlay()};
+  $$('[data-drill]').forEach(x=>x.onclick=()=>{exNew(Object.assign(sv(),{only:x.dataset.drill}));exPlay()});
+  if($('#ex-resume'))$('#ex-resume').onclick=()=>{EXM=cur;exPlay()};
+  if($('#ex-last'))$('#ex-last').onclick=()=>{EXM=store.get('exlast');exResult()};
+  if(cur&&!cur.done&&left<=0){EXM=cur;exFinish(true)}}
+
 /* ---------- ACCUEIL : page d'accueil (réservée aux admins tant que app_settings.accueil_ouvert = false) ---------- */
 const HOME={ok:store.get('homeok',false),admin:null,open:null};
 async function appSetting(key){if(!Supa)return false;
@@ -6764,8 +7364,8 @@ async function appSetting(key){if(!Supa)return false;
     const j=await r.json();return j.length?j[0].value===true:null}catch(e){return false}}
 /* ---------- MENU stylé (réservé aux admins tant que app_settings.menu_ouvert = false) ---------- */
 const MENU={ok:store.get('menuok',false),open:null};
-const NAVT=[['accueil','家','Accueil','Ta page du jour'],['focus','集','Focus','Programme intensif examens'],['quiz','問','Quiz','Questions sur les leçons choisies'],['vocab','語','Vocabulaire','Mots, fiches de grammaire'],['kanji','漢','Kanji','Répétition espacée, tracé'],['lecture','読','Lecture','Petits textes traduits'],['jeux','遊','Jeux','Paires, mémoire, vitesse'],['cahier','練','Cahier','Exercices comme le cahier'],['compteurs','数','Compteurs','Compter les objets, exercices'],['controle','試','Contrôle','Contrôles blancs sur 100'],['classement','順','Classement','Les scores en direct'],['bientot','新','Bientôt','Situations 3D, modes bêta']];
-function navList(){return NAVT.filter(([v])=>(!['accueil','focus'].includes(v)||HOME.ok)&&(v!=='classement'||Supa))}
+const NAVT=[['accueil','家','Accueil','Ta page du jour'],['focus','集','Focus','Programme intensif examens'],['examen','試','Examen blanc','Format réel, 45 min, sur 162'],['quiz','問','Quiz','Questions sur les leçons choisies'],['vocab','語','Vocabulaire','Mots, fiches de grammaire'],['kanji','漢','Kanji','Répétition espacée, tracé'],['lecture','読','Lecture','Petits textes traduits'],['jeux','遊','Jeux','Paires, mémoire, vitesse'],['cahier','練','Cahier','Exercices comme le cahier'],['compteurs','数','Compteurs','Compter les objets, exercices'],['controle','試','Contrôle','Contrôles blancs sur 100'],['classement','順','Classement','Les scores en direct'],['bientot','新','Bientôt','Situations 3D, modes bêta']];
+function navList(){return NAVT.filter(([v])=>(!['accueil','focus','examen'].includes(v)||HOME.ok)&&(v!=='classement'||Supa))}
 function menuBuild(){
   document.body.classList.toggle('nm',MENU.ok);
   let d=$('#dock');if(!MENU.ok){if(d)d.remove();const sh=$('#dock-sheet');if(sh)sh.remove();return}
@@ -6790,8 +7390,8 @@ function menuSync(){const d=$('#dock');if(!d)return;const v=location.hash.slice(
 async function homeCheck(){const [ad,op,mo]=await Promise.all([btIsAdmin(),appSetting('accueil_ouvert'),appSetting('menu_ouvert')]);HOME.admin=ad;HOME.open=op;MENU.open=mo;
   const mk=ad||mo===true;if(mk!==MENU.ok){MENU.ok=mk;store.set('menuok',mk)}
   const ok=ad||op===true,chg=ok!==HOME.ok;if(chg){HOME.ok=ok;store.set('homeok',ok)}JPTZ=ok;homeNav();menuBuild();
-  const h=location.hash,gated=h==='#accueil'||h==='#focus';if(!ok&&gated)location.hash='#quiz';else if(gated||chg||!VIEWS.includes(h.slice(1)))route()}
-function homeNav(){['accueil','focus'].forEach(t=>{const a=$('.tabs a[data-tab="'+t+'"]');if(a)a.hidden=!HOME.ok})}
+  const h=location.hash,gated=h==='#accueil'||h==='#focus'||h==='#examen';if(!ok&&gated)location.hash='#quiz';else if(gated||chg||!VIEWS.includes(h.slice(1)))route()}
+function homeNav(){['accueil','focus','examen'].forEach(t=>{const a=$('.tabs a[data-tab="'+t+'"]');if(a)a.hidden=!HOME.ok})}
 /* jours d'activité (pour la série) */
 function devId(){let d=store.get('dev','');if(!d){d=Math.random().toString(36).slice(2,10);store.set('dev',d)}return d}
 function markDay(ok){const d=jDay(),A=store.get('actdays',[]);if(!A.includes(d)){A.push(d);A.sort();store.set('actdays',A.slice(-400))}
