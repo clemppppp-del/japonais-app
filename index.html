@@ -780,28 +780,7 @@ div.ex-sol{display:block;margin:6px 0 0;font-weight:500;color:var(--ink)}
 .ex-bars{display:flex;flex-direction:column;gap:6px}
 .ex-brow{display:grid;grid-template-columns:minmax(120px,170px) 1fr auto;gap:10px;align-items:center;font:inherit;font-size:14px;color:var(--ink);background:none;border:none;text-align:left;cursor:pointer;padding:2px 0}
 .ex-brow i{height:10px;border-radius:6px;background:linear-gradient(90deg,var(--c) var(--p),var(--line) var(--p))}
-.ex-wbtn{display:flex;flex-wrap:wrap;gap:6px}
-/* carte mentale */
-.cm-hero{background:radial-gradient(circle at 85% 20%,rgba(46,125,91,.55),transparent 55%),linear-gradient(135deg,#0F2A3D,#1D3D6E 60%,#2A7F9E)}
-.cm-tabs{margin:2px 0}.cm-zoom{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.cm-wrap{overflow:auto;max-height:78vh;border:1px solid var(--line);border-radius:16px;background:var(--paper);-webkit-overflow-scrolling:touch}
-.cm-svg{display:block;height:auto;min-width:100%}.cm-v text{fill:var(--ink)}.cm-v,.cm-g{cursor:pointer}.cm-v:hover rect{stroke-width:3}
-.cm-pop{position:fixed;left:12px;right:12px;bottom:96px;z-index:30;max-width:560px;margin:0 auto;background:var(--card);border:2px solid var(--c);border-radius:16px;padding:14px 40px 14px 14px;box-shadow:0 18px 40px -16px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:6px}
-.cm-pop .cm-m{font-size:22px;font-weight:700}.cm-pop .cm-m small{font-size:13px;font-weight:400;color:var(--muted)}.cm-pp{font-size:24px;color:var(--c)}
-.cm-x{position:absolute;top:8px;right:8px;border:none;background:none;font-size:18px;cursor:pointer;color:var(--muted)}
-.cm-ex{font-size:17px;line-height:1.9}
-.cm-list{display:flex;flex-direction:column;gap:12px}
-.cm-card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:12px}
-.cm-h{display:flex;gap:10px;align-items:center;margin-bottom:6px}.cm-h .jp{font-size:24px;font-weight:800;color:var(--c);min-width:44px}
-.cm-card ul,.cm-vb ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.cm-card li{display:grid;grid-template-columns:auto 1fr;gap:0 10px;padding-top:8px;border-top:1px dashed var(--line)}
-.cm-card .cm-m{font-size:18px;font-weight:700}.cm-fr{color:var(--muted);font-size:14px;align-self:center}.cm-fr small{margin-left:6px;opacity:.7}.cm-card .cm-ex{grid-column:1/-1}
-.cm-vb{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
-.cm-vh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.cm-vh .cm-m{font-size:20px;font-weight:700}.cm-vh small{color:var(--muted)}
-.cm-ps{display:flex;gap:4px;margin-left:auto}.cm-ps b{background:var(--c);color:#fff;border-radius:999px;padding:0 9px;font-size:15px}
-.cm-vb li{padding-top:6px;border-top:1px dashed var(--line);line-height:1.8}
-.cm-trap{background:var(--card);border:2px dashed var(--shu);border-radius:14px;padding:12px 14px}.cm-trap ul{margin:6px 0 0;padding-left:18px;line-height:2}.cm-trap b{color:var(--shu)}
-</style>
+.ex-wbtn{display:flex;flex-wrap:wrap;gap:6px}</style>
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -6796,7 +6775,6 @@ function renderFocus(){const b=$('#fo-body');if(!b)return;fStop();
   <section class="fo-hero"><div><span class="jp fo-kj">集中</span><h1>Focus examens</h1><p>${left>0?`Plus que <b>${left} jour${left>1?'s':''}</b> avant le premier examen (15 décembre). Leçons 1 à 14 et les ${KANJI.length} kanji du cahier.`:left===0?'<b>C’est aujourd’hui !</b> Juste un échauffement léger, tu es prêt(e).':'Examens passés : tu peux continuer à réviser ici.'}</p></div>
    <div class="fo-ring" style="--p:${pc(tot)}"><b>${pc(tot)}%</b><small>leçons<br>maîtrisées</small></div></section>
   <button class="ex-cta" onclick="location.hash='#examen'"><span class="jp">試験</span><div><b>Examen blanc au format de ton contrôle</b><small>13 exercices · 45 min · note sur 162 · entraînement ciblé sur tes points faibles</small></div><i>→</i></button>
-  <button class="ex-cta" onclick="window.cmOpen=1;if(location.hash==='#examen')renderExamen();else location.hash='#examen'"><span class="jp">地図</span><div><b>Carte mentale des particules</b><small>Les verbes des leçons 1 à 14 rangés par particule</small></div><i>→</i></button>
   <div class="fo-how"><b>Comment ça marche.</b> Chaque jour a son programme d’environ 4 h, en blocs de 20 à 25 min. Dans les blocs d’exercices, <b>une question ratée revient jusqu’à ce que tu la réussisses 2 fois</b> : tu ne quittes pas le bloc sans l’avoir comprise. Le lendemain, l’échauffement te repose tes erreurs (répétition espacée). Entre deux blocs : pause jeu.</div>
   <div class="fo-days">${FDAYS.map((x,i)=>{const bb=fBlocks(x),dn=bb.filter(y=>F.b[fKey(x.d,y.id)]).length;return `<button data-i="${i}" class="${i===di?'on':''} ${i===ti?'today':''} ${dn===bb.length?'full':''}"><small>${x.d.slice(8)}/12</small><b>${x.exam?'試験':x.big?'総復習':'第'+(i+1)+'日'}</b><i style="width:${Math.round(100*dn/bb.length)}%"></i></button>`}).join('')}</div>
   <section class="fo-day">
@@ -7354,14 +7332,13 @@ function exResult(){const b=$('#ex-body'),M=EXM,R=M.R,pc=Math.round(100*R.got/Ma
   $$('[data-wo]').forEach(x=>x.onclick=()=>{M.wover=M.wover||{};M.wover[x.dataset.wo]=+x.dataset.p;M.recorded=1;exGrade();
     if(!M.drill){const H=store.get('exhist',[]);const h=H.find(y=>y.at===M.done);if(h){h.got=M.R.got;h.secs=M.R.secs;store.set('exhist',H)}}store.set('exlast',M);const y=window.scrollY;exResult();window.scrollTo({top:y})});
   window.scrollTo({top:0})}
-function renderExamen(force){const b=$('#ex-body');if(!b)return;exStop();if(window.cmOpen){window.cmOpen=0;renderCarte();return}
+function renderExamen(force){const b=$('#ex-body');if(!b)return;exStop();
   if(!force&&EXM&&!EXM.done){exPlay();return}
   const cur=store.get('excur',null),H=store.get('exhist',[]),P=Object.assign({from:1,to:14},store.get('exprefs',{}));
   const left=cur&&cur.lim?cur.start+cur.lim-Date.now():1;
   const tot={};H.forEach(h=>Object.entries(h.secs).forEach(([k,[g,t]])=>{tot[k]=tot[k]||[0,0];tot[k][0]+=g;tot[k][1]+=t}));
   const opt=c=>Array.from({length:25},(_,i)=>i+1).map(l=>`<option ${l===c?'selected':''}>${l}</option>`).join('');
   b.innerHTML=`<section class="ex-hero"><span class="jp ex-kj">試験</span><div><h1>Examen blanc</h1><p>Exactement le format de ton contrôle : <b>13 exercices</b>, <b>45 minutes</b>, note sur <b>${EXT}</b>. Les phrases changent à chaque fois.</p></div></section>
-   <button class="ex-cta" id="cm-open"><span class="jp">地図</span><div><b>Carte mentale des particules</b><small>Chaque particule et les verbes des leçons 1 à 14 qui vont avec, avec un exemple</small></div><i>→</i></button>
    ${cur&&!cur.done&&left>0?`<div class="ex-resume"><b>${cur.drill?'Entraînement':'Examen'} en cours</b><span class="hint">${cur.lim?`Il reste ${Math.ceil(left/60e3)} min.`:''} Tes réponses sont gardées.</span><button class="btn small" id="ex-resume">Reprendre</button></div>`:''}
    <div class="ex-start"><div class="vb-row"><b>Leçons</b><span>de</span><select id="ex-from">${opt(P.from)}</select><span>à</span><select id="ex-to">${opt(P.to)}</select></div>
     <button class="btn" id="ex-go">Commencer l’examen blanc (45 min)</button>
@@ -7373,72 +7350,10 @@ function renderExamen(force){const b=$('#ex-body');if(!b)return;exStop();if(wind
   const sv=()=>{let f=+$('#ex-from').value,t=+$('#ex-to').value;if(f>t)[f,t]=[t,f];store.set('exprefs',{from:f,to:t});return{from:f,to:t}};
   $('#ex-from').onchange=$('#ex-to').onchange=sv;
   $('#ex-go').onclick=()=>{exNew(sv());exPlay()};
-  $('#cm-open').onclick=renderCarte;
   $$('[data-drill]').forEach(x=>x.onclick=()=>{exNew(Object.assign(sv(),{only:x.dataset.drill}));exPlay()});
   if($('#ex-resume'))$('#ex-resume').onclick=()=>{EXM=cur;exPlay()};
   if($('#ex-last'))$('#ex-last').onclick=()=>{EXM=store.get('exlast');exResult()};
   if(cur&&!cur.done&&left<=0){EXM=cur;exFinish(true)}}
-
-const CARTE_RAW=`を|L’objet : ce qu’on mange, regarde, achète…|食[た]べます~6~パンを 食[た]べます~manger;飲[の]みます~6~コーヒーを 飲[の]みます~boire;見[み]ます~6~えいがを 見[み]ます~regarder;聞[き]きます~6~おんがくを 聞[き]きます~écouter;読[よ]みます~6~ほんを 読[よ]みます~lire;書[か]きます~6~てがみを 書[か]きます~écrire;買[か]います~6~くつを 買[か]います~acheter;撮[と]ります~6~しゃしんを 撮[と]ります~prendre (photo);します~6~テニスを します~faire;吸[す]います~6~たばこを 吸[す]います~fumer;勉強[べんきょう]します~4~にほんごを 勉強[べんきょう]します~étudier;切[き]ります~7~かみを 切[き]ります~couper;つけます~14~でんきを つけます~allumer;消[け]します~14~でんきを 消[け]します~éteindre;開[あ]けます~14~まどを 開[あ]けます~ouvrir;閉[し]めます~14~ドアを 閉[し]めます~fermer;待[ま]ちます~14~ともだちを 待[ま]ちます~attendre;持[も]ちます~14~にもつを 持[も]ちます~porter;取[と]ります~14~しおを 取[と]ります~prendre;手伝[てつだ]います~14~しごとを 手伝[てつだ]います~aider;呼[よ]びます~14~タクシーを 呼[よ]びます~appeler;使[つか]います~14~パソコンを 使[つか]います~utiliser;止[と]めます~14~くるまを 止[と]めます~garer;迎[むか]えます~13~ともだちを 迎[むか]えます~accueillir
-を|Le lieu qu’on parcourt ou qu’on quitte|散歩[さんぽ]します~13~こうえんを 散歩[さんぽ]します~se promener (dans);出[で]ます~14~うちを 出[で]ます~sortir (de);休[やす]みます~4~かいしゃを 休[やす]みます~manquer (le travail)
-へ・に|La destination d’un déplacement|行[い]きます~5~がっこうへ 行[い]きます~aller;来[き]ます~5~にほんへ 来[き]ました~venir;帰[かえ]ります~5~うちへ 帰[かえ]ります~rentrer
-に|Le but : verbe (sans ます) + に + aller/venir|行[い]きます~13~えいがを 見[み]に 行[い]きます~aller (faire qqch);来[き]ます~13~にほんごの 勉強[べんきょう]に 来[き]ました~venir (faire qqch);帰[かえ]ります~13~ひるごはんを 食[た]べに 帰[かえ]ります~rentrer (faire qqch)
-に|Le point d’arrivée : où l’on entre, où l’on s’assoit|入[はい]ります~14~へやに 入[はい]ります~entrer;座[すわ]ります~14~いすに 座[すわ]ります~s’asseoir
-に|L’endroit où l’on est (exister)|あります~10~つくえの うえに ほんが あります~il y a (choses);います~10~こうえんに こどもが います~il y a (êtres vivants)
-に|La personne à qui on donne, envoie, montre…|あげます~7~ともだちに はなを あげます~donner;送[おく]ります~7~ははに てがみを 送[おく]ります~envoyer;貸[か]します~7~ともだちに ほんを 貸[か]します~prêter;教[おし]えます~7~こどもに えいごを 教[おし]えます~enseigner;かけます~7~ははに でんわを かけます~téléphoner;見[み]せます~14~えきいんに きっぷを 見[み]せます~montrer;書[か]きます~6~ともだちに てがみを 書[か]きます~écrire (à)
-に・から|La personne de qui on reçoit|もらいます~7~せんせいに じしょを もらいます~recevoir;借[か]ります~7~ともだちに かさを 借[か]ります~emprunter;習[なら]います~7~せんせいに にほんごを 習[なら]います~apprendre (avec)
-に|La personne qu’on rencontre|会[あ]います~6~えきで ともだちに 会[あ]います~rencontrer, voir
-に|Le moment précis (heure, date, jour)|起[お]きます~4~6じに 起[お]きます~se lever;寝[ね]ます~4~11じに 寝[ね]ます~se coucher;終[お]わります~4~5じに 終[お]わります~finir;行[い]きます~5~にちようびに 行[い]きます~aller
-で|Le lieu où se passe l’action|働[はたら]きます~4~ぎんこうで 働[はたら]きます~travailler;食[た]べます~6~レストランで 食[た]べます~manger;買[か]います~6~デパートで 買[か]います~acheter;遊[あそ]びます~13~こうえんで 遊[あそ]びます~jouer;泳[およ]ぎます~13~プールで 泳[およ]ぎます~nager;買[か]い物[もの]します~13~デパートで 買[か]い物[もの]します~faire les courses;食事[しょくじ]します~13~レストランで 食事[しょくじ]します~prendre un repas;待[ま]ちます~14~えきで 待[ま]ちます~attendre;会[あ]います~6~えきで 会[あ]います~se retrouver
-で|Le moyen, l’outil|行[い]きます~5~でんしゃで 行[い]きます~aller (en);帰[かえ]ります~5~タクシーで 帰[かえ]ります~rentrer (en);食[た]べます~7~はしで 食[た]べます~manger (avec);切[き]ります~7~はさみで 切[き]ります~couper (avec);書[か]きます~7~ペンで 書[か]きます~écrire (avec);話[はな]します~14~にほんごで 話[はな]します~parler (en)
-と|Avec quelqu’un|行[い]きます~5~ともだちと 行[い]きます~aller (avec);遊[あそ]びます~13~ともだちと 遊[あそ]びます~jouer (avec);結婚[けっこん]します~13~かのじょと 結婚[けっこん]します~se marier (avec);食事[しょくじ]します~13~かぞくと 食事[しょくじ]します~manger (avec);話[はな]します~14~せんせいと 話[はな]します~parler (avec)
-が|Avec わかります, あります (et すき, じょうず, ほしい)|分[わ]かります~9~かんじが 分[わ]かります~comprendre;あります~9~じかんが あります~avoir;あります~10~ほんが あります~il y a;います~10~ねこが います~il y a;かかります~11~じかんが かかります~prendre (du temps)
-が|Les phénomènes naturels, ce qui arrive|降[ふ]ります~14~あめが 降[ふ]ります~tomber (pluie);疲[つか]れます~13~からだが 疲[つか]れます~se fatiguer;渇[かわ]きます~13~のどが 渇[かわ]きます~avoir soif;すきます~13~おなかが すきます~avoir faim
-から・まで|De… jusqu’à… (temps, lieu)|働[はたら]きます~4~9じから 5じまで 働[はたら]きます~travailler;勉強[べんきょう]します~4~1じから 3じまで 勉強[べんきょう]します~étudier;休[やす]みます~4~どようびから 休[やす]みます~se reposer;かかります~11~うちから えきまで 10ぷん かかります~prendre (du temps);行[い]きます~5~とうきょうから 京都[きょうと]まで 行[い]きます~aller
-×|Rien après une quantité ou un mot de temps relatif|買[か]います~11~りんごを 3つ 買[か]います~acheter (3);います~11~こどもが ふたり います~il y a (2 personnes);起[お]きます~4~まいあさ 起[お]きます~se lever (chaque matin);行[い]きます~5~あした 行[い]きます~aller (demain)`;
-/* ---------- CARTE MENTALE : particules et verbes (leçons 1-14) ---------- */
-const CARTE_COL=['#B8402C','#1D3D6E','#2E7D5B','#B8862F','#7A4E9C','#C0567A','#2A7F9E','#8A5A2B'];
-const CARTE=CARTE_RAW.trim().split('\n').map((ln,i)=>{const [p,role,vs]=ln.split('|');return{p,role,c:CARTE_COL[i%CARTE_COL.length],v:vs.split(';').map(x=>{const [m,l,ex,fr]=x.split('~');return{m,l:+l,ex,fr,k:kanaOf(m)}})}});
-let CM={mode:'map',z:1};
-function carteMapSVG(){const N=CARTE.length,tot=CARTE.reduce((a,g)=>a+g.v.length+2,0),R1=330,RV=[640,780,920],W=2200,C=W/2;let a0=-Math.PI/2,h='';
-  const pos=(r,a)=>[C+r*Math.cos(a),C+r*Math.sin(a)];
-  CARTE.forEach((g,gi)=>{const span=2*Math.PI*(g.v.length+2)/tot,mid=a0+span/2,[gx,gy]=pos(R1+(gi%2)*120,mid);
-    g.v.forEach((v,vi)=>{const a=a0+span*(vi+1.5)/(g.v.length+2),r=RV[vi%3],[x,y]=pos(r,a),[mx,my]=pos(r-110,a);
-      h+=`<path d="M${gx},${gy} Q${mx},${my} ${x},${y}" stroke="${g.c}" stroke-opacity=".35" stroke-width="2" fill="none"/>`;
-      const w=v.k.length*25+26;h+=`<g class="cm-v" data-g="${gi}" data-v="${vi}" transform="translate(${x},${y})"><rect x="${-w/2}" y="-21" width="${w}" height="42" rx="21" fill="var(--card)" stroke="${g.c}" stroke-width="1.6"/><text text-anchor="middle" y="8" font-size="24">${esc(v.k)}</text></g>`});
-    h+=`<path d="M${C},${C} L${gx},${gy}" stroke="${g.c}" stroke-width="5" stroke-linecap="round" opacity=".8"/>`;
-    h+=`<g class="cm-g" data-g="${gi}" transform="translate(${gx},${gy})"><circle r="52" fill="${g.c}"/><text text-anchor="middle" y="${g.p.length>2?9:13}" font-size="${g.p.length>3?22:g.p.length>2?27:38}" font-weight="800" fill="#fff">${esc(g.p)}</text></g>`;
-    a0+=span});
-  h+=`<g transform="translate(${C},${C})"><circle r="74" fill="var(--ink)"/><text text-anchor="middle" y="-4" font-size="34" font-weight="800" fill="var(--paper)">助詞</text><text text-anchor="middle" y="26" font-size="15" fill="var(--paper)">particules</text></g>`;
-  return `<svg viewBox="0 0 ${W} ${W}" class="cm-svg" style="width:${[100,230,360][CM.z]}%" font-family="var(--f-jp, sans-serif)">${h}</svg>`}
-function carteListHTML(){return CARTE.map((g,gi)=>`<section class="cm-card" style="--c:${g.c}"><div class="cm-h"><span class="jp">${esc(g.p)}</span><b>${esc(g.role)}</b></div>
-  <ul>${g.v.map(v=>`<li><span class="jp cm-m">${ruby(v.m)}</span><span class="cm-fr">${esc(v.fr)}<small>L${v.l}</small></span><span class="jp cm-ex">${ruby(v.ex)}</span></li>`).join('')}</ul></section>`).join('')}
-function carteVerbHTML(){const M={};CARTE.forEach(g=>g.v.forEach(v=>{(M[v.k]=M[v.k]||{m:v.m,l:v.l,u:[]}).u.push({g,v});M[v.k].l=Math.min(M[v.k].l,v.l)}));
-  return Object.entries(M).sort((a,b)=>a[0].localeCompare(b[0],'ja')).map(([k,x])=>`<div class="cm-vb"><div class="cm-vh"><span class="jp cm-m">${ruby(x.m)}</span><small>L${x.l}</small><span class="cm-ps">${[...new Set(x.u.map(u=>u.g.p))].map(p=>{const g=x.u.find(u=>u.g.p===p).g;return `<b style="--c:${g.c}" class="jp">${esc(p)}</b>`}).join('')}</span></div>
-   <ul>${x.u.map(u=>`<li><b class="jp" style="color:${u.g.c}">${esc(u.g.p)}</b> <span class="hint">${esc(u.g.role)}</span><br><span class="jp">${ruby(u.v.ex)}</span></li>`).join('')}</ul></div>`).join('')}
-function renderCarte(){const b=$('#ex-body');exStop();
-  b.innerHTML=`<div class="ex-bar"><button class="btn small ghost" id="cm-back">← Examen</button><b>Carte des particules</b></div>
-   <section class="ex-hero cm-hero"><span class="jp ex-kj">地図</span><div><h1>Les verbes et leurs particules</h1><p>Tous les verbes des leçons 1 à 14, rangés autour de la particule qui va avec. Un même verbe peut avoir plusieurs particules selon ce qu’on veut dire.</p></div></section>
-   <div class="vb-seg cm-tabs">${[['map','🗺️ Carte'],['list','Par particule'],['verb','Par verbe']].map(([m,t])=>`<button data-m="${m}" class="${CM.mode===m?'on':''}">${t}</button>`).join('')}</div>
-   ${CM.mode==='map'?`<div class="cm-zoom"><button class="btn small ghost" data-z="-1">−</button><button class="btn small ghost" data-z="1">+</button><span class="hint">Touche un verbe pour voir un exemple. Agrandis puis fais glisser pour te déplacer.</span></div><div class="cm-wrap" id="cm-wrap">${carteMapSVG()}</div><div id="cm-pop" class="cm-pop" hidden></div>`
-    :CM.mode==='list'?`<div class="cm-list">${carteListHTML()}</div>`:`<p class="hint">Chaque verbe avec toutes ses particules possibles.</p><div class="cm-list">${carteVerbHTML()}</div>`}
-   <div class="cm-trap"><b>⚠️ Les pièges du contrôle</b><ul class="jp">
-    <li>ともだち<b>に</b> あいます (jamais を) · いす<b>に</b> すわります · へや<b>に</b> はいります</li>
-    <li>うち<b>を</b> でます · こうえん<b>を</b> さんぽします (lieu qu’on quitte ou qu’on parcourt)</li>
-    <li>かんじ<b>が</b> わかります · くるま<b>が</b> ほしいです · すし<b>が</b> すきです (pas を)</li>
-    <li>りんごを 3つ<b>×</b> かいます · まいあさ<b>×</b> おきます (pas de particule)</li>
-    <li>えいがを 見<b>に</b> いきます (but) · デパート<b>へ</b> いきます (destination)</li></ul></div>`;
-  $('#cm-back').onclick=()=>renderExamen(true);
-  $$('.cm-tabs [data-m]').forEach(x=>x.onclick=()=>{CM.mode=x.dataset.m;renderCarte()});
-  $$('[data-z]').forEach(x=>x.onclick=()=>{const w=$('#cm-wrap'),fx=(w.scrollLeft+w.clientWidth/2)/w.scrollWidth,fy=(w.scrollTop+w.clientHeight/2)/w.scrollHeight;CM.z=Math.max(0,Math.min(2,CM.z+ +x.dataset.z));w.querySelector('svg').style.width=[100,230,360][CM.z]+'%';w.scrollLeft=fx*w.scrollWidth-w.clientWidth/2;w.scrollTop=fy*w.scrollHeight-w.clientHeight/2});
-  const wr=$('#cm-wrap');if(wr){wr.scrollLeft=(wr.scrollWidth-wr.clientWidth)/2;wr.scrollTop=(wr.scrollHeight-wr.clientHeight)/2}
-  const pop=$('#cm-pop');
-  $$('.cm-v').forEach(x=>x.onclick=()=>{const g=CARTE[+x.dataset.g],v=g.v[+x.dataset.v];pop.hidden=false;pop.style.setProperty('--c',g.c);
-    pop.innerHTML=`<button class="cm-x" aria-label="Fermer">✕</button><div><b class="jp cm-pp">${esc(g.p)}</b> <span class="hint">${esc(g.role)}</span></div><div class="jp cm-m">${ruby(v.m)} <small>· ${esc(v.fr)} · leçon ${v.l}</small></div><div class="jp cm-ex">${ruby(v.ex)}</div>`;
-    pop.querySelector('.cm-x').onclick=()=>{pop.hidden=true}});
-  $$('.cm-g').forEach(x=>x.onclick=()=>{const g=CARTE[+x.dataset.g];pop.hidden=false;pop.style.setProperty('--c',g.c);
-    pop.innerHTML=`<button class="cm-x" aria-label="Fermer">✕</button><div><b class="jp cm-pp">${esc(g.p)}</b> <b>${esc(g.role)}</b></div><div class="jp">${g.v.map(v=>ruby(v.m)).join('、')}</div>`;pop.querySelector('.cm-x').onclick=()=>{pop.hidden=true}});
-  window.scrollTo({top:0})}
 
 /* ---------- ACCUEIL : page d'accueil (réservée aux admins tant que app_settings.accueil_ouvert = false) ---------- */
 const HOME={ok:store.get('homeok',false),admin:null,open:null};
