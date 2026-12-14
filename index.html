@@ -301,6 +301,21 @@ input.ok{border-color:var(--matcha)!important;background:var(--matcha-soft)}inpu
 .kanim{width:150px;height:150px;flex:none;border:2px solid var(--grid);border-radius:10px;background:var(--card)}
 .kanim path{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.kanim .bg{stroke:var(--line)}.kanim .fg{stroke:var(--ink)}.kanim .num text{font-size:7px;fill:var(--shu);font-family:system-ui;font-weight:700}
 .kinfo{flex:1;min-width:200px;display:flex;flex-direction:column;gap:8px}.kmean{font-size:20px;font-weight:700}.kread{display:flex;gap:14px;flex-wrap:wrap}.kread small{color:var(--muted)}
+.kf-card h2{margin:2px 0 6px}.kf-card .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}.kf-card .row .hint{min-width:72px}
+.kf-sheet{background:var(--paper,var(--card))}.kf-title{font-size:22px;font-weight:700;text-align:center;letter-spacing:.1em}
+.kf-part{margin-top:14px}.kf-q{font-size:16px;margin-bottom:6px}.kf-q b{text-decoration:underline;text-underline-offset:3px}
+.kf-boxlbl{display:inline-block;width:3.2em;height:1.25em;border:1.5px solid var(--ink);vertical-align:middle;margin:0 2px}
+.kf-box{border:1.5px solid var(--ink);padding:6px 12px;display:flex;gap:6px 18px;flex-wrap:wrap;font-size:19px;margin:10px 0 4px}
+.kf-box .used{text-decoration:line-through;text-decoration-color:var(--shu);opacity:.55}
+.kf-it{display:flex;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line)}.kf-n{color:var(--muted);min-width:1.6em;padding-top:4px}.kf-tx{flex:1;min-width:0}
+.kf-s{font-size:18px;line-height:2.1}.kf-blank{display:inline-block;min-width:4.5em;padding:0 6px;border:0;border-bottom:2px solid var(--ink);background:transparent;font:inherit;color:var(--ai);font-weight:700;text-align:center;cursor:pointer}
+.kf-blank.on{background:var(--ai-soft);border-radius:6px 6px 0 0}.kf-pp{cursor:default}.kf-okb{color:var(--matcha);border-color:var(--matcha)}.kf-kob{color:var(--shu);border-color:var(--shu);text-decoration:line-through}
+.kf-in{width:7.5em;font:inherit;font-size:18px;padding:2px 6px;border:0;border-bottom:2px solid var(--ink);background:var(--ai-soft);color:var(--ai);border-radius:6px 6px 0 0}
+.kf-opts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.kf-opts button{font-size:20px;padding:6px 14px}
+.kf-self{display:flex;gap:8px;align-items:center;margin-top:4px}.kf-cor{margin-top:4px;font-size:17px}.kf-ok{color:var(--matcha)}.kf-ko{color:var(--shu)}.kf-cor .hint{color:var(--muted)}
+.kf-tips{display:flex;flex-direction:column;gap:10px;margin:8px 0}.kf-tip{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}.kf-tip .kanim{width:96px;height:96px}.kf-tch{font-size:30px;font-weight:700;margin-right:6px}
+.kmemo.kf-piege{background:var(--shu-soft)}.kmemo.kf-piege b{color:var(--shu)}
+.kf-toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--ink);color:var(--card);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90vw}.kf-toast.on{opacity:1;transform:translate(-50%,0)}
 .kmemo{background:var(--ai-soft);border-radius:10px;padding:8px 10px;line-height:1.45;font-size:14px}.kmemo b{display:block;font-size:12px;color:var(--ai)}
 .kws{display:flex;flex-direction:column;gap:4px;font-size:15px}.kws rt{font-size:.55em}
 .kpad{position:relative;width:min(240px,78vw);aspect-ratio:1;margin:6px auto 0;border:2px solid var(--grid);border-radius:10px;background:var(--card) linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}
@@ -4295,6 +4310,7 @@ function bindPad(root,k,guide){
 }
 /* tableau de bord */
 function renderKanji(){
+  if(KF)return kfShow();
   if(KS&&!KS.done)return kShow();
   KS=null;const st=kState(),body=$('#kk-body');
   const learned=KANJI.filter(k=>kBox(k)>=2).length,solid=KANJI.filter(k=>kBox(k)>=5).length,seen=KANJI.filter(k=>kBox(k)>=0).length;
@@ -4304,6 +4320,7 @@ function renderKanji(){
      <div><b>${learned}</b><span>appris / ${KANJI.length}</span></div><div><b>${solid}</b><span>bien ancrés</span></div></div>
    <div class="actions"><button class="btn" id="kk-go" ${n?'':'disabled'}>${n?`Commencer la séance (${Math.min(n,KS_MAX)} cartes)`:'Rien à faire : reviens demain'}</button></div>
    ${!n&&seen<KANJI.length?`<p class="hint" style="margin:0">Tu as vu tes nouveaux kanji du jour. Tu peux en ajouter : <button class="btn ghost small" id="kk-more">+ 3 nouveaux kanji</button></p>`:''}
+   ${kfCardHTML()}
    <div class="group"><div class="eyebrow">Réglages</div>
      <div class="row"><label for="kk-from">Apprendre les unités de</label><select id="kk-from"></select><label for="kk-to">à</label><select id="kk-to"></select></div>
      <div class="row"><label for="kk-new">Nouveaux kanji par jour</label><select id="kk-new">${[3,5,8,10].map(x=>`<option ${x===(prefs.knew||5)?'selected':''}>${x}</option>`).join('')}</select></div></div>
@@ -4318,7 +4335,7 @@ function renderKanji(){
   fillUnitSelect($('#kk-from'),prefs.kfrom);fillUnitSelect($('#kk-to'),prefs.kto);
   ['#kk-from','#kk-to'].forEach(s=>$(s).onchange=()=>{setK(+$('#kk-from').value,+$('#kk-to').value);renderKanji()});
   $('#kk-new').onchange=()=>{prefs.knew=+$('#kk-new').value;savePrefs();renderKanji()};
-  $('#kk-go').onclick=()=>kStart();
+  $('#kk-go').onclick=()=>kStart();kfBindCard();
   const more=$('#kk-more');if(more)more.onclick=()=>{const d=dayStart();prefs.kb={d,n:(prefs.kb&&prefs.kb.d===d?prefs.kb.n:0)+3};savePrefs();renderKanji()};
   body.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>kDetail(b.dataset.k));
   loadKVG();
@@ -4377,6 +4394,478 @@ function kDetail(ch){
     <div class="actions"><button class="btn" id="kk-back">Retour à la liste</button></div></div>`;
   playAnim($('#kk-body .kanim'),ch);$('#kk-replay').onclick=()=>playAnim($('#kk-body .kanim'),ch);bindPad($('#kk-body'),ch,true);
   $('#kk-back').onclick=()=>renderKanji();scrollTo({top:0});
+}
+
+/* ---------- FEUILLE DE KANJI (comme le 漢字練習 de la classe : encadré de mots + phrases à trous) ---------- */
+// #catégorie (n nom, a adjectif, v verbe en ます, t forme て) ; mot|lecture|sens ; >phrase avec ＿|traduction
+const KF_RAW=`#n
+旅行|りょこう|voyage
+>わたしは ＿が 大好[だいす]きです。なつやすみに いろいろな 国[くに]へ 行[い]きます。|J’adore les voyages. Pendant les vacances d’été, je vais dans plein de pays.
+>来月[らいげつ]、かぞくと 北海道[ほっかいどう]へ ＿に 行[い]きます。|Le mois prochain, je pars en voyage à Hokkaidô avec ma famille.
+写真|しゃしん|photo
+>この カメラで ＿を とりました。きれいでしょう？|J’ai pris des photos avec cet appareil. Elles sont belles, non ?
+>きょねんの ＿を 母[はは]に 送[おく]りました。|J’ai envoyé à ma mère les photos de l’an dernier.
+映画|えいが|film
+>日曜日[にちようび]に 友達[ともだち]と ＿を 見[み]に 行[い]きます。|Dimanche, je vais voir un film avec un ami.
+>フランスの ＿は おもしろいですが、ちょっと 長[なが]いです。|Les films français sont intéressants, mais un peu longs.
+自転車|じてんしゃ|vélo
+>うちから 学校[がっこう]まで ＿で 10分[ぷん]です。|De chez moi à l’école, c’est 10 minutes à vélo.
+>いまの ＿は ふるいですから、あたらしいのが ほしいです。|Mon vélo actuel est vieux, j’en veux un nouveau.
+駅|えき|gare
+>＿の 前[まえ]で 友達[ともだち]を 待[ま]って います。|J’attends un ami devant la gare.
+>＿から 会社[かいしゃ]まで 歩[ある]いて 5分[ふん]です。|De la gare au bureau, c’est 5 minutes à pied.
+電車|でんしゃ|train
+>毎朝[まいあさ] ＿で 会社[かいしゃ]へ 行[い]きます。|Tous les matins, je vais au bureau en train.
+学校|がっこう|école
+>子[こ]どもたちは 8時[じ]に ＿へ 行[い]きます。|Les enfants vont à l’école à 8 h.
+先生|せんせい|professeur
+>山田[やまだ]さんは 日本語[にほんご]の ＿です。学生[がくせい]じゃ ありません。|Mme Yamada est professeure de japonais, pas étudiante.
+会社|かいしゃ|entreprise
+>父[ちち]は 9時[じ]から 6時[じ]まで ＿で はたらきます。|Mon père travaille dans son entreprise de 9 h à 18 h.
+医者|いしゃ|médecin
+>兄[あに]は 病院[びょういん]の ＿です。|Mon grand frère est médecin à l’hôpital.
+友達|ともだち|ami
+>きのう、＿と いっしょに 晩[ばん]ごはんを 食[た]べました。|Hier, j’ai dîné avec un ami.
+時間|じかん|temps
+>きょうは いそがしいですから、＿が ありません。|Aujourd’hui je suis occupé, je n’ai pas le temps.
+午後|ごご|après-midi
+>＿ 3時[じ]に 会議[かいぎ]が あります。|J’ai une réunion à 15 h (3 h de l’après-midi).
+午前|ごぜん|matin (avant midi)
+>ぎんこうは ＿ 9時[じ]からです。|La banque ouvre à 9 h du matin.
+去年|きょねん|l’année dernière
+>＿の なつ、はじめて 日本[にほん]へ 来[き]ました。|L’été de l’année dernière, je suis venu au Japon pour la première fois.
+来週|らいしゅう|la semaine prochaine
+>＿の 土曜日[どようび]、いっしょに テニスを しませんか。|Samedi de la semaine prochaine, on joue au tennis ensemble ?
+毎朝|まいあさ|tous les matins
+>わたしは ＿ コーヒーを 飲[の]みます。|Je bois du café tous les matins.
+今晩|こんばん|ce soir
+>＿ 7時[じ]に レストランで 会[あ]いましょう。|Retrouvons-nous ce soir à 19 h au restaurant.
+英語|えいご|anglais
+>ワンさんは ＿が 上手[じょうず]です。アメリカに 3年[ねん] いましたから。|M. Wang parle bien anglais : il a vécu trois ans en Amérique.
+日本語|にほんご|japonais
+>毎晩[まいばん] 1時間[じかん] ＿を 勉強[べんきょう]します。|J’étudie le japonais une heure chaque soir.
+外国|がいこく|étranger (pays)
+>＿へ 行[い]きたいですが、お金[かね]が ありません。|Je voudrais aller à l’étranger, mais je n’ai pas d’argent.
+花|はな|fleur
+>母[はは]の たんじょうびに ＿を あげました。|J’ai offert des fleurs à ma mère pour son anniversaire.
+雨|あめ|pluie
+>きょうは ＿ですから、うちで 本[ほん]を 読[よ]みます。|Aujourd’hui il pleut, alors je lis à la maison.
+魚|さかな|poisson
+>わたしは 肉[にく]より ＿の ほうが 好[す]きです。|Je préfère le poisson à la viande.
+肉|にく|viande
+>ベジタリアンですから、＿を 食[た]べません。|Je suis végétarien, je ne mange pas de viande.
+お茶|おちゃ|thé
+>日本[にほん]の ＿は みどりいろです。|Le thé japonais est vert.
+お酒|おさけ|alcool, saké
+>わたしは ＿を 飲[の]みませんから、ジュースを ください。|Je ne bois pas d’alcool, alors un jus s’il vous plaît.
+手紙|てがみ|lettre
+>フランスの 友達[ともだち]に ＿を 書[か]きました。|J’ai écrit une lettre à un ami en France.
+店|みせ|magasin
+>この ＿の パンは とても おいしいです。|Le pain de ce magasin est très bon.
+犬|いぬ|chien
+>こうえんに 白[しろ]い ＿が います。|Il y a un chien blanc dans le parc.
+父|ちち|(mon) père
+>わたしの ＿は 50さいです。めがねを かけて います。|Mon père a 50 ans. Il porte des lunettes.
+母|はは|(ma) mère
+>＿は 毎日[まいにち] おいしい 晩[ばん]ごはんを 作[つく]ります。|Ma mère prépare un bon dîner tous les jours.
+本|ほん|livre
+>図書館[としょかん]で ＿を 2さつ 借[か]りました。|J’ai emprunté deux livres à la bibliothèque.
+車|くるま|voiture
+>父[ちち]は あたらしい ＿を 買[か]いました。トヨタです。|Mon père a acheté une nouvelle voiture. Une Toyota.
+山|やま|montagne
+>ふじさんは 日本[にほん]で いちばん 高[たか]い ＿です。|Le Fuji est la plus haute montagne du Japon.
+川|かわ|rivière
+>この ＿の 水[みず]は とても きれいです。|L’eau de cette rivière est très propre.
+水|みず|eau
+>のどが かわきました。＿を ください。|J’ai soif. De l’eau, s’il vous plaît.
+食べ物|たべもの|nourriture
+>日本[にほん]の ＿の 中[なか]で すしが いちばん 好[す]きです。|De la nourriture japonaise, ce sont les sushis que je préfère.
+飲み物|のみもの|boisson
+>＿は 何[なに]が いいですか。……コーヒーを おねがいします。|Que voulez-vous comme boisson ? — Un café, s’il vous plaît.
+買い物|かいもの|courses
+>あした デパートへ ＿に 行[い]きます。|Demain, je vais faire des courses au grand magasin.
+休み|やすみ|repos, congé
+>あしたは ＿ですから、ゆっくり ねます。|Demain je suis en congé, alors je dors tranquillement.
+電話|でんわ|téléphone
+>よる、国[くに]の かぞくに ＿を かけます。|Le soir, je téléphone à ma famille dans mon pays.
+中国|ちゅうごく|Chine
+>ワンさんは ＿から 来[き]ました。ペキンの 人[ひと]です。|M. Wang vient de Chine. Il est de Pékin.
+右|みぎ|droite
+>ぎんこうは 駅[えき]の ＿に あります。ひだりじゃ ありません。|La banque est à droite de la gare, pas à gauche.
+左|ひだり|gauche
+>トイレは あの ドアの ＿です。|Les toilettes sont à gauche de cette porte.
+上|うえ|dessus
+>つくえの ＿に パソコンが あります。|Il y a un ordinateur sur le bureau.
+下|した|dessous
+>ねこは ベッドの ＿に います。|Le chat est sous le lit.
+前|まえ|devant
+>うちの ＿に こうえんが あります。|Il y a un parc devant chez moi.
+後ろ|うしろ|derrière
+>ぎんこうの ＿に ちゅうしゃじょうが あります。|Il y a un parking derrière la banque.
+外|そと|dehors
+>きょうは とても あついですから、＿で あそびません。|Il fait très chaud aujourd’hui, on ne joue pas dehors.
+近く|ちかく|à proximité
+>うちの ＿に コンビニが あります。べんりです。|Il y a une supérette près de chez moi. C’est pratique.
+男の人|おとこのひと|homme
+>あの ＿は だれですか。……田中[たなか]さんです。|Qui est cet homme là-bas ? — M. Tanaka.
+女の人|おんなのひと|femme
+>あの めがねの ＿は 英語[えいご]の 先生[せんせい]です。|La femme à lunettes, là-bas, est la prof d’anglais.
+勉強|べんきょう|études
+>あした しけんが ありますから、こんばん ＿します。|J’ai un examen demain, donc ce soir j’étudie.
+紙|かみ|papier
+>この ＿に 名前[なまえ]と 住所[じゅうしょ]を 書[か]いて ください。|Écrivez votre nom et votre adresse sur cette feuille.
+国|くに|pays
+>ミラーさんの ＿は アメリカです。|Le pays de M. Miller, c’est l’Amérique.
+#a
+大きい|おおきい|grand
+>東京[とうきょう]は 大阪[おおさか]より ＿です。|Tokyo est plus grande qu’Osaka.
+>ゾウは とても ＿ どうぶつです。|L’éléphant est un très grand animal.
+小さい|ちいさい|petit
+>わたしの へやは ＿ですが、きれいです。|Ma chambre est petite, mais propre.
+>この くつは ＿です。もっと 大[おお]きいのを ください。|Ces chaussures sont petites. Donnez-m’en des plus grandes.
+多い|おおい|nombreux, il y en a beaucoup
+>東京[とうきょう]は 人[ひと]が とても ＿です。|À Tokyo, il y a énormément de monde.
+>6月[がつ]は 雨[あめ]が ＿です。|En juin, il pleut beaucoup.
+高い|たかい|haut, cher
+>この とけいは 10万[まん]円[えん]です。とても ＿です。|Cette montre coûte 100 000 yens. Elle est très chère.
+>ふじさんは 日本[にほん]で いちばん ＿ 山[やま]です。|Le Fuji est la plus haute montagne du Japon.
+安い|やすい|bon marché
+>この シャツは 500円[えん]です。とても ＿ですね。|Cette chemise coûte 500 yens. C’est vraiment pas cher.
+>スーパーの やさいは デパートより ＿です。|Les légumes du supermarché sont moins chers qu’au grand magasin.
+新しい|あたらしい|nouveau, neuf
+>わたしの パソコンは ふるいですから、＿ パソコンが ほしいです。|Mon ordinateur est vieux, je veux un nouvel ordinateur.
+>この ホテルは 先月[せんげつ] オープンしました。とても ＿です。|Cet hôtel a ouvert le mois dernier. Il est tout neuf.
+古い|ふるい|vieux, ancien
+>この お寺[てら]は 1000年[ねん]まえの お寺[てら]です。とても ＿です。|Ce temple a mille ans. Il est très ancien.
+青い|あおい|bleu
+>きょうは 天気[てんき]が いいです。空[そら]が ＿です。|Il fait beau aujourd’hui. Le ciel est bleu.
+白い|しろい|blanc
+>ふゆの ふじさんは ゆきで ＿です。|L’hiver, le Fuji est blanc de neige.
+赤い|あかい|rouge
+>いちごは ＿です。バナナは きいろいです。|Les fraises sont rouges. Les bananes sont jaunes.
+黒い|くろい|noir
+>これは ＿ ペンです。あかい ペンじゃ ありません。|C’est un stylo noir, pas un stylo rouge.
+近い|ちかい|proche
+>うちから 駅[えき]まで 2分[ふん]です。とても ＿です。|De chez moi à la gare, c’est 2 minutes. C’est tout près.
+強い|つよい|fort
+>きょうは かぜが ＿ですから、自転車[じてんしゃ]は あぶないです。|Aujourd’hui le vent est fort, le vélo est dangereux.
+#v
+習います|ならいます|apprendre (avec qqn)
+>毎週[まいしゅう] 田中[たなか]先生[せんせい]に ピアノを ＿。|Chaque semaine, j’apprends le piano avec M. Tanaka.
+>友達[ともだち]の お母[かあ]さんに 料理[りょうり]を ＿。|J’apprends la cuisine avec la mère d’un ami.
+切ります|きります|couper
+>ナイフで ケーキを ＿。|Je coupe le gâteau avec un couteau.
+>母[はは]は はさみで 父[ちち]の かみを ＿。|Ma mère coupe les cheveux de mon père avec des ciseaux.
+話します|はなします|parler
+>ミラーさんと 英語[えいご]で ＿。|Je parle anglais avec M. Miller.
+>でんわで 母[はは]と 1時間[じかん] ＿。|Je parle une heure au téléphone avec ma mère.
+入ります|はいります|entrer
+>毎晩[まいばん] 9時[じ]に おふろに ＿。|Je prends un bain tous les soirs à 21 h.
+>この ドアから 学校[がっこう]に ＿。|On entre dans l’école par cette porte.
+飲みます|のみます|boire
+>かぜですから、くすりを ＿。|J’ai un rhume, donc je prends un médicament.
+>毎晩[まいばん] ビールを 1本[ぽん] ＿。|Je bois une bière chaque soir.
+行きます|いきます|aller
+>あした 京都[きょうと]へ ＿。|Demain, je vais à Kyoto.
+来ます|きます|venir
+>らいげつ フランスの 友達[ともだち]が 日本[にほん]へ ＿。|Le mois prochain, un ami français vient au Japon.
+帰ります|かえります|rentrer
+>しごとの あと、7時[じ]に うちへ ＿。|Après le travail, je rentre à la maison à 19 h.
+休みます|やすみます|se reposer
+>つかれましたから、ちょっと ＿。|Je suis fatigué, je me repose un peu.
+食べます|たべます|manger
+>はしで すしを ＿。|Je mange des sushis avec des baguettes.
+書きます|かきます|écrire
+>ボールペンで 名前[なまえ]を ＿。|J’écris mon nom au stylo bille.
+聞きます|ききます|écouter
+>でんしゃの 中[なか]で 音楽[おんがく]を ＿。|J’écoute de la musique dans le train.
+読みます|よみます|lire
+>毎朝[まいあさ] しんぶんを ＿。|Je lis le journal tous les matins.
+見ます|みます|regarder
+>よる、テレビで サッカーを ＿。|Le soir, je regarde le foot à la télé.
+買います|かいます|acheter
+>スーパーで やさいと くだものを ＿。|J’achète des légumes et des fruits au supermarché.
+起きます|おきます|se lever
+>毎朝[まいあさ] 6時[じ]に ＿。|Je me lève à 6 h tous les matins.
+会います|あいます|voir, retrouver (qqn)
+>あした 駅[えき]で 友達[ともだち]に ＿。|Demain, je retrouve un ami à la gare.
+送ります|おくります|envoyer
+>国[くに]の 母[はは]に メールを ＿。|J’envoie un e-mail à ma mère, dans mon pays.
+貸します|かします|prêter
+>リーさんに わたしの じしょを ＿。|Je prête mon dictionnaire à Lee.
+借ります|かります|emprunter
+>図書館[としょかん]で 本[ほん]を ＿。|J’emprunte des livres à la bibliothèque.
+教えます|おしえます|enseigner
+>わたしは 子[こ]どもたちに フランス語[ご]を ＿。|J’enseigne le français aux enfants.
+歩きます|あるきます|marcher
+>毎日[まいにち] こうえんを 1時間[じかん] ＿。|Je marche une heure dans le parc chaque jour.
+待ちます|まちます|attendre
+>駅[えき]の 前[まえ]で バスを ＿。|J’attends le bus devant la gare.
+立ちます|たちます|se lever (debout)
+>先生[せんせい]が 教室[きょうしつ]に 入[はい]りました。学生[がくせい]は みんな ＿。|Le professeur est entré dans la classe. Tous les étudiants se lèvent.
+出ます|でます|sortir
+>毎朝[まいあさ] 8時[じ]に うちを ＿。|Je sors de chez moi à 8 h tous les matins.
+売ります|うります|vendre
+>この 店[みせ]は 古[ふる]い 本[ほん]を ＿。|Ce magasin vend des livres d’occasion.
+使います|つかいます|utiliser
+>しごとで パソコンを ＿。|J’utilise un ordinateur au travail.
+作ります|つくります|fabriquer, préparer
+>日曜日[にちようび]に カレーを ＿。|Le dimanche, je prépare du curry.
+止めます|とめます|arrêter, garer
+>駅[えき]の 前[まえ]に 車[くるま]を ＿。|Je gare la voiture devant la gare.
+#t
+止めて|とめて|arrête, gare
+>うんてんしゅさん、あの 駅[えき]の 前[まえ]で ＿ ください。|Chauffeur, arrêtez-vous devant la gare là-bas, s’il vous plaît.
+>自転車[じてんしゃ]は あそこに ＿ ください。|Garez les vélos là-bas, s’il vous plaît.
+使って|つかって|utilise
+>どうぞ、この タオルを ＿ ください。|Je vous en prie, utilisez cette serviette.
+>この へやの パソコンを ＿ ください。|Utilisez l’ordinateur de cette pièce.
+歩いて|あるいて|à pied, en marchant
+>駅[えき]から うちまで ＿ 帰[かえ]ります。|Je rentre à pied de la gare à la maison.
+>きょうは 天気[てんき]が いいですから、＿ 学校[がっこう]へ 行[い]きます。|Il fait beau aujourd’hui, je vais à l’école à pied.
+待って|まって|attends
+>すぐ 行[い]きますから、ちょっと ＿ ください。|J’arrive tout de suite, attendez un peu.
+>駅[えき]で 友達[ともだち]を ＿ います。|J’attends un ami à la gare.
+作って|つくって|fais, prépare
+>母[はは]は いま 台所[だいどころ]で ケーキを ＿ います。|Ma mère est en train de faire un gâteau dans la cuisine.
+>あした パーティーですから、サラダを ＿ ください。|Demain il y a une fête, prépare une salade s’il te plaît.
+飲んで|のんで|bois, prends
+>かぜですね。この くすりを ＿ ください。|Vous avez un rhume. Prenez ce médicament.
+書いて|かいて|écris
+>この かみに 住所[じゅうしょ]を ＿ ください。|Écrivez votre adresse sur cette feuille.
+読んで|よんで|lis
+>父[ちち]は いま しんぶんを ＿ います。|Mon père est en train de lire le journal.
+見て|みて|regarde
+>この しゃしんを ＿ ください。きれいでしょう？|Regardez cette photo. Elle est belle, non ?
+聞いて|きいて|écoute
+>よく ＿ ください。もう 一度[いちど] 言[い]います。|Écoutez bien. Je le redis encore une fois.
+話して|はなして|parle
+>もう すこし ゆっくり ＿ ください。|Parlez un peu plus lentement, s’il vous plaît.
+入って|はいって|entre
+>どうぞ、＿ ください。|Entrez, je vous en prie.
+>さむいですから、早[はや]く うちに ＿ ください。|Il fait froid, rentre vite à l’intérieur.
+出て|でて|sors
+>火事[かじ]です！ すぐ そとへ ＿ ください。|Au feu ! Sortez tout de suite.
+立って|たって|lève-toi
+>みなさん、＿ ください。いっしょに うたを うたいましょう。|Tout le monde, levez-vous. Chantons ensemble.
+休んで|やすんで|repose-toi
+>つかれましたね。すこし ＿ ください。|Vous êtes fatigué. Reposez-vous un peu.
+食べて|たべて|mange
+>子[こ]どもたちは いま 晩[ばん]ごはんを ＿ います。|Les enfants sont en train de dîner.
+買って|かって|achète
+>かえりに スーパーで たまごを ＿ ください。|En rentrant, achète des œufs au supermarché.
+起きて|おきて|lève-toi (réveil)
+>もう 7時[じ]ですよ。早[はや]く ＿ ください。|Il est déjà 7 h ! Lève-toi vite.
+帰って|かえって|rentre
+>もう おそいですから、うちへ ＿ ください。|Il est tard, rentrez chez vous.
+来て|きて|viens
+>あした 9時[じ]に 会社[かいしゃ]へ ＿ ください。|Venez au bureau demain à 9 h.
+行って|いって|va
+>もう 8時[じ]ですよ。早[はや]く 学校[がっこう]へ ＿ ください。|Il est déjà 8 h ! Va vite à l’école.
+送って|おくって|envoie
+>しゃしんを メールで ＿ ください。|Envoie-moi les photos par e-mail.
+貸して|かして|prête
+>すみません、ちょっと ペンを ＿ ください。|Excusez-moi, prêtez-moi un stylo.
+教えて|おしえて|indique, apprends-moi
+>すみません、駅[えき]までの 道[みち]を ＿ ください。|Excusez-moi, indiquez-moi le chemin jusqu’à la gare.
+習って|ならって|apprends
+>妹[いもうと]は いま ギターを ＿ います。|Ma petite sœur apprend la guitare en ce moment.
+切って|きって|coupe
+>この ケーキを 六[むっ]つに ＿ ください。|Coupez ce gâteau en six.`;
+const KF_W=[];{let c='';KF_RAW.trim().split('\n').forEach(l=>{l=l.trim();if(!l)return;
+  if(l[0]==='#'){c=l.slice(1);return}
+  if(l[0]==='>'){const [s,fr]=l.slice(1).split('|');KF_W[KF_W.length-1].s.push({s,fr});return}
+  const [k,r,fr]=l.split('|');KF_W.push({id:k,k,r,fr,c,s:[]})})}
+// les 20 mots de la feuille 漢字練習③ de Clem (nouvelles phrases)
+const KF_SHEET=['旅行','写真','映画','自転車','駅','大きい','多い','安い','高い','新しい','習います','切ります','話します','入ります','飲みます','止めて','使って','歩いて','待って','作って'];
+// kanji qui se ressemblent (pièges des choix)
+const KF_SIM={};'大犬太 犬大太 多夕名 新親薪 人入八 入人八 木本休 本木体 休体木 日目白 白百日 自白目 田由町 土士上 上土止 止上正 歩少渉 待持特 使便史 作昨仲 話語活 語話誤 読続売 売読買 買貝員 見貝現 聞問間 間問聞 書昼害 昼書尽 飲飯欠 食良飯 午牛千 先洗生 生先王 写与字 真直具 映英央 英映央 画面両 旅族施 駅訳馬 車東単 転伝軽 電雷雪 雨両雪 高亭京 安案女 古右占 右石古 左右在 青清晴 赤赦亦 黒里墨 小少水 近斤迎 強弱引 切功七 習羽翌 教孝救 送迷関 貸借代 借貸昔 起超記 帰掃師 来米末 行往待 出山凸 立位辛 友反左 達違幸 会今合 今会令 学字覚 校交枚 店占広 花化若 魚漁鳥 肉内円 茶苦荼 酒洒配 紙低氏 手毛午 子了予 父交文 母毎舟 毎母海 外夕処 男田町 女安如 前煎首 後復彼 時持詩 分今公 半羊平 年午牛 去法云 週周過 社礼杜 員貝買 医区匠 者著老 国玉固 中申虫 何可河 好女子 物牛勿 山出仙 川州三 水氷永 火炎灰 金全針 月用円 朝潮期 晩勉免 勉晩免 下不干 晩免勉 毎海母 電雷雲'.split(' ').forEach(t=>{const a=[...t];if(!KF_SIM[a[0]])KF_SIM[a[0]]=a.slice(1)});
+const KF_MIX={'大きい':'多い','多い':'大きい','高い':'安い','安い':'高い','古い':'新しい','新しい':'古い','小さい':'大きい','貸します':'借ります','借ります':'貸します','行きます':'来ます','来ます':'行きます','行って':'来て','来て':'行って','入ります':'出ます','出ます':'入ります','入って':'出て','出て':'入って','右':'左','左':'右','上':'土','午前':'午後','午後':'午前'};
+// lectures piège (en plus des variantes automatiques)
+const KF_KT={'入ります':'いります','入って':'いって','切ります':'きいります','切って':'きいって','使って':'すかって','作って':'つくくって','歩いて':'あるきて','待って':'まちて','止めて':'やめて','習います':'しゅういます','話します':'わします','飲みます':'いんみます','旅行':'りょうこう','映画':'えいかく','自転車':'じでんしゃ','写真':'しゃっしん','駅':'えっき','多い':'おおきい','大きい':'おおい','新しい':'あたしい','安い':'やずい','高い':'だかい','行きます':'こうきます','来ます':'くます','立ちます':'りつちます','出ます':'しゅつます','読みます':'どくみます','聞きます':'ぶんきます','書きます':'しょきます','起きます':'きます','会います':'かいます','買います':'あいます','売ります':'ばいります','送ります':'そうります','貸します':'かりします','借ります':'かします','教えます':'おしります','休みます':'きゅうみます','見ます':'けんます','食べます':'しょくべます','帰ります':'きります','先生':'せんせ','学校':'がこう','時間':'じがん','午後':'ごうご','去年':'きょうねん','来週':'らいしゅ','今晩':'こんぱん','英語':'えいこ','友達':'どもだち','電車':'でんじゃ','外国':'かいこく','医者':'いしや'};
+// pièges et astuces en plus de l'histoire (MNEMO)
+const KF_TIP={
+'多':'Deux soirs (夕) empilés : beaucoup de soirées, donc « beaucoup ». Lecture おお(い). On l’emploie surtout en fin de phrase : 人が 多いです (il y a beaucoup de monde).',
+'大':'大きい = grand (la taille) : il y a un き, おおきい. 多い = nombreux (la quantité) : pas de き, おおい. Un éléphant est 大きい ; à Tokyo, les gens sont 多い.',
+'新':'C’est UN seul kanji, serré : à gauche 立 posé sur 木 (ils partagent un trait), à droite 斤, étroit et collé. Okurigana : 新しい (pas 新らしい).',
+'入':'Ne pas confondre avec 人 (personne) : dans 入, c’est le trait de droite qui monte par-dessus. Lecture : 入ります = はいります, pas いります.',
+'人':'Dans 人, c’est le trait de gauche qui est au-dessus. L’inverse de 入.',
+'切':'切ります se lit きります (deux kana き・り), pas きいります.',
+'歩':'Okurigana : 歩きます (pas 歩るきます). Forme て : 歩いて. Le bas n’est pas 少 : il n’a pas de point à gauche.',
+'待':'彳 à gauche (deux petits traits obliques). Avec 扌 (la main), c’est 持 (tenir), un autre kanji. Forme て : 待って.',
+'使':'使って se lit つかって (pas すかって). Ne pas confondre avec 便 (べんり, pratique).',
+'作':'作って = つくって, un seul く : つ・く・っ・て.',
+'止':'止めて = とめて (arrêter, garer). やめて, c’est un autre verbe.',
+'習':'習います = ならいます : on apprend AVEC quelqu’un (先生に 習います).',
+'話':'言 (la parole) + 舌 (la langue qui bouge) : parler. 語 (言 + 吾) = langue, mot, comme dans 日本語.',
+'飲':'À gauche, 食 un peu tassé (manger), à droite 欠 (une bouche grande ouverte) : boire.',
+'映':'映画 = えいが. 映 a 日 à gauche (la lumière du projecteur) ; 英 (英語) a l’herbe 艹 en haut.',
+'画':'Une image dans son cadre : le bas est une boîte ouverte en haut (凵) avec 田 dedans.',
+'駅':'馬 (cheval) à gauche : autrefois, le relais où on changeait de cheval. Aujourd’hui, la gare.',
+'旅':'旅行 = りょこう (pas りょうこう). 旅 + 行 (aller) : partir en voyage.',
+'転':'自転車 = 自 (soi-même) + 転 (tourner) + 車 (véhicule) : le véhicule dont on fait tourner les roues soi-même.',
+'写':'写真 = しゃしん : copier (写) le vrai (真). Le haut de 写 est un couvercle plat (冖), sans point.',
+'真':'Dix (十) au-dessus d’un œil (目) sur une table : regarder de près, le vrai.',
+'安':'Une femme (女) sous un toit (宀) : on est tranquille, et ce n’est pas cher. 安い = やすい.',
+'高':'Une tour à étages : haut. Cher aussi : 高い = たかい.',
+'自':'自 a 3 traits à l’intérieur ; 白 (blanc) n’en a qu’un, et 目 (œil) n’a pas le petit trait en haut.',
+'車':'Une charrette vue du dessus : l’essieu et deux roues.',
+'電':'雨 (la pluie, l’orage) au-dessus : l’électricité vient de l’éclair.'};
+const KF_XU={'多':6};
+const kfUnit=w=>{let m=0;for(const ch of w.k){if(!HAS_KANJI.test(ch))continue;const k=KANJI.find(x=>x.k===ch);m=Math.max(m,k?k.l:(KF_XU[ch]||24))}return m};
+const kfKey=(d,w)=>'kf:'+d+':'+w.id;
+const kfPend=(d,w)=>{const s=stats[kfKey(d,w)];return !!(s&&s.ko&&(s.r||0)<2)};
+const kfErrN=()=>KF_W.filter(w=>kfPend('k',w)||kfPend('h',w)).length;
+let KF=null;
+function kfPickBox(cat,dir,src,used){
+  const all=KF_W.filter(w=>w.c===cat&&!used.has(w.id));
+  let pool;
+  if(src==='sheet')pool=all.filter(w=>KF_SHEET.includes(w.id));
+  else{pool=all.filter(w=>{const u=kfUnit(w);return u>=prefs.kfrom&&u<=prefs.kto});if(pool.length<5)pool=all.filter(w=>kfUnit(w)<=Math.max(prefs.kto,6))}
+  if(pool.length<5)pool=all;
+  const err=src==='err'?shuffle(pool.filter(w=>kfPend(dir,w))):[];
+  const chosen=[],sents=[];
+  const fits=(w,s)=>!chosen.some((c,i)=>plain(s.s).includes(c.k)||plain(sents[i].s).includes(w.k));
+  const tryAdd=w=>{if(chosen.length>=5||chosen.includes(w))return;const ss=shuffle(w.s).filter(s=>fits(w,s));if(ss.length){chosen.push(w);sents.push(ss[0])}};
+  err.forEach(tryAdd);
+  let rest=pool.filter(w=>!chosen.includes(w));
+  while(chosen.length<5&&rest.length){
+    const ws=rest.map(w=>weight(kfKey(dir,w))),tot=ws.reduce((a,b)=>a+b,0);let r=Math.random()*tot,i=0;
+    while(i<ws.length-1&&(r-=ws[i])>0)i++;
+    tryAdd(rest[i]);rest.splice(i,1);
+  }
+  chosen.forEach(w=>used.add(w.id));
+  return shuffle(chosen.map((w,i)=>({w,s:sents[i],dir,box:chosen})));
+}
+function kfStart(){
+  const src=prefs.kfsrc||'sheet',d=prefs.kfdir||'both',used=new Set(),parts=[];
+  const r=a=>src==='sheet'?a[0]:pick(a);
+  if(d!=='h')parts.push({p:1,dir:'k',boxes:[kfPickBox('n','k',src,used),kfPickBox(r(['a','v']),'k',src,used)]});
+  if(d!=='k')parts.push({p:2,dir:'h',boxes:[kfPickBox(r(['v','n','a']),'h',src,used),kfPickBox('t','h',src,used)]});
+  const items=[];parts.forEach(p=>p.boxes=p.boxes.filter(b=>b.length).map(b=>{b.forEach(it=>{it.i=items.length;items.push(it)});return b}));
+  KF={parts,items,inp:prefs.kfin||'ch',ans:{},self:{},sel:-1,reveal:false,done:false};
+  items.forEach(it=>it.opts=kfOpts(it));
+  kfShow();scrollTo({top:0});
+}
+function kfOkuri(w){const m=w.k.match(/^(.*[㐀-鿿々])([ぁ-ん]+)$/);if(!m)return [];const [ ,st,suf]=m,out=[];
+  if(w.r.endsWith(suf)){const b=w.r[w.r.length-suf.length-1];if(b)out.push(st+b+suf)}
+  if(w.c==='a'&&suf.length>=2)out.push(st+suf.slice(1));return out}
+function kfOpts(it){
+  const w=it.w,others=it.box.filter(x=>x!==w),good=it.dir==='k'?w.k:w.r;let c=[];
+  if(it.dir==='k'){
+    const sims=[];[...w.k].forEach((ch,i)=>(KF_SIM[ch]||[]).forEach(s=>{const a=[...w.k];a[i]=s;sims.push(a.join(''))}));
+    c=[KF_MIX[w.id]].concat(shuffle(sims).slice(0,2),shuffle(kfOkuri(w)).slice(0,1));
+  }else{
+    const mx=KF_MIX[w.id]&&KF_W.find(x=>x.id===KF_MIX[w.id]);
+    c=[KF_KT[w.id],mx&&mx.r].concat(shuffle([...kanaVariants(w.r)]).slice(0,2));
+  }
+  c=[...new Set(c.filter(x=>x&&x!==good))];
+  const o=shuffle(c).slice(0,2);const ob=others.length?(it.dir==='k'?pick(others).k:pick(others).r):null;
+  if(ob&&!o.includes(ob)&&ob!==good)o.push(ob);
+  for(const x of shuffle(c))if(o.length<3&&!o.includes(x))o.push(x);
+  return shuffle([good,...o.slice(0,3)]);
+}
+const kfGood=it=>it.dir==='k'?it.w.k:it.w.r;
+const kfNorm=s=>(s||'').normalize('NFKC').replace(/[\s。、]/g,'');
+function kfCheck(it){
+  if(KF.inp==='pp')return KF.self[it.i]===1;
+  const a=KF.ans[it.i];if(!a)return false;
+  if(KF.inp==='ch')return a===kfGood(it);
+  if(it.dir==='k')return kfNorm(a)===it.w.k;
+  return !HAS_KANJI.test(a)&&matchJP(a,[it.w.r]);
+}
+function kfBlank(it){
+  const a=KF.ans[it.i],d=KF.done,ok=d&&kfCheck(it);
+  if(d)return `<span class="kf-blank ${ok?'kf-okb':'kf-kob'}">${KF.inp==='pp'?'':esc(a||'—')}</span>`;
+  if(KF.inp==='tp')return `<input class="kf-in" data-i="${it.i}" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(a||'')}" aria-label="réponse ${it.i+1}">`;
+  if(KF.inp==='pp')return `<span class="kf-blank kf-pp">${KF.reveal?`<b>${esc(kfGood(it))}</b>`:'　　　　'}</span>`;
+  return `<button class="kf-blank ${KF.sel===it.i?'on':''}" data-b="${it.i}">${a?esc(a):'　　　　'}</button>`;
+}
+function kfSent(it){const [a,b]=it.s.s.split('＿');return `${ruby(a)}（${kfBlank(it)}）${ruby(b||'')}`}
+function kfUsed(it){const v=KF.inp==='pp'?null:KF.ans[it.i];return v}
+function kfItemHTML(it,n){
+  const d=KF.done,ok=d&&kfCheck(it),w=it.w;
+  let tail='';
+  if(KF.inp==='ch'&&!d&&KF.sel===it.i)tail=`<div class="kf-opts">${it.opts.map(o=>`<button class="btn ghost jp" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+  if(KF.inp==='pp'&&KF.reveal&&!d)tail=`<div class="kf-self"><span class="hint">Tu avais écrit ça ?</span><button class="btn small ${KF.self[it.i]===1?'':'ghost'}" data-s="1" data-i="${it.i}">Juste</button><button class="btn small ${KF.self[it.i]===0?'':'ghost'}" data-s="0" data-i="${it.i}">Faux</button></div>`;
+  if(d)tail=`<div class="kf-cor ${ok?'kf-ok':'kf-ko'}">${ok?'✓':'✗'} <span class="jp"><ruby>${esc(w.k)}<rt>${esc(w.r)}</rt></ruby></span> <span class="hint">${esc(w.fr)}</span></div>`+(ok?'':kfTips(it));
+  return `<div class="kf-it" data-it="${it.i}"><span class="kf-n">${n})</span><div class="kf-tx"><div class="jp kf-s">${kfSent(it)}</div><div class="tr hint">${esc(it.s.fr)}</div>${tail}</div></div>`;
+}
+function kfTips(it){
+  const chs=[...new Set([...it.w.k].filter(ch=>HAS_KANJI.test(ch)))];
+  return `<div class="kf-tips">${chs.map(ch=>{const k=KANJI.find(x=>x.k===ch),m=MNEMO[ch],t=KF_TIP[ch];
+    return `<div class="kf-tip"><svg class="kanim kf-anim" data-k="${ch}" viewBox="0 0 109 109" aria-hidden="true"></svg><div class="kinfo">
+      <div><span class="jp kf-tch">${ch}</span> ${k?`<span class="hint">${esc(k.fr)} · kun <span class="jp">${esc(k.kun)}</span> · on <span class="jp">${esc(k.on)}</span></span>`:'<span class="hint">beaucoup · おお(い) · pas encore dans ton cahier</span>'}</div>
+      ${m?`<div class="kmemo"><b>Pour retenir</b> ${esc(m)}</div>`:''}${t?`<div class="kmemo kf-piege"><b>Attention</b> ${esc(t)}</div>`:''}
+      ${k?`<button class="btn ghost small" data-kd="${ch}">Le tracer</button>`:''}</div></div>`}).join('')}</div>`;
+}
+const KF_LBL={k:'問題[もんだい]1　＿の ことばを <b>漢字[かんじ]</b>で 書[か]いて ください。',h:'問題[もんだい]2　＿の ことばを <b>ひらがな</b>で 書[か]いて ください。'};
+function kfShow(){
+  const body=$('#kk-body'),K=KF;
+  const used=new Set(K.inp==='pp'?[]:Object.values(K.ans));
+  let n=0;const total=K.items.length,score=K.done?K.items.filter(kfCheck).length:0;
+  const head=K.done?`<div class="qcard kf-res"><div class="stamp-wrap">${FX.stamp(score>=total*.8?'優':score>=total*.5?'良':'可',score+' / '+total)}</div>
+      <h2>${score} / ${total}</h2><p class="lede">${score===total?'Parfait, tout est juste !':`${total-score} mot${total-score>1?'s':''} à revoir : la correction et une astuce pour chaque kanji sont sous les phrases.`}${K.srs&&K.srs.length?` Ces kanji reviennent dans ta séance de demain : <span class="jp">${K.srs.join(' ')}</span>.`:''}</p>
+      <div class="actions"><button class="btn" id="kf-again">Nouvelle feuille</button>${kfErrN()?`<button class="btn ghost" id="kf-err">Refaire mes erreurs (${kfErrN()})</button>`:''}<button class="btn ghost" id="kf-back">Retour</button></div></div>`
+    :`<div class="qhead"><span class="count">${Object.keys(K.inp==='pp'?K.self:K.ans).filter(k=>K.inp==='pp'||K.ans[k]).length} / ${total}</span><button class="btn ghost small" id="kf-quit">Arrêter</button></div>`;
+  const hint=K.done?'':K.inp==='ch'?'Touche un trou, puis choisis la bonne écriture.':K.inp==='tp'?'Tape ta réponse. Pour les kanji, le clavier japonais en mode écriture manuscrite (手書き) permet de les dessiner avec le doigt.':K.reveal?'Compare avec ta feuille et dis pour chaque mot si c’était juste.':'Écris tes réponses sur une feuille (ou dans ton cahier), puis regarde la correction.';
+  body.innerHTML=head+`<div class="qcard kf-sheet"><div class="kf-title jp">${ruby('漢字[かんじ]練習[れんしゅう]')}</div>${hint?`<p class="hint" style="margin:0">${hint}</p>`:''}
+    ${K.parts.map(p=>`<div class="kf-part"><div class="kf-q jp">${ruby(KF_LBL[p.dir].replace(/<\/?b>/g,'')).replace(/漢字|ひらがな/,'<b>$&</b>').replace('＿','<span class="kf-boxlbl"></span>')}</div>
+      <div class="hint" style="margin:-4px 0 6px">${p.dir==='k'?'Écris les mots de l’encadré en kanji.':'Écris les mots de l’encadré en hiragana.'}</div>
+      ${p.boxes.map(b=>`<div class="kf-box jp">${b.map(it=>{const s=p.dir==='k'?it.w.r:it.w.k;const u=used.has(kfGood(it));return `<span class="${u?'used':''}" data-g="${esc(kfGood(it))}">${esc(s)}</span>`}).join('')}</div>
+        ${b.map(it=>kfItemHTML(it,++n)).join('')}`).join('')}</div>`).join('')}
+    ${K.done?'':`<div class="actions">${K.inp==='pp'&&!K.reveal?'<button class="btn" id="kf-rev">Voir la correction</button>':`<button class="btn" id="kf-go">${K.inp==='pp'?'Enregistrer':'Corriger'}</button>`}</div>`}</div>`;
+  const re=()=>{const y=scrollY;kfShow();scrollTo({top:y})};
+  body.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const i=+b.dataset.b;K.sel=i;re()});
+  body.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{K.ans[K.sel]=b.dataset.o;const nx=K.items.find(x=>x.i>K.sel&&!K.ans[x.i]);K.sel=nx?nx.i:-1;re()});
+  body.querySelectorAll('.kf-in').forEach(x=>{x.oninput=()=>{K.ans[+x.dataset.i]=x.value;const u=new Set(Object.values(K.ans).map(v=>kfNorm(v)));body.querySelectorAll('.kf-box [data-g]').forEach(e=>e.classList.toggle('used',u.has(e.dataset.g)))};x.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){const nx=body.querySelector(`.kf-in[data-i="${+x.dataset.i+1}"]`);nx?nx.focus():x.blur()}}});
+  body.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{K.self[+b.dataset.i]=+b.dataset.s;re()});
+  body.querySelectorAll('[data-kd]').forEach(b=>b.onclick=()=>kDetail(b.dataset.kd));
+  body.querySelectorAll('.kf-anim').forEach(s=>playAnim(s,s.dataset.k));
+  const q=$('#kf-quit');if(q)q.onclick=()=>{KF=null;renderKanji()};
+  const rv=$('#kf-rev');if(rv)rv.onclick=()=>{K.reveal=true;re()};
+  const go=$('#kf-go');if(go)go.onclick=()=>{
+    if(K.inp==='pp'&&K.items.some(it=>K.self[it.i]==null)){toastKF('Dis pour chaque mot si c’était juste ou faux.');return}
+    const miss=K.items.filter(it=>K.inp!=='pp'&&!K.ans[it.i]).length;
+    if(miss&&!K.warn){K.warn=1;toastKF(`Il reste ${miss} trou${miss>1?'s':''}. Touche encore « Corriger » pour corriger quand même.`);return}
+    kfGrade();kfShow();scrollTo({top:0})};
+  const ag=$('#kf-again');if(ag)ag.onclick=()=>kfStart();
+  const er=$('#kf-err');if(er)er.onclick=()=>{prefs.kfsrc='err';savePrefs();kfStart()};
+  const bk=$('#kf-back');if(bk)bk.onclick=()=>{KF=null;renderKanji()};
+}
+function toastKF(t){let e=$('#kf-toast');if(!e){e=document.createElement('div');e.id='kf-toast';e.className='kf-toast';document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)}
+function kfGrade(){
+  const srs=new Set();
+  KF.items.forEach(it=>{const ok=kfCheck(it);record(kfKey(it.dir,it.w),ok);
+    if(!ok)[...it.w.k].forEach(ch=>{if(!KANJI.some(k=>k.k===ch)||srs.has(ch))return;srs.add(ch);
+      kGrade(it.dir==='k'&&kcard('w',ch)?'w':'r',ch,0)})});
+  KF.done=true;KF.srs=[...srs];
+}
+function kfTraps(){
+  const body=$('#kk-body'),ks=Object.keys(KF_TIP);
+  body.innerHTML=`<div class="qcard"><div class="tag">Les pièges à retenir</div><p class="hint">Les kanji où l’on se trompe le plus sur ce genre de feuille : formes qui se ressemblent, okurigana, lectures. Touche « Le tracer » pour t’entraîner.</p>
+    <div class="kf-tips">${ks.map(ch=>{const k=KANJI.find(x=>x.k===ch);return `<div class="kf-tip"><svg class="kanim kf-anim" data-k="${ch}" viewBox="0 0 109 109" aria-hidden="true"></svg><div class="kinfo">
+      <div><span class="jp kf-tch">${ch}</span> <span class="hint">${k?esc(k.fr)+' · '+esc(k.kun!=='—'?k.kun:k.on):'beaucoup · おお(い)'}</span></div>
+      ${MNEMO[ch]?`<div class="kmemo"><b>Pour retenir</b> ${esc(MNEMO[ch])}</div>`:''}<div class="kmemo kf-piege"><b>Attention</b> ${esc(KF_TIP[ch])}</div>
+      ${k?`<button class="btn ghost small" data-kd="${ch}">Le tracer</button>`:''}</div></div>`}).join('')}</div>
+    <div class="actions"><button class="btn" id="kf-back">Retour</button></div></div>`;
+  body.querySelectorAll('.kf-anim').forEach(s=>playAnim(s,s.dataset.k));
+  body.querySelectorAll('[data-kd]').forEach(b=>b.onclick=()=>kDetail(b.dataset.kd));
+  $('#kf-back').onclick=()=>renderKanji();scrollTo({top:0});
+}
+function kfCardHTML(){
+  const seg=(id,cur,arr)=>`<div class="seg" id="${id}">${arr.map(([v,t])=>`<button data-v="${v}" aria-pressed="${cur===v}">${t}</button>`).join('')}</div>`;
+  const e=kfErrN();
+  return `<div class="group kf-card"><div class="eyebrow">Comme en classe</div><h2 class="jp">漢字練習 · feuille d’exercices</h2>
+    <p class="hint" style="margin:0 0 8px">Un encadré de mots et des phrases à trous : écris les mots en kanji (問題1) ou en hiragana (問題2). Chaque kanji raté revient dans ta séance de demain, avec son astuce.</p>
+    <div class="row"><span class="hint">Écrire en</span>${seg('kf-dir',prefs.kfdir||'both',[['k','漢字'],['h','ひらがな'],['both','Les deux']])}</div>
+    <div class="row"><span class="hint">Réponse</span>${seg('kf-inp',prefs.kfin||'ch',[['ch','Choisir'],['tp','Taper'],['pp','Sur papier']])}</div>
+    <div class="row"><span class="hint">Mots</span>${seg('kf-src',prefs.kfsrc||'sheet',[['sheet','Ta feuille ③'],['units','Mes unités'],['err',`Mes erreurs${e?' ('+e+')':''}`]])}</div>
+    <div class="actions"><button class="btn" id="kf-start">Commencer la feuille</button><button class="btn ghost" id="kf-traps">Les pièges à retenir</button></div></div>`;
+}
+function kfBindCard(){
+  [['#kf-dir','kfdir'],['#kf-inp','kfin'],['#kf-src','kfsrc']].forEach(([s,p])=>$$(s+' button').forEach(b=>b.onclick=()=>{prefs[p]=b.dataset.v;savePrefs();$$(s+' button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+  $('#kf-start').onclick=()=>kfStart();$('#kf-traps').onclick=()=>kfTraps();
 }
 
 /* ---------- CLASSEMENT (version installable : Supabase, table leaderboard) ---------- */
