@@ -316,6 +316,7 @@ input.ok{border-color:var(--matcha)!important;background:var(--matcha-soft)}inpu
 .kf-tips{display:flex;flex-direction:column;gap:10px;margin:8px 0}.kf-tip{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}.kf-tip .kanim{width:96px;height:96px}.kf-tch{font-size:30px;font-weight:700;margin-right:6px}
 .kmemo.kf-piege{background:var(--shu-soft)}.kmemo.kf-piege b{color:var(--shu)}
 .kf-toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--ink);color:var(--card);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90vw}.kf-toast.on{opacity:1;transform:translate(-50%,0)}
+.genko.kd-big{width:170px;height:170px;font-size:120px}.kd-grade small{display:block}
 .kmemo{background:var(--ai-soft);border-radius:10px;padding:8px 10px;line-height:1.45;font-size:14px}.kmemo b{display:block;font-size:12px;color:var(--ai)}
 .kws{display:flex;flex-direction:column;gap:4px;font-size:15px}.kws rt{font-size:.55em}
 .kpad{position:relative;width:min(240px,78vw);aspect-ratio:1;margin:6px auto 0;border:2px solid var(--grid);border-radius:10px;background:var(--card) linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}
@@ -4311,6 +4312,7 @@ function bindPad(root,k,guide){
 /* tableau de bord */
 function renderKanji(){
   if(KF)return kfShow();
+  if(KDv&&KD&&KD.q)return kdShow();
   if(KS&&!KS.done)return kShow();
   KS=null;const st=kState(),body=$('#kk-body');
   const learned=KANJI.filter(k=>kBox(k)>=2).length,solid=KANJI.filter(k=>kBox(k)>=5).length,seen=KANJI.filter(k=>kBox(k)>=0).length;
@@ -4320,6 +4322,7 @@ function renderKanji(){
      <div><b>${learned}</b><span>appris / ${KANJI.length}</span></div><div><b>${solid}</b><span>bien ancrés</span></div></div>
    <div class="actions"><button class="btn" id="kk-go" ${n?'':'disabled'}>${n?`Commencer la séance (${Math.min(n,KS_MAX)} cartes)`:'Rien à faire : reviens demain'}</button></div>
    ${!n&&seen<KANJI.length?`<p class="hint" style="margin:0">Tu as vu tes nouveaux kanji du jour. Tu peux en ajouter : <button class="btn ghost small" id="kk-more">+ 3 nouveaux kanji</button></p>`:''}
+   ${kdCardHTML()}
    ${kfCardHTML()}
    <div class="group"><div class="eyebrow">Réglages</div>
      <div class="row"><label for="kk-from">Apprendre les unités de</label><select id="kk-from"></select><label for="kk-to">à</label><select id="kk-to"></select></div>
@@ -4335,7 +4338,7 @@ function renderKanji(){
   fillUnitSelect($('#kk-from'),prefs.kfrom);fillUnitSelect($('#kk-to'),prefs.kto);
   ['#kk-from','#kk-to'].forEach(s=>$(s).onchange=()=>{setK(+$('#kk-from').value,+$('#kk-to').value);renderKanji()});
   $('#kk-new').onchange=()=>{prefs.knew=+$('#kk-new').value;savePrefs();renderKanji()};
-  $('#kk-go').onclick=()=>kStart();kfBindCard();
+  $('#kk-go').onclick=()=>kStart();kfBindCard();kdBindCard();
   const more=$('#kk-more');if(more)more.onclick=()=>{const d=dayStart();prefs.kb={d,n:(prefs.kb&&prefs.kb.d===d?prefs.kb.n:0)+3};savePrefs();renderKanji()};
   body.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>kDetail(b.dataset.k));
   loadKVG();
@@ -4866,6 +4869,61 @@ function kfCardHTML(){
 function kfBindCard(){
   [['#kf-dir','kfdir'],['#kf-inp','kfin'],['#kf-src','kfsrc']].forEach(([s,p])=>$$(s+' button').forEach(b=>b.onclick=()=>{prefs[p]=b.dataset.v;savePrefs();$$(s+' button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
   $('#kf-start').onclick=()=>kfStart();$('#kf-traps').onclick=()=>kfTraps();
+}
+
+/* ---------- DÉFILEMENT (panier) : deviner dans sa tête, voir, dire si on savait ---------- */
+let KD=store.get('kdef',null),KDv=false;
+const kdSave=()=>store.set('kdef',KD);
+function kdStart(){
+  const scope=prefs.kdall?KANJI:KANJI.filter(inKR);
+  KD={q:shuffle(scope.map(k=>k.k)),dir:prefs.kddir||'r',m:{},tot:scope.length,ok:0,ko:0,mid:0};kdSave();KDv=true;kdShow();scrollTo({top:0});
+}
+function kdCardHTML(){
+  const seg=(id,cur,arr)=>`<div class="seg" id="${id}">${arr.map(([v,t])=>`<button data-v="${v}" aria-pressed="${cur===v}">${t}</button>`).join('')}</div>`;
+  const has=KD&&KD.q&&KD.q.length;
+  return `<div class="group kf-card"><div class="eyebrow">Défilement</div><h2>Le panier de kanji</h2>
+    <p class="hint" style="margin:0 0 8px">Les kanji défilent un par un : devine dans ta tête, regarde la réponse, puis dis si tu savais. Pas su : il revient très vite. Un peu : il revient un peu plus tard. Su : il sort du panier.</p>
+    <div class="row"><span class="hint">Je vois</span>${seg('kd-dir',prefs.kddir||'r',[['r','le kanji'],['w','le sens']])}</div>
+    <div class="row"><span class="hint">Kanji</span>${seg('kd-all',prefs.kdall?'all':'u',[['u','Mes unités'],['all','Les 131']])}</div>
+    <div class="actions">${has?`<button class="btn" id="kd-res">Reprendre (${KD.q.length} dans le panier)</button><button class="btn ghost" id="kd-new">Nouveau panier</button>`:`<button class="btn" id="kd-new">Remplir le panier</button>`}</div></div>`;
+}
+function kdBindCard(){
+  [['#kd-dir','kddir',v=>v],['#kd-all','kdall',v=>v==='all']].forEach(([s,p,f])=>$$(s+' button').forEach(b=>b.onclick=()=>{prefs[p]=f(b.dataset.v);savePrefs();$$(s+' button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+  const r=$('#kd-res');if(r)r.onclick=()=>{KDv=true;if(prefs.kddir)KD.dir=prefs.kddir;kdShow();scrollTo({top:0})};
+  $('#kd-new').onclick=()=>kdStart();
+}
+function kdShow(){
+  const body=$('#kk-body');
+  if(!KD.q.length){KDv=false;
+    body.innerHTML=`<div class="qcard kdone"><div class="stamp-wrap">${FX.stamp('済','vide')}</div><h2>Panier vide !</h2><p class="lede">Tu as fait sortir les ${KD.tot} kanji. ${KD.ko?`${KD.ko} fois « pas su » en route : ce sont eux qu’il faudra revoir demain.`:'Sans une seule erreur, bravo.'}</p>
+      <div class="actions"><button class="btn" id="kd-again">Recommencer</button><button class="btn ghost" id="kd-back">Retour</button></div></div>`;
+    $('#kd-again').onclick=()=>kdStart();$('#kd-back').onclick=()=>{KD=null;kdSave();renderKanji()};return}
+  const k=KANJI.find(x=>x.k===KD.q[0]);if(!k){KD.q.shift();kdSave();return kdShow()}
+  const w=KD.dir==='w',ws=kWords(k),out=KD.tot-KD.q.length,pct=Math.round(out/KD.tot*100),miss=KD.m[k.k]||0;
+  body.innerHTML=`<div class="qhead"><div class="bar"><i style="width:${pct}%"></i></div><span class="count">${KD.q.length} dans le panier</span><button class="btn ghost small" id="kd-quit">Pause</button></div>
+    <div class="qcard kd-card"><div class="tag">${w?'Quel kanji ?':'Sens et lecture ?'} · unité ${esc(k.u)}${miss?` · raté ${miss} fois`:''}</div>
+      ${w?`<div class="big fr-big">${esc(k.fr)}</div><div class="sub jp">${esc(k.kun!=='—'?k.kun:k.on)}${ws[0]?` · ${esc(ws[0].kana)}`:''}</div>`:`<div class="genko kd-big"><span>${esc(k.k)}</span></div>`}
+      <div id="kd-ans"><div class="actions"><button class="btn" id="kd-show">Voir la réponse</button></div><p class="hint" style="text-align:center;margin:0">Cherche d’abord dans ta tête.</p></div></div>`;
+  const show=()=>{
+    $('#kd-ans').innerHTML=`<div class="klearn">${w?animSVG():''}${kInfoHTML(k)}</div>
+      <div class="prompt">Tu savais ?</div><div class="kgrade kd-grade">
+        <button class="btn ghost ko" data-g="0"><b>Pas su</b><small>revient vite</small></button>
+        <button class="btn" data-g="1"><b>Un peu</b><small>revient plus tard</small></button>
+        <button class="btn ok" data-g="2"><b>Je savais</b><small>${miss?'une dernière fois':'sort du panier'}</small></button></div>`;
+    if(w)playAnim($('#kd-ans .kanim'),k.k);
+    $$('#kd-ans [data-g]').forEach(b=>b.onclick=()=>kdGrade(k,+b.dataset.g));
+  };
+  $('#kd-show').onclick=show;
+  $('#kd-quit').onclick=()=>{KDv=false;renderKanji()};
+  document.onkeydown=e=>{if(!KDv||!$('.kd-card'))return;if(e.key===' '&&$('#kd-show')){e.preventDefault();show()}else if(['1','2','3'].includes(e.key)&&$('#kd-ans [data-g]'))kdGrade(k,+e.key-1)};
+}
+function kdGrade(k,g){
+  const ch=KD.q.shift(),n=KD.q.length,at=(a,b)=>Math.min(n,a+(Math.random()*(b-a+1)|0));
+  if(g===0){KD.m[ch]=(KD.m[ch]||0)+1;KD.ko++;KD.q.splice(at(2,4),0,ch)}
+  else if(g===1){KD.mid++;KD.q.splice(at(7,12),0,ch)}
+  else if(KD.m[ch]){KD.m[ch]=0;KD.q.splice(at(15,25),0,ch)}
+  else KD.ok++;
+  markDay(g>0);kdSave();kdShow();scrollTo({top:0});
 }
 
 /* ---------- CLASSEMENT (version installable : Supabase, table leaderboard) ---------- */
