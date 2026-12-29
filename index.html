@@ -555,6 +555,22 @@ textarea.btin{resize:vertical;line-height:1.7}
 .hm-tile b{font-size:15px}
 .hm-tile small{color:var(--muted);font-size:12px;line-height:1.3;max-width:85%}
 @media (prefers-reduced-motion: reduce){.hm-hero img{animation:none}}
+/* ---------- NOUVEAU MOT ---------- */
+.mo-top{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0 2px}
+.mo-w{font-family:var(--f-kanji);font-weight:800;font-size:clamp(38px,12vw,64px);line-height:1.5;overflow-wrap:anywhere}
+.mo-w rt{font-size:.3em}
+.mo-fr{font-size:20px;font-weight:700;color:var(--shu);text-wrap:balance}
+.mo-alt{color:var(--muted);font-size:14px}
+.mo-sec{display:flex;flex-direction:column;gap:4px}
+.mo-sec p{margin:0;font-size:16px;line-height:1.75}
+.mo-sec rt{font-size:.6em}
+.mo-ex{padding:12px 14px;border-left:3px solid var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent);border-radius:8px}
+.mo-ex .jp{font-size:20px;line-height:2}
+.mo-tip{padding:12px 14px;border-radius:8px;background:var(--ai-soft)}
+.mo-act{display:flex;gap:10px;position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:4}
+body.nm .mo-act{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+.mo-act .btn{flex:1;padding:14px 12px}
+.mo-act .btn.ghost{flex:none;background:var(--card)}
 /* ---------- MENU (barre du bas) ---------- */
 body.nm .tabs{display:none}
 body.nm main{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
@@ -813,6 +829,7 @@ div.ex-sol{display:block;margin:6px 0 0;font-weight:500;color:var(--ink)}
     <a href="#examen" data-tab="examen" hidden>Examen</a>
     <a href="#quiz" data-tab="quiz">Quiz</a>
     <a href="#vocab" data-tab="vocab">Vocabulaire</a>
+    <a href="#mot" data-tab="mot">Nouveau mot</a>
     <a href="#kanji" data-tab="kanji">Kanji</a>
     <a href="#lecture" data-tab="lecture">Lecture</a>
     <a href="#jeux" data-tab="jeux">Jeux</a>
@@ -953,6 +970,8 @@ div.ex-sol{display:block;margin:6px 0 0;font-weight:500;color:var(--ink)}
     <div class="seg" id="ct-tabs" role="group" aria-label="Partie"><button data-t="learn" aria-pressed="true">Apprendre</button><button data-t="practice" aria-pressed="false">S’entraîner</button><button data-t="list" aria-pressed="false">Tous les compteurs</button></div>
     <div id="ct-body" class="stack"></div>
   </section>
+  <!-- NOUVEAU MOT -->
+  <section id="v-mot" class="stack" hidden><div id="mo-body" class="stack"></div></section>
   <!-- FOCUS -->
   <section id="v-focus" class="stack" hidden><div id="fo-body" class="stack"></div></section>
   <section id="v-examen" class="stack" hidden><div id="ex-body" class="stack"></div></section>
@@ -2685,7 +2704,8 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 applyToggles();
 
 /* ---------- navigation ---------- */
-const VIEWS=['accueil','focus','examen','compteurs','quiz','vocab','kanji','lecture','jeux','cahier','controle','classement','bientot'];
+const VIEWS=['accueil','focus','examen','compteurs','quiz','vocab','mot','kanji','lecture','jeux','cahier','controle','classement','bientot'];
+let lastView='';
 function route(){
   let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):(HOME.ok?'accueil':'quiz');if((v==='accueil'||v==='focus'||v==='examen')&&!HOME.ok)v='quiz';
   VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
@@ -2701,6 +2721,8 @@ function route(){
   if(v==='bientot')renderBientot();else btStop();
   if(v==='accueil')renderHome();else homeStop();
   if(v==='compteurs')renderCompteurs();
+  if(v==='mot'){if(lastView!=='mot')motNext();else motRender()}
+  lastView=v;
   if(v==='focus')renderFocus();else if(typeof fStop==='function')fStop();
   if(v==='examen')renderExamen();else if(typeof exStop==='function')exStop();
   if(typeof menuSync==='function'&&document.body.classList.contains('nm'))menuSync();
@@ -3496,12 +3518,12 @@ const Cloud=(()=>{
     stats=out;for(const k in (r.best||{}))if(!(best[k]>=r.best[k]))best[k]=r.best[k];
     store.set('stats',stats);saveBest();if(r.x)mergeX(r.x);
   }
-  const XK=['actdays','daylog','homename','pdj','journal'];
+  const XK=['actdays','daylog','homename','pdj','journal','mots'];
   function mergeX(x){
     if(Array.isArray(x.actdays)){const A=[...new Set(store.get('actdays',[]).concat(x.actdays))].sort().slice(-400);store.set('actdays',A)}
     if(x.daylog&&typeof x.daylog==='object'){const L=store.get('daylog',{});for(const d in x.daylog){const e=L[d]=L[d]||{};for(const dv in x.daylog[d]){const c=x.daylog[d][dv]||{};if(!e[dv]||(c.n||0)>(e[dv].n||0))e[dv]={n:c.n||0,ok:c.ok||0}}}store.set('daylog',L)}
     if(typeof x.homename==='string'&&!store.get('homename',''))store.set('homename',x.homename.slice(0,20));
-    for(const k of ['pdj','journal'])if(x[k]&&typeof x[k]==='object'){const o=store.get(k,{});for(const d in x[k]){const a=o[d],b=x[k][d];if(!a||((b&&b.at)||0)>((a&&a.at)||0))o[d]=b}store.set(k,o)}
+    for(const k of ['pdj','journal','mots'])if(x[k]&&typeof x[k]==='object'){const o=store.get(k,{});for(const d in x[k]){const a=o[d],b=x[k][d];if(!a||((b&&b.at)||0)>((a&&a.at)||0))o[d]=b}store.set(k,o)}
   }
   async function push(){
     if(!be)return;if(busy){again=true;return}busy=true;
@@ -3552,7 +3574,7 @@ const Cloud=(()=>{
   }
   return {init,schedule};
 })();
-{const _set=store.set;store.set=(k,v)=>{_set(k,v);if(k==='stats'||k==='best'||(JPTZ&&['actdays','daylog','homename','pdj','journal'].includes(k)))Cloud.schedule()}}
+{const _set=store.set;store.set=(k,v)=>{_set(k,v);if(k==='stats'||k==='best'||(JPTZ&&['actdays','daylog','homename','pdj','journal','mots'].includes(k)))Cloud.schedule()}}
 Cloud.init();
 
 /* ---------- CAHIER D'EXERCICES ---------- */
@@ -8106,7 +8128,7 @@ async function appSetting(key){if(!Supa)return false;
     const j=await r.json();return j.length?j[0].value===true:null}catch(e){return false}}
 /* ---------- MENU stylé (réservé aux admins tant que app_settings.menu_ouvert = false) ---------- */
 const MENU={ok:store.get('menuok',false),open:null};
-const NAVT=[['accueil','家','Accueil','Ta page du jour'],['focus','集','Focus','Programme intensif examens'],['examen','試','Examen blanc','Format réel, 45 min, sur 162'],['quiz','問','Quiz','Questions sur les leçons choisies'],['vocab','語','Vocabulaire','Mots, fiches de grammaire'],['kanji','漢','Kanji','Répétition espacée, tracé'],['lecture','読','Lecture','Petits textes traduits'],['jeux','遊','Jeux','Paires, mémoire, vitesse'],['cahier','練','Cahier','Exercices comme le cahier'],['compteurs','数','Compteurs','Compter les objets, exercices'],['controle','試','Contrôle','Contrôles blancs sur 100'],['classement','順','Classement','Les scores en direct'],['bientot','新','Bientôt','Situations 3D, modes bêta']];
+const NAVT=[['accueil','家','Accueil','Ta page du jour'],['focus','集','Focus','Programme intensif examens'],['examen','試','Examen blanc','Format réel, 45 min, sur 162'],['quiz','問','Quiz','Questions sur les leçons choisies'],['vocab','語','Vocabulaire','Mots, fiches de grammaire'],['mot','言','Nouveau mot','Un mot du quotidien, bien expliqué'],['kanji','漢','Kanji','Répétition espacée, tracé'],['lecture','読','Lecture','Petits textes traduits'],['jeux','遊','Jeux','Paires, mémoire, vitesse'],['cahier','練','Cahier','Exercices comme le cahier'],['compteurs','数','Compteurs','Compter les objets, exercices'],['controle','試','Contrôle','Contrôles blancs sur 100'],['classement','順','Classement','Les scores en direct'],['bientot','新','Bientôt','Situations 3D, modes bêta']];
 function navList(){return NAVT.filter(([v])=>(!['accueil','focus','examen'].includes(v)||HOME.ok)&&(v!=='classement'||Supa))}
 function menuBuild(){
   document.body.classList.toggle('nm',MENU.ok);
@@ -8263,6 +8285,515 @@ function homeFx(){const cv=$('#hm-fx');if(!cv||matchMedia('(prefers-reduced-moti
       if(kind==='snow'){g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(x,y,(1.2+1.6*p.s)*k,0,7);g.fill()}
       else{g.save();g.translate(x,y);g.rotate(p.a);g.fillStyle=kind==='sakura'?'rgba(247,190,205,.95)':'rgba(214,96,40,.9)';g.beginPath();g.ellipse(0,0,4.5*k*p.s,2.6*k*p.s,0,0,7);g.fill();g.restore()}});
     HFX=requestAnimationFrame(step)};HFX=requestAnimationFrame(step)}
+
+/* ---------- NOUVEAU MOT : mots du quotidien absents des leçons ----------
+   @ mot en kana|nature|sens ; k = écriture en kanji ; m = forme en ます ; j = définition en japonais facile ;
+   d = explication ; u = quand l’utiliser ; e = exemple|traduction ; t = à savoir */
+const MOTS_RAW=`@ やっぱり|adverbe|finalement ; comme je le pensais
+j 思[おも]ったとおり。または、考[かんが]えて、前[まえ]の答[こた]えに戻[もど]るとき。
+d Un des mots que tu entendras le plus. Il a deux grands emplois. 1) La réalité confirme ce que tu pensais : « je le savais », « comme prévu ». 2) Tu changes d’avis après réflexion : « finalement, non… ». L’idée commune : après avoir réfléchi ou vérifié, on en revient à cette conclusion-là.
+u Au restaurant quand tu changes ta commande, ou quand une chose que tu soupçonnais se révèle vraie.
+e コーヒー…いいえ、やっぱりお茶[ちゃ]をお願[ねが]いします。|Un café… non, finalement, un thé, s’il vous plaît.
+t À l’écrit ou en style soigné, on dit やはり. Entre amis, on raccourcit en やっぱ.
+@ とりあえず|adverbe|pour l’instant ; pour commencer
+j ほかのことはあとで考[かんが]えて、まずこれをする。
+d On fait une première chose tout de suite, sans avoir tout décidé, et on verra le reste après. Ce n’est pas « d’abord » dans une liste bien organisée (ça, c’est まず) : とりあえず a un côté provisoire, « on commence par ça et on avisera ».
+u Le grand classique : on s’assoit au izakaya et on commande une bière avant même de lire la carte.
+e とりあえず、ビールを二[ふた]つお願[ねが]いします。|Pour commencer, deux bières, s’il vous plaît.
+t Évite-le pour parler du travail de quelqu’un : cela peut donner l’impression que c’est fait à moitié.
+@ なるほど|interjection|ah, je vois ; je comprends mieux
+j 説明[せつめい]を聞[き]いて、「わかった」と思[おも]ったときに言[い]う。
+d Tu le dis quand une explication vient d’éclairer quelque chose : « ah d’accord, c’est donc pour ça ! ». C’est plus fort que はい, qui montre seulement que tu écoutes. なるほど montre que tu as compris la logique.
+u Dans une conversation, juste après que quelqu’un t’a expliqué une raison ou un fonctionnement.
+e なるほど。だから、電車[でんしゃ]が来[き]ませんね。|Je vois. C’est donc pour ça que le train n’arrive pas.
+t Avec un supérieur ou un client, préfère わかりました : なるほど peut sembler juger ce que l’autre vient de dire.
+@ もちろん|adverbe|bien sûr, évidemment
+j 言[い]わなくてもわかる。「はい」の強[つよ]い言[い]い方[かた]。
+d Il exprime l’évidence : la réponse ne pouvait pas être différente. Il peut être une réponse à lui tout seul, comme « bien sûr ! », ou se placer dans une phrase pour dire « évidemment ».
+u Pour accepter une demande ou une invitation avec chaleur.
+e A：いっしょに行[い]きませんか。B：もちろん！|A : Tu viens avec nous ? B : Bien sûr !
+t La version polie est もちろんです.
+@ たしかに|adverbe|c’est vrai ; en effet
+k 確[たし]かに
+j 相手[あいて]の言[い]ったことが正[ただ]しいと思[おも]うときに言[い]う。
+d Vient de 確[たし]か (sûr, certain). Dans la conversation, il sert surtout à reconnaître que l’autre a raison : « c’est vrai, je n’y avais pas pensé ». Dans une phrase, il veut dire « il est certain que… ».
+u Quand un ami fait une remarque juste. Très courant seul, comme réponse.
+e A：この店[みせ]は安[やす]いですが、駅[えき]から遠[とお]いですね。B：たしかに。|A : Ce magasin est bon marché, mais il est loin de la gare. B : C’est vrai.
+t Ne le confonds pas avec たしか (sans に), qui veut dire « si je me souviens bien ».
+@ びみょう|adjectif en な|bof, mitigé ; difficile à dire
+k 微妙[びみょう]
+j いいか悪[わる]いか、はっきり言[い]えない。
+d Au sens propre : subtil, délicat. Mais dans la vie de tous les jours, c’est une façon douce de dire que quelque chose n’est pas terrible, ou qu’on n’est pas sûr. On évite ainsi de critiquer trop directement.
+u Quand on te demande ton avis sur un film ou un plat moyen, ou si tu es disponible et que c’est incertain.
+e A：映画[えいが]はどうでしたか。B：うーん、びみょうでした。|A : C’était comment, le film ? B : Hmm, bof.
+t La plupart du temps, びみょう penche vers le négatif : ne le dis pas du plat de ton hôte !
+@ めんどくさい|adjectif en い|pénible, qui donne la flemme
+j することが多[おお]くて、したくない気持[きも]ち。
+d Décrit une chose qui demande trop d’efforts, trop d’étapes : « quelle corvée », « j’ai la flemme ». Le mot complet est 面倒[めんどう]くさい, de 面倒[めんどう] (le tracas, l’embarras). On peut le dire d’une tâche, mais aussi d’une personne compliquée.
+u Entre amis ou en se parlant à soi-même, devant la vaisselle ou des papiers à remplir.
+e 料理[りょうり]は好[す]きですが、掃除[そうじ]はめんどくさいです。|J’aime cuisiner, mais faire le ménage, quelle corvée.
+t Familier : au travail, ne le dis pas d’une tâche qu’on te confie.
+@ さすが|adverbe / interjection|digne de lui ! ; je n’en attendais pas moins
+j その人[ひと]は上手[じょうず]だと知[し]っていたが、やはりすばらしい。
+d Un compliment qui n’a pas d’équivalent exact en français. Il dit deux choses à la fois : c’est très bien, et cela ne m’étonne pas venant de toi. On félicite donc la réputation ou le talent de la personne, pas seulement le résultat.
+u Quand quelqu’un de doué réussit encore une fois.
+e さすが田中[たなか]さん！日本[にほん]料理[りょうり]がとても上手[じょうず]ですね。|Ça, c’est bien toi, Tanaka ! Tu cuisines vraiment bien japonais.
+t À éviter vers un supérieur : le complimenter ainsi peut sembler l’évaluer.
+@ いちおう|adverbe|au cas où ; plus ou moins
+k 一応[いちおう]
+j 十分[じゅうぶん]ではないかもしれないが、だいたい。または、念[ねん]のために。
+d Il ajoute une réserve. 1) « Au cas où » : on le fait par précaution. 2) « Plus ou moins, en principe » : c’est fait, mais ce n’est peut-être pas parfait. Il sert souvent à rester modeste.
+u Quand tu emportes un parapluie sans être sûr qu’il pleuve, ou pour répondre modestement « oui, en gros ».
+e 雨[あめ]は降[ふ]っていませんが、一応[いちおう]傘[かさ]を持[も]って行[い]きます。|Il ne pleut pas, mais je prends un parapluie au cas où.
+t Répondre 一応[いちおう] à « tu as fini ? » laisse entendre : « oui, mais à vérifier ».
+@ やばい|adjectif en い (très familier)|trop bien ! / la cata !
+j とても悪[わる]い、または、とてもいい。友達[ともだち]と話[はな]すときに使[つか]う。
+d À l’origine, « dangereux, ça sent mauvais ». Aujourd’hui, les jeunes l’emploient pour toute émotion forte, bonne ou mauvaise, un peu comme « c’est un truc de fou ». Seuls le ton et la situation disent si c’est positif ou négatif.
+u Entre amis : quand un plat est incroyable, ou quand tu réalises que tu es en retard.
+e やばい！もう九時[くじ]です。|La cata ! Il est déjà neuf heures.
+t Seulement avec des proches. Jamais avec un professeur ou au travail.
+@ ちゃんと|adverbe|correctement, comme il faut
+j 正[ただ]しく、きれいに、忘[わす]れないで。
+d Faire les choses sérieusement, sans négliger : bien manger, bien écouter, bien ranger. En français, on le traduit souvent juste par « bien ». C’est le mot des parents japonais !
+u Pour rassurer quelqu’un, ou lui rappeler de faire une chose correctement.
+e 朝[あさ]ごはんをちゃんと食[た]べましたか。|Tu as bien pris ton petit-déjeuner ?
+t しっかり est proche, mais insiste sur la force et la solidité ; ちゃんと insiste sur le fait que c’est fait comme il faut.
+@ けっこう|adverbe|assez, plutôt (plus qu’on ne pensait)
+k 結構[けっこう]
+j 思[おも]ったより、もっと。
+d Placé devant un adjectif ou un verbe, il veut dire « pas mal », « plutôt » : le degré dépasse ce qu’on attendait. Il est moins fort que とても et contient une petite surprise.
+u Pour donner un avis nuancé, sur un prix, une distance, un film.
+e このかばんは、けっこう高[たか]かったです。|Ce sac était plutôt cher.
+t Attention : seul, 結構[けっこう]です est un refus poli : « non merci, ça ira ».
+@ ぜったい|adverbe|absolument, à coup sûr
+k 絶対[ぜったい]
+j 百[ひゃく]パーセント。必[かなら]ず。
+d Aucune place pour le doute. Avec une phrase positive : « à coup sûr », « sans faute ». Avec une phrase négative : « jamais de la vie », « en aucun cas ». On dit 絶対[ぜったい] ou, plus appuyé, 絶対[ぜったい]に.
+u Pour promettre, insister ou recommander avec enthousiasme.
+e この本[ほん]は絶対[ぜったい]おもしろいです。読[よ]んでください。|Ce livre est intéressant, j’en suis sûr. Lis-le.
+t À ne pas confondre avec 全然[ぜんぜん] (pas du tout), qui exprime un degré et non une certitude.
+@ べつに|adverbe (+ négatif)|pas spécialement
+k 別[べつ]に
+j 特[とく]に～ない。
+d S’emploie avec une phrase négative pour dire « pas particulièrement ». Seul, il devient une réponse : « non, rien de spécial ». Le sens est neutre, mais tout dépend du ton.
+u Quand on te demande si tu as un problème ou une préférence et que ce n’est pas le cas.
+e A：どうしましたか。B：別[べつ]に何[なん]でもありません。|A : Qu’est-ce qu’il y a ? B : Rien de spécial.
+t Répondre un 別[べつ]に… tout sec sonne boudeur, comme « bof, rien ». Ajoute une phrase pour rester aimable.
+@ せっかく|adverbe|puisqu’on en a l’occasion ; malgré tout le mal qu’on s’est donné
+j 特別[とくべつ]な機会[きかい]だから、または、がんばって準備[じゅんび]したのに。
+d Il souligne qu’une occasion ou un effort est précieux et qu’il ne faut pas le gâcher. Suite positive : « tant qu’à être venus jusqu’ici, profitons-en ». Suite négative : « dire que je m’étais donné tout ce mal… ».
+u En voyage, pour proposer de profiter d’un lieu ; ou pour exprimer un regret.
+e せっかく京都[きょうと]へ来[き]ましたから、お寺[てら]を見[み]ましょう。|Puisqu’on est venus jusqu’à Kyoto, allons voir des temples.
+t Pour refuser avec tact : せっかくですが… = « c’est très gentil, mais… ».
+@ もったいない|adjectif en い|quel gâchis ; ce serait dommage de gaspiller
+j まだ使[つか]えるのに、捨[す]てるのはよくない。
+d Un mot célèbre de la culture japonaise. Il exprime le regret devant ce qu’on gaspille : la nourriture, l’argent, le temps, un talent. On respecte la valeur des choses, donc on ne les jette pas à la légère.
+u Devant une assiette à moitié pleine, ou des vêtements encore bons à la poubelle.
+e もったいないですから、全部[ぜんぶ]食[た]べましょう。|Ce serait du gâchis, alors mangeons tout.
+t Il existe aussi un emploi très humble : « c’est trop d’honneur pour moi ».
+@ なつかしい|adjectif en い|qui rappelle de bons souvenirs
+k 懐[なつ]かしい
+j 昔[むかし]のことを思[おも]い出[だ]して、うれしい気持[きも]ち。
+d L’émotion douce qu’on ressent en retrouvant une chose du passé : une chanson, une odeur, une photo. Le français « nostalgique » est plus triste ; 懐[なつ]かしい est surtout chaleureux : « oh, ça me rappelle tant de choses ! ».
+u En regardant de vieilles photos ou en entendant une chanson de ton enfance.
+e この歌[うた]は懐[なつ]かしいですね。学生[がくせい]のとき、よく聞[き]きました。|Cette chanson me rappelle des souvenirs. Je l’écoutais souvent quand j’étais étudiant.
+t L’adjectif décrit la chose qui éveille le souvenir. On s’exclame simplement : 懐[なつ]かしい！
+@ うらやましい|adjectif en い|je t’envie ; quelle chance !
+k 羨[うらや]ましい
+j ほかの人[ひと]を見[み]て、「私[わたし]もそうなりたい」と思[おも]う。
+d On le dit quand quelqu’un a ou vit une chose qu’on aimerait aussi. C’est une envie sans méchanceté, et même une façon gentille de réagir à une bonne nouvelle : « oh, la chance ! ».
+u Quand un ami t’annonce qu’il part en voyage au Japon.
+e 来月[らいげつ]日本[にほん]へ行[い]きますか。うらやましいです。|Tu vas au Japon le mois prochain ? Je t’envie !
+t On l’écrit le plus souvent en hiragana, car le kanji 羨[うらや] est difficile.
+@ おつかれさまです|expression|merci pour ton travail ; bon courage ; salut (entre collègues)
+k お疲[つか]れ様[さま]です
+j 仕事[しごと]をした人[ひと]に言[い]うあいさつ。
+d Mot à mot : « vous devez être fatigué ». On reconnaît l’effort de l’autre. Au travail, c’est une salutation qui sert presque à tout : se croiser dans le couloir, commencer un message, se quitter le soir. Au passé, お疲[つか]れ様[さま]でした marque la fin d’un travail.
+u Entre collègues, après un cours de sport, à la fin d’un projet commun.
+e お疲[つか]れ様[さま]でした。また明日[あした]。|Merci pour aujourd’hui, à demain.
+t Entre amis, on dit juste お疲[つか]れ ! ou お疲[つか]れさま.
+@ しかたない|expression|on n’y peut rien ; tant pis
+k 仕方[しかた]ない
+j ほかの方法[ほうほう]がない。
+d Mot à mot : « il n’y a pas de façon de faire » (仕方[しかた] = manière). On accepte une situation qu’on ne peut pas changer, sans se fâcher : « c’est comme ça ». C’est une attitude souvent citée quand on parle du Japon.
+u Quand le train est en retard ou que la pluie annule une sortie.
+e 雨[あめ]ですから、仕方[しかた]ないですね。うちで映画[えいが]を見[み]ましょう。|Il pleut, on n’y peut rien. Regardons un film à la maison.
+t À l’oral, on entend beaucoup しょうがない, qui a le même sens en plus familier.
+@ びっくりする|verbe (groupe 3)|être surpris, sursauter
+m びっくりします
+j 急[きゅう]なことや、知[し]らなかったことで驚[おどろ]く。
+d Le mot de tous les jours pour la surprise, bonne ou mauvaise : un bruit soudain, une nouvelle, un prix. On le met très souvent au passé, car la surprise vient d’avoir lieu : びっくりしました.
+u Quand quelqu’un surgit derrière toi, ou qu’on t’annonce une nouvelle inattendue.
+e そのニュースを聞[き]いて、びっくりしました。|J’ai été surpris en entendant cette nouvelle.
+t Son synonyme 驚[おどろ]く est plus soigné et se voit davantage à l’écrit.
+@ まにあう|verbe (groupe 1)|être à temps, arriver à l’heure
+m 間[ま]に合[あ]います
+k 間[ま]に合[あ]う
+j 決[き]まった時間[じかん]に遅[おく]れない。
+d On arrive avant qu’il soit trop tard : pour un train, un cours, une date limite. On marque avec に la chose qu’on ne veut pas manquer. Forme polie : 間[ま]に合[あ]います ; négatif : 間[ま]に合[あ]いません.
+u Quand tu cours vers la gare, ou que tu dois rendre un devoir.
+e タクシーで行[い]きましたから、電車[でんしゃ]に間[ま]に合[あ]いました。|J’y suis allé en taxi, alors j’ai eu mon train.
+t La particule est に, pas を : 電車[でんしゃ]に間[ま]に合[あ]う.
+@ きになる|expression verbale|intriguer, préoccuper ; je me demande…
+m 気[き]になります
+k 気[き]になる
+j いつもそのことを考[かんが]える。もっと知[し]りたい。
+d Mot à mot : « cela devient l’objet de mon esprit ». Une chose reste dans ta tête, par curiosité, par inquiétude ou par attirance. On dit donc aussi 気[き]になる人[ひと] pour quelqu’un qui nous plaît un peu.
+u Pour parler d’un film que tu veux voir, d’un bruit bizarre ou d’un résultat que tu attends.
+e テストの結果[けっか]が気[き]になります。|Les résultats du test me trottent dans la tête.
+t Compare avec 気[き]にする (s’en faire). 気[き]にしないでください = « ne vous en faites pas ».
+@ えんりょする|verbe (groupe 3)|se retenir par politesse, ne pas oser
+m 遠慮[えんりょ]します
+k 遠慮[えんりょ]する
+j ほかの人[ひと]のことを考[かんが]えて、したいことをしない。
+d On se retient pour ne pas déranger ou paraître impoli. C’est une valeur importante au Japon. On l’entend surtout au négatif, pour mettre un invité à l’aise : 遠慮[えんりょ]しないで, « ne te gêne pas ».
+u Quand tu offres à manger ou à boire à quelqu’un qui hésite.
+e 遠慮[えんりょ]しないで、たくさん食[た]べてください。|Ne vous gênez pas, mangez beaucoup.
+t ご遠慮[えんりょ]ください sur un panneau veut dire « merci de ne pas le faire » : c’est une interdiction polie !
+@ がまんする|verbe (groupe 3)|supporter, prendre sur soi
+m 我慢[がまん]します
+k 我慢[がまん]する
+j つらいことがあっても、何[なに]も言[い]わない。したいことをしない。
+d Tenir bon face à une douleur, une envie ou une situation désagréable, sans se plaindre. On l’emploie pour les petites choses (résister à un gâteau) comme pour les grandes.
+u Quand tu résistes à une envie, ou que tu supportes le froid.
+e ケーキが食[た]べたいですが、我慢[がまん]します。|J’ai envie de gâteau, mais je me retiens.
+t À la différence de 頑張[がんば]る (faire de son mieux), 我慢[がまん]する, c’est encaisser.
+@ まよう|verbe (groupe 1)|hésiter ; se perdre
+m 迷[まよ]います
+k 迷[まよ]う
+j どれがいいか、どの道[みち]がいいか、わからない。
+d Un seul verbe pour deux idées proches : ne pas savoir quel chemin prendre, dans la rue ou dans sa tête. Pour dire « je me suis perdu », on dit 道[みち]に迷[まよ]いました. Pour l’hésitation, 迷[まよ]っています (« j’hésite »).
+u Devant un menu trop long, ou quand tu cherches ton chemin.
+e すみません、道[みち]に迷[まよ]いました。駅[えき]はどこですか。|Excusez-moi, je me suis perdu. Où est la gare ?
+t Très utile au restaurant : 迷[まよ]いますね ! (« Difficile de choisir ! »).
+@ なれる|verbe (groupe 2)|s’habituer à
+m 慣[な]れます
+k 慣[な]れる
+j 何回[なんかい]もして、難[むずか]しくなくなる。
+d Une chose nouvelle devient familière à force de la vivre : un pays, un travail, la nourriture. On marque avec に ce à quoi on s’habitue. Pour l’état présent, on dit 慣[な]れました (« je me suis habitué »).
+u On te demandera sûrement : 日本[にほん]の生活[せいかつ]に慣[な]れましたか。
+e 日本[にほん]の食[た]べ物[もの]に、もう慣[な]れました。|Je me suis déjà habitué à la nourriture japonaise.
+t Même son que なれる « pouvoir devenir » (de なる), mais ce n’est pas le même verbe.
+@ かたづける|verbe (groupe 2)|ranger, débarrasser
+m 片付[かたづ]けます
+k 片付[かたづ]ける
+j 物[もの]を、あった場所[ばしょ]に戻[もど]して、きれいにする。
+d Remettre les choses à leur place : une chambre, un bureau, la table après le repas. Par extension, « régler » une affaire ou finir un travail.
+u À la maison, tout le temps.
+e 友達[ともだち]が来[き]ますから、部屋[へや]を片付[かたづ]けます。|Un ami vient, alors je range ma chambre.
+t 掃除[そうじ]する, c’est nettoyer (aspirateur, chiffon) ; 片付[かたづ]ける, c’est ranger.
+@ おちつく|verbe (groupe 1)|se calmer ; se sentir bien quelque part
+m 落[お]ち着[つ]きます
+k 落[お]ち着[つ]く
+j 気持[きも]ちや場所[ばしょ]が静[しず]かになる。
+d Retrouver son calme après une émotion ou une période agitée. On le dit aussi d’un lieu où l’on se sent bien : 落[お]ち着[つ]く店[みせ], un café où l’on est au calme.
+u Pour rassurer quelqu’un de paniqué, ou décrire un endroit agréable.
+e 落[お]ち着[つ]いてください。まだ時間[じかん]がありますよ。|Calmez-vous. On a encore du temps.
+t À l’inverse, 落[お]ち着[つ]かない se dit quand on ne tient pas en place.
+@ まちがえる|verbe (groupe 2)|se tromper de, faire une erreur
+m 間違[まちが]えます
+k 間違[まちが]える
+j 正[ただ]しくないことをする。
+d Faire une erreur ou prendre une chose pour une autre : se tromper de réponse, de train, de numéro. La chose sur laquelle on se trompe prend を. Le nom « une erreur » se dit 間違[まちが]い.
+u En cours, au téléphone, dans les transports.
+e すみません、電車[でんしゃ]を間違[まちが]えました。|Pardon, je me suis trompé de train.
+t 違[ちが]います veut dire « ce n’est pas ça » ; 間違[まちが]えました veut dire « je me suis trompé ».
+@ あきらめる|verbe (groupe 2)|abandonner, renoncer
+m 諦[あきら]めます
+k 諦[あきら]める
+j 「もうできない」と思[おも]って、やめる。
+d Renoncer à un but ou à un espoir parce qu’on pense ne pas y arriver. Il porte souvent une petite tristesse. À la forme négative, c’est un encouragement classique des mangas et du sport.
+u Pour encourager un ami avant un examen, ou admettre que ce n’est plus possible.
+e 諦[あきら]めないでください。もう少[すこ]しですよ。|N’abandonnez pas. Vous y êtes presque !
+t やめる, c’est arrêter une activité ; 諦[あきら]める, c’est arrêter d’y croire.
+@ たすかる|verbe (groupe 1)|ça m’aide beaucoup ; être sauvé
+m 助[たす]かります
+k 助[たす]かる
+j だれかが手伝[てつだ]って、よかったと思[おも]う。
+d Au sens fort, être sauvé d’un danger. Au quotidien, il sert à remercier : 助[たす]かりました, « vous me sauvez la vie », « ça m’arrange bien ». On montre à l’autre que son aide a vraiment servi.
+u Après un ありがとう, quand quelqu’un t’a rendu service.
+e ありがとうございます。とても助[たす]かりました。|Merci. Vous m’avez beaucoup aidé.
+t 助[たす]ける = aider, sauver quelqu’un ; 助[たす]かる = être aidé, être sauvé.
+@ らく|adjectif en な|facile, confortable, sans effort
+k 楽[らく]
+j 大変[たいへん]ではない。体[からだ]や気持[きも]ちが疲[つか]れない。
+d Ce qui ne demande pas d’effort ou de tension : un travail tranquille, des vêtements confortables. 簡単[かんたん] veut dire que c’est simple à comprendre ou à faire ; 楽[らく] parle de ce que tu ressens.
+u Pour comparer deux trajets, ou parler de vêtements confortables.
+e バスのほうが楽[らく]です。|Le bus, c’est plus reposant.
+t Même kanji que 楽[たの]しい (amusant), mais lecture et sens différents. お楽[らく]に = « mettez-vous à l’aise ».
+@ むり|adjectif en な / nom|impossible ; c’est trop pour moi
+k 無理[むり]
+j できない。または、がんばりすぎる。
+d 1) « Impossible, je ne peux pas » : direct et très courant entre amis. 2) Avec する : forcer, dépasser ses limites. 無理[むり]しないで (« n’en fais pas trop ») est une des phrases les plus gentilles qu’on puisse dire à quelqu’un de fatigué.
+u À un ami malade ou qui travaille trop ; ou pour dire que tu ne pourras pas.
+e 無理[むり]をしないで、ゆっくり休[やす]んでください。|Ne forcez pas et reposez-vous bien.
+t Refuser avec 無理[むり]です est sec. Pour refuser poliment, dis plutôt ちょっと….
+@ さっき|adverbe|tout à l’heure, il y a un instant
+j 今[いま]より少[すこ]し前[まえ]。
+d Un moment passé très proche, il y a quelques minutes ou quelques heures le même jour. Le français « tout à l’heure » peut désigner le passé ou le futur ; さっき, c’est uniquement le passé.
+u Pour dire que tu viens de manger, de voir quelqu’un, de recevoir un appel.
+e さっき、駅[えき]で田中[たなか]さんに会[あ]いました。|Tout à l’heure, j’ai croisé Tanaka à la gare.
+t Pour le futur proche, dis あとで. En style poli, さっき devient 先[さき]ほど.
+@ そろそろ|adverbe|il est bientôt temps de…
+j もうすぐ、その時間[じかん]になる。
+d Le moment de faire quelque chose approche. C’est surtout le mot parfait pour partir sans brusquer : そろそろ… et tout le monde comprend que tu vas rentrer.
+u À la fin d’un repas, d’une visite ou d’une réunion.
+e もう十時[じゅうじ]ですね。そろそろ帰[かえ]りましょう。|Il est déjà dix heures. Il serait temps de rentrer.
+t そろそろ失礼[しつれい]します est la formule polie pour prendre congé.
+@ とにかく|adverbe|en tout cas ; bref, quoi qu’il en soit
+j ほかのことは考[かんが]えないで、これがいちばん大切[たいせつ]。
+d On laisse de côté les détails pour aller à l’essentiel : « peu importe le reste, il faut… ». Il peut aussi renforcer un adjectif : とにかく暑[あつ]い, « il fait chaud, mais chaud ! ».
+u Quand la discussion s’éternise et qu’il faut agir.
+e 時間[じかん]がありません。とにかく行[い]きましょう。|On n’a pas le temps. Bref, allons-y.
+t とりあえず, c’est « pour l’instant » ; とにかく, c’est « peu importe le reste ».
+@ ところで|mot de liaison|au fait ; à propos
+j 話[はなし]を変[か]えるときに言[い]う。
+d Il se met en début de phrase et annonce qu’on change de sujet. Il prépare l’autre : ce qui suit n’a pas forcément de rapport avec ce qui précède.
+u Après avoir parlé du temps ou du travail, pour poser la question qui t’intéresse.
+e いい天気[てんき]ですね。ところで、週末[しゅうまつ]は何[なに]をしますか。|Il fait beau. Au fait, tu fais quoi ce week-end ?
+t Entre amis, on dit aussi そういえば (« d’ailleurs, ça me fait penser… »).
+@ ちなみに|mot de liaison|pour info ; d’ailleurs
+j 今[いま]の話[はなし]に、少[すこ]し情報[じょうほう]を足[た]すとき。
+d Il ajoute une petite information en plus, liée au sujet mais pas indispensable. À la différence de ところで, on ne change pas de sujet : on complète.
+u Pour glisser un détail utile, ou poser une petite question en plus.
+e このレストランはおいしいですよ。ちなみに、月曜日[げつようび]は休[やす]みです。|Ce restaurant est bon. Pour info, il est fermé le lundi.
+t On l’emploie aussi pour demander : ちなみに、いくらですか (« et à titre d’info, c’est combien ? »).
+@ つまり|mot de liaison|autrement dit ; en somme
+j ほかの言葉[ことば]で、短[みじか]く言[い]うと。
+d On résume ou on reformule ce qui vient d’être dit, pour en tirer la conclusion : « donc, en clair… ». Il aide aussi à vérifier que tu as bien compris.
+u En cours ou au travail, pour reformuler une longue explication.
+e 父[ちち]の姉[あね]、つまり、私[わたし]のおばです。|C’est la sœur aînée de mon père, autrement dit ma tante.
+t だから donne une conséquence ; つまり redit la même chose autrement.
+@ いがいと|adverbe|contre toute attente, étonnamment
+k 意外[いがい]と
+j 思[おも]っていたのと違[ちが]って。
+d Le résultat n’est pas celui qu’on imaginait : « tiens, c’est plus facile que je ne croyais ». Il vient de 意外[いがい] (inattendu). On le place devant l’adjectif ou le verbe.
+u Pour donner ton avis après avoir essayé quelque chose.
+e 漢字[かんじ]は意外[いがい]とおもしろいです。|Les kanji, c’est étonnamment intéressant.
+t Attention au compliment maladroit : « tu es 意外[いがい]と gentil » sous-entend qu’on ne s’y attendait pas !
+@ ひさしぶり|nom / expression|ça fait longtemps !
+k 久[ひさ]しぶり
+j 長[なが]い時間[じかん]、会[あ]わなかったときのあいさつ。
+d La salutation quand on retrouve quelqu’un après une longue absence. Avec に, il devient un adverbe : 久[ひさ]しぶりに (« pour la première fois depuis longtemps »).
+u En retrouvant un ami, ou quand tu refais une activité délaissée.
+e お久[ひさ]しぶりです。お元気[げんき]ですか。|Ça fait longtemps ! Vous allez bien ?
+t Entre amis : 久[ひさ]しぶり ! Poli : お久[ひさ]しぶりです.
+@ たのしみ|nom / adjectif en な|j’ai hâte ; plaisir attendu
+k 楽[たの]しみ
+j 「早[はや]くその日[ひ]が来[き]てほしい」と思[おも]う気持[きも]ち。
+d De 楽[たの]しむ (prendre plaisir). C’est la joie qu’on éprouve avant l’événement. 楽[たの]しみです tout seul suffit pour dire « j’ai hâte ! ». Plus complet : 楽[たの]しみにしています.
+u Quand tu parles de vacances, d’un concert ou d’un rendez-vous à venir.
+e 来週[らいしゅう]の旅行[りょこう]が楽[たの]しみです。|J’ai hâte de partir en voyage la semaine prochaine.
+t 楽[たの]しい décrit ce qui est amusant sur le moment ; 楽[たの]しみ regarde vers l’avenir.
+@ おすすめ|nom|recommandation, ce qu’on conseille
+k お勧[すす]め
+j 「これはいいですよ」と人[ひと]に言[い]うもの。
+d Ce qu’on recommande : un plat, un lieu, un film. Tu verras ce mot partout, sur les menus et dans les boutiques. C’est aussi la question la plus utile au restaurant quand tu ne sais pas quoi prendre.
+u Au restaurant, dans un magasin, ou pour demander conseil à un ami.
+e すみません、おすすめは何[なん]ですか。|Excusez-moi, que me recommandez-vous ?
+t On l’écrit le plus souvent en hiragana ou en katakana : オススメ.
+@ よてい|nom|programme, projet prévu
+k 予定[よてい]
+j これからすること。もう決[き]まっていること。
+d Ce qui est déjà prévu dans ton agenda. 予定[よてい]があります veut dire « j’ai quelque chose de prévu » : pratique pour décliner une invitation sans donner de détails.
+u Pour fixer un rendez-vous ou parler de ton week-end.
+e 土曜日[どようび]は予定[よてい]がありますが、日曜日[にちようび]は暇[ひま]です。|Samedi j’ai quelque chose de prévu, mais dimanche je suis libre.
+t 約束[やくそく] engage envers quelqu’un ; 予定[よてい] est simplement ce qui est prévu.
+@ ふんいき|nom|ambiance, atmosphère
+k 雰囲気[ふんいき]
+j その場所[ばしょ]や人[ひと]から感[かん]じるもの。
+d L’impression générale que dégage un lieu, une soirée ou une personne. On dit d’un café qu’il a une bonne ambiance : 雰囲気[ふんいき]がいい.
+u Pour décrire un restaurant, une classe, ou quelqu’un.
+e この喫茶店[きっさてん]は雰囲気[ふんいき]がいいですね。|Ce café a une bonne ambiance.
+t Beaucoup de Japonais le prononcent « fuinki », mais on écrit bien ふんいき.
+@ はずかしい|adjectif en い|gêné, qui a honte ; embarrassant
+k 恥[は]ずかしい
+j 人[ひと]に見[み]られたくない気持[きも]ち。顔[かお]が赤[あか]くなる。
+d Il couvre la timidité, la gêne et la honte légère. Il décrit ce que tu ressens (« je suis gêné ») mais aussi la chose elle-même (« c’est embarrassant »).
+u Quand tu fais une faute en public ou qu’on te demande de chanter.
+e 人[ひと]の前[まえ]で歌[うた]うのは恥[は]ずかしいです。|Chanter devant les gens, ça me gêne.
+t Pour le caractère d’une personne timide, on dit plutôt 恥[は]ずかしがり屋[や].
+@ くやしい|adjectif en い|frustré, dégoûté d’avoir perdu
+k 悔[くや]しい
+j 負[ま]けたときや、できなかったときの気持[きも]ち。
+d Un mélange de frustration et de regret : on a perdu ou raté, on sait qu’on pouvait mieux faire. Ce n’est pas la tristesse (悲[かな]しい) : il y a de l’énergie dedans, l’envie de recommencer.
+u Après un match perdu ou un examen raté de peu.
+e 試合[しあい]に負[ま]けて、とても悔[くや]しいです。|On a perdu le match, je suis dégoûté.
+t On l’entend souvent comme un cri : くやしい！
+@ うれしい|adjectif en い|content, heureux (d’un événement)
+k 嬉[うれ]しい
+j いいことがあって、気持[きも]ちがいい。
+d La joie provoquée par quelque chose de précis : un cadeau, une bonne nouvelle, un message. 楽[たの]しい décrit une activité agréable ; うれしい, ta réaction à un événement.
+u Quand tu reçois un cadeau ou un compliment.
+e プレゼントをもらって、とてもうれしいです。|Je suis très content d’avoir reçu un cadeau.
+t Pour les autres, on dit うれしそうです (« il a l’air content ») : on ne lit pas dans leur cœur !
+@ うるさい|adjectif en い|bruyant ; pénible
+j 音[おと]や声[こえ]が大[おお]きくて、嫌[いや]だ。
+d D’abord un bruit qui dérange : voisins, musique, travaux. Dit d’une personne, il peut signifier qu’elle est pointilleuse ou qu’elle fait trop de remarques. Crié tout seul, c’est « la ferme ! ».
+u Pour parler d’un endroit bruyant, à la forme polie.
+e となりの部屋[へや]がうるさくて、勉強[べんきょう]できません。|La pièce d’à côté est bruyante et je n’arrive pas à étudier.
+t Lancer うるさい ! à quelqu’un est très impoli. Dis plutôt 静[しず]かにしてください.
+@ かっこいい|adjectif en い|classe, stylé, beau
+j 見[み]た目[め]や、することが、とてもすてきだ。
+d De 格好[かっこう] (l’allure) et いい (bien). On le dit d’une personne, d’une voiture, d’un vêtement, mais aussi d’une action admirable. Il n’est pas réservé aux hommes.
+u Pour complimenter une tenue ou parler d’un acteur.
+e 新[あたら]しい自転車[じてんしゃ]、かっこいいですね。|Il est classe, ton nouveau vélo !
+t Il se conjugue comme いい : négatif かっこよくない, passé かっこよかった. Contraire : かっこ悪[わる]い.
+@ ぴったり|adverbe / adjectif en な|pile ; qui va parfaitement
+j サイズや時間[じかん]がちょうどいい。
+d Deux choses s’ajustent parfaitement, sans écart : une taille, une heure, une couleur, un cadeau qui correspond à la personne. ぴったり, comme « pile poil ».
+u En essayant des chaussures, ou quand quelqu’un arrive à l’heure exacte.
+e この靴[くつ]は私[わたし]にぴったりです。|Ces chaussures me vont parfaitement.
+t ちょうど est plus neutre et marche aussi pour les nombres : ちょうど千円[せんえん].
+@ ぎりぎり|adverbe / nom|de justesse, à la dernière minute
+j もう少[すこ]しでだめだった。時間[じかん]や場所[ばしょ]が残[のこ]っていない。
+d On est à la limite, sans aucune marge : de temps, de place, d’argent. Le mot imite presque la tension de quelque chose qui frotte contre le bord.
+u Quand tu attrapes ton train au dernier moment.
+e ぎりぎり、バスに間[ま]に合[あ]いました。|J’ai eu mon bus de justesse.
+t Marche aussi pour les résultats : ぎりぎり合格[ごうかく], « reçu de justesse ».
+@ のんびり|adverbe|tranquillement, sans se presser
+j 急[いそ]がないで、ゆっくりする。
+d Prendre son temps, l’esprit détendu. ゆっくり parle surtout de la vitesse ; のんびり, de l’état d’esprit : pas de programme, pas de stress. On l’emploie souvent avec する.
+u Pour raconter un dimanche sans rien faire.
+e 日曜日[にちようび]は、うちでのんびりします。|Le dimanche, je me détends à la maison.
+t Dit du caractère de quelqu’un, il signifie qu’il est calme et jamais pressé.
+@ ぺこぺこ|onomatopée|mourir de faim
+j おなかがとてもすいている。
+d Une onomatopée qui évoque un ventre creux. On l’emploie presque toujours avec おなか : c’est plus fort et plus vivant que おなかがすきました.
+u Avant un repas, avec des amis ou la famille.
+e おなかがぺこぺこです。早[はや]く食[た]べましょう。|Je meurs de faim. Mangeons vite !
+t ぺこぺこする veut aussi dire « faire des courbettes ».
+@ わくわくする|verbe (onomatopée)|être tout excité, impatient
+m わくわくします
+j 楽[たの]しいことを待[ま]っていて、うれしい気持[きも]ち。
+d Le cœur qui s’agite de joie avant quelque chose d’agréable : un voyage, un concert. どきどきする se dit du cœur qui bat, y compris de peur ou de trac ; わくわくする est toujours positif.
+u La veille d’un départ en vacances.
+e 明日[あした]から旅行[りょこう]です。わくわくします。|Demain, je pars en voyage. Je suis tout excité !
+t Pour dire l’état du moment, on peut dire わくわくしています.
+@ いらいらする|verbe (onomatopée)|s’énerver, être agacé
+m いらいらします
+j 思[おも]ったようにならなくて、少[すこ]し怒[おこ]っている。
+d L’agacement qui monte peu à peu, quand on attend ou que rien ne marche. Ce n’est pas encore la colère (怒[おこ]る) : c’est la nervosité, les nerfs à vif.
+u Dans les embouteillages, ou quand Internet rame.
+e バスがなかなか来[き]なくて、いらいらしました。|Le bus n’arrivait pas, ça m’a énervé.
+t La cause se met souvent avec に : 自分[じぶん]にいらいらする, s’énerver contre soi-même.
+@ コンセント|nom (katakana)|prise électrique
+j スマホやテレビの電気[でんき]を取[と]るところ。
+d La prise dans le mur. C’est un faux ami : le mot ressemble à l’anglais « consent », mais n’a rien à voir avec un accord. On le cherche souvent dans les cafés !
+u Au café, à l’hôtel ou à l’aéroport, pour charger ton téléphone.
+e すみません、コンセントはありますか。|Excusez-moi, est-ce qu’il y a une prise ?
+t Au Japon, les prises ont deux fiches plates et 100 volts : prévois un adaptateur.
+@ スマホ|nom (katakana)|smartphone
+j 電話[でんわ]やインターネットができる小[ちい]さい機械[きかい]。
+d Abréviation de スマートフォン. Le japonais adore raccourcir les longs mots étrangers : パソコン (ordinateur), コンビニ (supérette). 携帯[けいたい] (mobile) s’entend toujours aussi.
+u Tous les jours !
+e スマホで写真[しゃしん]を撮[と]ります。|Je prends des photos avec mon smartphone.
+t On dit スマホ avec un ホ, pas フォ.
+@ わりかん|nom|partager l’addition
+k 割[わ]り勘[かん]
+j みんなで同[おな]じお金[かね]を払[はら]う。
+d Diviser la note à parts égales. Vient de 割[わ]る (diviser) et 勘定[かんじょう] (l’addition). C’est très courant entre amis et collègues du même âge.
+u À la fin d’un repas à plusieurs.
+e 今日[きょう]は割[わ]り勘[かん]にしましょう。|Aujourd’hui, on partage l’addition.
+t Pour payer séparément à la caisse : 別々[べつべつ]にお願[ねが]いします.
+@ なんとなく|adverbe|sans raison précise, vaguement
+j 理由[りゆう]ははっきりわからないが、そう思[おも]う。
+d On fait ou on ressent une chose sans pouvoir l’expliquer : « comme ça », « une impression ». C’est aussi une réponse pratique à « pourquoi ? » quand tu n’as pas de vraie raison.
+u Pour parler d’une intuition ou d’un choix fait au feeling.
+e A：どうしてこの色[いろ]を買[か]いましたか。B：なんとなくです。|A : Pourquoi as-tu acheté cette couleur ? B : Comme ça, sans raison.
+t なんとなくわかります = « je comprends à peu près ».
+@ わざわざ|adverbe|exprès, en se donnant du mal
+j しなくてもいいのに、時間[じかん]やお金[かね]を使[つか]ってする。
+d Quelqu’un a fait un effort particulier alors qu’il n’y était pas obligé. Très utile pour remercier : on montre qu’on a remarqué la peine prise par l’autre.
+u Quand quelqu’un est venu de loin ou s’est déplacé pour toi.
+e わざわざ来[き]てくださって、ありがとうございます。|Merci d’avoir pris la peine de venir.
+t わざと veut aussi dire « exprès », mais au sens de « volontairement », souvent pour une bêtise. Ne les confonds pas !
+@ ついでに|adverbe|au passage, tant qu’on y est
+j 何[なに]かをするとき、いっしょにほかのこともする。
+d On profite d’une première action pour en faire une deuxième, plus petite : « puisque tu vas au konbini, prends-moi un café ». La première est le but, la seconde est en bonus.
+u Pour demander un petit service sans trop déranger.
+e スーパーへ行[い]きます。ついでに、郵便局[ゆうびんきょく]にも行[い]きます。|Je vais au supermarché. Au passage, je vais aussi à la poste.
+t À éviter en parlant à quelqu’un du but de ta visite : dire qu’on vient le voir « ついでに » serait vexant.
+@ たまに|adverbe|de temps en temps, rarement
+j 多[おお]くない。時々[ときどき]より少[すく]ない。
+d Une fréquence faible : une fois de temps en temps. Sur l’échelle : いつも (toujours), よく (souvent), 時々[ときどき] (parfois), たまに (rarement), 全然[ぜんぜん]～ない (jamais).
+u Pour parler de tes habitudes.
+e たまに、一人[ひとり]で映画[えいが]を見[み]に行[い]きます。|De temps en temps, je vais au cinéma seul.
+t たまに reste affirmatif : le verbe ne se met pas au négatif, à la différence de あまり.
+@ きゅうに|adverbe|soudain, tout d’un coup
+k 急[きゅう]に
+j 前[まえ]にわからなくて、突然[とつぜん]。
+d Un changement rapide que rien n’annonçait : la météo, une douleur, une envie. C’est le même kanji que 急[いそ]ぐ (se dépêcher).
+u Pour raconter un imprévu.
+e 急[きゅう]に雨[あめ]が降[ふ]りました。|Il s’est mis à pleuvoir tout d’un coup.
+t 急[きゅう]にすみません (« désolé de vous prendre au dépourvu ») est parfait avant une demande soudaine.
+@ もしかして|adverbe|est-ce que par hasard… ?
+j 「そうかもしれない」と思[おも]って聞[き]くとき。
+d Tu devines quelque chose sans en être sûr et tu vérifies avec prudence. Il adoucit la question : « ne seriez-vous pas… ? ».
+u Quand tu crois reconnaître quelqu’un.
+e もしかして、田中[たなか]さんですか。|Vous ne seriez pas Tanaka, par hasard ?
+t Plus affirmatif : もしかしたら…かもしれません, « il se peut que… ».
+@ じつは|adverbe|en fait ; à vrai dire
+k 実[じつ]は
+j 今[いま]まで言[い]わなかったことを言[い]うとき。
+d Il annonce une confidence, une surprise ou un aveu. En l’entendant, l’autre sait que quelque chose d’important arrive. は se lit « wa ».
+u Avant d’avouer quelque chose ou de donner une nouvelle.
+e 実[じつ]は、来月[らいげつ]国[くに]へ帰[かえ]ります。|En fait, je rentre dans mon pays le mois prochain.
+t Pour corriger ou nuancer, on entend plutôt 実際[じっさい]は (« en réalité »).
+@ なるべく|adverbe|autant que possible
+j できるだけ。
+d On fait de son mieux dans la mesure du possible, sans garantie. Il rend une demande plus douce : « si possible ».
+u Pour demander une chose sans l’imposer, ou parler d’une bonne résolution.
+e なるべく早[はや]く来[き]てください。|Venez le plus tôt possible, s’il vous plaît.
+t できるだけ veut dire presque la même chose, avec un peu plus d’insistance.
+@ じゃま|nom / adjectif en な|gêne, ce qui dérange
+k 邪魔[じゃま]
+j 何[なに]かをするとき、あると困[こま]るもの。
+d Une chose ou une personne qui bloque ou dérange. Tu l’entendras surtout dans la formule お邪魔[じゃま]します, dite en entrant chez quelqu’un : « pardon de vous déranger ».
+u En entrant chez un ami, ou quand un objet bloque le passage.
+e この荷物[にもつ]は邪魔[じゃま]ですから、あちらに置[お]いてください。|Ce bagage gêne le passage, posez-le là-bas, s’il vous plaît.
+t En repartant de chez quelqu’un, on dit お邪魔[じゃま]しました.
+@ とくい|adjectif en な|doué pour, à l’aise en
+k 得意[とくい]
+j 上手[じょうず]にできて、好[す]きなこと。
+d Ce que tu fais bien et avec confiance. À la différence de 上手[じょうず], qui est un compliment pour les autres, 得意[とくい] peut se dire de soi sans paraître vantard. La matière prend が.
+u Pour parler de tes points forts, par exemple dans une présentation.
+e 私[わたし]は料理[りょうり]が得意[とくい]です。|Je suis doué en cuisine.
+t Son contraire est 苦手[にがて] : ce qu’on fait mal ou qu’on n’aime pas trop.
+@ にがて|adjectif en な|pas doué pour ; qu’on n’aime pas trop
+k 苦手[にがて]
+j 上手[じょうず]ではない。あまり好[す]きではない。
+d Ce avec quoi tu n’es pas à l’aise : une matière, un aliment, un type de personne. C’est plus doux que 嫌[きら]い (détester), donc parfait pour refuser poliment un plat.
+u À table, ou pour parler de tes points faibles.
+e すみません、辛[から]い食[た]べ物[もの]は苦手[にがて]です。|Désolé, j’ai du mal avec la nourriture épicée.
+t 下手[へた] juge seulement le niveau ; 苦手[にがて] ajoute le sentiment de ne pas aimer.`;
+const MOTS=[];MOTS_RAW.split('\n').forEach(l=>{const v=l.slice(2);if(l[0]==='@'){const [w,n,fr]=v.split('|');MOTS.push({w,n,fr})}else MOTS[MOTS.length-1][l[0]]=v});
+let MO=null;
+const motStore=()=>store.get('mots',{});
+function motSave(w,o){const S=motStore();S[w]=Object.assign({},S[w],o,{at:Date.now()});store.set('mots',S)}
+function motNext(){const S=motStore(),seen=m=>S[m.w]&&S[m.w].s||0;
+  const fresh=MOTS.filter(m=>!seen(m)&&m!==MO);
+  MO=fresh.length?fresh[Math.random()*fresh.length|0]:MOTS.filter(m=>m!==MO).sort((a,b)=>seen(a)-seen(b))[0];
+  motSave(MO.w,{s:Date.now()});motRender()}
+function motRender(){const m=MO,S=motStore(),fav=x=>!!(S[x.w]&&S[x.w].f),[ej,ef]=m.e.split('|');
+  const seen=MOTS.filter(x=>S[x.w]&&S[x.w].s).sort((a,b)=>S[b.w].s-S[a.w].s),favs=MOTS.filter(fav);
+  const chips=L=>`<div class="chips">${L.map(x=>`<button class="tg" data-w="${x.w}"><span class="jp">${x.w}</span></button>`).join('')}</div>`;
+  $('#mo-body').innerHTML=`<article class="qcard"><div class="tag"><span class="k">新しい言葉</span>Nouveau mot · ${esc(m.n)}</div>
+   <div class="mo-top"><h1 class="mo-w">${ruby(m.k||m.w)}</h1><span class="romaji">${esc(romaji(m.w))}</span><div class="mo-fr">${esc(m.fr)}</div>
+    ${m.m?`<div class="mo-alt">Forme polie : <span class="jp">${ruby(m.m)}</span></div>`:''}
+    <button class="tg" id="mo-say">🔊 Écouter</button></div>
+   <section class="mo-sec"><div class="eyebrow">Explication</div><p>${ruby(m.d)}</p></section>
+   <section class="mo-sec"><div class="eyebrow">Quand l’utiliser</div><p>${ruby(m.u)}</p></section>
+   <section class="mo-sec mo-ex"><div class="eyebrow">Exemple</div><div class="jp">${ruby(ej)}</div><span class="romaji">${esc(romajiSentence(ej))}</span><p class="tr">${esc(ef)}</p><div><button class="tg" id="mo-sayx">🔊 Écouter la phrase</button></div></section>
+   <section class="mo-sec"><div class="eyebrow">Définition en japonais facile</div><p class="jp">${ruby(m.j)}</p></section>
+   <section class="mo-sec mo-tip"><div class="eyebrow">À savoir</div><p>${ruby(m.t)}</p></section></article>
+   <div class="mo-act"><button class="btn ghost" id="mo-fav" aria-pressed="${fav(m)}">${fav(m)?'★ Gardé':'☆ Garder'}</button><button class="btn" id="mo-next">Nouveau mot</button></div>
+   ${favs.length?`<section class="group"><h2>Mes mots gardés</h2>${chips(favs)}</section>`:''}
+   <details><summary>Mots déjà vus (${seen.length} sur ${MOTS.length})</summary><div style="margin-top:10px">${chips(seen)}</div></details>`;
+  $('#mo-say').onclick=()=>say(m.w);$('#mo-sayx').onclick=()=>say(plain(ej).replace(/[AB]：/g,' '));
+  $('#mo-next').onclick=()=>{motNext();scrollTo({top:0})};
+  $('#mo-fav').onclick=()=>{motSave(m.w,{f:!fav(m)});motRender()};
+  $$('#mo-body [data-w]').forEach(b=>b.onclick=()=>{MO=MOTS.find(x=>x.w===b.dataset.w);motRender();scrollTo({top:0})})}
 
 $$('#ct-tabs button').forEach(x=>x.onclick=()=>{CT.tab=x.dataset.t;renderCompteurs()});
 readSetup();homeNav();route();menuBuild();homeCheck();
