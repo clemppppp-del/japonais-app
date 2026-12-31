@@ -555,6 +555,25 @@ textarea.btin{resize:vertical;line-height:1.7}
 .hm-tile b{font-size:15px}
 .hm-tile small{color:var(--muted);font-size:12px;line-height:1.3;max-width:85%}
 @media (prefers-reduced-motion: reduce){.hm-hero img{animation:none}}
+/* ---------- PHRASES ---------- */
+.ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+#v-phrases .xhero[hidden]{display:none}#v-phrases .xhero .kj{flex:none;width:min-content}
+.ph-i{display:inline-block}
+.ph-w{font-size:clamp(26px,7.5vw,40px);line-height:1.7;text-wrap:balance}
+.ph-w rt{font-size:.42em}
+.ph-bub{position:relative;align-self:center;max-width:100%;text-align:center;padding:14px 20px;border-radius:18px;background:var(--ai-soft);display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
+.ph-bub::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-10px;border:10px solid transparent;border-top-color:var(--ai-soft);border-bottom:0}
+.ph-bub .jp{font-family:var(--f-kanji);font-weight:800;font-size:22px;line-height:1.8}
+.ph-bub small{color:var(--muted);font-size:14px}
+.ph-reg{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 11px;background:var(--ai-soft);color:var(--ai)}
+.ph-reg.a{background:var(--shu-soft);color:var(--shu)}.ph-reg.t{background:var(--matcha-soft);color:var(--matcha)}
+.ph-situ{font-size:20px;line-height:1.55;font-weight:600;margin:0;text-wrap:pretty}
+.ph-ch{grid-template-columns:1fr}
+.ph-ch .choice .romaji{margin-top:2px}
+.ph-j{font-size:18px;line-height:1.7}
+.ph-ear{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:17px}
+.ph-ok{flex:none;color:var(--matcha);font-weight:800}
+.ph-grade{grid-template-columns:repeat(3,1fr)}
 /* ---------- NOUVEAU MOT ---------- */
 .mo-top{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0 2px}
 .mo-w{font-family:var(--f-kanji);font-weight:800;font-size:clamp(38px,12vw,64px);line-height:1.5;overflow-wrap:anywhere}
@@ -829,6 +848,7 @@ div.ex-sol{display:block;margin:6px 0 0;font-weight:500;color:var(--ink)}
     <a href="#examen" data-tab="examen" hidden>Examen</a>
     <a href="#quiz" data-tab="quiz">Quiz</a>
     <a href="#vocab" data-tab="vocab">Vocabulaire</a>
+    <a href="#phrases" data-tab="phrases">Phrases</a>
     <a href="#mot" data-tab="mot">Nouveau mot</a>
     <a href="#kanji" data-tab="kanji">Kanji</a>
     <a href="#lecture" data-tab="lecture">Lecture</a>
@@ -969,6 +989,11 @@ div.ex-sol{display:block;margin:6px 0 0;font-weight:500;color:var(--ink)}
     <figure class="hero"><img src="img/fuji.webp" alt="" loading="lazy"><figcaption>Hokusai, <i>Fuji rouge par temps clair</i>, v. 1831</figcaption><div class="txt"><span class="kj">数える</span><h1>Compteurs</h1><p class="lede">Compter les objets en japonais : règles, tableaux et exercices.</p></div></figure>
     <div class="seg" id="ct-tabs" role="group" aria-label="Partie"><button data-t="learn" aria-pressed="true">Apprendre</button><button data-t="practice" aria-pressed="false">S’entraîner</button><button data-t="list" aria-pressed="false">Tous les compteurs</button></div>
     <div id="ct-body" class="stack"></div>
+  </section>
+  <!-- PHRASES -->
+  <section id="v-phrases" class="stack" hidden>
+    <div class="xhero"><span class="kj">会話</span><div><h1>Phrases du quotidien</h1><p class="lede">Les phrases qu’on dit et qu’on entend tous les jours au Japon, avec le bon moment pour les dire.</p></div></div>
+    <div id="ph-body" class="stack"></div>
   </section>
   <!-- NOUVEAU MOT -->
   <section id="v-mot" class="stack" hidden><div id="mo-body" class="stack"></div></section>
@@ -2704,7 +2729,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 applyToggles();
 
 /* ---------- navigation ---------- */
-const VIEWS=['accueil','focus','examen','compteurs','quiz','vocab','mot','kanji','lecture','jeux','cahier','controle','classement','bientot'];
+const VIEWS=['accueil','focus','examen','compteurs','quiz','vocab','phrases','mot','kanji','lecture','jeux','cahier','controle','classement','bientot'];
 let lastView='';
 function route(){
   let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):(HOME.ok?'accueil':'quiz');if((v==='accueil'||v==='focus'||v==='examen')&&!HOME.ok)v='quiz';
@@ -2722,6 +2747,7 @@ function route(){
   if(v==='accueil')renderHome();else homeStop();
   if(v==='compteurs')renderCompteurs();
   if(v==='mot'){if(lastView!=='mot')motNext();else motRender()}
+  if(v==='phrases')renderPhrases();
   lastView=v;
   if(v==='focus')renderFocus();else if(typeof fStop==='function')fStop();
   if(v==='examen')renderExamen();else if(typeof exStop==='function')exStop();
@@ -8128,7 +8154,7 @@ async function appSetting(key){if(!Supa)return false;
     const j=await r.json();return j.length?j[0].value===true:null}catch(e){return false}}
 /* ---------- MENU stylé (réservé aux admins tant que app_settings.menu_ouvert = false) ---------- */
 const MENU={ok:store.get('menuok',false),open:null};
-const NAVT=[['accueil','家','Accueil','Ta page du jour'],['focus','集','Focus','Programme intensif examens'],['examen','試','Examen blanc','Format réel, 45 min, sur 162'],['quiz','問','Quiz','Questions sur les leçons choisies'],['vocab','語','Vocabulaire','Mots, fiches de grammaire'],['mot','言','Nouveau mot','Un mot du quotidien, bien expliqué'],['kanji','漢','Kanji','Répétition espacée, tracé'],['lecture','読','Lecture','Petits textes traduits'],['jeux','遊','Jeux','Paires, mémoire, vitesse'],['cahier','練','Cahier','Exercices comme le cahier'],['compteurs','数','Compteurs','Compter les objets, exercices'],['controle','試','Contrôle','Contrôles blancs sur 100'],['classement','順','Classement','Les scores en direct'],['bientot','新','Bientôt','Situations 3D, modes bêta']];
+const NAVT=[['accueil','家','Accueil','Ta page du jour'],['focus','集','Focus','Programme intensif examens'],['examen','試','Examen blanc','Format réel, 45 min, sur 162'],['quiz','問','Quiz','Questions sur les leçons choisies'],['vocab','語','Vocabulaire','Mots, fiches de grammaire'],['phrases','話','Phrases','Les phrases du quotidien'],['mot','言','Nouveau mot','Un mot du quotidien, bien expliqué'],['kanji','漢','Kanji','Répétition espacée, tracé'],['lecture','読','Lecture','Petits textes traduits'],['jeux','遊','Jeux','Paires, mémoire, vitesse'],['cahier','練','Cahier','Exercices comme le cahier'],['compteurs','数','Compteurs','Compter les objets, exercices'],['controle','試','Contrôle','Contrôles blancs sur 100'],['classement','順','Classement','Les scores en direct'],['bientot','新','Bientôt','Situations 3D, modes bêta']];
 function navList(){return NAVT.filter(([v])=>(!['accueil','focus','examen'].includes(v)||HOME.ok)&&(v!=='classement'||Supa))}
 function menuBuild(){
   document.body.classList.toggle('nm',MENU.ok);
@@ -8285,6 +8311,682 @@ function homeFx(){const cv=$('#hm-fx');if(!cv||matchMedia('(prefers-reduced-moti
       if(kind==='snow'){g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(x,y,(1.2+1.6*p.s)*k,0,7);g.fill()}
       else{g.save();g.translate(x,y);g.rotate(p.a);g.fillStyle=kind==='sakura'?'rgba(247,190,205,.95)':'rgba(214,96,40,.9)';g.beginPath();g.ellipse(0,0,4.5*k*p.s,2.6*k*p.s,0,0,7);g.fill();g.restore()}});
     HFX=requestAnimationFrame(step)};HFX=requestAnimationFrame(step)}
+
+/* ---------- PHRASES : phrases et petits mots du quotidien, par situation ----------
+   # id|kanji|titre|sous-titre ; @ phrase|traduction|registre (p poli, a entre amis, t partout, e à reconnaître) ;
+   s = situation ; d = explication ; r = échange ou exemple|traduction ; g = groupes de réponses proches (jamais leurres entre elles)
+   Les espaces séparent les mots pour le rōmaji (は, へ, を seuls = particules) et ne sont pas affichés. */
+const PH_RAW=`# jozu|上|Quand on te dit « jouzu »|Recevoir le compliment et parler de tes études
+@ 日本語[にほんご]、お上手[じょうず] ですね！|Vous parlez bien japonais !|e
+s Le compliment que tu attends. On te le dira souvent dès tes premiers mots.
+d On le dit volontiers pour encourager, même après un simple こんにちは. Le お devant 上手[じょうず] rend le compliment plus poli. Réponds avec le sourire et une petite phrase modeste.
+r A：日本語[にほんご]、お上手[じょうず] ですね！B：いえいえ、まだまだ です。|A : Vous parlez bien japonais ! B : Oh non, j’ai encore beaucoup à apprendre.
+@ いえいえ、まだまだ です。|Oh non, j’ai encore beaucoup à apprendre.|p
+s On te complimente sur ton japonais. Réponds avec modestie.
+d La réponse classique au compliment. まだまだ veut dire « pas encore, loin de là ». C’est exactement ce qu’un Japonais répondrait.
+g compl
+@ ありがとう ございます。うれしい です。|Merci, ça me fait plaisir.|p
+s On te fait un compliment. Accepte-le simplement et dis que ça te fait plaisir.
+d Accepter un compliment n’a rien d’impoli : c’est chaleureux et très naturel aujourd’hui.
+g compl
+@ まだ 勉強中[べんきょうちゅう] です。|Je suis encore en train d’apprendre.|p
+s Explique que tu es encore en plein apprentissage.
+d 中[ちゅう] après un nom d’activité veut dire « en cours de ». 仕事中[しごとちゅう] : en train de travailler.
+g compl etude
+@ フランス から 来[き]ました。|Je viens de France.|p
+s On te demande d’où tu viens.
+d Remplace フランス par ton pays. On te posera cette question tout le temps : どちらから 来[こ]られましたか。
+@ 日本[にほん] の 文化[ぶんか] が 好[す]きで、勉強[べんきょう]して います。|J’étudie parce que j’aime la culture japonaise.|p
+s On te demande pourquoi tu apprends le japonais. Parle de la culture.
+d Change le premier mot selon tes goûts : アニメ, 音楽[おんがく], 料理[りょうり]… Le で relie les deux idées : « j’aime ça, et donc j’étudie ».
+@ 日本語[にほんご] で 話[はな]しても いい ですか。|Est-ce que je peux parler en japonais ?|p
+s On te parle en anglais, mais tu veux t’entraîner. Demande la permission de parler japonais.
+d Très utile quand on passe à l’anglais en te voyant. 〜ても いい ですか sert à demander la permission.
+@ 間違[まちが]って いたら、教[おし]えて ください。|Si je me trompe, dites-le-moi.|p
+s Demande à ton interlocuteur de te corriger.
+d Les Japonais corrigent rarement d’eux-mêmes, par politesse. Avec cette phrase, tu leur donnes le feu vert.
+@ 漢字[かんじ] は まだ 苦手[にがて] です。|J’ai encore du mal avec les kanji.|p
+s On te tend un texte plein de kanji. Avoue que ce n’est pas ton fort.
+d 苦手[にがて] est plus doux que 下手[へた] : « ce n’est pas mon point fort ».
+@ どこ で 勉強[べんきょう]したん ですか。|Où est-ce que vous avez appris ?|e
+s Une question qu’on te posera juste après « jouzu ».
+d La forme んですか montre un vrai intérêt, comme « mais où donc… ? ».
+r A：どこ で 勉強[べんきょう]したん ですか。B：学校[がっこう] で 勉強[べんきょう]して います。|A : Où avez-vous appris ? B : J’étudie à l’école.
+@ 発音[はつおん] が きれい ですね。|Vous avez une belle prononciation.|e
+s Encore un compliment sur ton japonais. Il ne parle pas de grammaire.
+d 発音[はつおん] : la prononciation. Écoute souvent les phrases et répète-les à voix haute, c’est ce qui fait la différence.
+@ もっと 話[はな]せる ように なりたい です。|J’aimerais arriver à mieux parler.|p
+s Dis que ton objectif est de parler mieux que maintenant.
+d ように なる : « en arriver à ». Pas besoin de décortiquer la grammaire maintenant, apprends la phrase en bloc.
+# react|相|Réagir naturellement|Les petites réponses qui montrent que tu écoutes
+@ そう なんです か。|Ah bon ? Ah, d’accord.|p
+s On t’apprend quelque chose. Montre que tu écoutes, poliment.
+d Le réflexe numéro un d’une conversation. Voix descendante : « ah, d’accord ». Voix montante : « ah bon ? ».
+g reac
+@ へえ、すごい！|Oh, impressionnant !|a
+s Un ami t’annonce un exploit. Montre ton admiration.
+d Allonge bien le へえ. Avec quelqu’un que tu connais peu, ajoute です ね : すごいですね.
+g reac
+@ ほんとう ですか。|C’est vrai ?|p
+s On t’annonce une nouvelle surprenante. Demande poliment si c’est vrai.
+d Ce n’est pas de la méfiance : c’est une façon de montrer son intérêt. Entre amis : ほんとう？ ou ほんと？
+g reac
+@ まじ で？|Sérieux ?|a
+s Ton meilleur ami te raconte un truc incroyable. Réagis de façon très familière.
+d À garder pour les amis. Avec un professeur ou un inconnu, dis ほんとう ですか.
+g reac
+@ そう ですね。|Oui, c’est vrai.|p
+s Quelqu’un dit qu’il fait beau. Tu trouves aussi : donne-lui raison.
+d Pour partager un avis. Avec un そうですね… traînant, tu gagnes aussi du temps pour réfléchir.
+g oui
+@ わかる！|Je te comprends tellement !|a
+s Une amie se plaint du réveil le matin. Tu ressens exactement pareil.
+d Au sens de « je vois tout à fait ce que tu ressens ». On le répète souvent : わかる わかる！
+g oui
+@ いい ですね！|Bonne idée ! C’est super !|p
+s On te propose un plan qui te plaît. Montre ton enthousiasme.
+d Marche pour une idée, une photo, un projet, un vêtement… Entre amis : いいね！
+g oui
+@ よかった ですね。|Tant mieux pour vous !|p
+s Quelqu’un t’annonce une bonne nouvelle qui lui est arrivée.
+d Au passé, parce que la bonne chose est déjà arrivée. Entre amis : よかったね！
+@ それ は 大変[たいへん] でした ね。|Ça a dû être dur.|p
+s Quelqu’un te raconte sa journée épuisante. Compatis.
+d 大変[たいへん] : dur, pénible. C’est la phrase parfaite pour montrer de l’empathie.
+@ 残念[ざんねん] です ね。|C’est dommage.|p
+s Le concert que ton voisin attendait est annulé. Réagis.
+d Pour une déception. Entre amis : 残念[ざんねん]！
+@ 知[し]りません でした。|Je ne le savais pas.|p
+s On t’apprend quelque chose de nouveau. Dis que tu l’ignorais.
+d Au passé, car maintenant tu le sais. Entre amis : 知[し]らなかった！
+@ うそ！|C’est pas vrai !|a
+s Entre amis : tu n’en crois pas tes oreilles.
+d Mot à mot « mensonge », mais tu n’accuses personne : c’est juste de la surprise. À éviter avec quelqu’un à qui tu parles poliment.
+g reac
+@ 大丈夫[だいじょうぶ]？|Ça va ?|a
+s Ton amie vient de trébucher. Demande-lui si ça va.
+d Pour un inconnu : 大丈夫[だいじょうぶ] ですか。
+g soin
+# salut|挨|Saluer et se quitter|Du matin au soir, avec tout le monde
+@ おはよう ございます。|Bonjour (le matin).|p
+s Il est 8 h, tu croises ton professeur.
+d Entre amis ou en famille, おはよう suffit.
+@ こんにちは。|Bonjour (en journée).|p
+s Il est 14 h, tu croises un voisin.
+d Le は final se prononce « wa ». On ne le dit pas à sa propre famille.
+g bonj
+@ こんばんは。|Bonsoir.|p
+s Il est 20 h, tu croises ta voisine.
+d Pour dire bonsoir en arrivant. Pour souhaiter une bonne nuit, c’est おやすみなさい.
+@ おやすみなさい。|Bonne nuit.|p
+s Tout le monde va se coucher.
+d Entre proches : おやすみ. On peut aussi le dire en se quittant tard le soir.
+@ はじめまして。|Enchanté.|p
+s Tu rencontres quelqu’un pour la toute première fois.
+d Seulement à la première rencontre, juste avant de donner ton nom.
+g meet
+@ よろしく お願[ねが]いします。|Au plaisir de faire votre connaissance.|p
+s Termine ta présentation, juste après ton nom.
+d Intraduisible mot à mot : « je compte sur votre bienveillance ». On le dit aussi après avoir demandé un service.
+g meet
+@ お元気[げんき] ですか。|Comment allez-vous ?|p
+s Tu revois une connaissance après plusieurs mois. Prends de ses nouvelles.
+d Ce n’est pas le « ça va ? » de tous les jours : on le garde pour quelqu’un qu’on n’a pas vu depuis un moment.
+g bonj quoi
+@ 最近[さいきん] どう？|Quoi de neuf ?|a
+s Tu retrouves un ami. Demande-lui ce qu’il devient.
+d Le vrai « ça va, toi, en ce moment ? » entre amis.
+g quoi
+@ また 明日[あした]！|À demain !|a
+s Tu quittes tes camarades, vous vous revoyez demain.
+d Fonctionne avec tout : また 来週[らいしゅう] (à la semaine prochaine), また 今度[こんど] (à une prochaine fois).
+g bye
+@ じゃあ、また。|Bon, à plus !|a
+s Tu quittes un ami sans savoir quand tu le revois.
+d Bien plus courant que さようなら, qui sonne comme un adieu un peu solennel entre amis.
+g bye
+@ お先[さき] に 失礼[しつれい]します。|Excusez-moi de partir avant vous.|p
+s Tu quittes le travail ou le club alors que les autres restent.
+d Une phrase indispensable au travail. Les autres te répondent お疲[つか]れさまでした.
+g bye
+@ 気[き] を つけて ね。|Fais attention à toi.|a
+s Ton ami rentre chez lui tard le soir. Que lui dis-tu ?
+d Se dit à celui qui part. Version polie : お気[き]を つけて.
+g atten
+@ いって きます。|J’y vais !|t
+s Tu sors de la maison, ta famille reste.
+d Mot à mot « je pars et je reviens ». Ceux qui restent répondent いって らっしゃい.
+r A：いって きます。B：いって らっしゃい。|A : J’y vais ! B : À tout à l’heure !
+@ ただいま。|C’est moi, je suis là !|t
+s Tu viens de rentrer à la maison.
+d Ceux qui sont là répondent おかえり ou おかえりなさい.
+r A：ただいま。B：おかえり。|A : C’est moi ! B : Te revoilà !
+# merci|礼|Merci et pardon|Les mots qui ouvrent toutes les portes
+@ ありがとう ございます。|Merci beaucoup.|p
+s Un inconnu te tient la porte.
+d Toujours correct. ありがとう tout seul est réservé aux proches. Après un service déjà terminé : ありがとうございました.
+g merci
+@ すみません。|Excusez-moi. / Pardon.|p
+s Tu bouscules légèrement quelqu’un dans le train.
+d Trois emplois : s’excuser, attirer l’attention, et même remercier quelqu’un qui s’est dérangé pour toi.
+g pardon appel
+@ ごめん ね。|Pardon !|a
+s Tu as oublié de répondre au message d’une amie.
+d Pour les proches. Plus sérieux : ごめんなさい. Avec quelqu’un que tu vouvoierais : すみません.
+g pardon
+@ 遅[おく]れて すみません。|Pardon pour le retard.|p
+s Tu arrives avec dix minutes de retard à un rendez-vous.
+d La forme て donne la raison des excuses. Entre amis : 遅[おく]れて ごめん！
+g pardon
+@ いえいえ、大丈夫[だいじょうぶ] です。|Non non, ce n’est rien.|p
+s Quelqu’un s’excuse de t’avoir fait attendre. Rassure-le.
+d Plus naturel que どういたしまして dans beaucoup de situations du quotidien.
+g derien
+@ とんでもない です。|Je vous en prie, ce n’est rien du tout.|p
+s Une personne âgée te remercie longuement pour un petit service. Réponds avec humilité.
+d Mot à mot « c’est impensable ». Une réponse très polie à un grand merci ou à un gros compliment.
+g derien
+@ 助[たす]かりました。|Vous m’avez vraiment aidé.|p
+s Quelqu’un vient de te sortir d’un mauvais pas. Dis-lui combien ça t’a aidé.
+d Se dit avec ありがとうございます. Cela rend le merci beaucoup plus sincère.
+g merci
+@ いつも ありがとう。|Merci pour tout, comme toujours.|a
+s Remercie un proche qui est toujours là pour toi.
+d いつも : toujours. Simple et touchant, parfait sur une carte.
+g merci
+@ この間[あいだ] は ありがとう ございました。|Merci pour l’autre jour.|p
+s Tu revois quelqu’un qui t’a invité la semaine dernière. Que dis-tu en premier ?
+d Au Japon, on remercie une deuxième fois quand on se revoit. C’est très apprécié.
+g merci
+@ 気[き] に しないで。|Ne t’en fais pas.|a
+s Ton ami a cassé un verre chez toi et s’en veut.
+d Version polie : 気[き]に しないで ください.
+g derien
+@ 失礼[しつれい]しました。|Toutes mes excuses.|p
+s Tu ouvres la mauvaise porte et déranges une réunion.
+d Plus formel que すみません. On l’emploie pour un manque de politesse, même involontaire.
+g pardon
+@ お世話[せわ] に なりました。|Merci pour tout ce que vous avez fait pour moi.|p
+s Dernier jour de ton séjour : tu dis au revoir à ta famille d’accueil.
+d Se dit au moment de partir, à quelqu’un qui s’est occupé de toi pendant un certain temps.
+g merci bye
+# aide|助|Demander et se faire comprendre|Quand tu ne suis plus la conversation
+@ もう 一度[いちど] お願[ねが]いします。|Encore une fois, s’il vous plaît.|p
+s Tu n’as pas bien entendu. Demande de répéter.
+d Ta phrase de secours numéro un. À connaître par cœur.
+@ ゆっくり 話[はな]して ください。|Parlez lentement, s’il vous plaît.|p
+s On te parle beaucoup trop vite.
+d Ajoute もう 少[すこ]し devant pour être plus doux : « un peu plus lentement ».
+@ これ は 日本語[にほんご] で 何[なん] と 言[い]いますか。|Comment dit-on ça en japonais ?|p
+s Tu montres un objet dont tu ne connais pas le nom.
+d Ta meilleure arme pour apprendre du vocabulaire au quotidien. Le と cite le mot cherché.
+@ どういう 意味[いみ] ですか。|Qu’est-ce que ça veut dire ?|p
+s Tu entends un mot inconnu. Demande son sens.
+d Répète le mot juste avant : 「もったいない」は どういう 意味[いみ]ですか。
+@ この 漢字[かんじ] は 何[なん] と 読[よ]みますか。|Comment se lit ce kanji ?|p
+s Tu bloques sur la lecture d’un caractère.
+d Demander la lecture n’a rien de gênant : les Japonais le font aussi pour les noms de personnes.
+@ すみません、ちょっと いい ですか。|Excusez-moi, vous avez une minute ?|p
+s Tu veux aborder quelqu’un pour lui poser une question.
+d ちょっと いい ですか : « est-ce que je peux vous déranger un instant ? ».
+g appel
+@ 手伝[てつだ]って もらえますか。|Est-ce que vous pouvez m’aider ?|p
+s Tu n’arrives pas à porter ta valise. Demande un coup de main.
+d 〜て もらえますか est une demande polie et naturelle, plus douce que 〜て ください.
+@ よく わかりません。|Je ne comprends pas bien.|p
+s On t’explique quelque chose et tu n’as pas tout suivi.
+d よく adoucit la phrase. わかりません tout seul peut sembler un peu sec.
+@ わかりました。|C’est compris.|p
+s On vient de t’expliquer une consigne et c’est clair.
+d Au passé : « j’ai compris ». Avec un client, on utilise かしこまりました.
+g reac
+@ 書[か]いて もらえますか。|Est-ce que vous pouvez me l’écrire ?|p
+s Tu n’arrives pas à saisir une adresse à l’oral.
+d Tends ton téléphone ou un papier en le disant.
+@ ちょっと 待[ま]って ください。|Attendez un instant, s’il vous plaît.|p
+s Tu cherches ton billet et la personne attend.
+d Entre amis : ちょっと 待[ま]って！
+@ 写真[しゃしん] を 撮[と]って もらえますか。|Est-ce que vous pouvez me prendre en photo ?|p
+s Tu es devant un temple et tu veux une photo de toi.
+d Pour demander la permission de photographier : 写真[しゃしん]を 撮[と]っても いい ですか。
+# resto|食|Au restaurant|Commander, payer et faire plaisir au chef
+@ 何名様[なんめいさま] ですか。|Vous êtes combien ?|e
+s La première question du serveur, à l’entrée.
+d 名様[めいさま] est la façon très polie de compter les clients. Réponds avec 一人[ひとり] です, 二人[ふたり] です…
+r A：何名様[なんめいさま] ですか。B：二人[ふたり] です。|A : Vous êtes combien ? B : Deux.
+@ すみません、注文[ちゅうもん] お願[ねが]いします。|S’il vous plaît, je voudrais commander.|p
+s Tu as choisi ton plat. Appelle le serveur.
+d Au Japon, c’est à toi d’appeler. Un すみません ! clair et assez fort est tout à fait normal.
+g appel
+@ これ を ください。|Je voudrais ceci, s’il vous plaît.|p
+s Tu montres une photo du menu pour commander.
+d Avec une quantité : これを 二[ふた]つ ください。
+g cmd
+@ おすすめ は 何[なん] ですか。|Que me conseillez-vous ?|p
+s Tu n’arrives pas à choisir. Demande l’avis du serveur.
+d Un bon moyen de découvrir la spécialité de la maison et de lancer la conversation.
+@ いただきます。|Bon appétit (avant de manger).|t
+s Ton plat arrive et tu vas commencer à manger.
+d Tu ne souhaites pas un bon appétit aux autres : tu remercies pour le repas que tu reçois. On le dit même en mangeant sans personne autour.
+@ おいしい！|C’est délicieux !|t
+s Tu goûtes la première bouchée et tu adores.
+d Pour le dire poliment au chef : おいしいです. En sortant : おいしかったです.
+@ ごちそうさま でした。|Merci, c’était très bon.|p
+s Tu as fini de manger et tu quittes le restaurant.
+d Se dit à la fin du repas, et au personnel en sortant. Tu feras toujours plaisir.
+@ お会計[かいけい] お願[ねが]いします。|L’addition, s’il vous plaît.|p
+s Tu veux payer.
+d On paie souvent à la caisse, près de la sortie. Aucun pourboire au Japon.
+@ お水[みず] を ください。|De l’eau, s’il vous plaît.|p
+s Ton verre d’eau est vide.
+d L’eau est gratuite dans presque tous les restaurants. Eau chaude : お湯[ゆ]. Eau froide : お冷[ひや].
+@ 肉[にく] が 入[はい]って いますか。|Est-ce qu’il y a de la viande dedans ?|p
+s Tu veux savoir si un plat contient de la viande.
+d Remplace 肉[にく] par 卵[たまご] (œuf), えび (crevette), ナッツ (fruits à coque)…
+@ お腹[なか] が いっぱい です。|Je n’ai plus faim, j’ai bien mangé.|p
+s On te propose de te resservir, mais tu ne peux plus rien avaler.
+d Entre amis : お腹[なか] いっぱい！ Le contraire : お腹[なか]が すきました.
+g refus
+@ 別々[べつべつ] で お願[ねが]いします。|On paie séparément, s’il vous plaît.|p
+s À la caisse, chacun veut payer sa part.
+d Pour payer ensemble : 一緒[いっしょ]で お願[ねが]いします.
+@ 乾杯[かんぱい]！|Santé !|t
+s Tout le monde lève son verre.
+d On attend que tout le monde soit servi avant de boire. Évite « tchin-tchin » : en japonais, ça fait penser au sexe masculin !
+# achat|買|Au magasin et au konbini|Comprendre la caisse et bien répondre
+@ いらっしゃいませ。|Bienvenue !|e
+s Ce que tu entends en entrant dans presque tous les magasins.
+d Pas besoin de répondre. Un petit signe de tête suffit.
+@ 袋[ふくろ] は ご利用[りよう] ですか。|Vous voulez un sac ?|e
+s À la caisse, le vendeur parle d’un 袋[ふくろ].
+d Les sacs plastique sont payants. Réponds はい、お願[ねが]いします ou 大丈夫[だいじょうぶ]です.
+r A：袋[ふくろ] は ご利用[りよう] ですか。B：いいえ、大丈夫[だいじょうぶ] です。|A : Vous voulez un sac ? B : Non, ça ira.
+@ 温[あたた]めますか。|Je vous le réchauffe ?|e
+s Au konbini, le vendeur tient ton bento.
+d Réponds はい、お願[ねが]いします pour avoir ton repas chaud.
+@ はい、お願[ねが]いします。|Oui, s’il vous plaît.|p
+s Le vendeur te propose de réchauffer ton bento. Tu veux bien.
+d La façon polie d’accepter tout ce qu’on te propose à la caisse.
+g oui
+@ 大丈夫[だいじょうぶ] です。|Non merci, ça ira.|p
+s On te propose un sac. Refuse gentiment.
+d Attention : 大丈夫[だいじょうぶ] sert souvent à refuser avec douceur. Un petit geste de la main aide à lever le doute.
+g derien refus
+@ カード で お願[ねが]いします。|Par carte, s’il vous plaît.|p
+s Tu veux régler avec ta carte bancaire.
+d Pour les espèces : 現金[げんきん]で お願[ねが]いします.
+@ これ は いくら ですか。|Combien ça coûte ?|p
+s L’article n’a pas d’étiquette.
+d Pour plusieurs articles : 全部[ぜんぶ]で いくら ですか。
+@ 見[み]て いる だけ です。|Je regarde seulement.|p
+s Une vendeuse vient t’aider, mais tu ne cherches rien de précis.
+d だけ : seulement. Dis-le avec un sourire et un ありがとうございます.
+@ 試着[しちゃく] しても いい ですか。|Est-ce que je peux l’essayer ?|p
+s Un vêtement te plaît. Demande à l’essayer.
+d Enlève tes chaussures avant d’entrer dans la cabine.
+@ もう 少[すこ]し 大[おお]きい の は ありますか。|Est-ce que vous l’avez en un peu plus grand ?|p
+s Le pull est trop serré.
+d Plus petit : 小[ちい]さいの. Moins cher : 安[やす]いの. Le の remplace le nom de l’objet.
+@ これ に します。|Je vais prendre celui-ci.|p
+s Tu as fait ton choix entre deux articles.
+d 〜に します exprime une décision. Marche aussi au restaurant.
+g cmd
+@ トイレ は どこ ですか。|Où sont les toilettes ?|p
+s Une urgence en plein magasin.
+d Version plus élégante : お手洗[てあら]いは どこ ですか。
+g wc
+@ ポイントカード は お持[も]ち ですか。|Avez-vous la carte de fidélité ?|e
+s Encore une question à la caisse. Il est question d’une carte.
+d お持[も]ち ですか est la version très polie de 持[も]って いますか. Réponds ないです, tout simplement.
+# route|駅|Se déplacer|Gare, train et chemin à demander
+@ 駅[えき] は どこ ですか。|Où est la gare ?|p
+s Tu cherches la station de train la plus proche.
+d Commence toujours par すみません pour attirer l’attention.
+@ この 電車[でんしゃ] は 新宿[しんじゅく] に 行[い]きますか。|Est-ce que ce train va à Shinjuku ?|p
+s Tu hésites à monter dans le train qui vient d’arriver.
+d Remplace 新宿[しんじゅく] par ta destination.
+@ ここ から 遠[とお]い ですか。|C’est loin d’ici ?|p
+s Tu te demandes si tu peux y aller à pied.
+d Contraire : 近[ちか]い (proche). À pied : 歩[ある]いて.
+@ どのくらい かかりますか。|Combien de temps ça prend ?|p
+s Demande la durée du trajet.
+d Peut aussi parler du prix selon le contexte. Pour le temps sans ambiguïté : 何分[なんぷん]くらい かかりますか。
+@ 道[みち] に 迷[まよ]いました。|Je ne retrouve plus mon chemin.|p
+s Tu ne retrouves plus ton chemin. Explique ta situation à un policier.
+d Le petit poste de police de quartier s’appelle 交番[こうばん]. Il est là aussi pour indiquer le chemin.
+@ 次[つぎ] で 降[お]ります。|Je descends au prochain arrêt.|p
+s Dans le bus, préviens la personne qui t’accompagne.
+d Dans le train : 次[つぎ]の 駅[えき]で 降[お]ります.
+@ 降[お]ります！|Je descends !|p
+s Le train est bondé et tu dois absolument sortir.
+d Avec すみません devant, les gens s’écarteront tout de suite.
+@ ここ、空[あ]いて いますか。|Cette place est libre ?|p
+s Tu voudrais t’asseoir à côté de quelqu’un.
+d 空[あ]いて いる : être libre, pour un siège, une table ou une chambre.
+@ どうぞ、座[すわ]って ください。|Je vous en prie, asseyez-vous.|p
+s Tu laisses ta place à une personne âgée.
+d Si la personne refuse d’abord, c’est par politesse : tu peux insister une fois avec どうぞ.
+@ ここ まで お願[ねが]いします。|Jusqu’ici, s’il vous plaît.|p
+s Dans un taxi, tu montres une adresse sur ton téléphone.
+d La porte arrière du taxi s’ouvre toute seule : n’y touche pas !
+@ まっすぐ 行[い]って ください。|Allez tout droit.|p
+s Guide le chauffeur : pas besoin de tourner.
+d À droite : 右[みぎ]に. À gauche : 左[ひだり]に 曲[ま]がって ください.
+@ 終電[しゅうでん] は 何時[なんじ] ですか。|À quelle heure est le dernier train ?|p
+s Tu sors ce soir et tu veux absolument pouvoir rentrer.
+d Les trains s’arrêtent en général autour de minuit. Le premier train du matin : 始発[しはつ].
+@ 今[いま] 向[む]かって います。|Je suis en route.|p
+s Ton rendez-vous t’attend. Écris-lui que tu arrives.
+d Entre amis : 今[いま] 向[む]かってる！
+# amis|友|Entre amis|Inviter, discuter, plaisanter
+@ 今[いま] 何[なに] してる？|Tu fais quoi, là ?|a
+s Envoie un message à un ami pour engager la conversation.
+d Forme courte de して いる. À l’oral, le い disparaît presque toujours.
+g quoi
+@ 週末[しゅうまつ]、ひま？|T’es libre ce week-end ?|a
+s Tu veux proposer une sortie samedi ou dimanche.
+d ひま : libre, sans rien de prévu. Plus poli : 週末[しゅうまつ]、空[あ]いて いますか。
+@ 一緒[いっしょ] に 行[い]かない？|Tu viens avec moi ?|a
+s Invite un ami à t’accompagner au festival.
+d La négation rend l’invitation plus douce. Version polie : 一緒[いっしょ]に 行[い]きませんか。
+@ 行[い]こう！|On y va !|a
+s Tout le monde est prêt. Donne le signal du départ.
+d Version polie : 行[い]きましょう！
+@ いい よ！|D’accord ! Pas de problème !|a
+s Un ami te demande un petit service. Accepte.
+d Attention au ton : avec une voix traînante, いいよ peut vouloir dire « non, laisse ».
+g oui
+@ ごめん、その 日[ひ] は ちょっと…|Pardon, ce jour-là, ça va être compliqué…|a
+s On t’invite, mais tu n’es pas disponible. Refuse sans dire « non ».
+d ちょっと… suffit à refuser. Laisse la phrase en suspens, l’autre comprendra. C’est très japonais.
+g refus
+@ また 今度[こんど] ね。|Une prochaine fois, alors.|a
+s Le plan tombe à l’eau. Reste positif.
+d Peut être une vraie promesse ou un refus poli. Tout est dans le contexte.
+g bye
+@ めっちゃ おもしろい！|C’est trop marrant !|a
+s Ton ami te montre une vidéo hilarante.
+d めっちゃ vient de la région d’Osaka, mais tous les jeunes l’utilisent : « trop, vachement ».
+@ それ、かわいい！|C’est trop mignon !|a
+s Ton amie a un nouveau sac adorable.
+d かわいい s’emploie pour tout : vêtements, animaux, dessins, coiffures…
+@ 何[なん] でも いい よ。|N’importe, comme tu veux.|a
+s Ton ami demande ce que tu veux manger. Tout te va.
+d N’en abuse pas : comme en français, ça peut agacer celui qui doit choisir !
+@ LINE 教[おし]えて！|Donne-moi ton LINE !|a
+s Tu veux garder contact avec un nouvel ami.
+d LINE est la messagerie que presque tout le monde utilise au Japon. Plus poli : LINEを 交換[こうかん]しませんか。
+@ 頑張[がんば]って！|Courage ! Bonne chance !|a
+s Ta copine passe un examen demain.
+d Plus poli : 頑張[がんば]って ください. On répond 頑張[がんば]ります !
+@ 冗談[じょうだん] だよ。|Je plaisante.|a
+s Ton ami t’a pris au sérieux. Rassure-le.
+d Version polie : 冗談[じょうだん] です.
+# chez|家|Chez quelqu’un|Faire bonne impression en visite
+@ お邪魔[じゃま]します。|Excusez-moi de vous déranger (en entrant).|p
+s Tu entres chez quelqu’un et tu enlèves tes chaussures.
+d À dire dans l’entrée, toujours. En repartant : お邪魔[じゃま]しました.
+@ どうぞ、上[あ]がって ください。|Entrez, je vous en prie.|e
+s Ton hôte t’ouvre sa porte.
+d Mot à mot « montez » : dans une maison japonaise, on monte une petite marche après avoir enlevé ses chaussures.
+@ つまらない もの ですが、どうぞ。|Tenez, c’est un petit quelque chose.|p
+s Tu tends ton cadeau à ton hôte, avec une formule modeste.
+d Mot à mot « c’est une chose sans intérêt ». Formule traditionnelle. Plus léger : よかったら、どうぞ.
+@ これ、お土産[みやげ] です。|Je vous ai rapporté un souvenir.|p
+s Tu reviens de voyage avec un petit cadeau.
+d Rapporter des douceurs locales à ses amis et collègues est une vraie coutume.
+@ すてきな お家[うち] ですね。|Vous avez une belle maison.|p
+s Tu découvres le salon de ton hôte. Fais un compliment.
+d すてきな marche avec tout : すてきな 写真[しゃしん], すてきな 名前[なまえ]…
+@ 何[なに] か 手伝[てつだ]いましょうか。|Est-ce que je peux vous aider ?|p
+s Ton hôte prépare le repas. Propose ton aide.
+d 〜ましょうか sert à proposer de faire quelque chose pour l’autre.
+@ どうぞ お構[かま]いなく。|Ne vous donnez pas de peine pour moi.|p
+s Ton hôte part préparer du thé pour toi. Réponds avec politesse.
+d Ce n’est pas un vrai refus : on t’apportera quand même le thé, et c’est normal.
+@ お手洗[てあら]い を お借[か]り しても いい ですか。|Est-ce que je peux utiliser vos toilettes ?|p
+s Chez ton hôte, tu as besoin d’aller aux toilettes.
+d 借[か]りる : emprunter. En japonais, on « emprunte » les toilettes ou le téléphone. Il y a souvent des chaussons spéciaux.
+g wc
+@ おかわり は いかが ですか。|Vous en reprendrez ?|e
+s Ton hôte regarde ton bol vide.
+d おかわり : une deuxième portion. いかが est la version polie de どう.
+@ そろそろ 失礼[しつれい]します。|Je vais bientôt devoir y aller.|p
+s Il se fait tard. Annonce ton départ avec tact.
+d そろそろ adoucit l’annonce : « il est à peu près temps de… ».
+g bye
+@ とても 楽[たの]しかった です。|C’était vraiment très agréable.|p
+s En partant, dis à ton hôte que tu as passé un excellent moment.
+d Entre amis : めっちゃ 楽[たの]しかった！
+g fun
+@ また 遊[あそ]び に 来[き]て ください。|Revenez nous voir !|e
+s Ce que ton hôte te dit quand tu t’en vas.
+d 遊[あそ]ぶ ne veut pas dire que « jouer » : c’est aussi passer du bon temps ensemble.
+# moi|私|Faire connaissance|Parler de toi et poser des questions
+@ レオ と 申[もう]します。|Je m’appelle Léo.|p
+s Présente-toi de façon très polie.
+d Remplace レオ par ton nom en katakana. Plus simple : レオ です. Ne mets jamais さん après ton propre nom.
+g meet
+@ レオ と 呼[よ]んで ください。|Appelez-moi Léo.|p
+s Indique comment tu veux qu’on t’appelle.
+d Au Japon, on commence souvent par le nom de famille + さん. Avec cette phrase, tu détends l’ambiance.
+@ お名前[なまえ] は？|Comment vous appelez-vous ?|p
+s Demande son nom à quelqu’un.
+d La phrase s’arrête là : le reste est sous-entendu. N’oublie pas le お pour l’autre, jamais pour toi.
+@ 趣味[しゅみ] は 何[なん] ですか。|Quels sont vos loisirs ?|p
+s Cherche un point commun avec quelqu’un.
+d Une question passe-partout pour lancer la conversation. Réponse : 趣味[しゅみ]は 〜です.
+@ 映画[えいが] を 見[み]る の が 好[す]き です。|J’aime regarder des films.|p
+s On te demande ce que tu aimes faire. Réponds : le cinéma.
+d Verbe au dictionnaire + のが 好[す]きです : la structure pour dire « j’aime faire… ».
+@ お仕事[しごと] は 何[なに] を して いますか。|Que faites-vous dans la vie ?|p
+s Intéresse-toi au métier de ton interlocuteur.
+d Pour parler du tien, enlève le お : 仕事[しごと]は 〜です.
+@ 学生[がくせい] です。|Je fais des études.|p
+s On te demande ton métier, mais tu fais encore des études.
+d Plus précis : 大学生[だいがくせい] (à l’université), 高校生[こうこうせい] (au lycée).
+g etude
+@ 日本[にほん] は 初[はじ]めて ですか。|C’est votre première fois au Japon ?|e
+s On s’intéresse à ton voyage.
+d Réponds はい、初[はじ]めてです, ou bien 二回目[にかいめ]です si c’est la deuxième fois.
+@ 京都[きょうと] に 行[い]って みたい です。|J’aimerais bien aller à Kyoto.|p
+s On te demande quelle ville tu rêves de découvrir. Réponds : Kyoto.
+d 〜て みたい : « j’aimerais essayer de… ». Parfait pour parler de tes envies.
+@ 日本[にほん] の 食[た]べ物[もの] が 大好[だいす]き です。|J’adore la cuisine japonaise.|p
+s On te demande si tu aimes manger japonais. Montre ton enthousiasme.
+d 大好[だいす]き est plus fort que 好[す]き. Succès garanti : la discussion durera dix minutes.
+@ お会[あ]いできて うれしい です。|Quelle joie de vous rencontrer.|p
+s Tu rencontres enfin quelqu’un dont on t’a beaucoup parlé.
+d Plus chaleureux que はじめまして tout seul. Dis les deux à la suite.
+g meet
+@ 納豆[なっとう] は 食[た]べられますか。|Vous arrivez à manger du natto ?|e
+s On teste ton courage culinaire. Il s’agit d’un plat de soja fermenté.
+d Une question qu’on pose très souvent aux étrangers. Réponds 好[す]きです ou ちょっと 苦手[にがて]です.
+@ また 会[あ]いましょう。|Revoyons-nous.|p
+s Tu as passé un bon moment avec quelqu’un et tu aimerais le revoir.
+d Entre amis : また 会[あ]おう ね！
+g bye
+# corps|心|Dire comment tu te sens|Fatigue, santé, humeur, météo
+@ 疲[つか]れた！|Je n’en peux plus, quelle fatigue !|a
+s Tu rentres enfin d’une longue journée.
+d Au passé, même si la fatigue est bien là maintenant. Poli : 疲[つか]れました.
+@ お腹[なか] すいた！|J’ai faim !|a
+s Ton ventre gargouille, tu es avec des amis.
+d Encore plus fort : お腹[なか] ぺこぺこ！ Poli : お腹[なか]が すきました.
+@ 喉[のど] が 渇[かわ]きました。|J’ai soif.|p
+s Tu marches en plein été et tu voudrais boire.
+d Mot à mot « ma gorge s’est desséchée ». Entre amis : 喉[のど] 渇[かわ]いた！
+@ 眠[ねむ]い…|J’ai sommeil…|a
+s Tu bâilles devant ton cahier.
+d Ne le confonds pas avec 寝[ね]る, « se coucher, dormir ».
+@ 今日[きょう] は 暑[あつ]い ですね。|Il fait chaud aujourd’hui, hein ?|p
+s Un voisin dans l’ascenseur, c’est le mois d’août. Engage la conversation.
+d Parler de la météo est la meilleure façon de briser la glace. En hiver : 寒[さむ]い ですね. Ajoute toujours ね.
+@ 頭[あたま] が 痛[いた]い です。|J’ai mal à la tête.|p
+s Tu es à la pharmacie pour une migraine.
+d Change la partie du corps : お腹[なか] (ventre), 喉[のど] (gorge), 歯[は] (dent).
+@ 気持[きも]ち が 悪[わる]い です。|J’ai la nausée.|p
+s Tu as envie de vomir. Préviens quelqu’un.
+d Attention : dit à propos d’une personne ou d’une chose, 気持[きも]ち 悪[わる]い veut dire « dégoûtant ».
+@ お大事[だいじ] に。|Bon rétablissement.|p
+s Un collègue malade rentre chez lui.
+d On te le dira aussi à la sortie du médecin ou de la pharmacie.
+g soin
+@ ちょっと 緊張[きんちょう]して います。|J’ai un peu le trac.|p
+s Tu vas parler japonais devant tout le monde.
+d L’avouer détend tout le monde. Entre amis : 緊張[きんちょう]する！
+@ すごく 楽[たの]しい！|Je m’amuse trop !|a
+s Tu es en plein karaoké avec tes amis.
+d 楽[たの]しい décrit un moment agréable, うれしい le bonheur dû à un événement.
+g fun
+@ 心配[しんぱい]しないで。|Ne t’inquiète pas.|a
+s Ton amie se fait du souci pour toi. Rassure-la.
+d Poli : 心配[しんぱい]しないで ください.
+g derien soin
+@ 病院[びょういん] に 行[い]きたい です。|Je voudrais aller à l’hôpital.|p
+s Tu te sens vraiment mal et tu as besoin d’un médecin.
+d Même pour un petit souci, on dit 病院[びょういん]. En urgence, l’ambulance est au 119.
+# mots|言|Petits mots magiques|Ceux qui rendent ton japonais vivant
+@ えっと…|Euh…|t
+s Tu cherches tes mots. Comble le silence à la japonaise.
+d Remplace ton « euh » français par えっと et tu sonnes tout de suite plus japonais.
+g hesit
+@ あの…|Euh, excusez-moi…|p
+s Tu veux attirer l’attention avec timidité, avant de poser une question.
+d Se place au début, avant すみません ou une demande un peu délicate.
+g hesit appel
+@ ちょっと…|Hmm, c’est un peu délicat…|t
+s Refuse ou exprime une gêne avec un seul mot.
+d Au départ « un peu ». Laissé en suspens, c’est un « non » tout en douceur.
+g refus
+@ なんか|genre, un peu|a
+s Le tic de langage des jeunes, l’équivalent de « genre ».
+d On l’entend partout. Il adoucit ce qui suit, mais n’en mets pas dans toutes tes phrases !
+r なんか、眠[ねむ]い。|Je sais pas, j’ai un peu sommeil.
+@ たぶん|sans doute, probablement|t
+s Tu n’es pas sûr à 100 %, mais presque.
+d Se place en début de phrase ou s’utilise tout seul comme réponse.
+r たぶん 大丈夫[だいじょうぶ] です。|Ça devrait aller.
+@ やった！|Youpi ! J’ai réussi !|t
+s Tu viens de réussir ton examen. Laisse éclater ta joie !
+d Le passé de やる (faire) : « je l’ai fait ! ».
+@ どうぞ。|Je vous en prie. / Tenez.|t
+s Tu donnes quelque chose à quelqu’un ou tu le laisses passer.
+d Un geste de la main, un どうぞ, et tout est dit.
+@ やっと|enfin (après une longue attente)|t
+s Le bus arrive après trente minutes. Quel mot utilises-tu ?
+d Marque le soulagement après une attente ou des efforts.
+r やっと 終[お]わった！|C’est enfin fini !
+@ だから|c’est pour ça que… ; donc|t
+s Relie une cause à sa conséquence en début de phrase.
+d Attention au ton : seul et insistant, だから！ veut dire « mais puisque je te le dis ! ».
+r 明日[あした] テスト が あります。だから、勉強[べんきょう]します。|J’ai un examen demain. Donc je révise.
+@ でも|mais|t
+s Ajoute une objection en début de phrase.
+d S’emploie au début d’une nouvelle phrase. Au milieu, on utilise plutôt が ou けど.
+r 高[たか]い です。でも、おいしい です。|C’est cher. Mais c’est bon.
+@ 例[たと]えば|par exemple|t
+s Tu veux illustrer ce que tu viens de dire.
+d Un mot précieux pour allonger tes réponses et tenir une vraie conversation.
+r 日本[にほん] の 料理[りょうり] が 好[す]き です。例[たと]えば、うどん です。|J’aime la cuisine japonaise. Par exemple, les udon.
+@ 全然[ぜんぜん]！|Pas du tout !|a
+s Une amie te demande si elle te dérange. Rassure-la d’un seul mot.
+d Avec une négation dans une phrase complète : 全然[ぜんぜん] わかりません, « je ne comprends rien du tout ».
+g derien
+@ 危[あぶ]ない！|Attention !|t
+s Un vélo arrive droit sur ton ami.
+d À crier sans réfléchir. Le mot veut dire « dangereux ».
+g atten
+@ しまった！|Mince !|t
+s Tu t’aperçois que tu as oublié ton portefeuille.
+d Se dit surtout pour soi, quand on réalise son erreur.`;
+const PHT=[],PHR=[];
+PH_RAW.split('\n').forEach(l=>{const v=l.slice(2),k=l[0];if(!v)return;
+  if(k==='#'){const [id,kj,t,sub]=v.split('|');PHT.push({id,kj,t,sub})}
+  else if(k==='@'){const [jp,fr,reg]=v.split('|');PHR.push({id:kanaOf(jp).replace(/[\s。、！？…]/g,''),jp,fr,reg,th:PHT[PHT.length-1].id,g:[]})}
+  else{const p=PHR[PHR.length-1];p[k]=k==='g'?v.split(' '):v}});
+const PH_REG={p:'Poli',a:'Entre amis',t:'Partout',e:'À reconnaître'};
+/* paliers : ce que ton interlocuteur te dit selon le nombre de phrases sues */
+const PH_LV=[[0,'はじめまして！','Enchanté !'],[10,'頑張[がんば]って いますね！','Vous vous donnez du mal, bravo !'],[25,'おっ、うまい ですね！','Oh, vous vous débrouillez bien !'],[50,'日本語[にほんご]、お上手[じょうず] ですね！','Vous parlez bien japonais !'],[100,'日本[にほん] に どのくらい 住[す]んで いるん ですか。','Vous vivez au Japon depuis combien de temps ?'],[PHR.length,'日本人[にほんじん] か と 思[おも]いました！','J’ai cru que vous étiez du Japon !']];
+const PH={th:null,s:null,q:''};
+const phJp=s=>s.split(' ').map(w=>`<span class="ph-i">${ruby(w)}</span>`).join(''),phSay=s=>say(plain(s).replace(/[AB]：/g,' ').replace(/([^\s]) (?=[^\s])/g,'$1'));
+const phRo=s=>esc(kanaOf(s).split(' ').map(w=>{const m=w.match(/^(.*?)([。、！？…]*)$/),c=m[1];
+  return (c==='は'?'wa':c==='へ'?'e':c==='を'?'o':/^(.*、)?(こんにちは|こんばんは|それは)$/.test(c)?romaji(c.slice(0,-1))+'wa':romaji(c))+(m[2]?romaji(m[2]):'')}).join(' ').replace(/(desu|deshita|masu|mashita|mashou|masen)(ka|ne|yo|ga)\b/g,'$1 $2'));
+const phCard=p=>kcard('ph',p.id),phKnown=p=>{const c=phCard(p);return !!(c&&(c.r||0)>0)};
+const phLevel=n=>{let i=0;PH_LV.forEach((l,j)=>{if(n>=l[0])i=j});return i};
+function phDue(L){const now=JPTZ?dayStart()+864e5-1:Date.now();return L.filter(p=>{const c=phCard(p);return c&&c.b>0&&c.d<=now}).sort((a,b)=>phCard(a).d-phCard(b).d)}
+const phOf=th=>th?PHR.filter(p=>p.th===th):PHR;
+function phFacts(p){return `<span class="ph-reg ${p.reg}">${PH_REG[p.reg]}</span>`}
+function phMore(p){return `<section class="mo-sec"><p>${ruby(p.d)}</p></section>${p.r?(([j,f])=>`<section class="mo-sec mo-ex"><div class="jp">${phJp(j).replace(/<span class="ph-i">B：|B：/,m=>'<br>'+m)}</div><span class="romaji">${phRo(j.replace(/([AB]：)/g,' $1 ').trim())}</span><p>${esc(f)}</p><div><button class="tg" data-say="${esc(p.r.split('|')[0])}">🔊 Écouter</button></div></section>`)(p.r.split('|')):''}`}
+function phSayBind(){$$('#ph-body [data-say]').forEach(b=>b.onclick=e=>{e.preventDefault();phSay(b.dataset.say)})}
+function renderPhrases(){$('#v-phrases .xhero').hidden=!!PH.s;if(PH.s)phStep();else if(PH.th)phTheme();else phHome()}
+function phBubble(i){const l=PH_LV[i];return `<div class="ph-bub"><div class="jp">${phJp(l[1])}</div><span class="romaji">${phRo(l[1])}</span><small>${esc(l[2])}</small></div>`}
+function phHome(){const n=PHR.filter(phKnown).length,i=phLevel(n),nx=PH_LV[i+1],due=phDue(PHR).length,fresh=PHR.filter(p=>!phCard(p)).length;
+  $('#ph-body').innerHTML=`<div class="qcard"><div class="tag"><span class="k">今のレベル</span>Ce qu’on te dirait aujourd’hui</div>${phBubble(i)}
+    <div class="bar" style="flex:none"><i style="width:${nx?Math.round((n-PH_LV[i][0])/(nx[0]-PH_LV[i][0])*100):100}%"></i></div>
+    <p class="hint" style="margin:0">${n} phrase${n>1?'s':''} sue${n>1?'s':''} sur ${PHR.length}.${nx?` Encore ${nx[0]-n} avant : « <span class="jp">${phJp(nx[1])}</span> »`:' Tu les sais toutes !'}</p>
+    <button class="btn" id="ph-go"${due||fresh?'':' disabled'}>${due?`Réviser ${Math.min(due,15)} phrase${due>1?'s':''}${fresh?' et en apprendre 5':''}`:fresh?'Apprendre 5 phrases':'Tout est à jour, reviens demain'}</button>
+    <button class="btn ghost" id="ph-quiz">Quiz : que dirais-tu ?</button></div>
+   <section class="group"><h2>Par situation</h2><div class="ph-grid">${PHT.map(t=>{const L=phOf(t.id),k=L.filter(phKnown).length;return `<button class="ct-mode" data-th="${t.id}"><span class="jp">${t.kj}</span><b>${esc(t.t)}</b><small>${esc(t.sub)}</small><em>${k} / ${L.length}</em></button>`}).join('')}</div></section>
+   <section class="group"><h2>Chercher une phrase</h2><input class="search" id="ph-q" style="flex:none" type="search" placeholder="français, kana ou rōmaji" aria-label="Chercher une phrase" value="${esc(PH.q)}"><div id="ph-res" class="ct-list"></div></section>`;
+  $('#ph-go').onclick=()=>phStart(null);$('#ph-quiz').onclick=()=>phQuiz(null);
+  $$('#ph-body [data-th]').forEach(b=>b.onclick=()=>{PH.th=b.dataset.th;phTheme();scrollTo({top:0})});
+  const q=$('#ph-q'),find=()=>{PH.q=q.value;const f=normF(q.value),j=normJ(q.value),r=/[a-z]/i.test(q.value)?normR(q.value):'';
+    const L=q.value.trim().length<2?[]:PHR.filter(p=>(f.length>1&&normF(p.fr+' '+(p.s||'')).includes(f))||(j&&(normJ(kanaOf(p.jp)).includes(j)||normJ(plain(p.jp)).includes(j)))||(r.length>1&&normR(phRo(p.jp)).includes(r))).slice(0,30);
+    $('#ph-res').innerHTML=L.map(phItem).join('')||(q.value.trim().length<2?'':'<p class="hint">Aucune phrase trouvée.</p>');phSayBind()};
+  q.oninput=find;find()}
+function phItem(p){return `<details class="ct-item"><summary><button class="ph-ear" data-say="${esc(p.jp)}" aria-label="Écouter">🔊</button><span class="ct-sm"><span class="jp ph-j">${phJp(p.jp)}</span><span class="romaji">${phRo(p.jp)}</span><small class="tr">${esc(p.fr)}</small></span>${phKnown(p)?'<span class="ph-ok" title="Phrase sue">✓</span>':''}</summary>
+   <div class="ct-in"><div>${phFacts(p)}</div><section class="mo-sec"><div class="eyebrow">Situation</div><p>${ruby(p.s)}</p></section>${phMore(p)}</div></details>`}
+function phTheme(){const t=PHT.find(x=>x.id===PH.th),L=phOf(t.id),k=L.filter(phKnown).length,due=phDue(L).length,fresh=L.filter(p=>!phCard(p)).length;
+  $('#ph-body').innerHTML=`<div><button class="btn ghost small" id="ph-back">← Toutes les situations</button></div>
+   <div class="qcard"><div class="tag"><span class="k">${t.kj}</span>${k} / ${L.length} phrases sues</div><h2 style="margin:0">${esc(t.t)}</h2><p style="margin:0">${esc(t.sub)}</p>
+    <div class="row"><button class="btn" id="ph-go"${due||fresh?'':' disabled'}>${due?'Réviser et apprendre':fresh?'Apprendre':'Tout est à jour'}</button><button class="btn ghost" id="ph-quiz">Quiz</button></div></div>
+   <div class="ct-list">${L.map(phItem).join('')}</div>`;
+  $('#ph-back').onclick=()=>{PH.th=null;phHome();scrollTo({top:0})};$('#ph-go').onclick=()=>phStart(t.id);$('#ph-quiz').onclick=()=>phQuiz(t.id);phSayBind()}
+/* séance : révisions du jour, puis 5 nouvelles phrases (découverte, puis rappel de mémoire) */
+function phStart(th){const L=phOf(th),due=phDue(L).slice(0,15),nw=L.filter(p=>!phCard(p)).slice(0,5);
+  const list=[...due.map(p=>({k:'rec',p})),...nw.map(p=>({k:'new',p})),...shuffle(nw).map(p=>({k:'rec',p}))];if(!list.length)return;
+  PH.s={th,mode:'learn',list,i:0,ok:0,n:0,lv:phLevel(PHR.filter(phKnown).length)};phStep();scrollTo({top:0})}
+function phWrong(p,n){return shuffle(PHR.filter(x=>x.th!==p.th&&x.fr!==p.fr&&(x.reg==='e')===(p.reg==='e')&&!x.g.some(g=>p.g.includes(g)))).slice(0,n)}
+function phQuiz(th){const L=phOf(th),seen=L.filter(phCard),src=shuffle(seen).concat(shuffle(L.filter(p=>!phCard(p)))).slice(0,10),v=!!(window.speechSynthesis&&findVoice());
+  const list=shuffle(src).map((p,i)=>({k:'qcm',t:p.reg==='e'||(v&&i%3===2)?'mean':'say',ear:v&&i%3===2,p,opts:shuffle([p,...phWrong(p,3)])}));
+  PH.s={th,mode:'quiz',list,i:0,ok:0,n:0};phStep();scrollTo({top:0})}
+function phStep(){const S=PH.s,b=$('#ph-body');$('#v-phrases .xhero').hidden=true;if(S.i>=S.list.length)return phEnd();
+  const it=S.list[S.i],p=it.p,e=p.reg==='e',go=()=>{S.i++;phStep();scrollTo({top:0})};
+  const head=`<div class="qhead"><div class="bar"><i style="width:${S.i/S.list.length*100}%"></i></div><span class="count">${S.i+1} / ${S.list.length}</span><button class="btn ghost small" id="ph-quit">Arrêter</button></div>`;
+  const big=`<div class="mo-top"><div class="mo-w ph-w">${phJp(p.jp)}</div><span class="romaji">${phRo(p.jp)}</span><div class="mo-fr">${esc(p.fr)}</div><div class="row" style="justify-content:center">${phFacts(p)}<button class="tg" data-say="${esc(p.jp)}">🔊 Écouter</button></div></div>`;
+  const situ=`<section class="mo-sec"><div class="eyebrow">Situation</div><p>${ruby(p.s)}</p></section>`;
+  if(it.k==='new'){
+    b.innerHTML=head+`<div class="qcard"><div class="tag"><span class="k">新しい</span>Nouvelle phrase · ${esc(PHT.find(t=>t.id===p.th).t)}</div>${big}${situ}${phMore(p)}</div><div class="mo-act"><button class="btn" id="ph-next">Je l’ai répétée à voix haute</button></div>`;
+    $('#ph-next').onclick=go;phSay(p.jp)}
+  else if(it.k==='rec'){
+    if(!it.open){b.innerHTML=head+`<div class="qcard"><div class="tag"><span class="k">${e?'聞く':'話す'}</span>${e?'On te dit… Qu’est-ce que ça veut dire ?':'Que dis-tu ? Réponds à voix haute'}</div>
+      ${e?`<div class="mo-top"><div class="mo-w ph-w">${phJp(p.jp)}</div><span class="romaji">${phRo(p.jp)}</span><button class="tg" data-say="${esc(p.jp)}">🔊 Écouter</button></div>`:`<p class="ph-situ">${ruby(p.s)}</p><div>${phFacts(p)}</div>`}
+      <button class="btn" id="ph-show">Voir la réponse</button></div>`;
+      $('#ph-show').onclick=()=>{it.open=true;phStep();if(!e)phSay(p.jp)}}
+    else{const c=phCard(p);
+      b.innerHTML=head+`<div class="qcard"><div class="tag"><span class="k">答え</span>Réponse</div>${e?'':`<p class="hint" style="margin:0">${ruby(p.s)}</p>`}${big}<details><summary>Explication</summary><div class="stack" style="margin-top:10px;gap:14px">${phMore(p)}</div></details>
+       <div class="kgrade ph-grade">${[[0,'À revoir','dans la séance'],[2,'Je savais',ivLabel(nextBox(c,it.again?1:2))],...(it.again?[]:[[3,'Facile',ivLabel(nextBox(c,3))]])].map(([g,t,s])=>`<button class="btn${g===2?'':' ghost'}" data-g="${g}">${t}<small>${s}</small></button>`).join('')}</div></div>`;
+      $$('#ph-body [data-g]').forEach(x=>x.onclick=()=>{const g=+x.dataset.g;kGrade('ph',p.id,it.again&&g?1:g);if(!it.again)S.n++;if(g){if(!it.again)S.ok++}else S.list.push({k:'rec',p,again:true});go()})}}
+  else{
+    b.innerHTML=head+`<div class="qcard"><div class="tag"><span class="k">${it.ear?'聞く':it.t==='mean'?'意味':'話す'}</span>${it.ear?'Écoute : qu’est-ce que ça veut dire ?':it.t==='mean'?'On te dit… Qu’est-ce que ça veut dire ?':'Que dis-tu ?'}</div>
+      ${it.t==='say'?`<p class="ph-situ">${ruby(p.s)}</p>`:it.ear?`<div class="mo-top" id="ph-h"><button class="btn ghost" data-say="${esc(p.jp)}">🔊 Réécouter</button><button class="tg" id="ph-txt">Voir le texte</button></div>`:`<div class="mo-top"><div class="mo-w ph-w">${phJp(p.jp)}</div><span class="romaji">${phRo(p.jp)}</span></div>`}
+      <div class="choices ph-ch">${it.opts.map((o,i)=>`<button class="choice" data-i="${i}"><span class="n">${i+1}</span><span>${it.t==='say'?`<span class="jp">${phJp(o.jp)}</span><span class="romaji">${phRo(o.jp)}</span>`:esc(o.fr)}</span></button>`).join('')}</div><div id="ph-fb"></div></div>`;
+    if(it.ear){phSay(p.jp);$('#ph-txt').onclick=()=>{$('#ph-txt').outerHTML=`<div class="mo-w ph-w">${phJp(p.jp)}</div>`}}
+    $$('#ph-body .choice').forEach(x=>x.onclick=()=>{const o=it.opts[+x.dataset.i],ok=o===p;$$('#ph-body .choice').forEach(y=>{y.disabled=true;if(it.opts[+y.dataset.i]===p)y.classList.add('ok')});if(!ok)x.classList.add('ko');
+      markDay(ok);S.n++;if(ok){S.ok++;FX.burst(x)}else FX.shake(x);
+      $('#ph-fb').innerHTML=`<div class="fb ${ok?'ok':'ko'}"><div class="verdict">${ok?'Bravo !':'Pas cette fois.'}</div><div class="sol"><span class="jp">${phJp(p.jp)}</span> <span class="romaji">${phRo(p.jp)}</span></div><div>${esc(p.fr)}</div><div>${ruby(p.d)}</div><div class="row"><button class="tg" data-say="${esc(p.jp)}">🔊 Écouter</button><button class="btn small" id="ph-next">${S.i<S.list.length-1?'Suivant':'Voir mon score'}</button></div></div>`;
+      phSayBind();$('#ph-next').onclick=go;$('#ph-next').focus()})}
+  $('#ph-quit').onclick=phQuit;phSayBind()}
+function phQuit(){PH.s=null;if(window.speechSynthesis)speechSynthesis.cancel();renderPhrases();scrollTo({top:0})}
+function phEnd(){const S=PH.s,i=phLevel(PHR.filter(phKnown).length),up=S.mode==='learn'&&i>S.lv,good=S.ok>=S.n*.8;
+  $('#ph-body').innerHTML=`<div class="qcard ct-end">${up||good?FX.stamp(up?'上手':'優',up?'palier':'bravo'):''}<div class="ct-big">${S.ok}<small>/${S.n}</small></div>
+    ${up?`<p style="margin:0"><b>Nouveau palier !</b> Maintenant, on te dirait :</p>${phBubble(i)}`:`<p style="margin:0">${S.mode==='learn'?'Séance terminée. Les phrases reviendront au bon moment.':good?'すごい！ Tu saurais quoi dire.':'Pas mal ! Une petite séance pour les ancrer ?'}</p>`}
+    <div class="row" style="justify-content:center"><button class="btn" id="ph-again">${S.mode==='learn'?'Encore 5 phrases':'Refaire un quiz'}</button><button class="btn ghost" id="ph-done">Terminer</button></div></div>`;
+  if(up){phSay(PH_LV[i][1]);FX.petals()}
+  const L=phOf(S.th);if(S.mode==='learn'&&!phDue(L).length&&!L.some(p=>!phCard(p)))$('#ph-again').remove();
+  else $('#ph-again').onclick=()=>S.mode==='learn'?phStart(S.th):phQuiz(S.th);
+  $('#ph-done').onclick=phQuit}
 
 /* ---------- NOUVEAU MOT : mots du quotidien absents des leçons ----------
    @ mot en kana|nature|sens ; k = écriture en kanji ; m = forme en ます ; j = définition en japonais facile ;
